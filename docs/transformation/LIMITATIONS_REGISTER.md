@@ -2825,18 +2825,18 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Bind formulation and images
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Unintended formulation if safeguards fail.
+- **Status** — VERIFIED
+- **Implementation** — domain.identity_check compares the eight product identity attributes of a dispensed product with the prescription. A correct ingredient with a different formulation, strength, unit or route is a mismatch, and any unread attribute is uncertain. The v2 comparison flags quarantine_product and wrong_formulation on the affected line and the counter shows the quarantine reason.
+- **Modified files** — server/domain.py, server/transitions.py, apps/workstation/src/Counter.tsx
+- **Tests** — T-FORMULATION
+- **Evidence** — server/test_formulation.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — The check compares recorded attributes only. There is no product registry or scanned-label reader, and v2 issuance does not exist, so quarantine is a review flag rather than a physical hold.
 - **Blocker** — —
-- **Next action** — Bind formulation and images
-- **Last updated** — 2026-12-14T22:06:25+05:30
-- **Responsible agent** — Codex
+- **Next action** — Attach the quarantine state to a verified product source before v2 issuance exists.
+- **Last updated** — 2026-12-14T23:08:58+05:30
+- **Responsible agent** — Buffy
 - **Commit** — —
-- **Expected files** — server/domain.py
+- **Expected files** — server/domain.py, server/transitions.py
 - **Required test** — AT-CRIT-003
 - **Acceptance** — Simulate look-alike product. Verify compare product attributes and quarantine uncertain product.
 - **Human approval** — Clinical safety and security leads

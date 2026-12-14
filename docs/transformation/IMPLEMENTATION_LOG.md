@@ -65,3 +65,10 @@ Created development/dose-2-safety from 0b04dcf. Preserved the 19 existing web ch
 - apps/workstation/src/DeviceReturns.tsx — Warns when the phone last confirmed an older revision.
 - Not verified — The updated Follow-up panel was not reopened in the browser after this change. The phone still decides whether to replace an installed plan; no remote enforcement exists.
 - Next — CRIT-003, look-alike product attributes.
+## 2026-12-15T01:05:00+05:30 · Buffy · CRIT-003
+
+- server/domain.py — Added identity_check over identifier, name, ingredient, brand, formulation, strength, unit and route. A missing attribute is uncertain, and a differing formulation, strength, unit or route with the same ingredient is a mismatch. Both states quarantine the product.
+- server/transitions.py — The v2 comparison runs identity_check on each continued or replaced line, adds quarantine_product and wrong_formulation flags and exposes the comparison on the transition.
+- apps/workstation/src/Counter.tsx — The comparison shows the quarantine reason.
+- Not verified — No product registry, label reader or v2 issuance exists, so quarantine is a review flag. The panel was not reopened in the browser.
+- Next — CRIT-004, supervised duplicate-patient merge.

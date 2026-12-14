@@ -1,6 +1,6 @@
 # Current state
 
-2026-12-14T23:04:21+05:30 · Buffy · development/dose-2-safety · Git checkpoint c8ddaf3c901cd35998f2fcacb9e0b84049f5ea3d
+2026-12-14T23:08:59+05:30 · Buffy · development/dose-2-safety · Git checkpoint deb7e3fe0ecbb2421c6de6b3e118dcd11876883b
 
 ## Runtime and recovery
 
@@ -30,20 +30,20 @@ Production extractor remains deterministic local keywords. OCR is fixture-based 
 
 ## Current task
 
-CRIT-003 · NOT_STARTED · Correct drug but wrong formulation.
+CRIT-004 · NOT_STARTED · Duplicate patient records.
 
-Bind formulation and images
+Unique organization patient key
 
-Last action — CRIT-002 verified with 5 pointer, alignment and audit checks; superseded sessions no longer count as current performance.
+Last action — CRIT-003 verified with 12 checks; a correct drug with the wrong formulation, strength, unit or route is quarantined in the comparison review.
 
-Next action — Compare look-alike product attributes in the signed plan and quarantine a product that does not match.
+Next action — Simulate a duplicate demographic entry and add a supervised merge that needs both identities and an audit record.
 
-Files — server/domain.py
+Files — server/app.py
 
 Dependencies — —
 
-Verification remaining — Simulate look-alike product. Verify compare product attributes and quarantine uncertain product.
+Verification remaining — Simulate duplicate demographic entry. Verify duplicate identity review and supervised merge.
 
 The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. This build is not for clinical care. No Android emulator image or physical device was available on this computer during this session.
 
-All change sets committed at the CRIT-002 checkpoint. Schema v4 adds patient identity. No emulator AVD and no adb device were available, so Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.
+All change sets committed at the CRIT-003 checkpoint. No emulator AVD and no adb device were available: Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.

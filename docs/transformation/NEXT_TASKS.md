@@ -4,7 +4,6 @@ The task ID is the limitation ID. Read the dependency before starting a successo
 
 | Id | Original limitation | Priority | Dependencies | Expected files | Required test | Acceptance | Status |
 |---|---|---|---|---|---|---|---|
-| CRIT-003 | Correct drug but wrong formulation. | P0 | — | server/domain.py | AT-CRIT-003 | Simulate look-alike product. Verify compare product attributes and quarantine uncertain product. | NOT_STARTED |
 | CRIT-004 | Duplicate patient records. | P0 | — | server/app.py | AT-CRIT-004 | Simulate duplicate demographic entry. Verify duplicate identity review and supervised merge. | NOT_STARTED |
 | CRIT-005 | Unauthorized medication changes. | P0 | — | server/app.py | AT-CRIT-005 | Simulate stolen staff session. Verify version and role check and revoke and investigate. | NOT_STARTED |
 | CRIT-006 | False professional attestations. | P0 | — | server/app.py | AT-CRIT-006 | Simulate checkbox mistaken for credentials. Verify verify role roster and suspend issuance. | NOT_STARTED |

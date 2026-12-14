@@ -5,7 +5,7 @@ from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import Field, model_validator
-from .domain import Strict
+from .domain import Strict, identity_check
 from .store import canon, sha
 
 Text = Annotated[str, Field(min_length=1, max_length=120)]
@@ -103,6 +103,7 @@ class Comparison(Strict):
             old = before.get(m.line)
             flags = []
             changes = []
+            identity = None
             p = m.product
             if not p:
                 flags.append("unresolved_identity")
@@ -150,6 +151,16 @@ class Comparison(Strict):
                         changes.append("formulation")
                     if p.identifier == q.identifier and p != q:
                         flags.append("inconsistent_product_identifier")
+                    identity = identity_check(
+                        q.model_dump(mode="json"), p.model_dump(mode="json")
+                    )
+                    if identity["quarantine"]:
+                        flags.append("quarantine_product")
+                    if identity["state"] == "mismatch" and any(
+                        k in identity["differing"]
+                        for k in ("formulation", "strength", "unit", "route")
+                    ):
+                        flags.append("wrong_formulation")
                 elif p != old.product:
                     changes.append("identity")
                 if old.package != m.package:
@@ -166,6 +177,7 @@ class Comparison(Strict):
                     state=m.state,
                     changes=changes or ["continued"],
                     flags=flags,
+                    identity=identity,
                     previous=old.model_dump(mode="json") if old else None,
                     current=m.model_dump(mode="json"),
                 )

@@ -87,3 +87,10 @@ LIM-081 moved from VERIFIED to PARTIALLY_IMPLEMENTED: signed manual transfer pro
 ## 2026-12-15T00:45:00+05:30 · Buffy · T-FULL-ALIGN · CRIT-002 CRIT-001 regression
 
 .venv/Scripts/python.exe -m pytest -q server — 137 passed, 1 Starlette AnyIO deprecation warning, 0 failed, no skips. 84.17 s. npm.cmd run build --prefix apps/workstation — built in 5.97 s, exit 0, chunk-size warning only. The device handoff panel now shows a stale-receipt alert; the updated panel was not reopened in the browser after this change.
+## 2026-12-15T01:05:00+05:30 · Buffy · T-FORMULATION · CRIT-003
+
+.venv/Scripts/python.exe -m pytest -q server/test_formulation.py — 12 passed, 0 failed, no skips. 2.50 s. Covers an exact product match, a wrong strength, formulation, unit or route for the correct ingredient (each quarantined with the expected reason), a look-alike name with another ingredient, an empty attribute (uncertain, never a match), an empty product, the v2 comparison flagging quarantine_product, wrong_formulation and inconsistent_product_identifier on the changed line, and no quarantine flag on an unmodified comparison.
+
+## 2026-12-15T01:05:00+05:30 · Buffy · T-FULL-FORMULATION · CRIT-003 regression
+
+.venv/Scripts/python.exe -m pytest -q server — 149 passed, 1 Starlette AnyIO deprecation warning, 0 failed, no skips. 83.34 s. npm.cmd run build --prefix apps/workstation — built in 5.99 s, exit 0, chunk-size warning only. The new quarantine text in the comparison panel compiles; the panel was not reopened in the browser.

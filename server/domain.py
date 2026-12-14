@@ -113,6 +113,73 @@ def extract(text):
     }
 
 
+IDENTITY_FIELDS = (
+    "identifier",
+    "name",
+    "ingredient",
+    "brand",
+    "formulation",
+    "strength",
+    "unit",
+    "route",
+)
+
+
+def identity_check(prescribed, dispensed):
+    """Compare a dispensed product with the prescription and quarantine doubt.
+
+    A correct ingredient with a different formulation, strength, unit or route is
+    still a wrong product. Missing attributes are never treated as a match.
+    """
+    if not prescribed or not dispensed:
+        return {
+            "state": "uncertain",
+            "differing": [],
+            "missing": list(IDENTITY_FIELDS),
+            "quarantine": True,
+            "reason": "Product identity is incomplete",
+        }
+    missing = [k for k in IDENTITY_FIELDS if dispensed.get(k) in (None, "")]
+    differing = [
+        k
+        for k in IDENTITY_FIELDS
+        if k not in missing
+        and str(dispensed.get(k)).casefold().strip()
+        != str(prescribed.get(k)).casefold().strip()
+    ]
+    if missing:
+        return {
+            "state": "uncertain",
+            "differing": differing,
+            "missing": missing,
+            "quarantine": True,
+            "reason": "Unread product attribute",
+        }
+    if differing:
+        same_ingredient = str(prescribed.get("ingredient")).casefold().strip() == str(
+            dispensed.get("ingredient")
+        ).casefold().strip()
+        formulation = any(
+            k in differing for k in ("formulation", "strength", "unit", "route")
+        )
+        return {
+            "state": "mismatch",
+            "differing": differing,
+            "missing": [],
+            "quarantine": True,
+            "reason": "Correct ingredient, wrong formulation or strength"
+            if same_ingredient and formulation
+            else "Dispensed product does not match the prescription",
+        }
+    return {
+        "state": "match",
+        "differing": [],
+        "missing": [],
+        "quarantine": False,
+        "reason": "",
+    }
+
+
 RECONCILE = "Clarification changes or omits source "
 
 

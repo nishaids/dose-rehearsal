@@ -847,7 +847,13 @@ export default function Counter() {
                   {ev.transitionDemo.transitions.map((edge: any) => (
                     <div key={edge.line}>
                       <dt>{edge.previous?.product?.name ?? "New"} → {edge.current.product?.name ?? "Unknown product"}</dt>
-                      <dd>{edge.changes.join(", ")} · {edge.current.state}</dd>
+                      <dd>
+                        {edge.changes.join(", ")} · {edge.current.state}
+                        {edge.flags?.includes("quarantine_product") &&
+                          " · Quarantine: " +
+                            (edge.identity?.reason ||
+                              "product identity uncertain")}
+                      </dd>
                     </div>
                   ))}
                 </dl>
