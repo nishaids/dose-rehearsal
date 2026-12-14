@@ -1,7 +1,7 @@
 {
   "project": "Dose Rehearsal",
   "version": "2.0",
-  "current_agent": "Codex",
+  "current_agent": "Buffy",
   "limitations": [
     {
       "id": "LIM-001",
@@ -5308,7 +5308,7 @@
   },
   "session": "LIM-083, LIM-081, LIM-085, BUG-003 and LIM-091 verified: signed device returns, per-phone PIN, source-fact reconciliation and automated security checks.",
   "caution": "The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. Never deploy this build for clinical care.",
-  "working_tree": "Server returns, 002.sql migration, conftest, store, app and operations edits, plus Android proof, PIN enrollment and the workstation device panel, are in this checkpoint. SQLite v3 applies to new isolated or upgraded installations.",
+  "working_tree": "Clean at this checkpoint. Signed device returns, the v3 migration, the per-phone PIN and the reconciliation flow are committed. SQLite v3 applies to new isolated or upgraded installations.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
@@ -5344,7 +5344,7 @@
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-14T22:35:24+05:30",
+  "last_updated": "2026-12-14T22:35:42+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "2641ed098474d58e59f499bc794a52be7a3dee33"
+  "latest_commit": "7d347cbb879e800aa5d057b038a3175d5c187807"
 }

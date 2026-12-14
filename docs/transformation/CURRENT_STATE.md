@@ -1,6 +1,6 @@
 # Current state
 
-2026-12-14T22:35:24+05:30 · Codex · development/dose-2-safety · Git checkpoint 2641ed098474d58e59f499bc794a52be7a3dee33
+2026-12-14T22:35:42+05:30 · Buffy · development/dose-2-safety · Git checkpoint 7d347cbb879e800aa5d057b038a3175d5c187807
 
 ## Runtime and recovery
 
@@ -46,4 +46,4 @@ Verification remaining — Simulate shared queue. Verify two identifiers before 
 
 The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. Never deploy this build for clinical care.
 
-Server returns, 002.sql migration, conftest, store, app and operations edits, plus Android proof, PIN enrollment and the workstation device panel, are in this checkpoint. SQLite v3 applies to new isolated or upgraded installations.
+Clean at this checkpoint. Signed device returns, the v3 migration, the per-phone PIN and the reconciliation flow are committed. SQLite v3 applies to new isolated or upgraded installations.
