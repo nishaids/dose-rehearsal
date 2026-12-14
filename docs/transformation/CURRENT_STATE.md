@@ -1,6 +1,6 @@
 # Current state
 
-2026-12-14T22:12:52+05:30 · Codex · development/dose-2-safety · Git checkpoint e4587b8edbb26f520ca2e6c06658185d71e1f002
+2026-12-14T22:14:29+05:30 · Codex · development/dose-2-safety · Git checkpoint c767e11f5806b9682246dfadfe965f41d2a56ccb
 
 ## Runtime and recovery
 
@@ -30,20 +30,20 @@ Production extractor remains deterministic local keywords. OCR is fixture-based 
 
 ## Current task
 
-LIM-005 · IN_PROGRESS · Medication-strength representation
+LIM-083 · IN_PROGRESS · Unsigned patient-session results
 
-Add structured medication name, active ingredient, brand, formulation, strength, unit, route and verified product identifier.
+Implement device-authenticated and cryptographically signed result submissions.
 
-Last action — Fixed review and signing gates.
+Last action — Added Android DeviceProof and JVM tests. Graph staff tests passed.
 
-Next action — Connect the review-only synthetic projection to staff evidence. Run the v2 schema and graph tests.
+Next action — Connect the Keystore export to staff mode, then implement enrollment and signed receipt verification in FastAPI.
 
-Files — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
+Files — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
 
 Dependencies — —
 
-Verification remaining — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
+Verification remaining — Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.
 
 The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. Never deploy this build for clinical care.
 
-Review gates and tests complete. Uncommitted v2 projection in server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json and fixtures/synthetic/transitions.json.
+Graph ready for commit. DeviceProof.kt and ProofTest.kt uncommitted Android work for LIM-083.

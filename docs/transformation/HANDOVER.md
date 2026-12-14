@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T22:12:52+05:30 · Codex · development/dose-2-safety · Git checkpoint e4587b8edbb26f520ca2e6c06658185d71e1f002
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T22:14:29+05:30 · Codex · development/dose-2-safety · Git checkpoint c767e11f5806b9682246dfadfe965f41d2a56ccb
 
 ## Mission
 
@@ -16,37 +16,37 @@ See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BL
 
 ## Current task
 
-LIM-005 · IN_PROGRESS · Medication-strength representation
+LIM-083 · IN_PROGRESS · Unsigned patient-session results
 
-Add structured medication name, active ingredient, brand, formulation, strength, unit, route and verified product identifier.
+Implement device-authenticated and cryptographically signed result submissions.
 
-Last action — Fixed review and signing gates.
+Last action — Added Android DeviceProof and JVM tests. Graph staff tests passed.
 
-Next action — Connect the review-only synthetic projection to staff evidence. Run the v2 schema and graph tests.
+Next action — Connect the Keystore export to staff mode, then implement enrollment and signed receipt verification in FastAPI.
 
-Files — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
+Files — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
 
 Dependencies — —
 
-Verification remaining — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
+Verification remaining — Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.
 
 ## Current incomplete task
 
-LIM-005 · Only new and old pack codes.
+LIM-083 · Staff-authenticated import with duplicate IDs but no device authenticity.
 
-Technical issue — Full acceptance outstanding for medication-strength representation
+Technical issue — Full acceptance outstanding for unsigned patient-session results
 
 Last engineering command — ./scripts/test-web.ps1
 
-Result — 7 passed
+Result — 8 groups passed
 
 ## Exact next action
 
-Connect the review-only synthetic projection to staff evidence. Run the v2 schema and graph tests.
+Connect the Keystore export to staff mode, then implement enrollment and signed receipt verification in FastAPI.
 
 ## Pending tasks
 
-LIM-005, BUG-003, CRIT-001, CRIT-002, CRIT-003, CRIT-004, CRIT-005, CRIT-006, CRIT-007, CRIT-008, CRIT-009, CRIT-010. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
+LIM-083, BUG-003, CRIT-001, CRIT-002, CRIT-003, CRIT-004, CRIT-005, CRIT-006, CRIT-007, CRIT-008, CRIT-009, CRIT-010. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
 
 ## Known errors and blockers
 
@@ -54,7 +54,7 @@ Open test failures — —. The active port 8766 runs the pre-2.0 Python process
 
 ## Uncommitted changes
 
-Review gates and tests complete. Uncommitted v2 projection in server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json and fixtures/synthetic/transitions.json.
+Graph ready for commit. DeviceProof.kt and ProofTest.kt uncommitted Android work for LIM-083.
 
 ## Important decisions
 
@@ -62,7 +62,7 @@ See ARCHITECTURE_DECISIONS.md. No real records or paid calls. The local keyword 
 
 ## Verification required
 
-Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
+Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
 
 ## Instructions for the next agent
 

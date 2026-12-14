@@ -1,0 +1,283 @@
+{
+  "$defs": {
+    "Medicine": {
+      "additionalProperties": false,
+      "properties": {
+        "line": {
+          "format": "uuid",
+          "title": "Line",
+          "type": "string"
+        },
+        "product": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Product"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "package": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Pack"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "state": {
+          "enum": [
+            "active",
+            "suspended",
+            "discontinued"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "amount": {
+          "pattern": "^(?:[1-9][0-9]{0,5}(?:\\.[0-9]{1,4})?|0\\.(?:[0-9]{0,3}[1-9]))$",
+          "title": "Amount",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "tablet",
+            "mL",
+            "drop",
+            "puff"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "times": {
+          "items": {
+            "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+            "type": "string"
+          },
+          "maxItems": 24,
+          "minItems": 1,
+          "title": "Times",
+          "type": "array"
+        },
+        "food": {
+          "anyOf": [
+            {
+              "enum": [
+                "after",
+                "before"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Food"
+        },
+        "source": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "line",
+        "product",
+        "state",
+        "amount",
+        "unit",
+        "times",
+        "source"
+      ],
+      "title": "Medicine",
+      "type": "object"
+    },
+    "Pack": {
+      "additionalProperties": false,
+      "properties": {
+        "product_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Product Hash",
+          "type": "string"
+        },
+        "revision": {
+          "exclusiveMinimum": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "front": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Front",
+          "type": "string"
+        },
+        "back": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Back",
+          "type": "string"
+        },
+        "barcode": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Barcode"
+        }
+      },
+      "required": [
+        "product_hash",
+        "revision",
+        "front",
+        "back"
+      ],
+      "title": "Pack",
+      "type": "object"
+    },
+    "Plan": {
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": "transition-v2",
+          "title": "Schemaversion",
+          "type": "string"
+        },
+        "clinic": {
+          "format": "uuid",
+          "title": "Clinic",
+          "type": "string"
+        },
+        "patient": {
+          "format": "uuid",
+          "title": "Patient",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "zone": {
+          "const": "Asia/Kolkata",
+          "title": "Zone",
+          "type": "string"
+        },
+        "medications": {
+          "items": {
+            "$ref": "#/$defs/Medicine"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Medications",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "clinic",
+        "patient",
+        "revision",
+        "zone",
+        "medications"
+      ],
+      "title": "Plan",
+      "type": "object"
+    },
+    "Product": {
+      "additionalProperties": false,
+      "properties": {
+        "identifier": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Identifier",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "ingredient": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Ingredient",
+          "type": "string"
+        },
+        "brand": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Brand",
+          "type": "string"
+        },
+        "formulation": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Formulation",
+          "type": "string"
+        },
+        "strength": {
+          "pattern": "^(?:[1-9][0-9]{0,5}(?:\\.[0-9]{1,4})?|0\\.(?:[0-9]{0,3}[1-9]))$",
+          "title": "Strength",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "mg",
+            "g",
+            "mcg"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "route": {
+          "enum": [
+            "oral",
+            "ophthalmic",
+            "inhaled",
+            "injection"
+          ],
+          "title": "Route",
+          "type": "string"
+        }
+      },
+      "required": [
+        "identifier",
+        "name",
+        "ingredient",
+        "brand",
+        "formulation",
+        "strength",
+        "unit",
+        "route"
+      ],
+      "title": "Product",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "previous": {
+      "$ref": "#/$defs/Plan"
+    },
+    "current": {
+      "$ref": "#/$defs/Plan"
+    }
+  },
+  "required": [
+    "previous",
+    "current"
+  ],
+  "title": "Comparison",
+  "type": "object"
+}

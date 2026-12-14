@@ -1,6 +1,6 @@
 # Dose Rehearsal 2.0 Progress Tracker
 
-2026-12-14T22:12:52+05:30 · Codex · development/dose-2-safety · Git checkpoint e4587b8edbb26f520ca2e6c06658185d71e1f002
+2026-12-14T22:14:29+05:30 · Codex · development/dose-2-safety · Git checkpoint c767e11f5806b9682246dfadfe965f41d2a56ccb
 
 ## Original 120 limitations
 
@@ -10,10 +10,10 @@
 - AWAITING_SECURITY_REVIEW — 0
 - BLOCKED — 2
 - IMPLEMENTED_UNVERIFIED — 0
-- IN_PROGRESS — 12
+- IN_PROGRESS — 3
 - NOT_APPLICABLE — 0
 - NOT_STARTED — 28
-- PARTIALLY_IMPLEMENTED — 74
+- PARTIALLY_IMPLEMENTED — 83
 - VERIFIED — 1
 
 Awaiting external validation — 3
@@ -40,19 +40,19 @@ Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering coun
 
 ## Current task
 
-LIM-005 · IN_PROGRESS · Medication-strength representation
+LIM-083 · IN_PROGRESS · Unsigned patient-session results
 
-Add structured medication name, active ingredient, brand, formulation, strength, unit, route and verified product identifier.
+Implement device-authenticated and cryptographically signed result submissions.
 
-Last action — Fixed review and signing gates.
+Last action — Added Android DeviceProof and JVM tests. Graph staff tests passed.
 
-Next action — Connect the review-only synthetic projection to staff evidence. Run the v2 schema and graph tests.
+Next action — Connect the Keystore export to staff mode, then implement enrollment and signed receipt verification in FastAPI.
 
-Files — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
+Files — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
 
 Dependencies — —
 
-Verification remaining — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
+Verification remaining — Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.
 
 ## Additional work outside the 120
 

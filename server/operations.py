@@ -6,6 +6,7 @@ from PIL import Image
 from . import store as s, providers as sponsor
 from .domain import Strict, Draft
 from . import voice
+from .transitions import Comparison
 
 
 def install(app, staff, case):
@@ -213,6 +214,9 @@ def install(app, staff, case):
                         k: v for k, v in artifact.items() if not k.endswith("Outputs")
                     }
         return {
+            "transitionDemo": Comparison.model_validate_json(
+                (s.FIX / "transitions.json").read_bytes()
+            ).review(),
             "localPhoto": {n: sponsor.local_photo(n) for n in ("before", "after")},
             "adaptionArtifacts": artifacts,
             "credentials": {

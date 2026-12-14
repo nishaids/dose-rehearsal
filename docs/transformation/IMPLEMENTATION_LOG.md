@@ -13,3 +13,7 @@ Created development/dose-2-safety from 0b04dcf. Preserved the 19 existing web ch
 ## 2026-12-14T22:11:11+05:30 · Codex · LIM-005, LIM-001–003, LIM-015, LIM-019, LIM-040/042/047 and LIM-081/083/085. Reviewed domain and transfer boundaries. Next validate non-issuable transition graph, then device proofs and acknowledgment. Verify against shared fictional fixtures.
 
 ## 2026-12-14T22:12:52+05:30 · Codex · BUG-001–003, CRIT-013/023, LIM-036. Rechecked imported digests before seeding, read-only issue checks. T-SAFE-1 and T-STAFF-1 passed. LIM-005 draft and synthetic graph tests prepared, not yet executed.
+
+## 2026-12-14T22:13:49+05:30 · Codex · LIM-005 and transition group. Added v2 projection, synthetic fixture, JSON schema, tests and staff Evidence view. T-GRAPH passed. Next run Edge and introduce signed offline results.
+
+## 2026-12-14T22:14:28+05:30 · Codex · LIM-001/019. Staff graph check passed, T-GRAPH-UI. LIM-083 added DeviceProof.kt and ProofTest.kt pending compilation.

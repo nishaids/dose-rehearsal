@@ -198,6 +198,13 @@ try {
   await snap("follow-up");
   ok("Caregiver consent, silent missing pack, skip and returned session");
   await button("Evidence").click();
+  const demo = page.getByText("Compare four fictional medicines");
+  await demo.click();
+  for (const state of ["replacement", "continued", "discontinued", "started"]) {
+    await page.getByText(new RegExp("^" + state + " · ")).waitFor();
+  }
+  await demo.click();
+  ok("Four synthetic transitions shown separately from the signable plan");
   await snap("evidence");
   for (mode of ["HTTP 429", "Timed out"]) {
     await page

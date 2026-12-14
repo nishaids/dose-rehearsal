@@ -1,0 +1,160 @@
+{
+  "previous": {
+    "schemaVersion": "transition-v2",
+    "clinic": "00000000-0000-0000-0000-000000000065",
+    "patient": "00000000-0000-0000-0000-000000000066",
+    "revision": 1,
+    "zone": "Asia/Kolkata",
+    "medications": [
+      {
+        "line": "00000000-0000-0000-0000-000000000001",
+        "product": {
+          "identifier": "SIM-A",
+          "name": "Practice A",
+          "brand": "Fictional A",
+          "ingredient": "Synthetic alpha",
+          "formulation": "tablet",
+          "strength": "1",
+          "unit": "mg",
+          "route": "oral"
+        },
+        "state": "active",
+        "amount": "1",
+        "unit": "tablet",
+        "times": [
+          "19:30"
+        ],
+        "source": "3f44acac45882a7799d44e9c5d9dbb3ec5d94478784e45fae785704bc423308a"
+      },
+      {
+        "line": "00000000-0000-0000-0000-000000000002",
+        "product": {
+          "identifier": "SIM-C",
+          "name": "Practice C",
+          "brand": "Fictional C",
+          "ingredient": "Synthetic beta",
+          "formulation": "tablet",
+          "strength": "1",
+          "unit": "mg",
+          "route": "oral"
+        },
+        "state": "active",
+        "amount": "1",
+        "unit": "tablet",
+        "times": [
+          "08:15"
+        ],
+        "source": "61914970d3093dc92548316dfe9c209c35e4a9ed39b6165be89a2e6775197ec5"
+      },
+      {
+        "line": "00000000-0000-0000-0000-000000000003",
+        "product": {
+          "identifier": "SIM-D",
+          "name": "Practice D",
+          "brand": "Fictional D",
+          "ingredient": "Synthetic gamma",
+          "formulation": "tablet",
+          "strength": "1",
+          "unit": "mg",
+          "route": "oral"
+        },
+        "state": "active",
+        "amount": "1",
+        "unit": "tablet",
+        "times": [
+          "12:00"
+        ],
+        "source": "a3b806308eb625bc22a7bca63a875f6fe004947ab415ac38ff74df6ecef56c87"
+      }
+    ]
+  },
+  "current": {
+    "schemaVersion": "transition-v2",
+    "clinic": "00000000-0000-0000-0000-000000000065",
+    "patient": "00000000-0000-0000-0000-000000000066",
+    "revision": 2,
+    "zone": "Asia/Kolkata",
+    "medications": [
+      {
+        "line": "00000000-0000-0000-0000-000000000001",
+        "product": {
+          "identifier": "SIM-B",
+          "name": "Practice B",
+          "brand": "Fictional B",
+          "ingredient": "Synthetic alpha",
+          "formulation": "tablet",
+          "strength": "1",
+          "unit": "mg",
+          "route": "oral"
+        },
+        "state": "active",
+        "amount": "1",
+        "unit": "tablet",
+        "times": [
+          "19:30"
+        ],
+        "source": "ff70f35eccb1ae79336f46a5ebb63176f83d81dd485d6f602da91b458daa850f"
+      },
+      {
+        "line": "00000000-0000-0000-0000-000000000002",
+        "product": {
+          "identifier": "SIM-C",
+          "name": "Practice C",
+          "brand": "Fictional C",
+          "ingredient": "Synthetic beta",
+          "formulation": "tablet",
+          "strength": "1",
+          "unit": "mg",
+          "route": "oral"
+        },
+        "state": "active",
+        "amount": "1",
+        "unit": "tablet",
+        "times": [
+          "08:15"
+        ],
+        "source": "61914970d3093dc92548316dfe9c209c35e4a9ed39b6165be89a2e6775197ec5"
+      },
+      {
+        "line": "00000000-0000-0000-0000-000000000003",
+        "product": {
+          "identifier": "SIM-D",
+          "name": "Practice D",
+          "brand": "Fictional D",
+          "ingredient": "Synthetic gamma",
+          "formulation": "tablet",
+          "strength": "1",
+          "unit": "mg",
+          "route": "oral"
+        },
+        "state": "discontinued",
+        "amount": "1",
+        "unit": "tablet",
+        "times": [
+          "12:00"
+        ],
+        "source": "a3b806308eb625bc22a7bca63a875f6fe004947ab415ac38ff74df6ecef56c87"
+      },
+      {
+        "line": "00000000-0000-0000-0000-000000000004",
+        "product": {
+          "identifier": "SIM-E",
+          "name": "Practice E",
+          "brand": "Fictional E",
+          "ingredient": "Synthetic delta",
+          "formulation": "tablet",
+          "strength": "1",
+          "unit": "mg",
+          "route": "oral"
+        },
+        "state": "active",
+        "amount": "1",
+        "unit": "tablet",
+        "times": [
+          "09:00"
+        ],
+        "source": "af2069fb8d60825a1f9336b1d28e80a30c4ec21116c9778c98c869bd784dc0fa"
+      }
+    ]
+  }
+}

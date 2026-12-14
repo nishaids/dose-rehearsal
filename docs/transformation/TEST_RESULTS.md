@@ -25,3 +25,11 @@ All times IST on 2026-12-14 unless a later entry says otherwise. See ENVIRONMENT
 ## 2026-12-14T22:12:52+05:30 · Codex · T-STAFF-1 · BUG-001 LIM-036
 
 ./scripts/test-web.ps1 — 7 passed, 0 failed, no skips. Edge isolated staff journey. Initial shell quoting typo prevented a launch. Correct invocation passed.
+
+## 2026-12-14T22:13:49+05:30 · Codex · T-GRAPH · LIM-001 LIM-002 LIM-003 LIM-005 LIM-015 LIM-019 LIM-040 LIM-042 LIM-047
+
+.venv/Scripts/python.exe -m pytest -q server/test_transitions.py — 21 passed, 0 failed, no skips. 1.32s. Review-only projection, changed identities, invalid amounts, missing lines, simulated duplicate, cross-subject mismatch and rejected v1 draft.
+
+## 2026-12-14T22:14:28+05:30 · Codex · T-GRAPH-UI · LIM-001 LIM-019
+
+npm.cmd run build --prefix apps/workstation and ./scripts/test-web.ps1 — 8 passed, 0 failed, no skips. Build in 5.99 s, lazy scene chunk warning. Edge showed four synthetic transitions alongside the separate v1 path.

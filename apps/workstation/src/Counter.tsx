@@ -788,6 +788,20 @@ export default function Counter() {
         {tab === "Evidence" && (
           <article>
             <h2>Provider evidence</h2>
+            {ev?.transitionDemo && (
+              <details>
+                <summary>Compare four fictional medicines</summary>
+                <p>Training example only. Product verification is pending, interaction checks are unavailable and this comparison cannot be signed.</p>
+                <dl>
+                  {ev.transitionDemo.transitions.map((edge: any) => (
+                    <div key={edge.line}>
+                      <dt>{edge.previous?.product?.name ?? "New"} → {edge.current.product?.name ?? "Unknown product"}</dt>
+                      <dd>{edge.changes.join(", ")} · {edge.current.state}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+            )}
             <div className="row photos">
               {["retake-before.jpg", "new.jpg"].map((p, i) => (
                 <figure key={p}>

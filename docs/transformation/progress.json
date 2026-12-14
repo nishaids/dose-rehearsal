@@ -12,21 +12,33 @@
       "dependencies": [
         "LIM-005"
       ],
-      "status": "IN_PROGRESS",
-      "implementation": "One signed old to new replacement per fictional case.",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.",
       "modified_files": [
-        "server/domain.py"
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
+        "apps/workstation/src/Counter.tsx"
       ],
-      "tests": [],
+      "tests": [
+        "T-GRAPH"
+      ],
       "evidence": [
-        "server/domain.py"
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
+        "apps/workstation/src/Counter.tsx"
       ],
-      "residual_risk": "Full acceptance outstanding for single active medication restriction",
+      "residual_risk": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
       "blocker": null,
-      "next_action": "Replace the single-medication architecture with a generalized, professionally reviewed medication-plan model.",
-      "last_updated": "2026-12-14T22:11:11+05:30",
+      "next_action": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
+      "last_updated": "2026-12-14T22:13:49+05:30",
       "responsible_agent": "Codex",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": null,
       "expected_files": [
         "server/transitions.py",
         "server/test_transitions.py",
@@ -45,15 +57,31 @@
       "dependencies": [
         "LIM-001"
       ],
-      "status": "IN_PROGRESS",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Full acceptance outstanding for polypharmacy support",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.",
+      "modified_files": [
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
+        "apps/workstation/src/Counter.tsx"
+      ],
+      "tests": [
+        "T-GRAPH"
+      ],
+      "evidence": [
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
+        "apps/workstation/src/Counter.tsx"
+      ],
+      "residual_risk": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
       "blocker": null,
-      "next_action": "Support multiple simultaneous medications, with individualized instructions, identities and schedules.",
-      "last_updated": "2026-12-14T22:11:11+05:30",
+      "next_action": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
+      "last_updated": "2026-12-14T22:13:49+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -72,21 +100,33 @@
       "proposed_solution": "Support clinically confirmed dose quantities using precise, unit-aware data types. Never infer quantities.",
       "priority": "P0",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "A bounded whole-tablet count and required source unit exist. Coercion and broader units need work.",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.",
       "modified_files": [
-        "server/domain.py"
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
+        "apps/workstation/src/Counter.tsx"
       ],
-      "tests": [],
+      "tests": [
+        "T-GRAPH"
+      ],
       "evidence": [
-        "server/domain.py"
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
+        "apps/workstation/src/Counter.tsx"
       ],
-      "residual_risk": "Full acceptance outstanding for restricted tablet quantities",
+      "residual_risk": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
       "blocker": null,
-      "next_action": "Support clinically confirmed dose quantities using precise, unit-aware data types. Never infer quantities.",
-      "last_updated": "2026-12-14T22:11:11+05:30",
+      "next_action": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
+      "last_updated": "2026-12-14T22:13:49+05:30",
       "responsible_agent": "Codex",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": null,
       "expected_files": [
         "server/transitions.py",
         "server/test_transitions.py",
@@ -131,21 +171,33 @@
       "proposed_solution": "Add structured medication name, active ingredient, brand, formulation, strength, unit, route and verified product identifier.",
       "priority": "P0",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "Only new and old pack codes.",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.",
       "modified_files": [
-        "server/domain.py"
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
+        "apps/workstation/src/Counter.tsx"
       ],
-      "tests": [],
+      "tests": [
+        "T-GRAPH"
+      ],
       "evidence": [
-        "server/domain.py"
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
+        "apps/workstation/src/Counter.tsx"
       ],
-      "residual_risk": "Full acceptance outstanding for medication-strength representation",
+      "residual_risk": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
       "blocker": null,
-      "next_action": "Connect the review-only synthetic projection to staff evidence. Run the v2 schema and graph tests.",
-      "last_updated": "2026-12-14T22:12:52+05:30",
+      "next_action": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
+      "last_updated": "2026-12-14T22:13:49+05:30",
       "responsible_agent": "Codex",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": null,
       "expected_files": [
         "server/transitions.py",
         "server/test_transitions.py",
@@ -409,15 +461,31 @@
       "dependencies": [
         "LIM-005"
       ],
-      "status": "IN_PROGRESS",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Full acceptance outstanding for duplicate therapeutic ingredient checks",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.",
+      "modified_files": [
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
+        "apps/workstation/src/Counter.tsx"
+      ],
+      "tests": [
+        "T-GRAPH"
+      ],
+      "evidence": [
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
+        "apps/workstation/src/Counter.tsx"
+      ],
+      "residual_risk": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
       "blocker": null,
-      "next_action": "Normalize drug identities and flag potential duplicate active ingredients for pharmacist review.",
-      "last_updated": "2026-12-14T22:11:11+05:30",
+      "next_action": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
+      "last_updated": "2026-12-14T22:13:49+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -513,21 +581,33 @@
       "dependencies": [
         "LIM-001"
       ],
-      "status": "IN_PROGRESS",
-      "implementation": "A fixed replacement pair.",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.",
       "modified_files": [
-        "server/domain.py"
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
+        "apps/workstation/src/Counter.tsx"
       ],
-      "tests": [],
+      "tests": [
+        "T-GRAPH"
+      ],
       "evidence": [
-        "server/domain.py"
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
+        "apps/workstation/src/Counter.tsx"
       ],
-      "residual_risk": "Full acceptance outstanding for multiple medication changes",
+      "residual_risk": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
       "blocker": null,
-      "next_action": "Represent started, continued, modified, suspended, replaced and discontinued medicines within the same treatment plan.",
-      "last_updated": "2026-12-14T22:11:11+05:30",
+      "next_action": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
+      "last_updated": "2026-12-14T22:13:49+05:30",
       "responsible_agent": "Codex",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": null,
       "expected_files": [
         "server/transitions.py",
         "server/test_transitions.py",
@@ -1035,7 +1115,7 @@
       "next_action": "Human identity checks remain a separate requirement under LIM-040.",
       "last_updated": "2026-12-14T22:12:52+05:30",
       "responsible_agent": "Codex",
-      "commit": null,
+      "commit": "c767e11f5806b9682246dfadfe965f41d2a56ccb",
       "expected_files": [
         "server/providers.py",
         "server/bundle.py"
@@ -1147,23 +1227,33 @@
         "LIM-005",
         "LIM-039"
       ],
-      "status": "IN_PROGRESS",
-      "implementation": "Signed static image digests for the fictional case.",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.",
       "modified_files": [
-        "server/bundle.py",
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
         "apps/workstation/src/Counter.tsx"
       ],
-      "tests": [],
+      "tests": [
+        "T-GRAPH"
+      ],
       "evidence": [
-        "server/bundle.py",
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
         "apps/workstation/src/Counter.tsx"
       ],
-      "residual_risk": "Full acceptance outstanding for physical-to-digital identity gap",
+      "residual_risk": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
       "blocker": "BLK-003",
-      "next_action": "Bind each professionally verified physical product to its digital medication-plan identity.",
-      "last_updated": "2026-12-14T22:11:11+05:30",
+      "next_action": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
+      "last_updated": "2026-12-14T22:13:49+05:30",
       "responsible_agent": "Codex",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": null,
       "expected_files": [
         "server/transitions.py",
         "server/test_transitions.py",
@@ -1210,15 +1300,31 @@
       "dependencies": [
         "LIM-040"
       ],
-      "status": "IN_PROGRESS",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Full acceptance outstanding for similar packaging with different strengths",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.",
+      "modified_files": [
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
+        "apps/workstation/src/Counter.tsx"
+      ],
+      "tests": [
+        "T-GRAPH"
+      ],
+      "evidence": [
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
+        "apps/workstation/src/Counter.tsx"
+      ],
+      "residual_risk": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
       "blocker": null,
-      "next_action": "Require medication strength verification and highlight look-alike packaging risks.",
-      "last_updated": "2026-12-14T22:11:11+05:30",
+      "next_action": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
+      "last_updated": "2026-12-14T22:13:49+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -1354,23 +1460,33 @@
       "dependencies": [
         "LIM-040"
       ],
-      "status": "IN_PROGRESS",
-      "implementation": "Pack selection and instruction review lack a verified product record.",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.",
       "modified_files": [
-        "server/bundle.py",
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
         "apps/workstation/src/Counter.tsx"
       ],
-      "tests": [],
+      "tests": [
+        "T-GRAPH"
+      ],
       "evidence": [
-        "server/bundle.py",
+        "server/transitions.py",
+        "contracts/transition-v2.schema.json",
+        "server/test_transitions.py",
+        "fixtures/synthetic/transitions.json",
+        "server/operations.py",
         "apps/workstation/src/Counter.tsx"
       ],
-      "residual_risk": "Full acceptance outstanding for dispensing verification",
+      "residual_risk": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
       "blocker": "BLK-003",
-      "next_action": "Create a pharmacist-facing dispensing checklist covering product identity, strength, formulation and approved instructions.",
-      "last_updated": "2026-12-14T22:11:11+05:30",
+      "next_action": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
+      "last_updated": "2026-12-14T22:13:49+05:30",
       "responsible_agent": "Codex",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": null,
       "expected_files": [
         "server/transitions.py",
         "server/test_transitions.py",
@@ -2479,8 +2595,8 @@
       ],
       "residual_risk": "Full acceptance outstanding for unsigned patient-session results",
       "blocker": null,
-      "next_action": "Implement device-authenticated and cryptographically signed result submissions.",
-      "last_updated": "2026-12-14T22:11:11+05:30",
+      "next_action": "Bind results to the enrolled Android key and installed manifest. Test invalid signature, duplicate, mismatch and withdrawal receipt.",
+      "last_updated": "2026-12-14T22:13:49+05:30",
       "responsible_agent": "Codex",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
@@ -3977,7 +4093,7 @@
       "next_action": "Manual rebinding requires real listening review.",
       "last_updated": "2026-12-14T22:12:52+05:30",
       "responsible_agent": "Codex",
-      "commit": null,
+      "commit": "c767e11f5806b9682246dfadfe965f41d2a56ccb",
       "expected_files": [
         "server/bundle.py"
       ],
@@ -4286,7 +4402,7 @@
       "next_action": "Codec compatibility and on-device post-install corruption remain open.",
       "last_updated": "2026-12-14T22:12:52+05:30",
       "responsible_agent": "Codex",
-      "commit": null,
+      "commit": "c767e11f5806b9682246dfadfe965f41d2a56ccb",
       "expected_files": [
         "server/bundle.py"
       ],
@@ -4745,7 +4861,7 @@
       "next_action": "Human listeners must still verify what each new recording says.",
       "last_updated": "2026-12-14T22:12:52+05:30",
       "responsible_agent": "Codex",
-      "commit": null,
+      "commit": "c767e11f5806b9682246dfadfe965f41d2a56ccb",
       "expected_files": [
         "server/app.py",
         "server/bundle.py",
@@ -4781,7 +4897,7 @@
       "next_action": "Other units unavailable on v1.",
       "last_updated": "2026-12-14T22:12:52+05:30",
       "responsible_agent": "Codex",
-      "commit": null,
+      "commit": "c767e11f5806b9682246dfadfe965f41d2a56ccb",
       "expected_files": [
         "server/domain.py",
         "server/test_safety.py"
@@ -4815,7 +4931,7 @@
       "next_action": "Unrecognized natural language and explicit conflict resolution need more controls.",
       "last_updated": "2026-12-14T22:12:52+05:30",
       "responsible_agent": "Codex",
-      "commit": null,
+      "commit": "c767e11f5806b9682246dfadfe965f41d2a56ccb",
       "expected_files": [
         "server/domain.py",
         "server/test_safety.py"
@@ -4987,6 +5103,43 @@
       "passed": 7,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "T-GRAPH",
+      "tests": [
+        "T-GRAPH"
+      ],
+      "ids": [
+        "LIM-001",
+        "LIM-002",
+        "LIM-003",
+        "LIM-005",
+        "LIM-015",
+        "LIM-019",
+        "LIM-040",
+        "LIM-042",
+        "LIM-047"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T22:13:49+05:30",
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T-GRAPH-UI",
+      "tests": [
+        "T-GRAPH-UI"
+      ],
+      "ids": [
+        "LIM-001",
+        "LIM-019"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T22:14:28+05:30",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -5006,26 +5159,26 @@
     }
   },
   "current_task": {
-    "id": "LIM-005",
+    "id": "LIM-083",
     "status": "IN_PROGRESS",
-    "last_action": "Fixed review and signing gates.",
-    "next_action": "Connect the review-only synthetic projection to staff evidence. Run the v2 schema and graph tests.",
+    "last_action": "Added Android DeviceProof and JVM tests. Graph staff tests passed.",
+    "next_action": "Connect the Keystore export to staff mode, then implement enrollment and signed receipt verification in FastAPI.",
     "command": "./scripts/test-web.ps1",
-    "result": "7 passed"
+    "result": "8 groups passed"
   },
   "session": "GAP-001, BUG-001, BUG-002 and LIM-036 checked. Strict amounts, source checks, guide and media seals added. No change to the signed v1 format.",
   "caution": "The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. Never deploy this build for clinical care.",
-  "working_tree": "Review gates and tests complete. Uncommitted v2 projection in server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json and fixtures/synthetic/transitions.json.",
+  "working_tree": "Graph ready for commit. DeviceProof.kt and ProofTest.kt uncommitted Android work for LIM-083.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
   "awaiting_security_review": 0,
   "blocked": 2,
   "implemented_unverified": 0,
-  "in_progress": 12,
+  "in_progress": 3,
   "not_applicable": 0,
   "not_started": 28,
-  "partially_implemented": 74,
+  "partially_implemented": 83,
   "verified": 1,
   "original_limitations": 120,
   "awaiting_external_validation": 3,
@@ -5052,7 +5205,7 @@
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-14T22:12:52+05:30",
+  "last_updated": "2026-12-14T22:14:29+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "e4587b8edbb26f520ca2e6c06658185d71e1f002"
+  "latest_commit": "c767e11f5806b9682246dfadfe965f41d2a56ccb"
 }
