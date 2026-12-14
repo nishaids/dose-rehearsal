@@ -12,26 +12,71 @@ import org.json.JSONObject
 object Schedule {
     val zone = ZoneId.of("Asia/Kolkata")
 
+    const val DRIFT_MS = 10 * 60_000L
+
+    data class Seen(val wall: Long, val boot: Long)
+
+    enum class Verdict {
+        FIRST,
+        OK,
+        RESTART,
+        ROLLBACK,
+        JUMPED,
+    }
+
+    /** Compare the wall clock against the monotonic clock. A mismatch suspends scheduling. */
+    fun clock(now: Long, boot: Long, prior: Seen?): Verdict =
+        when {
+            prior == null -> Verdict.FIRST
+            now < prior.wall - DRIFT_MS -> Verdict.ROLLBACK
+            boot < prior.boot -> Verdict.RESTART
+            kotlin.math.abs((now - prior.wall) - (boot - prior.boot)) > DRIFT_MS ->
+                Verdict.JUMPED
+            else -> Verdict.OK
+        }
+
+    fun reliable(v: Verdict) = v != Verdict.ROLLBACK && v != Verdict.JUMPED
+
+    fun hold(v: Verdict): String? =
+        when (v) {
+            Verdict.ROLLBACK ->
+                "Clock moved backwards. Reminders paused until a staff member checks the time."
+            Verdict.JUMPED ->
+                "Clock jumped. Reminders paused until a staff member checks the time."
+            else -> null
+        }
+
+    /** A start or end date that cannot be read is a hold, not a reason to crash or to guess. */
+    private fun date(p: JSONObject, key: String): LocalDate? =
+        if (p.isNull(key)) null else runCatching { LocalDate.parse(p.getString(key)) }.getOrNull()
+
     fun next(
         p: JSONObject,
         now: ZonedDateTime,
         enabled: Boolean,
         permitted: Boolean,
         zoneOk: Boolean,
+        clockOk: Boolean = true,
         test: Boolean = false,
     ): Long? {
         if (
             !enabled ||
                 !permitted ||
                 !zoneOk ||
+                !clockOk ||
                 p.isNull("clock") ||
                 p.getString("status") != "active"
         )
             return null
-        var at = if (test) now.plusSeconds(10) else now.with(LocalTime.parse(p.getString("clock")))
+        val wall =
+            runCatching { LocalTime.parse(p.getString("clock")) }.getOrNull() ?: return null
+        val start =
+            if (p.isNull("start")) null else date(p, "start") ?: return null
+        if (!p.isNull("end") && date(p, "end") == null) return null
+        var at = if (test) now.plusSeconds(10) else now.with(wall)
         if (at <= now) at = at.plusDays(1)
-        if (!test && !p.isNull("start") && at.toLocalDate() < LocalDate.parse(p.getString("start")))
-            at = ZonedDateTime.of(LocalDate.parse(p.getString("start")), at.toLocalTime(), zone)
+        if (!test && start != null && at.toLocalDate() < start)
+            at = ZonedDateTime.of(start, at.toLocalTime(), zone)
         if (!eligible(p, at.toLocalDate())) return null
         return at.toInstant().toEpochMilli()
     }
@@ -44,11 +89,13 @@ object Schedule {
         due: Long,
         expected: Long,
         zoneOk: Boolean,
+        clockOk: Boolean = true,
     ): Boolean =
         cid == p.getString("caseId") &&
             rev == p.getInt("revision") &&
             due == expected &&
             expected > 0 &&
+            clockOk &&
             eligible(p, now.toLocalDate()) &&
             zoneOk &&
             now.toInstant().toEpochMilli() - due in 0..900000 &&
@@ -84,6 +131,7 @@ class Reminder : BroadcastReceiver() {
                     due,
                     expected,
                     currentZone(),
+                    prefs.getString("clockHold", null) == null,
                 )
         ) {
             val target =
@@ -169,14 +217,29 @@ class Reminder : BroadcastReceiver() {
             val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
             val prefs = c.getSharedPreferences("device", 0)
             val p = Vault.get(c).dao().active()?.let { JSONObject(it.json) }
+            val now = ZonedDateTime.now(zone)
+            val boot = android.os.SystemClock.elapsedRealtime()
+            val wall = now.toInstant().toEpochMilli()
+            val prior =
+                prefs.getLong("seenWall", 0).takeIf { it > 0 }?.let {
+                    Schedule.Seen(it, prefs.getLong("seenBoot", 0))
+                }
+            val verdict = Schedule.clock(wall, boot, prior)
+            val clockOk = Schedule.reliable(verdict)
+            prefs.edit().apply {
+                if (Schedule.hold(verdict)?.let { putString("clockHold", it) } == null)
+                    remove("clockHold")
+                if (clockOk) putLong("seenWall", wall).putLong("seenBoot", boot)
+            }.commit()
             val due =
                 p?.let {
                     Schedule.next(
                         it,
-                        ZonedDateTime.now(zone),
+                        now,
                         prefs.getBoolean("remind", false),
                         nm.areNotificationsEnabled(),
                         currentZone(),
+                        clockOk,
                         test,
                     )
                 }

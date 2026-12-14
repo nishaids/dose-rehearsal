@@ -542,6 +542,7 @@ class MainActivity : ComponentActivity() {
                         " · due " +
                         prefs.getLong("due", 0)
                 )
+                prefs.getString("clockHold", null)?.let { Text(it) }
                 Button(
                     onClick = {
                         prefs.edit().putBoolean("remind", true).apply()

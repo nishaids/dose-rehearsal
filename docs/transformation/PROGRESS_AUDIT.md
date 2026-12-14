@@ -116,3 +116,12 @@ CRIT-021 is now implemented, browser-verified and recorded as VERIFIED. The next
 | COMP-008 | ScripTalk | 60/60 | no |
 
 All eight are partial. Denominators differ, so no ranking exists. Dose Rehearsal demonstrates a fictional replacement, an error-specific retry and a signed manual transfer. Physical identity, unassisted use, comparative performance, local licensing and patient outcomes are open for every row.
+
+## After the audit
+
+The audit snapshot above is frozen at the time it was taken. Two changes followed it, and both are in `progress.json`:
+
+- CRIT-021 moved from IN_PROGRESS to VERIFIED after 232 server tests and 16 isolated browser groups passed.
+- CRIT-014 and CRIT-027 moved from NOT_STARTED and IN_PROGRESS to PARTIALLY_IMPLEMENTED after the clock and date guard passed 27 Android JVM tests.
+
+Additional records now stand at 9 verified and 10 partial, with 10 not started. The original 120 are unchanged: 1 verified, 82 partial, 3 in progress, 28 not started, 2 blocked, 3 awaiting a physical device and 1 awaiting independent security review. Engineering stays at 0.83%.

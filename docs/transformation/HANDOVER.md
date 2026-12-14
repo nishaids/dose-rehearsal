@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-15T00:20:50+05:30 · Buffy · development/dose-2-safety · Git checkpoint fbf2f7e786261d4cb88e53fb02b5a9603744fd65
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-15T00:26:03+05:30 · Buffy · development/dose-2-safety · Git checkpoint 2b26dd0511d1fee9aa0bdfe21f63a9eada7b70e7
 
 ## Mission
 
@@ -10,43 +10,43 @@ Continue MASTER_BUILD_DIRECTIVE_V3.md and MASTER_PROMPT.md from LIMITATIONS_REGI
 
 ## Completed during this session
 
-Audited 162 records against Git and measured evidence, recorded CRIT-021 staff follow-up, and continued the P0 queue at CRIT-014.
+Audited 162 records, recorded CRIT-021 staff follow-up, and added the CRIT-014 clock and date guard.
 
 See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BLOCKERS.md for unresolved external gates.
 
 ## Current task
 
-CRIT-014 · IN_PROGRESS · Incorrect date or clock interpretation.
+CRIT-027 · PARTIALLY_IMPLEMENTED · Device-clock manipulation.
 
-Require explicit timing policy
+Suspend uncertain schedules
 
-Last action — Audited the repository and recorded CRIT-021 as verified.
+Last action — Added the clock and date guard with eight JVM tests.
 
-Next action — Reject an unverified clock or time zone before a reminder is scheduled.
+Next action — Run the clock-change journey on the DoseV3 emulator and view the hold message.
 
 Files — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
 
 Dependencies — —
 
-Verification remaining — Simulate clock conversion. Verify check clock and zone and suspend scheduling for review.
+Verification remaining — Simulate manual clock change. Verify detect clock jump and obtain reviewed timing.
 
 ## Current incomplete task
 
-CRIT-014 · No implementation identified for this requirement.
+CRIT-027 · The device compares the wall clock with its monotonic clock on each reconcile. A backward move or a jump of more than ten minutes suspends scheduling, cancels the alarm and shows a hold message until staff check the time. A restart with a sane date keeps scheduling. An unreadable start or end date now suspends scheduling instead of crashing the receiver. The Asia/Kolkata zone rule already blocked scheduling and acceptance outside the approved zone.
 
-Technical issue — Mistimed cue if safeguards fail.
+Technical issue — The check runs only when the app reconciles. No emulator or physical journey has changed the device clock, rebooted during an alarm, or used a remote time zone. A clock changed while the phone is off cannot be detected from the monotonic clock. Patient outcome of a missed reminder is not measured.
 
-Last engineering command — python -m pytest -q server
+Last engineering command — gradlew.bat testDebugUnitTest --offline
 
-Result — 232 passed; isolated browser suite 16 groups passed.
+Result — BUILD SUCCESSFUL, 27 tests, 0 failures.
 
 ## Exact next action
 
-Reject an unverified clock or time zone before a reminder is scheduled.
+Run the clock-change journey on the DoseV3 emulator and view the hold message.
 
 ## Pending tasks
 
-CRIT-014, CRIT-001, CRIT-008, CRIT-009, CRIT-011, CRIT-013, CRIT-015, CRIT-016, CRIT-017, CRIT-018, CRIT-019, CRIT-020. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
+CRIT-027, CRIT-001, CRIT-008, CRIT-009, CRIT-011, CRIT-013, CRIT-014, CRIT-015, CRIT-016, CRIT-017, CRIT-018, CRIT-019. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
 
 ## Known errors and blockers
 
@@ -54,7 +54,7 @@ Open test failures — —. Keep PID 9652, live dist, local credentials and revi
 
 ## Uncommitted changes
 
-Checkpoint pending for the audited follow-up work.
+Checkpoint pending for the clock guard.
 
 ## Important decisions
 
@@ -62,7 +62,7 @@ See ARCHITECTURE_DECISIONS.md. No real records or paid calls. The local keyword 
 
 ## Verification required
 
-Simulate clock conversion. Verify check clock and zone and suspend scheduling for review. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
+Simulate manual clock change. Verify detect clock jump and obtain reviewed timing. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
 
 ## Instructions for the next agent
 

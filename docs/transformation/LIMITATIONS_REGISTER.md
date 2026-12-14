@@ -3266,16 +3266,16 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Require explicit timing policy
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Mistimed cue if safeguards fail.
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — The device compares the wall clock with its monotonic clock on each reconcile. A backward move or a jump of more than ten minutes suspends scheduling, cancels the alarm and shows a hold message until staff check the time. A restart with a sane date keeps scheduling. An unreadable start or end date now suspends scheduling instead of crashing the receiver. The Asia/Kolkata zone rule already blocked scheduling and acceptance outside the approved zone.
+- **Modified files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt
+- **Tests** — AT-CRIT-014
+- **Evidence** — apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt
+- **Residual risk** — The check runs only when the app reconciles. No emulator or physical journey has changed the device clock, rebooted during an alarm, or used a remote time zone. A clock changed while the phone is off cannot be detected from the monotonic clock. Patient outcome of a missed reminder is not measured.
 - **Blocker** — —
-- **Next action** — Require explicit timing policy
-- **Last updated** — 2026-12-14T22:06:25+05:30
-- **Responsible agent** — Codex
+- **Next action** — Run the clock-change journey on the DoseV3 emulator and view the hold message.
+- **Last updated** — 2026-12-15T00:26:03+05:30
+- **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
 - **Required test** — AT-CRIT-014
@@ -3286,7 +3286,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Check clock and zone
 - **Mitigation** — Suspend scheduling for review
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-CLOCK-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-015 · Patient changing their medication without professional approval.
 
@@ -3643,16 +3643,16 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Suspend uncertain schedules
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Incorrect reminder if safeguards fail.
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — The device compares the wall clock with its monotonic clock on each reconcile. A backward move or a jump of more than ten minutes suspends scheduling, cancels the alarm and shows a hold message until staff check the time. A restart with a sane date keeps scheduling. An unreadable start or end date now suspends scheduling instead of crashing the receiver. The Asia/Kolkata zone rule already blocked scheduling and acceptance outside the approved zone.
+- **Modified files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt
+- **Tests** — AT-CRIT-014
+- **Evidence** — apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt
+- **Residual risk** — The check runs only when the app reconciles. No emulator or physical journey has changed the device clock, rebooted during an alarm, or used a remote time zone. A clock changed while the phone is off cannot be detected from the monotonic clock. Patient outcome of a missed reminder is not measured.
 - **Blocker** — —
-- **Next action** — Suspend uncertain schedules
-- **Last updated** — 2026-12-14T22:06:25+05:30
-- **Responsible agent** — Codex
+- **Next action** — Run the clock-change journey on the DoseV3 emulator and view the hold message.
+- **Last updated** — 2026-12-15T00:26:03+05:30
+- **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
 - **Required test** — AT-CRIT-027
@@ -3663,7 +3663,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Detect clock jump
 - **Mitigation** — Obtain reviewed timing
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-CLOCK-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-028 · Model degradation following a provider update.
 

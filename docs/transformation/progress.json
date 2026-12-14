@@ -5415,16 +5415,24 @@
       "proposed_solution": "Require explicit timing policy",
       "priority": "P0",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Mistimed cue if safeguards fail.",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "The device compares the wall clock with its monotonic clock on each reconcile. A backward move or a jump of more than ten minutes suspends scheduling, cancels the alarm and shows a hold message until staff check the time. A restart with a sane date keeps scheduling. An unreadable start or end date now suspends scheduling instead of crashing the receiver. The Asia/Kolkata zone rule already blocked scheduling and acceptance outside the approved zone.",
+      "modified_files": [
+        "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt",
+        "apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt",
+        "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt"
+      ],
+      "tests": [
+        "AT-CRIT-014"
+      ],
+      "evidence": [
+        "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt"
+      ],
+      "residual_risk": "The check runs only when the app reconciles. No emulator or physical journey has changed the device clock, rebooted during an alarm, or used a remote time zone. A clock changed while the phone is off cannot be detected from the monotonic clock. Patient outcome of a missed reminder is not measured.",
       "blocker": null,
-      "next_action": "Require explicit timing policy",
-      "last_updated": "2026-12-14T22:06:25+05:30",
-      "responsible_agent": "Codex",
+      "next_action": "Run the clock-change journey on the DoseV3 emulator and view the hold message.",
+      "last_updated": "2026-12-15T00:26:03+05:30",
+      "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
         "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt"
@@ -5438,7 +5446,9 @@
       "mitigation": "Suspend scheduling for review",
       "owner": "Clinical safety lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-CLOCK-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -5944,16 +5954,24 @@
       "proposed_solution": "Suspend uncertain schedules",
       "priority": "P0",
       "dependencies": [],
-      "status": "NOT_STARTED",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Incorrect reminder if safeguards fail.",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "The device compares the wall clock with its monotonic clock on each reconcile. A backward move or a jump of more than ten minutes suspends scheduling, cancels the alarm and shows a hold message until staff check the time. A restart with a sane date keeps scheduling. An unreadable start or end date now suspends scheduling instead of crashing the receiver. The Asia/Kolkata zone rule already blocked scheduling and acceptance outside the approved zone.",
+      "modified_files": [
+        "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt",
+        "apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt",
+        "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt"
+      ],
+      "tests": [
+        "AT-CRIT-014"
+      ],
+      "evidence": [
+        "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt"
+      ],
+      "residual_risk": "The check runs only when the app reconciles. No emulator or physical journey has changed the device clock, rebooted during an alarm, or used a remote time zone. A clock changed while the phone is off cannot be detected from the monotonic clock. Patient outcome of a missed reminder is not measured.",
       "blocker": null,
-      "next_action": "Suspend uncertain schedules",
-      "last_updated": "2026-12-14T22:06:25+05:30",
-      "responsible_agent": "Codex",
+      "next_action": "Run the clock-change journey on the DoseV3 emulator and view the hold message.",
+      "last_updated": "2026-12-15T00:26:03+05:30",
+      "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
         "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt"
@@ -5967,7 +5985,9 @@
       "mitigation": "Obtain reviewed timing",
       "owner": "Clinical safety lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-CLOCK-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -7550,6 +7570,21 @@
       "passed": 16,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "T3-CLOCK-1",
+      "tests": [
+        "AT-CRIT-014"
+      ],
+      "ids": [
+        "CRIT-014",
+        "CRIT-027"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T00:26:03+05:30",
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -7569,16 +7604,16 @@
     }
   },
   "current_task": {
-    "id": "CRIT-014",
-    "status": "IN_PROGRESS",
-    "last_action": "Audited the repository and recorded CRIT-021 as verified.",
-    "next_action": "Reject an unverified clock or time zone before a reminder is scheduled.",
-    "command": "python -m pytest -q server",
-    "result": "232 passed; isolated browser suite 16 groups passed."
+    "id": "CRIT-027",
+    "status": "PARTIALLY_IMPLEMENTED",
+    "last_action": "Added the clock and date guard with eight JVM tests.",
+    "next_action": "Run the clock-change journey on the DoseV3 emulator and view the hold message.",
+    "command": "gradlew.bat testDebugUnitTest --offline",
+    "result": "BUILD SUCCESSFUL, 27 tests, 0 failures."
   },
-  "session": "Audited 162 records against Git and measured evidence, recorded CRIT-021 staff follow-up, and continued the P0 queue at CRIT-014.",
+  "session": "Audited 162 records, recorded CRIT-021 staff follow-up, and added the CRIT-014 clock and date guard.",
   "caution": "Keep PID 9652, live dist, local credentials and revision 4 unchanged. Never use old code against upgraded data. Do not push.",
-  "working_tree": "Checkpoint pending for the audited follow-up work.",
+  "working_tree": "Checkpoint pending for the clock guard.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
@@ -7594,10 +7629,9 @@
   "awaiting_external_validation": 4,
   "additional_counts": {
     "additional_critical_risks": {
-      "PARTIALLY_IMPLEMENTED": 8,
+      "PARTIALLY_IMPLEMENTED": 10,
       "VERIFIED": 9,
-      "IN_PROGRESS": 1,
-      "NOT_STARTED": 11
+      "NOT_STARTED": 10
     },
     "gaps": {
       "VERIFIED": 1
@@ -7616,7 +7650,7 @@
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-15T00:20:50+05:30",
+  "last_updated": "2026-12-15T00:26:03+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "fbf2f7e786261d4cb88e53fb02b5a9603744fd65"
+  "latest_commit": "2b26dd0511d1fee9aa0bdfe21f63a9eada7b70e7"
 }

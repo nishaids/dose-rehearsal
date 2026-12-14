@@ -216,3 +216,7 @@ DOSE_ISOLATED_BUILD=1 node apps/workstation/browser-test.mjs — 16 passed, 0 fa
 ## 2026-12-15T00:20:50+05:30 · Buffy · Android JVM baseline
 
 gradlew.bat testDebugUnitTest --offline — BUILD SUCCESSFUL, 29 tasks up to date, 3 s. Up-to-date tasks only; no test was re-executed in this run.
+
+## 2026-12-15T00:32:00+05:30 · Buffy · T3-CLOCK-1 · CRIT-014 CRIT-027
+
+gradlew.bat testDebugUnitTest --offline — BUILD SUCCESSFUL, 27 tests, 0 failed, 0 skipped. ClockTest 8, ContractTest 12, PinTest 4, ProofTest 3. 24 s. The first run failed two assertions in ClockTest because the test built an acceptance window outside the 15-minute tolerance; the test was corrected, not the guard. No emulator or physical device used.

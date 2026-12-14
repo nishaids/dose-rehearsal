@@ -1,6 +1,6 @@
 # Dose Rehearsal 3.0 Progress Tracker
 
-2026-12-15T00:20:50+05:30 · Buffy · development/dose-2-safety · Git checkpoint fbf2f7e786261d4cb88e53fb02b5a9603744fd65
+2026-12-15T00:26:03+05:30 · Buffy · development/dose-2-safety · Git checkpoint 2b26dd0511d1fee9aa0bdfe21f63a9eada7b70e7
 
 ## Original 120 limitations
 
@@ -40,23 +40,23 @@ Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering coun
 
 ## Current task
 
-CRIT-014 · IN_PROGRESS · Incorrect date or clock interpretation.
+CRIT-027 · PARTIALLY_IMPLEMENTED · Device-clock manipulation.
 
-Require explicit timing policy
+Suspend uncertain schedules
 
-Last action — Audited the repository and recorded CRIT-021 as verified.
+Last action — Added the clock and date guard with eight JVM tests.
 
-Next action — Reject an unverified clock or time zone before a reminder is scheduled.
+Next action — Run the clock-change journey on the DoseV3 emulator and view the hold message.
 
 Files — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
 
 Dependencies — —
 
-Verification remaining — Simulate clock conversion. Verify check clock and zone and suspend scheduling for review.
+Verification remaining — Simulate manual clock change. Verify detect clock jump and obtain reviewed timing.
 
 ## Additional work outside the 120
 
-- additional_critical_risks — {'PARTIALLY_IMPLEMENTED': 8, 'VERIFIED': 9, 'IN_PROGRESS': 1, 'NOT_STARTED': 11}
+- additional_critical_risks — {'PARTIALLY_IMPLEMENTED': 10, 'VERIFIED': 9, 'NOT_STARTED': 10}
 - gaps — {'VERIFIED': 1}
 - competitors — {'PARTIALLY_IMPLEMENTED': 8}
 - defects — {'VERIFIED': 4}

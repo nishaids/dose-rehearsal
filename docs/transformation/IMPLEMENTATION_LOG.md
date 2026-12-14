@@ -129,3 +129,11 @@ Added comparison, follow-up and measured evidence. Public results derive only fr
 - CRIT-021 VERIFIED — server/operations.py marks older revisions superseded and recomputes them against the latest, counts signed mismatch or help events that still need staff follow-up, and returns the recorded disposition. server/app.py adds the pharmacist review route with the case version and previous audit id, refuses duplicate or premature closure, and answers localOnly. apps/workstation/src/Intervention.tsx records the disposition and states that no phone is notified.
 - Not verified — Response times, telephone escalation and night staffing. No independent security review of the route.
 - Next — CRIT-014, unverified clock or time zone before scheduling.
+
+## 2026-12-15T00:32:00+05:30 · Buffy · CRIT-014 CRIT-027
+
+- apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt — Schedule.clock compares the wall clock with the monotonic clock and returns FIRST, OK, RESTART, ROLLBACK or JUMPED. A backward move or a jump over ten minutes suspends scheduling and the receiver refuses the alarm. Unreadable start or end dates now hold instead of throwing.
+- Reminder.reconcile — records the last wall and monotonic values, keeps a clockHold message in device preferences, and clears it only when the check passes again. MainActivity shows the hold in the reminder settings.
+- apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt — eight tests cover drift, rollback, forward jump, restart, bad dates and a blocked acceptance.
+- Not verified — No device clock change, no emulator journey, no view of the hold message on screen.
+- Next — emulator clock journey for the DoseV3 image.
