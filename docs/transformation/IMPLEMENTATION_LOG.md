@@ -82,3 +82,7 @@ Created development/dose-2-safety from 0b04dcf. Preserved the 19 existing web ch
 - server/app.py — Added POST /api/sessions/revoke with a same-clinic staff check, a written reason of at least 20 characters, confirmed true and an audit record with the account, reason and session count. Added GET /api/security/events with an allow-list of authorisation events, actor and time only, scoped to the caller's clinic.
 - Not verified — No per-device binding, no re-authentication for release and no remote revocation of an installed phone plan. The routes have no workstation screen.
 - Next — CRIT-006, false professional attestations.
+
+## 2026-12-14T23:27:46+05:30 · Codex · CRIT-006 · v3 intake. Saved MASTER_BUILD_DIRECTIVE_V3.md unchanged. Reviewed dd623c1, ran tracker check, inspected repo and BLK-001. Previous dated test entries later than this session retained as reported history only. Plan full baseline, disposable AVD, clinic-scoped roster and lost-authority checks. Reopened broad assertions with missing UI, session reset, downstream binding or independent verification.
+
+## 2026-12-14T23:29:32+05:30 · Codex · CRIT-006 and BUG-004. B3-PY and B3-STAFF passed. Added v3 digest check and independent verification fields. Found direct bundle download without patient gate. Preserve revision history but prevent unfrozen or stale distribution.

@@ -108,3 +108,11 @@ LIM-081 moved from VERIFIED to PARTIALLY_IMPLEMENTED: signed manual transfer pro
 ## 2026-12-15T01:45:00+05:30 · Buffy · T-FULL-SESSIONS · CRIT-005 regression
 
 .venv/Scripts/python.exe -m pytest -q server — 162 passed, 1 Starlette AnyIO deprecation warning, 0 failed, no skips. 95.72 s.
+
+## 2026-12-14T23:29:32+05:30 · Codex · B3-PY · CRIT-001 CRIT-002 CRIT-003 CRIT-004 CRIT-005 LIM-083 LIM-085
+
+.venv/Scripts/python.exe -m pytest -q server — 162 passed, 0 failed, no skips. dd623c1 baseline. 110.12 s with one Starlette deprecation warning. Isolated test data. .cache/base3.log
+
+## 2026-12-14T23:29:32+05:30 · Codex · B3-STAFF · LIM-001 LIM-036
+
+node apps/workstation/browser-test.mjs — 8 passed, 0 failed, no skips. Edge against current static workstation, staff API intercepted to an isolated clinic. .cache/base3staff.log. No full release check.

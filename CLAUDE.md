@@ -9,6 +9,7 @@ Before making any repository changes, read:
 5. docs/transformation/MASTER_PROMPT.md
 6. docs/transformation/LIMITATIONS_REGISTER.md
 7. docs/transformation/progress.json
+8. docs/transformation/MASTER_BUILD_DIRECTIVE_V3.md (current supplement)
 
 Inspect Git status, the active branch and recent commits.
 

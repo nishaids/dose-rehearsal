@@ -24,6 +24,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-001
 - **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': ['T-GRAPH'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-002 · Polypharmacy support
 
@@ -47,6 +48,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-002
 - **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': ['T-GRAPH'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-003 · Restricted tablet quantities
 
@@ -70,6 +72,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-003
 - **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': ['T-GRAPH'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-004 · Fractional tablet support
 
@@ -93,6 +96,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-004
 - **Acceptance** — Represent explicitly prescribed fractional doses only after verifying formulation suitability through an authorized professional.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-005 · Medication-strength representation
 
@@ -116,6 +120,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-005
 - **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': ['T-GRAPH'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-006 · Restricted timing periods
 
@@ -139,6 +144,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-006
 - **Acceptance** — Support configurable day periods and explicit administration times.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-007 · Multiple daily administrations
 
@@ -162,6 +168,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-007
 - **Acceptance** — Implement multiple independently verified administration events per medication.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-008 · As-needed medication representation
 
@@ -185,6 +192,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-008
 - **Acceptance** — Support explicitly prescribed conditional instructions, maximum limits and escalation requirements. Never autonomously determine when a patient needs medication.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-009 · Tapering schedules
 
@@ -208,6 +216,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-009
 - **Acceptance** — Represent prescriber-authored staged dosage schedules. Never generate tapering recommendations independently.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-010 · Alternate-day and weekly schedules
 
@@ -231,6 +240,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-010
 - **Acceptance** — Implement a validated recurrence engine that handles calendar exceptions and schedule changes.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-011 · Liquid medication support
 
@@ -254,6 +264,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-011
 - **Acceptance** — Represent liquid volumes and concentrations separately. Include professionally approved measuring-device visuals.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-012 · Multiple administration routes
 
@@ -277,6 +288,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-012
 - **Acceptance** — Develop an extensible route-specific instruction framework for tablets, liquids, inhalers, injections, eye drops and other formulations. Keep high-risk routes disabled until separately validated.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-013 · Drug-interaction verification
 
@@ -300,6 +312,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-013
 - **Acceptance** — Integrate an authorized, clinically validated interaction reference where available. Present evidence to qualified reviewers rather than generating unsupported medical recommendations. If a reliable data source is unavailable, mark verification as unavailable.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-014 · Allergy safety checks
 
@@ -323,6 +336,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-014
 - **Acceptance** — Support consented allergy information and professional review of potential conflicts.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-015 · Duplicate therapeutic ingredient checks
 
@@ -346,6 +360,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-015
 - **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': ['T-GRAPH'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-016 · Missed-dose and extra-dose handling
 
@@ -369,6 +384,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-016
 - **Acceptance** — Provide medication-specific, professionally approved instructions or direct the patient to appropriate medical assistance. Never generate universal dosing advice.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-017 · Adverse-reaction escalation
 
@@ -392,6 +408,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-017
 - **Acceptance** — Implement accessible emergency and non-emergency help pathways with locally verified contact information and professional review.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-018 · Expiration and storage verification
 
@@ -415,6 +432,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-018
 - **Acceptance** — Support verified expiry information, batch details, damaged-pack reporting and approved storage instructions.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-019 · Multiple medication changes
 
@@ -438,6 +456,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-019
 - **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': ['T-GRAPH'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-020 · Specialized populations
 
@@ -461,6 +480,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-020
 - **Acceptance** — Add extensible support for pediatric, pregnancy-related, geriatric and other specialized workflows, but disable unsupported clinical use until independently validated.
 - **Human approval** — Clinical lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-021 · Keyword-based extraction
 
@@ -484,6 +504,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-021
 - **Acceptance** — Retain the deterministic baseline and build a hybrid extraction pipeline combining OCR, structured parsing, semantic extraction and deterministic validation.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-022 · Small dataset
 
@@ -507,6 +528,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-022
 - **Acceptance** — Create a reproducible data-generation and validation pipeline, with staged targets of 1,000, 5,000 and 10,000 diverse synthetic examples where useful. Quality and independent evaluation must take precedence over dataset size.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-023 · Limited clinical combinations
 
@@ -530,6 +552,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-023
 - **Acceptance** — Expand medication-instruction combinations across schedules, strengths, quantities, routes, omissions, contradictions and unsupported cases.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-024 · Template dependence
 
@@ -553,6 +576,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-024
 - **Acceptance** — Include genuinely independent paraphrases, diverse layouts, spelling variations and controlled document degradation.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-025 · Unreviewed dataset labels
 
@@ -576,6 +600,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-025
 - **Acceptance** — Create a label-review workspace with independent expert review status, disagreement resolution, dataset versioning and provenance.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-026 · Inactive adapted model
 
@@ -599,6 +624,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-026
 - **Acceptance** — Implement a controlled inference adapter for an authorized and available fine-tuned checkpoint. Do not activate it as the primary extractor until it passes release criteria.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-027 · Missing model comparison
 
@@ -622,6 +648,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-027
 - **Acceptance** — Evaluate the deterministic baseline, base model, adapted model and hybrid approach on the same frozen independent test set.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-028 · Unknown real-world accuracy
 
@@ -645,6 +672,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-028
 - **Acceptance** — Implement an evaluation framework for independently reviewed and appropriately de-identified clinical documents. If no authorized dataset is available, document the requirement instead of fabricating one.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-029 · Handwriting recognition
 
@@ -668,6 +696,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-029
 - **Acceptance** — Introduce a handwriting-recognition research pathway with explicit uncertainty handling and mandatory manual verification.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-030 · Fixture-only OCR
 
@@ -691,6 +720,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-030
 - **Acceptance** — Implement a secure prescription upload pipeline for supported image formats and PDFs.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-031 · Single-line English OCR
 
@@ -714,6 +744,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-031
 - **Acceptance** — Support document-layout analysis, multi-line extraction and verified language packs.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-032 · Limited Tanglish
 
@@ -737,6 +768,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-032
 - **Acceptance** — Expand validated language variation coverage while preserving source evidence.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-033 · Clinical abbreviation handling
 
@@ -760,6 +792,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-033
 - **Acceptance** — Introduce an approved abbreviation dictionary and detect ambiguous abbreviations that require clarification.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-034 · Missing external evaluation
 
@@ -783,6 +816,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-034
 - **Acceptance** — Create separate document-level and scenario-level evaluation datasets that prevent leakage between training and testing.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-035 · Limited Gemini testing
 
@@ -806,6 +840,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-035
 - **Acceptance** — Build a reproducible image-quality benchmark across blur, glare, shadows, rotation, occlusion, compression and damaged labels.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-036 · Image-quality versus medication identity
 
@@ -829,6 +864,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-036
 - **Acceptance** — Strictly separate photo-quality assessment from product identity verification. Never allow Gemini or another vision model to independently authorize medication identity.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': ['T-SAFE-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-037 · Missing confidence calibration
 
@@ -852,6 +888,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-037
 - **Acceptance** — Implement field-level uncertainty, abstention thresholds, evidence coverage and calibrated evaluation where appropriate.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-038 · Missing adversarial testing
 
@@ -875,6 +912,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-038
 - **Acceptance** — Test prompt injection, misleading documents, contradictory notes, malicious uploads, false confidence, missing units and ambiguous medication changes.
 - **Human approval** — Clinical data reviewer
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-039 · Fixed synthetic medication images
 
@@ -898,6 +936,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-039
 - **Acceptance** — Implement actual medication-pack photography and verified product-image management.
 - **Human approval** — Dispensing pharmacist
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-040 · Physical-to-digital identity gap
 
@@ -921,6 +960,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-040
 - **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Dispensing pharmacist
+- **Verification** — {'automated': ['T-GRAPH'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-041 · Missing barcode support
 
@@ -944,6 +984,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-041
 - **Acceptance** — Support barcode, QR and compatible standardized identifiers as supplementary verification mechanisms.
 - **Human approval** — Dispensing pharmacist
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-042 · Similar packaging with different strengths
 
@@ -967,6 +1008,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-042
 - **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Dispensing pharmacist
+- **Verification** — {'automated': ['T-GRAPH'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-043 · Brand and packaging changes
 
@@ -990,6 +1032,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-043
 - **Acceptance** — Invalidate or flag obsolete pack-image mappings when the dispensed product changes.
 - **Human approval** — Dispensing pharmacist
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-044 · Loose tablets
 
@@ -1013,6 +1056,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-044
 - **Acceptance** — Do not identify loose medicines solely from appearance. Provide an uncertainty and pharmacist-assistance pathway.
 - **Human approval** — Dispensing pharmacist
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-045 · Damaged or obscured markings
 
@@ -1036,6 +1080,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-045
 - **Acceptance** — Detect unusable images and support guided retakes or manual verification.
 - **Human approval** — Dispensing pharmacist
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-046 · Nonstandard circle and stripe symbols
 
@@ -1059,6 +1104,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-046
 - **Acceptance** — Convert symbols into supplementary, high-contrast accessibility cues associated with verified products. Never use symbols as the only medication identifier.
 - **Human approval** — Dispensing pharmacist
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-047 · Dispensing verification
 
@@ -1082,6 +1128,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-047
 - **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Dispensing pharmacist
+- **Verification** — {'automated': ['T-GRAPH'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-048 · Virtual-versus-physical comprehension
 
@@ -1105,6 +1152,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-048
 - **Acceptance** — Introduce supervised physical-pack rehearsal and record whether the exercise used real verified packaging or simulated images.
 - **Human approval** — Dispensing pharmacist
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-049 · Tamil-only limitation
 
@@ -1128,6 +1176,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-049
 - **Acceptance** — Build an extensible internationalization architecture, beginning with Tamil and English and allowing additional professionally reviewed Indian languages.
 - **Human approval** — Accessibility panel
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-050 · Unverified pronunciation
 
@@ -1151,6 +1200,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-050
 - **Acceptance** — Create a regional-language review workflow covering pronunciation, dialect, meaning and numerical accuracy.
 - **Human approval** — Accessibility panel
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-051 · Unfamiliar symbols
 
@@ -1174,6 +1224,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-051
 - **Acceptance** — Provide icon onboarding, spoken explanations and comprehension testing.
 - **Human approval** — Accessibility panel
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-052 · Limited digital literacy
 
@@ -1197,6 +1248,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-052
 - **Acceptance** — Implement guided one-action-at-a-time navigation, predictable controls and recovery from accidental selections.
 - **Human approval** — Accessibility panel
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-053 · Visual impairment
 
@@ -1220,6 +1272,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-053
 - **Acceptance** — Support screen readers, spoken navigation, accessible control names and alternative nonvisual workflows.
 - **Human approval** — Accessibility panel
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-054 · Hearing impairment
 
@@ -1243,6 +1296,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-054
 - **Acceptance** — Provide optional visual sequences, vibration cues and appropriate alternative communication support.
 - **Human approval** — Accessibility panel
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-055 · Cognitive impairment
 
@@ -1266,6 +1320,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-055
 - **Acceptance** — Support supervised modes, repetition and appropriately consented caregiver participation. Do not claim unsupervised suitability without validation.
 - **Human approval** — Accessibility panel
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-056 · Motor limitations
 
@@ -1289,6 +1344,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-056
 - **Acceptance** — Provide large touch targets, configurable interaction sensitivity and accessible input alternatives.
 - **Human approval** — Accessibility panel
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-057 · Assistive-technology verification
 
@@ -1312,6 +1368,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-057
 - **Acceptance** — Test TalkBack, keyboard navigation, switch access, font scaling and accessibility services.
 - **Human approval** — Accessibility panel
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-058 · Icon-comprehension research
 
@@ -1335,6 +1392,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-058
 - **Acceptance** — Implement an independently testable icon-understanding study framework.
 - **Human approval** — Accessibility panel
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-059 · Accessibility compliance
 
@@ -1358,6 +1416,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-059
 - **Acceptance** — Audit relevant WCAG 2.2 AA criteria and native Android accessibility requirements. Report actual passing and failing checks.
 - **Human approval** — Accessibility panel
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-060 · Smartphone exclusion
 
@@ -1381,6 +1440,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-060
 - **Acceptance** — Build printable, professionally approved pictorial medication cards and assisted pharmacy workflows for patients without compatible phones.
 - **Human approval** — Accessibility panel
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-061 · Guessing
 
@@ -1404,6 +1464,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-061
 - **Acceptance** — Use varied questions and independently structured verification tasks to reduce reliance on chance.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-062 · Position memorization
 
@@ -1427,6 +1488,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-062
 - **Acceptance** — Randomize presentation order and distinguish visual recognition from position memorization.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-063 · Missing food comprehension
 
@@ -1450,6 +1512,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-063
 - **Acceptance** — Include approved before-food or after-food instructions in rehearsal when relevant.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-064 · Missing duration comprehension
 
@@ -1473,6 +1536,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-064
 - **Acceptance** — Test applicable start dates, end dates and treatment duration through validated accessible representations.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-065 · Missing strength comprehension
 
@@ -1496,6 +1560,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-065
 - **Acceptance** — Introduce professionally verified package-strength discrimination exercises.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-066 · Comprehension versus adherence
 
@@ -1519,6 +1584,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-066
 - **Acceptance** — Maintain separate data models and metrics for comprehension, self-reported adherence and clinically verified outcomes.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-067 · Knowledge decay
 
@@ -1542,6 +1608,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-067
 - **Acceptance** — Support optional, appropriately scheduled follow-up practice.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-068 · Missing 24-hour human retention study
 
@@ -1565,6 +1632,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-068
 - **Acceptance** — Implement follow-up data collection and an approved study protocol. Do not invent participant data.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-069 · Missing clinical effectiveness evidence
 
@@ -1588,6 +1656,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-069
 - **Acceptance** — Create an evaluation framework for medication-error reduction and related clinical outcomes under appropriate independent oversight.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-070 · Assistance-related bias
 
@@ -1611,6 +1680,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-070
 - **Acceptance** — Record patient, caregiver and staff assistance separately, including the stage at which assistance occurred.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-071 · Physical-device testing
 
@@ -1634,6 +1704,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-071
 - **Acceptance** — Create a physical Android device acceptance-test protocol and record genuine results only when devices are available.
 - **Human approval** — Device QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-072 · Muted emulator audio
 
@@ -1657,6 +1728,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-072
 - **Acceptance** — Verify actual speaker, headphone and supported accessibility audio behavior on physical devices.
 - **Human approval** — Device QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-073 · Android-only availability
 
@@ -1680,6 +1752,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-073
 - **Acceptance** — Introduce a modular patient-client architecture that permits future iOS and accessible web clients. Preserve native Android offline capability.
 - **Human approval** — Device QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-074 · Older Android compatibility
 
@@ -1703,6 +1776,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-074
 - **Acceptance** — Assess the supported device matrix and offer a safe alternative for unsupported devices. Do not weaken security merely to support obsolete operating systems.
 - **Human approval** — Device QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-075 · Inexact alarms
 
@@ -1726,6 +1800,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-075
 - **Acceptance** — Implement transparent reminder capability checks, delivery-status reporting and tested scheduling behavior within platform restrictions.
 - **Human approval** — Device QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-076 · Manufacturer battery restrictions
 
@@ -1749,6 +1824,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-076
 - **Acceptance** — Test and document relevant background-processing limitations across representative Android devices.
 - **Human approval** — Device QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-077 · Force-stop recovery
 
@@ -1772,6 +1848,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-077
 - **Acceptance** — Detect scheduling state on reopening and safely reconcile notifications without duplicates.
 - **Human approval** — Device QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-078 · Fixed timezone
 
@@ -1795,6 +1872,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-078
 - **Acceptance** — Support professionally confirmed schedule policies for timezone changes. Never silently reinterpret clinical timing.
 - **Human approval** — Device QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-079 · Reboot reliability
 
@@ -1818,6 +1896,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-079
 - **Acceptance** — Implement automated reboot-recovery tests and physical-device verification requirements.
 - **Human approval** — Device QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-080 · Manual file transfer
 
@@ -1841,6 +1920,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-080
 - **Acceptance** — Introduce authenticated QR-assisted pairing and secure transfer options, while preserving manual signed-file import as a fallback. A QR code must not expose sensitive health information directly.
 - **Human approval** — Device QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-081 · Disconnected prescription withdrawal
 
@@ -1864,6 +1944,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-081
 - **Acceptance** — Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.
 - **Human approval** — Clinical lead and device QA
+- **Verification** — {'automated': ['T-RETURNS'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-082 · Device replacement and recovery
 
@@ -1887,6 +1968,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-082
 - **Acceptance** — Support authenticated device replacement, authorized re-provisioning, revision restoration and revocation of lost-device access.
 - **Human approval** — Device QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-083 · Unsigned patient-session results
 
@@ -1895,7 +1977,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Implement device-authenticated and cryptographically signed result submissions.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — VERIFIED
+- **Status** — PARTIALLY_IMPLEMENTED
 - **Implementation** — Staff routes verify an ECDSA P-256 envelope from the enrolled phone against the latest signed revision, its manifest hash, status and case. Replay, conflicting payloads, unenrolled or revoked keys, unsigned promotion and cross-clinic access are rejected. SQLite v3 migration leaves existing rows unchanged.
 - **Modified files** — server/returns.py, server/002.sql, server/app.py, server/conftest.py, server/test_returns.py, server/store.py, server/operations.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt, apps/workstation/src/DeviceReturns.tsx, apps/workstation/src/Counter.tsx
 - **Tests** — T-RETURNS
@@ -1903,13 +1985,14 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Independent cryptographic and security review outstanding. Signed files still move by hand, and revocation only blocks future imports on this workstation.
 - **Blocker** — —
 - **Next action** — Obtain independent review of the return envelope and the SQLite v3 migration.
-- **Last updated** — 2026-12-14T22:26:27+05:30
+- **Last updated** — 2026-12-14T23:27:46+05:30
 - **Responsible agent** — Buffy
 - **Commit** — ba6d073
 - **Expected files** — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
 - **Required test** — AT-LIM-083
 - **Acceptance** — Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.
 - **Human approval** — Security owner
+- **Verification** — {'automated': ['T-RETURNS'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-084 · Unencrypted export confidentiality
 
@@ -1933,6 +2016,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-084
 - **Acceptance** — Add recipient-bound authenticated encryption for sensitive exported packages where appropriate.
 - **Human approval** — Security owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-085 · Demo PIN
 
@@ -1941,7 +2025,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Replace the shared or static demo authentication mechanism with secure device authentication, role-based authorization and rate limiting.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — VERIFIED
+- **Status** — PARTIALLY_IMPLEMENTED
 - **Implementation** — Each phone sets its own staff PIN at first handoff and stores only a salted PBKDF2-HMAC-SHA256 hash with 120000 rounds. Five failures lock input for 30 seconds. The compiled PIN digest and its provisioning step were removed. Workstation login is throttled and validation errors are redacted. Login throttling and redaction are also covered by T-RETURNS in server/test_returns.py.
 - **Modified files** — apps/android/app/src/main/java/org/techphantoms/dose/DevicePin.kt, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt, apps/android/app/src/test/java/org/techphantoms/dose/PinTest.kt, scripts/provision.py, scripts/emulator_journey.py, scripts/device_check.py, scripts/return_check.py, scripts/sarah_device.py, server/app.py
 - **Tests** — T-PIN
@@ -1949,13 +2033,14 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — The PIN identifies a phone, not a person. Shared staff use and PIN recovery still need per-staff credentials and managed provisioning. Independent security review outstanding.
 - **Blocker** — —
 - **Next action** — Replace the per-phone PIN with per-staff credentials under LIM-086 and LIM-113.
-- **Last updated** — 2026-12-14T22:26:27+05:30
+- **Last updated** — 2026-12-14T23:27:46+05:30
 - **Responsible agent** — Buffy
 - **Commit** — ba6d073
 - **Expected files** — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
 - **Required test** — AT-LIM-085
 - **Acceptance** — Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.
 - **Human approval** — Security owner
+- **Verification** — {'automated': ['T-PIN'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-086 · Signing-key lifecycle
 
@@ -1979,6 +2064,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-086
 - **Acceptance** — Implement protected key generation, storage, rotation, revocation and auditable trust management.
 - **Human approval** — Security owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-087 · Issuer-specific APK rebuild
 
@@ -2002,6 +2088,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-087
 - **Acceptance** — Replace hardcoded issuer provisioning with authenticated, configurable trust provisioning.
 - **Human approval** — Security owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-088 · Fixed patient identifier
 
@@ -2025,6 +2112,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-088
 - **Acceptance** — Remove hardcoded fictional case UUID dependencies from production workflows.
 - **Human approval** — Security owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-089 · Single-case architecture
 
@@ -2048,6 +2136,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-089
 - **Acceptance** — Implement properly isolated multiple patient profiles and secure shared-device workflows.
 - **Human approval** — Security owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-090 · Debug application distribution
 
@@ -2071,6 +2160,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-090
 - **Acceptance** — Create release-build configurations and controlled signing processes. Keep development and production identities separate.
 - **Human approval** — Security owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-091 · Missing penetration test
 
@@ -2094,6 +2184,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-091
 - **Acceptance** — Implement automated security testing and document the requirement for independent penetration testing.
 - **Human approval** — Independent security reviewer
+- **Verification** — {'automated': ['T-SECURITY'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-092 · Encryption at rest
 
@@ -2117,6 +2208,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-092
 - **Acceptance** — Protect sensitive workstation and mobile data using appropriate operating-system-backed storage and cryptographic controls.
 - **Human approval** — Security owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-093 · Audit-log integrity
 
@@ -2140,6 +2232,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-093
 - **Acceptance** — Implement tamper-evident audit records, access controls and secure retention.
 - **Human approval** — Security owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-094 · Consent and data governance
 
@@ -2163,6 +2256,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-094
 - **Acceptance** — Support informed consent, caregiver authorization, data minimization, retention policies, permitted deletion requests and legally required record preservation.
 - **Human approval** — Security owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-095 · Local workstation restriction
 
@@ -2186,6 +2280,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-095
 - **Acceptance** — Support modular local-first and optional authorized network deployments.
 - **Human approval** — Operations owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-096 · SQLite scaling concerns
 
@@ -2209,6 +2304,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-096
 - **Acceptance** — Retain SQLite for suitable offline deployments and introduce a migration path to PostgreSQL for larger multi-user environments.
 - **Human approval** — Operations owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-097 · Single provider worker
 
@@ -2232,6 +2328,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-097
 - **Acceptance** — Develop isolated background job processing with bounded concurrency and safe cancellation.
 - **Human approval** — Operations owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-098 · Provider blocking
 
@@ -2255,6 +2352,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-098
 - **Acceptance** — Implement timeouts, bounded retries, circuit breakers and appropriate fallback behavior.
 - **Human approval** — Operations owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-099 · Missing load testing
 
@@ -2278,6 +2376,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-099
 - **Acceptance** — Create reproducible workload tests covering concurrent staff, imports, patient sessions and provider tasks.
 - **Human approval** — Operations owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-100 · Availability
 
@@ -2301,6 +2400,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-100
 - **Acceptance** — Document and implement an appropriate high-availability architecture for production environments without making unnecessary infrastructure mandatory for the local prototype.
 - **Human approval** — Operations owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-101 · Missing observability
 
@@ -2324,6 +2424,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-101
 - **Acceptance** — Add structured logs, metrics, health checks, queue monitoring and alert thresholds.
 - **Human approval** — Operations owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-102 · Missing hospital interoperability
 
@@ -2347,6 +2448,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-102
 - **Acceptance** — Build standards-aligned adapters for relevant FHIR resources, including MedicationRequest, MedicationStatement, MedicationDispense, Patient, Practitioner, Provenance, Consent and AuditEvent. Validate actual profiles and integration requirements.
 - **Human approval** — Operations owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-103 · Windows-specific development
 
@@ -2370,6 +2472,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-103
 - **Acceptance** — Provide reproducible cross-platform development and deployment instructions. Use containers where appropriate, while retaining the existing Windows setup.
 - **Human approval** — Operations owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-104 · Missing production CI/CD and disaster recovery
 
@@ -2393,6 +2496,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-104
 - **Acceptance** — Create automated testing pipelines, release gates, migration tests, encrypted backup verification and documented recovery procedures.
 - **Human approval** — Operations owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-105 · Artificial-looking visuals
 
@@ -2416,6 +2520,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-105
 - **Acceptance** — Replace cartoonish medical objects with photorealistic, professionally designed visual assets.
 - **Human approval** — Design and QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-106 · Cinematic interface obstructing tasks
 
@@ -2439,6 +2544,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-106
 - **Acceptance** — Separate storytelling, clinical operations and patient interfaces.
 - **Human approval** — Design and QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-107 · Heavy 3D rendering
 
@@ -2462,6 +2568,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-107
 - **Acceptance** — Implement adaptive graphics quality and lightweight fallbacks.
 - **Human approval** — Design and QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-108 · Large JavaScript chunks
 
@@ -2485,6 +2592,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-108
 - **Acceptance** — Optimize code splitting, lazy loading, unused dependencies and asset delivery.
 - **Human approval** — Design and QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-109 · Unknown battery usage
 
@@ -2508,6 +2616,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-109
 - **Acceptance** — Create performance and energy-consumption measurement procedures for representative devices.
 - **Human approval** — Design and QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-110 · Limited browser testing
 
@@ -2531,6 +2640,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-110
 - **Acceptance** — Test Chromium, Firefox, Safari-compatible environments and mobile browsers where available.
 - **Human approval** — Design and QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-111 · Staff unlock interaction issues
 
@@ -2554,6 +2664,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-111
 - **Acceptance** — Investigate and correct focus, touch handling, authentication-state transitions and double-tap defects.
 - **Human approval** — Design and QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-112 · Excessive pharmacy workflow
 
@@ -2577,6 +2688,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-112
 - **Acceptance** — Reduce unnecessary data entry, introduce reusable verified templates and optimize review efficiency without removing safety gates.
 - **Human approval** — Design and QA
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-113 · Missing pharmacist approval
 
@@ -2600,6 +2712,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-113
 - **Acceptance** — Implement verifiable professional review workflows and evidence records. Obtain genuine independent approval before clinical use.
 - **Human approval** — Clinical governance board
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-114 · Missing patient studies
 
@@ -2623,6 +2736,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-114
 - **Acceptance** — Create a supervised usability-study protocol, participant consent flow and unbiased data-collection tools. Actual recruitment and evaluation require appropriate external approval.
 - **Human approval** — Clinical governance board
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-115 · Regulatory uncertainty
 
@@ -2646,6 +2760,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-115
 - **Acceptance** — Document intended use, claims, risk classification questions and applicable medical-software regulatory considerations. Obtain qualified regulatory review.
 - **Human approval** — Clinical governance board
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-116 · Data-protection uncertainty
 
@@ -2669,6 +2784,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-116
 - **Acceptance** — Develop a privacy impact assessment and evaluate applicable Indian DPDP requirements, including relevant commencement dates and obligations.
 - **Human approval** — Clinical governance board
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-117 · ElevenLabs commercial restrictions
 
@@ -2692,6 +2808,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-117
 - **Acceptance** — Add provider-license checks, attribution controls and professionally recorded offline audio alternatives.
 - **Human approval** — Clinical governance board
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-118 · External provider dependencies
 
@@ -2715,6 +2832,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-118
 - **Acceptance** — Document provider-specific consent requirements, data processing, licensing, quotas and alternatives.
 - **Human approval** — Clinical governance board
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-119 · Unproven zero-cost sustainability
 
@@ -2738,6 +2856,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-119
 - **Acceptance** — Create a transparent cost model distinguishing zero-cash development from operational expenditure.
 - **Human approval** — Clinical governance board
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-120 · Missing hospital adoption model
 
@@ -2761,6 +2880,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-LIM-120
 - **Acceptance** — Create a realistic hospital deployment, staff onboarding, maintenance, support and clinical ownership strategy.
 - **Human approval** — Clinical governance board
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-001 · Wrong patient selected by staff.
 
@@ -2769,7 +2889,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Require positive match and bind case
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — VERIFIED
+- **Status** — PARTIALLY_IMPLEMENTED
 - **Implementation** — Each case is bound to one patient row that stores only a short label and salted scrypt hashes of the full name and a second identifier. Release requires both identifiers, an explicit staff confirmation, the selected patient context and the current case version. Duplicate names and reused identifiers block the release. Every release freezes a handoff row with the revision and manifest hash, and the panel marks it stale after a newer issue. Signed manifests carry the patient binding; returns and device pairing reject a package for another patient. Release authorisation is written to the audit trail.
 - **Modified files** — server/patients.py, server/003.sql, server/app.py, server/returns.py, server/bundle.py, server/store.py, contracts/manifest-v1.schema.json, apps/workstation/src/PatientRelease.tsx, apps/workstation/src/Counter.tsx
 - **Tests** — T-PATIENT
@@ -2777,7 +2897,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — The gate still depends on staff reading the selected label carefully, and the prototype has one case per clinic, so a real shared queue is not exercised. Hashes protect the stored identifiers but not a compromised workstation. No independent clinical or usability review.
 - **Blocker** — —
 - **Next action** — Add a second patient case and test queue switching with two live cases.
-- **Last updated** — 2026-12-14T22:58:15+05:30
+- **Last updated** — 2026-12-14T23:27:46+05:30
 - **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — server/app.py, server/patients.py, server/003.sql, apps/workstation/src/PatientRelease.tsx
@@ -2789,6 +2909,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Two identifiers before release
 - **Mitigation** — Freeze handoff
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': ['T-PATIENT'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-002 · Incorrect medication-plan association.
 
@@ -2797,7 +2918,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Check signed subject and issuer
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — VERIFIED
+- **Status** — PARTIALLY_IMPLEMENTED
 - **Implementation** — bundle.pointer compares a requested revision with the latest signed revision for the case. A stored practice session or signed return must name a revision of the same case and its signed manifest, and a superseded session is stored with a superseded flag and latestRevision, then excluded from current-plan counts. The device view now reports the receipt revision and a stale receipt, and /alignment reconciles the latest receipt per phone with the latest signed revision.
 - **Modified files** — server/bundle.py, server/app.py, server/operations.py, server/returns.py, apps/workstation/src/DeviceReturns.tsx
 - **Tests** — T-ALIGN
@@ -2805,7 +2926,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — A superseded session is still accepted and kept as evidence. Staff must read the alignment panel before trusting any count, and the phone itself still decides whether to replace an installed plan.
 - **Blocker** — —
 - **Next action** — Require a signed receipt for the exact revision before it counts as installed.
-- **Last updated** — 2026-12-14T23:04:21+05:30
+- **Last updated** — 2026-12-14T23:27:46+05:30
 - **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — server/bundle.py, server/app.py
@@ -2817,6 +2938,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Case and revision mismatch
 - **Mitigation** — Reconcile latest signed receipt
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': ['T-ALIGN'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-003 · Correct drug but wrong formulation.
 
@@ -2825,7 +2947,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Bind formulation and images
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — VERIFIED
+- **Status** — PARTIALLY_IMPLEMENTED
 - **Implementation** — domain.identity_check compares the eight product identity attributes of a dispensed product with the prescription. A correct ingredient with a different formulation, strength, unit or route is a mismatch, and any unread attribute is uncertain. The v2 comparison flags quarantine_product and wrong_formulation on the affected line and the counter shows the quarantine reason.
 - **Modified files** — server/domain.py, server/transitions.py, apps/workstation/src/Counter.tsx
 - **Tests** — T-FORMULATION
@@ -2833,7 +2955,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — The check compares recorded attributes only. There is no product registry or scanned-label reader, and v2 issuance does not exist, so quarantine is a review flag rather than a physical hold.
 - **Blocker** — —
 - **Next action** — Attach the quarantine state to a verified product source before v2 issuance exists.
-- **Last updated** — 2026-12-14T23:08:58+05:30
+- **Last updated** — 2026-12-14T23:27:46+05:30
 - **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — server/domain.py, server/transitions.py
@@ -2845,6 +2967,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Compare product attributes
 - **Mitigation** — Quarantine uncertain product
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': ['T-FORMULATION'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-004 · Duplicate patient records.
 
@@ -2853,7 +2976,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Unique organization patient key
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — VERIFIED
+- **Status** — PARTIALLY_IMPLEMENTED
 - **Implementation** — The release gate reports a shared name or reused identifier before handover. A supervised merge route needs the source label exactly as shown, both identifiers of the surviving record, an explicit confirmation and a written reason. It refuses a source with any signed revision, moves cases, devices and handoffs to one patient in the same clinic and writes a patient-merged audit record.
 - **Modified files** — server/app.py, server/patients.py
 - **Tests** — T-MERGE
@@ -2861,7 +2984,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — No merge screen exists in the workstation, so staff must call the route through a local API console. The merge cannot re-sign existing packages; a source with any signed revision must be withdrawn and archived first.
 - **Blocker** — —
 - **Next action** — Add a supervised merge screen and re-provision any phone after a merge.
-- **Last updated** — 2026-12-14T23:13:06+05:30
+- **Last updated** — 2026-12-14T23:27:46+05:30
 - **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — server/app.py
@@ -2873,6 +2996,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Duplicate identity review
 - **Mitigation** — Supervised merge
 - **Owner** — Security owner
+- **Verification** — {'automated': ['T-MERGE'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-005 · Unauthorized medication changes.
 
@@ -2881,7 +3005,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Step-up verification for changes
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — VERIFIED
+- **Status** — PARTIALLY_IMPLEMENTED
 - **Implementation** — Every write still needs the current draft version, so a stale stolen session gets 409 instead of overwriting. Role checks keep the presenter account out of every staff route. A staff member can revoke all sessions for one account in the clinic with a written reason and an audit record, and /api/security/events lists recent authorisation events with actor and time only.
 - **Modified files** — server/app.py
 - **Tests** — T-SESSIONS
@@ -2889,7 +3013,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Sessions are opaque cookies with an eight-hour fixed expiry and no per-device binding or re-authentication for a sensitive action. Revocation is manual and does not reach a stolen phone that still holds an installed plan.
 - **Blocker** — —
 - **Next action** — Add per-device session binding and re-authentication before a release.
-- **Last updated** — 2026-12-14T23:16:39+05:30
+- **Last updated** — 2026-12-14T23:27:46+05:30
 - **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — server/app.py
@@ -2901,6 +3025,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Version and role check
 - **Mitigation** — Revoke and investigate
 - **Owner** — Security owner
+- **Verification** — {'automated': ['T-SESSIONS'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-006 · False professional attestations.
 
@@ -2909,26 +3034,27 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Independent signed review
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
+- **Status** — IN_PROGRESS
 - **Implementation** — No implementation identified for this requirement.
 - **Modified files** — —
 - **Tests** — —
 - **Evidence** — —
 - **Residual risk** — Unqualified approval if safeguards fail.
 - **Blocker** — —
-- **Next action** — Independent signed review
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Next action** — Create v5 professional roster migration and gate review, approval, withdrawal and release. Re-check credential expiry and actor separation within the write transaction.
+- **Last updated** — 2026-12-14T23:27:46+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
-- **Expected files** — server/app.py
+- **Expected files** — server/004.sql, server/professionals.py, server/app.py, server/bundle.py, server/test_roster.py, apps/workstation/src/Counter.tsx
 - **Required test** — AT-CRIT-006
-- **Acceptance** — Simulate checkbox mistaken for credentials. Verify verify role roster and suspend issuance.
+- **Acceptance** — No self-verification, no expired or unauthorized issuers, bind roster snapshot, independent reviewer and explicit simulation, check cross-clinic denial and staff browser flow.
 - **Human approval** — Clinical safety and security leads
 - **Cause** — Checkbox mistaken for credentials
 - **Harm** — Unqualified approval
 - **Detection** — Verify role roster
 - **Mitigation** — Suspend issuance
 - **Owner** — Security owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-007 · Contradictory source documents.
 
@@ -2957,6 +3083,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Cross-source comparison
 - **Mitigation** — Send to prescriber
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-008 · AI hallucinations presented with high confidence.
 
@@ -2985,6 +3112,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Check matching span
 - **Mitigation** — Manual transcription
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-009 · Prescription clarification that accidentally overwrites other valid instructions.
 
@@ -3013,6 +3141,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Compare unaffected fields
 - **Mitigation** — Restore original evidence
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': ['T-RECONCILE'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-010 · Misinterpreted negative statements.
 
@@ -3041,6 +3170,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Negative phrase challenge
 - **Mitigation** — Clarify intent
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-011 · Unresolved instructions hidden by a successful extraction score.
 
@@ -3069,6 +3199,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Per-field completeness
 - **Mitigation** — Display unresolved fields
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-012 · Incorrect decimal points or measurement units.
 
@@ -3097,6 +3228,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Strict type and unit checks
 - **Mitigation** — Verify source
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-013 · Sound files referring to a previous medication revision.
 
@@ -3125,6 +3257,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Recompute binding on review and issue
 - **Mitigation** — Require fresh review
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': ['T-SAFE-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-014 · Incorrect date or clock interpretation.
 
@@ -3153,6 +3286,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Check clock and zone
 - **Mitigation** — Suspend scheduling for review
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-015 · Patient changing their medication without professional approval.
 
@@ -3181,6 +3315,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Compare plan hashes
 - **Mitigation** — Show current approved record
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-016 · Patient believing the software replaces a doctor or pharmacist.
 
@@ -3209,6 +3344,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Comprehension interview
 - **Mitigation** — Offer assisted counselling
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-017 · Critical reminders not delivered.
 
@@ -3237,6 +3373,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Check notification state
 - **Mitigation** — Offer alternative support
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-018 · Medication withdrawal not acknowledged.
 
@@ -3265,6 +3402,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Track pending receipt
 - **Mitigation** — Escalate unreachable patient
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-019 · Physical packaging and virtual image mismatch.
 
@@ -3293,6 +3431,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Compare photos at handoff
 - **Mitigation** — Reconcile with dispenser
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-020 · Caregiver impersonation.
 
@@ -3321,6 +3460,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Validate consent and role
 - **Mitigation** — Revoke and audit
 - **Owner** — Security owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-021 · Emergency help requests remaining unnoticed.
 
@@ -3349,6 +3489,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Explicit delivery state
 - **Mitigation** — Provide locally verified backup contact
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-022 · Lost or stolen shared devices.
 
@@ -3377,6 +3518,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Device inventory check
 - **Mitigation** — Revoke on next connection
 - **Owner** — Security owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-023 · Corrupted media files.
 
@@ -3405,6 +3547,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Check digests and decode
 - **Mitigation** — Keep last valid revision
 - **Owner** — Security owner
+- **Verification** — {'automated': ['T-SAFE-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-024 · Out-of-order synchronization.
 
@@ -3433,6 +3576,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Version and event ID comparison
 - **Mitigation** — Reconcile history
 - **Owner** — Security owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-025 · Failed database migrations.
 
@@ -3461,6 +3605,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Schema check and restore drill
 - **Mitigation** — Restore to isolated directory
 - **Owner** — Security owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-026 · Incorrect recovery from expired or superseded plans.
 
@@ -3489,6 +3634,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Compare revision floor
 - **Mitigation** — Staff re-provision
 - **Owner** — Security owner
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-027 · Device-clock manipulation.
 
@@ -3517,6 +3663,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Detect clock jump
 - **Mitigation** — Obtain reviewed timing
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-028 · Model degradation following a provider update.
 
@@ -3545,6 +3692,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Frozen regression evaluation
 - **Mitigation** — Local fallback
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-029 · Clinical reference databases becoming outdated.
 
@@ -3573,6 +3721,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Reference freshness check
 - **Mitigation** — Qualified manual review
 - **Owner** — Clinical safety lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## GAP-001 · Missing repository-wide implementation memory
 
@@ -3596,6 +3745,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-GAP-001
 - **Acceptance** — Generate linked records and fail tests on inconsistent counts, status, references or evidence.
 - **Human approval** — Maintainer
+- **Verification** — {'automated': ['T-LEDGER'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## COMP-001 · PictureRx
 
@@ -3619,6 +3769,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-COMP-001
 - **Acceptance** — Document public capabilities and run a matched comparison using fictional cases.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## COMP-002 · Duke PillBox
 
@@ -3642,6 +3793,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-COMP-002
 - **Acceptance** — Document public capabilities and run a matched comparison using fictional cases.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## COMP-003 · MayaMD / MayaRED
 
@@ -3665,6 +3817,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-COMP-003
 - **Acceptance** — Document public capabilities and run a matched comparison using fictional cases.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## COMP-004 · FDB Meducation
 
@@ -3688,6 +3841,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-COMP-004
 - **Acceptance** — Document public capabilities and run a matched comparison using fictional cases.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## COMP-005 · Smart About Medications
 
@@ -3711,6 +3865,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-COMP-005
 - **Acceptance** — Document public capabilities and run a matched comparison using fictional cases.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## COMP-006 · Medisafe
 
@@ -3734,6 +3889,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-COMP-006
 - **Acceptance** — Document public capabilities and run a matched comparison using fictional cases.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## COMP-007 · MyTherapy
 
@@ -3757,6 +3913,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-COMP-007
 - **Acceptance** — Document public capabilities and run a matched comparison using fictional cases.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## COMP-008 · ScripTalk
 
@@ -3780,6 +3937,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-COMP-008
 - **Acceptance** — Document public capabilities and run a matched comparison using fictional cases.
 - **Human approval** — Study lead
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## BUG-001 · Guide binding omits reminder clock and course dates
 
@@ -3803,6 +3961,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-BUG-001
 - **Acceptance** — Block schedule edits and damaged media, reject stale review snapshots and preserve unchanged r4 import.
 - **Human approval** — Pharmacist
+- **Verification** — {'automated': ['T-SAFE-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## BUG-002 · Boolean and numeric string coercion in the draft amount
 
@@ -3826,6 +3985,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-BUG-002
 - **Acceptance** — Accept only genuine JSON integers in the v1 bounded amount field.
 - **Human approval** — Safety lead
+- **Verification** — {'automated': ['T-SAFE-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## BUG-003 · A clarification replaces the entire source during validation
 
@@ -3849,3 +4009,28 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Required test** — AT-BUG-003
 - **Acceptance** — Detect silently removed or changed source facts. Require explicit reconciliation.
 - **Human approval** — Pharmacist
+- **Verification** — {'automated': ['T-RECONCILE'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+
+## BUG-004 · Active package downloadable before patient release
+
+- **Category** — Release
+- **Original limitation** — Active package downloadable before patient release
+- **Proposed solution** — Require the current matching frozen handoff and patient, case and manifest checks for active export.
+- **Priority** — P0
+- **Dependencies** — —
+- **Status** — IN_PROGRESS
+- **Implementation** — Original route checks staff role and clinic only.
+- **Modified files** — server/app.py
+- **Tests** — —
+- **Evidence** — —
+- **Residual risk** — Unverified distribution to the wrong patient
+- **Blocker** — —
+- **Next action** — Gate bundle export and test UI plus direct API.
+- **Last updated** — 2026-12-14T23:29:32+05:30
+- **Responsible agent** — Codex
+- **Commit** — —
+- **Expected files** — server/app.py, apps/workstation/src/Counter.tsx, server/test_patient.py
+- **Required test** — AT-BUG-004
+- **Acceptance** — Deny premature and superseded download. Allow current frozen handoff and signed withdrawal.
+- **Human approval** — Pharmacist
+- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}

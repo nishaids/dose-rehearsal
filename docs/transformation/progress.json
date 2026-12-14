@@ -1,7 +1,7 @@
 {
   "project": "Dose Rehearsal",
-  "version": "2.0",
-  "current_agent": "Buffy",
+  "version": "3.0",
+  "current_agent": "Codex",
   "limitations": [
     {
       "id": "LIM-001",
@@ -46,7 +46,17 @@
       ],
       "required_test": "AT-LIM-001",
       "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [
+          "T-GRAPH"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-002",
@@ -91,7 +101,17 @@
       ],
       "required_test": "AT-LIM-002",
       "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [
+          "T-GRAPH"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-003",
@@ -134,7 +154,17 @@
       ],
       "required_test": "AT-LIM-003",
       "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [
+          "T-GRAPH"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-004",
@@ -162,7 +192,15 @@
       ],
       "required_test": "AT-LIM-004",
       "acceptance": "Represent explicitly prescribed fractional doses only after verifying formulation suitability through an authorized professional.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-005",
@@ -205,7 +243,17 @@
       ],
       "required_test": "AT-LIM-005",
       "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [
+          "T-GRAPH"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-006",
@@ -234,7 +282,15 @@
       ],
       "required_test": "AT-LIM-006",
       "acceptance": "Support configurable day periods and explicit administration times.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-007",
@@ -261,7 +317,15 @@
       ],
       "required_test": "AT-LIM-007",
       "acceptance": "Implement multiple independently verified administration events per medication.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-008",
@@ -288,7 +352,15 @@
       ],
       "required_test": "AT-LIM-008",
       "acceptance": "Support explicitly prescribed conditional instructions, maximum limits and escalation requirements. Never autonomously determine when a patient needs medication.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-009",
@@ -315,7 +387,15 @@
       ],
       "required_test": "AT-LIM-009",
       "acceptance": "Represent prescriber-authored staged dosage schedules. Never generate tapering recommendations independently.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-010",
@@ -342,7 +422,15 @@
       ],
       "required_test": "AT-LIM-010",
       "acceptance": "Implement a validated recurrence engine that handles calendar exceptions and schedule changes.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-011",
@@ -369,7 +457,15 @@
       ],
       "required_test": "AT-LIM-011",
       "acceptance": "Represent liquid volumes and concentrations separately. Include professionally approved measuring-device visuals.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-012",
@@ -396,7 +492,15 @@
       ],
       "required_test": "AT-LIM-012",
       "acceptance": "Develop an extensible route-specific instruction framework for tablets, liquids, inhalers, injections, eye drops and other formulations. Keep high-risk routes disabled until separately validated.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-013",
@@ -423,7 +527,15 @@
       ],
       "required_test": "AT-LIM-013",
       "acceptance": "Integrate an authorized, clinically validated interaction reference where available. Present evidence to qualified reviewers rather than generating unsupported medical recommendations. If a reliable data source is unavailable, mark verification as unavailable.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-014",
@@ -450,7 +562,15 @@
       ],
       "required_test": "AT-LIM-014",
       "acceptance": "Support consented allergy information and professional review of potential conflicts.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-015",
@@ -495,7 +615,17 @@
       ],
       "required_test": "AT-LIM-015",
       "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [
+          "T-GRAPH"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-016",
@@ -520,7 +650,15 @@
       ],
       "required_test": "AT-LIM-016",
       "acceptance": "Provide medication-specific, professionally approved instructions or direct the patient to appropriate medical assistance. Never generate universal dosing advice.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-017",
@@ -545,7 +683,15 @@
       ],
       "required_test": "AT-LIM-017",
       "acceptance": "Implement accessible emergency and non-emergency help pathways with locally verified contact information and professional review.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-018",
@@ -570,7 +716,15 @@
       ],
       "required_test": "AT-LIM-018",
       "acceptance": "Support verified expiry information, batch details, damaged-pack reporting and approved storage instructions.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-019",
@@ -615,7 +769,17 @@
       ],
       "required_test": "AT-LIM-019",
       "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [
+          "T-GRAPH"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-020",
@@ -640,7 +804,15 @@
       ],
       "required_test": "AT-LIM-020",
       "acceptance": "Add extensible support for pediatric, pregnancy-related, geriatric and other specialized workflows, but disable unsupported clinical use until independently validated.",
-      "human_approval": "Clinical lead"
+      "human_approval": "Clinical lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-021",
@@ -672,7 +844,15 @@
       ],
       "required_test": "AT-LIM-021",
       "acceptance": "Retain the deterministic baseline and build a hybrid extraction pipeline combining OCR, structured parsing, semantic extraction and deterministic validation.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-022",
@@ -701,7 +881,15 @@
       ],
       "required_test": "AT-LIM-022",
       "acceptance": "Create a reproducible data-generation and validation pipeline, with staged targets of 1,000, 5,000 and 10,000 diverse synthetic examples where useful. Quality and independent evaluation must take precedence over dataset size.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-023",
@@ -733,7 +921,15 @@
       ],
       "required_test": "AT-LIM-023",
       "acceptance": "Expand medication-instruction combinations across schedules, strengths, quantities, routes, omissions, contradictions and unsupported cases.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-024",
@@ -762,7 +958,15 @@
       ],
       "required_test": "AT-LIM-024",
       "acceptance": "Include genuinely independent paraphrases, diverse layouts, spelling variations and controlled document degradation.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-025",
@@ -791,7 +995,15 @@
       ],
       "required_test": "AT-LIM-025",
       "acceptance": "Create a label-review workspace with independent expert review status, disagreement resolution, dataset versioning and provenance.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-026",
@@ -822,7 +1034,15 @@
       ],
       "required_test": "AT-LIM-026",
       "acceptance": "Implement a controlled inference adapter for an authorized and available fine-tuned checkpoint. Do not activate it as the primary extractor until it passes release criteria.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-027",
@@ -857,7 +1077,15 @@
       ],
       "required_test": "AT-LIM-027",
       "acceptance": "Evaluate the deterministic baseline, base model, adapted model and hybrid approach on the same frozen independent test set.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-028",
@@ -883,7 +1111,15 @@
       ],
       "required_test": "AT-LIM-028",
       "acceptance": "Implement an evaluation framework for independently reviewed and appropriately de-identified clinical documents. If no authorized dataset is available, document the requirement instead of fabricating one.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-029",
@@ -912,7 +1148,15 @@
       ],
       "required_test": "AT-LIM-029",
       "acceptance": "Introduce a handwriting-recognition research pathway with explicit uncertainty handling and mandatory manual verification.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-030",
@@ -941,7 +1185,15 @@
       ],
       "required_test": "AT-LIM-030",
       "acceptance": "Implement a secure prescription upload pipeline for supported image formats and PDFs.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-031",
@@ -970,7 +1222,15 @@
       ],
       "required_test": "AT-LIM-031",
       "acceptance": "Support document-layout analysis, multi-line extraction and verified language packs.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-032",
@@ -1002,7 +1262,15 @@
       ],
       "required_test": "AT-LIM-032",
       "acceptance": "Expand validated language variation coverage while preserving source evidence.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-033",
@@ -1028,7 +1296,15 @@
       ],
       "required_test": "AT-LIM-033",
       "acceptance": "Introduce an approved abbreviation dictionary and detect ambiguous abbreviations that require clarification.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-034",
@@ -1057,7 +1333,15 @@
       ],
       "required_test": "AT-LIM-034",
       "acceptance": "Create separate document-level and scenario-level evaluation datasets that prevent leakage between training and testing.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-035",
@@ -1086,7 +1370,15 @@
       ],
       "required_test": "AT-LIM-035",
       "acceptance": "Build a reproducible image-quality benchmark across blur, glare, shadows, rotation, occlusion, compression and damaged labels.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-036",
@@ -1122,7 +1414,17 @@
       ],
       "required_test": "AT-LIM-036",
       "acceptance": "Strictly separate photo-quality assessment from product identity verification. Never allow Gemini or another vision model to independently authorize medication identity.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [
+          "T-SAFE-1"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-037",
@@ -1154,7 +1456,15 @@
       ],
       "required_test": "AT-LIM-037",
       "acceptance": "Implement field-level uncertainty, abstention thresholds, evidence coverage and calibrated evaluation where appropriate.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-038",
@@ -1183,7 +1493,15 @@
       ],
       "required_test": "AT-LIM-038",
       "acceptance": "Test prompt injection, misleading documents, contradictory notes, malicious uploads, false confidence, missing units and ambiguous medication changes.",
-      "human_approval": "Clinical data reviewer"
+      "human_approval": "Clinical data reviewer",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-039",
@@ -1215,7 +1533,15 @@
       ],
       "required_test": "AT-LIM-039",
       "acceptance": "Implement actual medication-pack photography and verified product-image management.",
-      "human_approval": "Dispensing pharmacist"
+      "human_approval": "Dispensing pharmacist",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-040",
@@ -1261,7 +1587,17 @@
       ],
       "required_test": "AT-LIM-040",
       "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
-      "human_approval": "Dispensing pharmacist"
+      "human_approval": "Dispensing pharmacist",
+      "verification": {
+        "automated": [
+          "T-GRAPH"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-041",
@@ -1289,7 +1625,15 @@
       ],
       "required_test": "AT-LIM-041",
       "acceptance": "Support barcode, QR and compatible standardized identifiers as supplementary verification mechanisms.",
-      "human_approval": "Dispensing pharmacist"
+      "human_approval": "Dispensing pharmacist",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-042",
@@ -1334,7 +1678,17 @@
       ],
       "required_test": "AT-LIM-042",
       "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
-      "human_approval": "Dispensing pharmacist"
+      "human_approval": "Dispensing pharmacist",
+      "verification": {
+        "automated": [
+          "T-GRAPH"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-043",
@@ -1362,7 +1716,15 @@
       ],
       "required_test": "AT-LIM-043",
       "acceptance": "Invalidate or flag obsolete pack-image mappings when the dispensed product changes.",
-      "human_approval": "Dispensing pharmacist"
+      "human_approval": "Dispensing pharmacist",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-044",
@@ -1391,7 +1753,15 @@
       ],
       "required_test": "AT-LIM-044",
       "acceptance": "Do not identify loose medicines solely from appearance. Provide an uncertainty and pharmacist-assistance pathway.",
-      "human_approval": "Dispensing pharmacist"
+      "human_approval": "Dispensing pharmacist",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-045",
@@ -1420,7 +1790,15 @@
       ],
       "required_test": "AT-LIM-045",
       "acceptance": "Detect unusable images and support guided retakes or manual verification.",
-      "human_approval": "Dispensing pharmacist"
+      "human_approval": "Dispensing pharmacist",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-046",
@@ -1449,7 +1827,15 @@
       ],
       "required_test": "AT-LIM-046",
       "acceptance": "Convert symbols into supplementary, high-contrast accessibility cues associated with verified products. Never use symbols as the only medication identifier.",
-      "human_approval": "Dispensing pharmacist"
+      "human_approval": "Dispensing pharmacist",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-047",
@@ -1494,7 +1880,17 @@
       ],
       "required_test": "AT-LIM-047",
       "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
-      "human_approval": "Dispensing pharmacist"
+      "human_approval": "Dispensing pharmacist",
+      "verification": {
+        "automated": [
+          "T-GRAPH"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-048",
@@ -1525,7 +1921,15 @@
       ],
       "required_test": "AT-LIM-048",
       "acceptance": "Introduce supervised physical-pack rehearsal and record whether the exercise used real verified packaging or simulated images.",
-      "human_approval": "Dispensing pharmacist"
+      "human_approval": "Dispensing pharmacist",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-049",
@@ -1557,7 +1961,15 @@
       ],
       "required_test": "AT-LIM-049",
       "acceptance": "Build an extensible internationalization architecture, beginning with Tamil and English and allowing additional professionally reviewed Indian languages.",
-      "human_approval": "Accessibility panel"
+      "human_approval": "Accessibility panel",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-050",
@@ -1586,7 +1998,15 @@
       ],
       "required_test": "AT-LIM-050",
       "acceptance": "Create a regional-language review workflow covering pronunciation, dialect, meaning and numerical accuracy.",
-      "human_approval": "Accessibility panel"
+      "human_approval": "Accessibility panel",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-051",
@@ -1618,7 +2038,15 @@
       ],
       "required_test": "AT-LIM-051",
       "acceptance": "Provide icon onboarding, spoken explanations and comprehension testing.",
-      "human_approval": "Accessibility panel"
+      "human_approval": "Accessibility panel",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-052",
@@ -1650,7 +2078,15 @@
       ],
       "required_test": "AT-LIM-052",
       "acceptance": "Implement guided one-action-at-a-time navigation, predictable controls and recovery from accidental selections.",
-      "human_approval": "Accessibility panel"
+      "human_approval": "Accessibility panel",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-053",
@@ -1682,7 +2118,15 @@
       ],
       "required_test": "AT-LIM-053",
       "acceptance": "Support screen readers, spoken navigation, accessible control names and alternative nonvisual workflows.",
-      "human_approval": "Accessibility panel"
+      "human_approval": "Accessibility panel",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-054",
@@ -1714,7 +2158,15 @@
       ],
       "required_test": "AT-LIM-054",
       "acceptance": "Provide optional visual sequences, vibration cues and appropriate alternative communication support.",
-      "human_approval": "Accessibility panel"
+      "human_approval": "Accessibility panel",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-055",
@@ -1746,7 +2198,15 @@
       ],
       "required_test": "AT-LIM-055",
       "acceptance": "Support supervised modes, repetition and appropriately consented caregiver participation. Do not claim unsupervised suitability without validation.",
-      "human_approval": "Accessibility panel"
+      "human_approval": "Accessibility panel",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-056",
@@ -1778,7 +2238,15 @@
       ],
       "required_test": "AT-LIM-056",
       "acceptance": "Provide large touch targets, configurable interaction sensitivity and accessible input alternatives.",
-      "human_approval": "Accessibility panel"
+      "human_approval": "Accessibility panel",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-057",
@@ -1807,7 +2275,15 @@
       ],
       "required_test": "AT-LIM-057",
       "acceptance": "Test TalkBack, keyboard navigation, switch access, font scaling and accessibility services.",
-      "human_approval": "Accessibility panel"
+      "human_approval": "Accessibility panel",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-058",
@@ -1835,7 +2311,15 @@
       ],
       "required_test": "AT-LIM-058",
       "acceptance": "Implement an independently testable icon-understanding study framework.",
-      "human_approval": "Accessibility panel"
+      "human_approval": "Accessibility panel",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-059",
@@ -1861,7 +2345,15 @@
       ],
       "required_test": "AT-LIM-059",
       "acceptance": "Audit relevant WCAG 2.2 AA criteria and native Android accessibility requirements. Report actual passing and failing checks.",
-      "human_approval": "Accessibility panel"
+      "human_approval": "Accessibility panel",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-060",
@@ -1895,7 +2387,15 @@
       ],
       "required_test": "AT-LIM-060",
       "acceptance": "Build printable, professionally approved pictorial medication cards and assisted pharmacy workflows for patients without compatible phones.",
-      "human_approval": "Accessibility panel"
+      "human_approval": "Accessibility panel",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-061",
@@ -1927,7 +2427,15 @@
       ],
       "required_test": "AT-LIM-061",
       "acceptance": "Use varied questions and independently structured verification tasks to reduce reliance on chance.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-062",
@@ -1959,7 +2467,15 @@
       ],
       "required_test": "AT-LIM-062",
       "acceptance": "Randomize presentation order and distinguish visual recognition from position memorization.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-063",
@@ -1991,7 +2507,15 @@
       ],
       "required_test": "AT-LIM-063",
       "acceptance": "Include approved before-food or after-food instructions in rehearsal when relevant.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-064",
@@ -2017,7 +2541,15 @@
       ],
       "required_test": "AT-LIM-064",
       "acceptance": "Test applicable start dates, end dates and treatment duration through validated accessible representations.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-065",
@@ -2045,7 +2577,15 @@
       ],
       "required_test": "AT-LIM-065",
       "acceptance": "Introduce professionally verified package-strength discrimination exercises.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-066",
@@ -2077,7 +2617,15 @@
       ],
       "required_test": "AT-LIM-066",
       "acceptance": "Maintain separate data models and metrics for comprehension, self-reported adherence and clinically verified outcomes.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-067",
@@ -2109,7 +2657,15 @@
       ],
       "required_test": "AT-LIM-067",
       "acceptance": "Support optional, appropriately scheduled follow-up practice.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-068",
@@ -2143,7 +2699,15 @@
       ],
       "required_test": "AT-LIM-068",
       "acceptance": "Implement follow-up data collection and an approved study protocol. Do not invent participant data.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-069",
@@ -2171,7 +2735,15 @@
       ],
       "required_test": "AT-LIM-069",
       "acceptance": "Create an evaluation framework for medication-error reduction and related clinical outcomes under appropriate independent oversight.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-070",
@@ -2203,7 +2775,15 @@
       ],
       "required_test": "AT-LIM-070",
       "acceptance": "Record patient, caregiver and staff assistance separately, including the stage at which assistance occurred.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-071",
@@ -2232,7 +2812,15 @@
       ],
       "required_test": "AT-LIM-071",
       "acceptance": "Create a physical Android device acceptance-test protocol and record genuine results only when devices are available.",
-      "human_approval": "Device QA"
+      "human_approval": "Device QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-072",
@@ -2261,7 +2849,15 @@
       ],
       "required_test": "AT-LIM-072",
       "acceptance": "Verify actual speaker, headphone and supported accessibility audio behavior on physical devices.",
-      "human_approval": "Device QA"
+      "human_approval": "Device QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-073",
@@ -2293,7 +2889,15 @@
       ],
       "required_test": "AT-LIM-073",
       "acceptance": "Introduce a modular patient-client architecture that permits future iOS and accessible web clients. Preserve native Android offline capability.",
-      "human_approval": "Device QA"
+      "human_approval": "Device QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-074",
@@ -2322,7 +2926,15 @@
       ],
       "required_test": "AT-LIM-074",
       "acceptance": "Assess the supported device matrix and offer a safe alternative for unsupported devices. Do not weaken security merely to support obsolete operating systems.",
-      "human_approval": "Device QA"
+      "human_approval": "Device QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-075",
@@ -2354,7 +2966,15 @@
       ],
       "required_test": "AT-LIM-075",
       "acceptance": "Implement transparent reminder capability checks, delivery-status reporting and tested scheduling behavior within platform restrictions.",
-      "human_approval": "Device QA"
+      "human_approval": "Device QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-076",
@@ -2383,7 +3003,15 @@
       ],
       "required_test": "AT-LIM-076",
       "acceptance": "Test and document relevant background-processing limitations across representative Android devices.",
-      "human_approval": "Device QA"
+      "human_approval": "Device QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-077",
@@ -2415,7 +3043,15 @@
       ],
       "required_test": "AT-LIM-077",
       "acceptance": "Detect scheduling state on reopening and safely reconcile notifications without duplicates.",
-      "human_approval": "Device QA"
+      "human_approval": "Device QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-078",
@@ -2447,7 +3083,15 @@
       ],
       "required_test": "AT-LIM-078",
       "acceptance": "Support professionally confirmed schedule policies for timezone changes. Never silently reinterpret clinical timing.",
-      "human_approval": "Device QA"
+      "human_approval": "Device QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-079",
@@ -2476,7 +3120,15 @@
       ],
       "required_test": "AT-LIM-079",
       "acceptance": "Implement automated reboot-recovery tests and physical-device verification requirements.",
-      "human_approval": "Device QA"
+      "human_approval": "Device QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-080",
@@ -2510,7 +3162,15 @@
       ],
       "required_test": "AT-LIM-080",
       "acceptance": "Introduce authenticated QR-assisted pairing and secure transfer options, while preserving manual signed-file import as a fallback. A QR code must not expose sensitive health information directly.",
-      "human_approval": "Device QA"
+      "human_approval": "Device QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-081",
@@ -2549,7 +3209,17 @@
       ],
       "required_test": "AT-LIM-081",
       "acceptance": "Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.",
-      "human_approval": "Clinical lead and device QA"
+      "human_approval": "Clinical lead and device QA",
+      "verification": {
+        "automated": [
+          "T-RETURNS"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-082",
@@ -2577,7 +3247,15 @@
       ],
       "required_test": "AT-LIM-082",
       "acceptance": "Support authenticated device replacement, authorized re-provisioning, revision restoration and revocation of lost-device access.",
-      "human_approval": "Device QA"
+      "human_approval": "Device QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-083",
@@ -2586,7 +3264,7 @@
       "proposed_solution": "Implement device-authenticated and cryptographically signed result submissions.",
       "priority": "P0",
       "dependencies": [],
-      "status": "VERIFIED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "implementation": "Staff routes verify an ECDSA P-256 envelope from the enrolled phone against the latest signed revision, its manifest hash, status and case. Replay, conflicting payloads, unenrolled or revoked keys, unsigned promotion and cross-clinic access are rejected. SQLite v3 migration leaves existing rows unchanged.",
       "modified_files": [
         "server/returns.py",
@@ -2611,7 +3289,7 @@
       "residual_risk": "Independent cryptographic and security review outstanding. Signed files still move by hand, and revocation only blocks future imports on this workstation.",
       "blocker": null,
       "next_action": "Obtain independent review of the return envelope and the SQLite v3 migration.",
-      "last_updated": "2026-12-14T22:26:27+05:30",
+      "last_updated": "2026-12-14T23:27:46+05:30",
       "responsible_agent": "Buffy",
       "commit": "ba6d073",
       "expected_files": [
@@ -2623,7 +3301,17 @@
       ],
       "required_test": "AT-LIM-083",
       "acceptance": "Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.",
-      "human_approval": "Security owner"
+      "human_approval": "Security owner",
+      "verification": {
+        "automated": [
+          "T-RETURNS"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-084",
@@ -2649,7 +3337,15 @@
       ],
       "required_test": "AT-LIM-084",
       "acceptance": "Add recipient-bound authenticated encryption for sensitive exported packages where appropriate.",
-      "human_approval": "Security owner"
+      "human_approval": "Security owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-085",
@@ -2658,7 +3354,7 @@
       "proposed_solution": "Replace the shared or static demo authentication mechanism with secure device authentication, role-based authorization and rate limiting.",
       "priority": "P0",
       "dependencies": [],
-      "status": "VERIFIED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "implementation": "Each phone sets its own staff PIN at first handoff and stores only a salted PBKDF2-HMAC-SHA256 hash with 120000 rounds. Five failures lock input for 30 seconds. The compiled PIN digest and its provisioning step were removed. Workstation login is throttled and validation errors are redacted. Login throttling and redaction are also covered by T-RETURNS in server/test_returns.py.",
       "modified_files": [
         "apps/android/app/src/main/java/org/techphantoms/dose/DevicePin.kt",
@@ -2682,7 +3378,7 @@
       "residual_risk": "The PIN identifies a phone, not a person. Shared staff use and PIN recovery still need per-staff credentials and managed provisioning. Independent security review outstanding.",
       "blocker": null,
       "next_action": "Replace the per-phone PIN with per-staff credentials under LIM-086 and LIM-113.",
-      "last_updated": "2026-12-14T22:26:27+05:30",
+      "last_updated": "2026-12-14T23:27:46+05:30",
       "responsible_agent": "Buffy",
       "commit": "ba6d073",
       "expected_files": [
@@ -2694,7 +3390,17 @@
       ],
       "required_test": "AT-LIM-085",
       "acceptance": "Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.",
-      "human_approval": "Security owner"
+      "human_approval": "Security owner",
+      "verification": {
+        "automated": [
+          "T-PIN"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-086",
@@ -2726,7 +3432,15 @@
       ],
       "required_test": "AT-LIM-086",
       "acceptance": "Implement protected key generation, storage, rotation, revocation and auditable trust management.",
-      "human_approval": "Security owner"
+      "human_approval": "Security owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-087",
@@ -2757,7 +3471,15 @@
       ],
       "required_test": "AT-LIM-087",
       "acceptance": "Replace hardcoded issuer provisioning with authenticated, configurable trust provisioning.",
-      "human_approval": "Security owner"
+      "human_approval": "Security owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-088",
@@ -2786,7 +3508,15 @@
       ],
       "required_test": "AT-LIM-088",
       "acceptance": "Remove hardcoded fictional case UUID dependencies from production workflows.",
-      "human_approval": "Security owner"
+      "human_approval": "Security owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-089",
@@ -2820,7 +3550,15 @@
       ],
       "required_test": "AT-LIM-089",
       "acceptance": "Implement properly isolated multiple patient profiles and secure shared-device workflows.",
-      "human_approval": "Security owner"
+      "human_approval": "Security owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-090",
@@ -2845,7 +3583,15 @@
       ],
       "required_test": "AT-LIM-090",
       "acceptance": "Create release-build configurations and controlled signing processes. Keep development and production identities separate.",
-      "human_approval": "Security owner"
+      "human_approval": "Security owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-091",
@@ -2878,7 +3624,17 @@
       ],
       "required_test": "AT-LIM-091",
       "acceptance": "Implement automated security testing and document the requirement for independent penetration testing.",
-      "human_approval": "Independent security reviewer"
+      "human_approval": "Independent security reviewer",
+      "verification": {
+        "automated": [
+          "T-SECURITY"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-092",
@@ -2907,7 +3663,15 @@
       ],
       "required_test": "AT-LIM-092",
       "acceptance": "Protect sensitive workstation and mobile data using appropriate operating-system-backed storage and cryptographic controls.",
-      "human_approval": "Security owner"
+      "human_approval": "Security owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-093",
@@ -2936,7 +3700,15 @@
       ],
       "required_test": "AT-LIM-093",
       "acceptance": "Implement tamper-evident audit records, access controls and secure retention.",
-      "human_approval": "Security owner"
+      "human_approval": "Security owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-094",
@@ -2968,7 +3740,15 @@
       ],
       "required_test": "AT-LIM-094",
       "acceptance": "Support informed consent, caregiver authorization, data minimization, retention policies, permitted deletion requests and legally required record preservation.",
-      "human_approval": "Security owner"
+      "human_approval": "Security owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-095",
@@ -2997,7 +3777,15 @@
       ],
       "required_test": "AT-LIM-095",
       "acceptance": "Support modular local-first and optional authorized network deployments.",
-      "human_approval": "Operations owner"
+      "human_approval": "Operations owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-096",
@@ -3029,7 +3817,15 @@
       ],
       "required_test": "AT-LIM-096",
       "acceptance": "Retain SQLite for suitable offline deployments and introduce a migration path to PostgreSQL for larger multi-user environments.",
-      "human_approval": "Operations owner"
+      "human_approval": "Operations owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-097",
@@ -3058,7 +3854,15 @@
       ],
       "required_test": "AT-LIM-097",
       "acceptance": "Develop isolated background job processing with bounded concurrency and safe cancellation.",
-      "human_approval": "Operations owner"
+      "human_approval": "Operations owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-098",
@@ -3087,7 +3891,15 @@
       ],
       "required_test": "AT-LIM-098",
       "acceptance": "Implement timeouts, bounded retries, circuit breakers and appropriate fallback behavior.",
-      "human_approval": "Operations owner"
+      "human_approval": "Operations owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-099",
@@ -3116,7 +3928,15 @@
       ],
       "required_test": "AT-LIM-099",
       "acceptance": "Create reproducible workload tests covering concurrent staff, imports, patient sessions and provider tasks.",
-      "human_approval": "Operations owner"
+      "human_approval": "Operations owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-100",
@@ -3143,7 +3963,15 @@
       ],
       "required_test": "AT-LIM-100",
       "acceptance": "Document and implement an appropriate high-availability architecture for production environments without making unnecessary infrastructure mandatory for the local prototype.",
-      "human_approval": "Operations owner"
+      "human_approval": "Operations owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-101",
@@ -3172,7 +4000,15 @@
       ],
       "required_test": "AT-LIM-101",
       "acceptance": "Add structured logs, metrics, health checks, queue monitoring and alert thresholds.",
-      "human_approval": "Operations owner"
+      "human_approval": "Operations owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-102",
@@ -3197,7 +4033,15 @@
       ],
       "required_test": "AT-LIM-102",
       "acceptance": "Build standards-aligned adapters for relevant FHIR resources, including MedicationRequest, MedicationStatement, MedicationDispense, Patient, Practitioner, Provenance, Consent and AuditEvent. Validate actual profiles and integration requirements.",
-      "human_approval": "Operations owner"
+      "human_approval": "Operations owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-103",
@@ -3229,7 +4073,15 @@
       ],
       "required_test": "AT-LIM-103",
       "acceptance": "Provide reproducible cross-platform development and deployment instructions. Use containers where appropriate, while retaining the existing Windows setup.",
-      "human_approval": "Operations owner"
+      "human_approval": "Operations owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-104",
@@ -3258,7 +4110,15 @@
       ],
       "required_test": "AT-LIM-104",
       "acceptance": "Create automated testing pipelines, release gates, migration tests, encrypted backup verification and documented recovery procedures.",
-      "human_approval": "Operations owner"
+      "human_approval": "Operations owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-105",
@@ -3290,7 +4150,15 @@
       ],
       "required_test": "AT-LIM-105",
       "acceptance": "Replace cartoonish medical objects with photorealistic, professionally designed visual assets.",
-      "human_approval": "Design and QA"
+      "human_approval": "Design and QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-106",
@@ -3322,7 +4190,15 @@
       ],
       "required_test": "AT-LIM-106",
       "acceptance": "Separate storytelling, clinical operations and patient interfaces.",
-      "human_approval": "Design and QA"
+      "human_approval": "Design and QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-107",
@@ -3354,7 +4230,15 @@
       ],
       "required_test": "AT-LIM-107",
       "acceptance": "Implement adaptive graphics quality and lightweight fallbacks.",
-      "human_approval": "Design and QA"
+      "human_approval": "Design and QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-108",
@@ -3386,7 +4270,15 @@
       ],
       "required_test": "AT-LIM-108",
       "acceptance": "Optimize code splitting, lazy loading, unused dependencies and asset delivery.",
-      "human_approval": "Design and QA"
+      "human_approval": "Design and QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-109",
@@ -3412,7 +4304,15 @@
       ],
       "required_test": "AT-LIM-109",
       "acceptance": "Create performance and energy-consumption measurement procedures for representative devices.",
-      "human_approval": "Design and QA"
+      "human_approval": "Design and QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-110",
@@ -3441,7 +4341,15 @@
       ],
       "required_test": "AT-LIM-110",
       "acceptance": "Test Chromium, Firefox, Safari-compatible environments and mobile browsers where available.",
-      "human_approval": "Design and QA"
+      "human_approval": "Design and QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-111",
@@ -3473,7 +4381,15 @@
       ],
       "required_test": "AT-LIM-111",
       "acceptance": "Investigate and correct focus, touch handling, authentication-state transitions and double-tap defects.",
-      "human_approval": "Design and QA"
+      "human_approval": "Design and QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-112",
@@ -3502,7 +4418,15 @@
       ],
       "required_test": "AT-LIM-112",
       "acceptance": "Reduce unnecessary data entry, introduce reusable verified templates and optimize review efficiency without removing safety gates.",
-      "human_approval": "Design and QA"
+      "human_approval": "Design and QA",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-113",
@@ -3531,7 +4455,15 @@
       ],
       "required_test": "AT-LIM-113",
       "acceptance": "Implement verifiable professional review workflows and evidence records. Obtain genuine independent approval before clinical use.",
-      "human_approval": "Clinical governance board"
+      "human_approval": "Clinical governance board",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-114",
@@ -3560,7 +4492,15 @@
       ],
       "required_test": "AT-LIM-114",
       "acceptance": "Create a supervised usability-study protocol, participant consent flow and unbiased data-collection tools. Actual recruitment and evaluation require appropriate external approval.",
-      "human_approval": "Clinical governance board"
+      "human_approval": "Clinical governance board",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-115",
@@ -3589,7 +4529,15 @@
       ],
       "required_test": "AT-LIM-115",
       "acceptance": "Document intended use, claims, risk classification questions and applicable medical-software regulatory considerations. Obtain qualified regulatory review.",
-      "human_approval": "Clinical governance board"
+      "human_approval": "Clinical governance board",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-116",
@@ -3614,7 +4562,15 @@
       ],
       "required_test": "AT-LIM-116",
       "acceptance": "Develop a privacy impact assessment and evaluate applicable Indian DPDP requirements, including relevant commencement dates and obligations.",
-      "human_approval": "Clinical governance board"
+      "human_approval": "Clinical governance board",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-117",
@@ -3646,7 +4602,15 @@
       ],
       "required_test": "AT-LIM-117",
       "acceptance": "Add provider-license checks, attribution controls and professionally recorded offline audio alternatives.",
-      "human_approval": "Clinical governance board"
+      "human_approval": "Clinical governance board",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-118",
@@ -3675,7 +4639,15 @@
       ],
       "required_test": "AT-LIM-118",
       "acceptance": "Document provider-specific consent requirements, data processing, licensing, quotas and alternatives.",
-      "human_approval": "Clinical governance board"
+      "human_approval": "Clinical governance board",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-119",
@@ -3704,7 +4676,15 @@
       ],
       "required_test": "AT-LIM-119",
       "acceptance": "Create a transparent cost model distinguishing zero-cash development from operational expenditure.",
-      "human_approval": "Clinical governance board"
+      "human_approval": "Clinical governance board",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "LIM-120",
@@ -3732,7 +4712,15 @@
       ],
       "required_test": "AT-LIM-120",
       "acceptance": "Create a realistic hospital deployment, staff onboarding, maintenance, support and clinical ownership strategy.",
-      "human_approval": "Clinical governance board"
+      "human_approval": "Clinical governance board",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     }
   ],
   "additional_critical_risks": [
@@ -3743,7 +4731,7 @@
       "proposed_solution": "Require positive match and bind case",
       "priority": "P0",
       "dependencies": [],
-      "status": "VERIFIED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "implementation": "Each case is bound to one patient row that stores only a short label and salted scrypt hashes of the full name and a second identifier. Release requires both identifiers, an explicit staff confirmation, the selected patient context and the current case version. Duplicate names and reused identifiers block the release. Every release freezes a handoff row with the revision and manifest hash, and the panel marks it stale after a newer issue. Signed manifests carry the patient binding; returns and device pairing reject a package for another patient. Release authorisation is written to the audit trail.",
       "modified_files": [
         "server/patients.py",
@@ -3766,7 +4754,7 @@
       "residual_risk": "The gate still depends on staff reading the selected label carefully, and the prototype has one case per clinic, so a real shared queue is not exercised. Hashes protect the stored identifiers but not a compromised workstation. No independent clinical or usability review.",
       "blocker": null,
       "next_action": "Add a second patient case and test queue switching with two live cases.",
-      "last_updated": "2026-12-14T22:58:15+05:30",
+      "last_updated": "2026-12-14T23:27:46+05:30",
       "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
@@ -3782,7 +4770,17 @@
       "harm": "Instructions reach another patient",
       "detection": "Two identifiers before release",
       "mitigation": "Freeze handoff",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [
+          "T-PATIENT"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-002",
@@ -3791,7 +4789,7 @@
       "proposed_solution": "Check signed subject and issuer",
       "priority": "P0",
       "dependencies": [],
-      "status": "VERIFIED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "implementation": "bundle.pointer compares a requested revision with the latest signed revision for the case. A stored practice session or signed return must name a revision of the same case and its signed manifest, and a superseded session is stored with a superseded flag and latestRevision, then excluded from current-plan counts. The device view now reports the receipt revision and a stale receipt, and /alignment reconciles the latest receipt per phone with the latest signed revision.",
       "modified_files": [
         "server/bundle.py",
@@ -3810,7 +4808,7 @@
       "residual_risk": "A superseded session is still accepted and kept as evidence. Staff must read the alignment panel before trusting any count, and the phone itself still decides whether to replace an installed plan.",
       "blocker": null,
       "next_action": "Require a signed receipt for the exact revision before it counts as installed.",
-      "last_updated": "2026-12-14T23:04:21+05:30",
+      "last_updated": "2026-12-14T23:27:46+05:30",
       "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
@@ -3824,7 +4822,17 @@
       "harm": "Wrong instructions",
       "detection": "Case and revision mismatch",
       "mitigation": "Reconcile latest signed receipt",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [
+          "T-ALIGN"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-003",
@@ -3833,7 +4841,7 @@
       "proposed_solution": "Bind formulation and images",
       "priority": "P0",
       "dependencies": [],
-      "status": "VERIFIED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "implementation": "domain.identity_check compares the eight product identity attributes of a dispensed product with the prescription. A correct ingredient with a different formulation, strength, unit or route is a mismatch, and any unread attribute is uncertain. The v2 comparison flags quarantine_product and wrong_formulation on the affected line and the counter shows the quarantine reason.",
       "modified_files": [
         "server/domain.py",
@@ -3850,7 +4858,7 @@
       "residual_risk": "The check compares recorded attributes only. There is no product registry or scanned-label reader, and v2 issuance does not exist, so quarantine is a review flag rather than a physical hold.",
       "blocker": null,
       "next_action": "Attach the quarantine state to a verified product source before v2 issuance exists.",
-      "last_updated": "2026-12-14T23:08:58+05:30",
+      "last_updated": "2026-12-14T23:27:46+05:30",
       "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
@@ -3864,7 +4872,17 @@
       "harm": "Unintended formulation",
       "detection": "Compare product attributes",
       "mitigation": "Quarantine uncertain product",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [
+          "T-FORMULATION"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-004",
@@ -3873,7 +4891,7 @@
       "proposed_solution": "Unique organization patient key",
       "priority": "P0",
       "dependencies": [],
-      "status": "VERIFIED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "implementation": "The release gate reports a shared name or reused identifier before handover. A supervised merge route needs the source label exactly as shown, both identifiers of the surviving record, an explicit confirmation and a written reason. It refuses a source with any signed revision, moves cases, devices and handoffs to one patient in the same clinic and writes a patient-merged audit record.",
       "modified_files": [
         "server/app.py",
@@ -3889,7 +4907,7 @@
       "residual_risk": "No merge screen exists in the workstation, so staff must call the route through a local API console. The merge cannot re-sign existing packages; a source with any signed revision must be withdrawn and archived first.",
       "blocker": null,
       "next_action": "Add a supervised merge screen and re-provision any phone after a merge.",
-      "last_updated": "2026-12-14T23:13:06+05:30",
+      "last_updated": "2026-12-14T23:27:46+05:30",
       "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
@@ -3902,7 +4920,17 @@
       "harm": "Split history",
       "detection": "Duplicate identity review",
       "mitigation": "Supervised merge",
-      "owner": "Security owner"
+      "owner": "Security owner",
+      "verification": {
+        "automated": [
+          "T-MERGE"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-005",
@@ -3911,7 +4939,7 @@
       "proposed_solution": "Step-up verification for changes",
       "priority": "P0",
       "dependencies": [],
-      "status": "VERIFIED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "implementation": "Every write still needs the current draft version, so a stale stolen session gets 409 instead of overwriting. Role checks keep the presenter account out of every staff route. A staff member can revoke all sessions for one account in the clinic with a written reason and an audit record, and /api/security/events lists recent authorisation events with actor and time only.",
       "modified_files": [
         "server/app.py"
@@ -3926,7 +4954,7 @@
       "residual_risk": "Sessions are opaque cookies with an eight-hour fixed expiry and no per-device binding or re-authentication for a sensitive action. Revocation is manual and does not reach a stolen phone that still holds an installed plan.",
       "blocker": null,
       "next_action": "Add per-device session binding and re-authentication before a release.",
-      "last_updated": "2026-12-14T23:16:39+05:30",
+      "last_updated": "2026-12-14T23:27:46+05:30",
       "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
@@ -3939,7 +4967,17 @@
       "harm": "Altered instructions",
       "detection": "Version and role check",
       "mitigation": "Revoke and investigate",
-      "owner": "Security owner"
+      "owner": "Security owner",
+      "verification": {
+        "automated": [
+          "T-SESSIONS"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-006",
@@ -3948,28 +4986,41 @@
       "proposed_solution": "Independent signed review",
       "priority": "P0",
       "dependencies": [],
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "implementation": "No implementation identified for this requirement.",
       "modified_files": [],
       "tests": [],
       "evidence": [],
       "residual_risk": "Unqualified approval if safeguards fail.",
       "blocker": null,
-      "next_action": "Independent signed review",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Create v5 professional roster migration and gate review, approval, withdrawal and release. Re-check credential expiry and actor separation within the write transaction.",
+      "last_updated": "2026-12-14T23:27:46+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
-        "server/app.py"
+        "server/004.sql",
+        "server/professionals.py",
+        "server/app.py",
+        "server/bundle.py",
+        "server/test_roster.py",
+        "apps/workstation/src/Counter.tsx"
       ],
       "required_test": "AT-CRIT-006",
-      "acceptance": "Simulate checkbox mistaken for credentials. Verify verify role roster and suspend issuance.",
+      "acceptance": "No self-verification, no expired or unauthorized issuers, bind roster snapshot, independent reviewer and explicit simulation, check cross-clinic denial and staff browser flow.",
       "human_approval": "Clinical safety and security leads",
       "cause": "Checkbox mistaken for credentials",
       "harm": "Unqualified approval",
       "detection": "Verify role roster",
       "mitigation": "Suspend issuance",
-      "owner": "Security owner"
+      "owner": "Security owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-007",
@@ -3999,7 +5050,15 @@
       "harm": "Wrong schedule",
       "detection": "Cross-source comparison",
       "mitigation": "Send to prescriber",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-008",
@@ -4029,7 +5088,15 @@
       "harm": "Fabricated dose",
       "detection": "Check matching span",
       "mitigation": "Manual transcription",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-009",
@@ -4067,7 +5134,17 @@
       "harm": "Omitted dates or food",
       "detection": "Compare unaffected fields",
       "mitigation": "Restore original evidence",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [
+          "T-RECONCILE"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-010",
@@ -4097,7 +5174,15 @@
       "harm": "Old medicine remains active",
       "detection": "Negative phrase challenge",
       "mitigation": "Clarify intent",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-011",
@@ -4127,7 +5212,15 @@
       "harm": "Missing critical instruction",
       "detection": "Per-field completeness",
       "mitigation": "Display unresolved fields",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-012",
@@ -4157,7 +5250,15 @@
       "harm": "Wrong amount",
       "detection": "Strict type and unit checks",
       "mitigation": "Verify source",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-013",
@@ -4196,7 +5297,17 @@
       "harm": "Conflicting spoken guidance",
       "detection": "Recompute binding on review and issue",
       "mitigation": "Require fresh review",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [
+          "T-SAFE-1"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-014",
@@ -4226,7 +5337,15 @@
       "harm": "Mistimed cue",
       "detection": "Check clock and zone",
       "mitigation": "Suspend scheduling for review",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-015",
@@ -4256,7 +5375,15 @@
       "harm": "Unreviewed plan change",
       "detection": "Compare plan hashes",
       "mitigation": "Show current approved record",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-016",
@@ -4286,7 +5413,15 @@
       "harm": "Delayed human help",
       "detection": "Comprehension interview",
       "mitigation": "Offer assisted counselling",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-017",
@@ -4316,7 +5451,15 @@
       "harm": "Missed cue",
       "detection": "Check notification state",
       "mitigation": "Offer alternative support",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-018",
@@ -4346,7 +5489,15 @@
       "harm": "Obsolete guidance",
       "detection": "Track pending receipt",
       "mitigation": "Escalate unreachable patient",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-019",
@@ -4376,7 +5527,15 @@
       "harm": "Wrong product selection",
       "detection": "Compare photos at handoff",
       "mitigation": "Reconcile with dispenser",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-020",
@@ -4406,7 +5565,15 @@
       "harm": "Unauthorized disclosure",
       "detection": "Validate consent and role",
       "mitigation": "Revoke and audit",
-      "owner": "Security owner"
+      "owner": "Security owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-021",
@@ -4436,7 +5603,15 @@
       "harm": "Delayed intervention",
       "detection": "Explicit delivery state",
       "mitigation": "Provide locally verified backup contact",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-022",
@@ -4466,7 +5641,15 @@
       "harm": "Private data disclosure",
       "detection": "Device inventory check",
       "mitigation": "Revoke on next connection",
-      "owner": "Security owner"
+      "owner": "Security owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-023",
@@ -4505,7 +5688,17 @@
       "harm": "Wrong or silent guide",
       "detection": "Check digests and decode",
       "mitigation": "Keep last valid revision",
-      "owner": "Security owner"
+      "owner": "Security owner",
+      "verification": {
+        "automated": [
+          "T-SAFE-1"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-024",
@@ -4535,7 +5728,15 @@
       "harm": "Rollback or double count",
       "detection": "Version and event ID comparison",
       "mitigation": "Reconcile history",
-      "owner": "Security owner"
+      "owner": "Security owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-025",
@@ -4565,7 +5766,15 @@
       "harm": "Lost records",
       "detection": "Schema check and restore drill",
       "mitigation": "Restore to isolated directory",
-      "owner": "Security owner"
+      "owner": "Security owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-026",
@@ -4595,7 +5804,15 @@
       "harm": "Superseded guide returns",
       "detection": "Compare revision floor",
       "mitigation": "Staff re-provision",
-      "owner": "Security owner"
+      "owner": "Security owner",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-027",
@@ -4625,7 +5842,15 @@
       "harm": "Incorrect reminder",
       "detection": "Detect clock jump",
       "mitigation": "Obtain reviewed timing",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-028",
@@ -4655,7 +5880,15 @@
       "harm": "New extraction error",
       "detection": "Frozen regression evaluation",
       "mitigation": "Local fallback",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "CRIT-029",
@@ -4685,7 +5918,15 @@
       "harm": "Missed interaction",
       "detection": "Reference freshness check",
       "mitigation": "Qualified manual review",
-      "owner": "Clinical safety lead"
+      "owner": "Clinical safety lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     }
   ],
   "gaps": [
@@ -4720,7 +5961,17 @@
       ],
       "required_test": "AT-GAP-001",
       "acceptance": "Generate linked records and fail tests on inconsistent counts, status, references or evidence.",
-      "human_approval": "Maintainer"
+      "human_approval": "Maintainer",
+      "verification": {
+        "automated": [
+          "T-LEDGER"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     }
   ],
   "competitors": [
@@ -4747,7 +5998,15 @@
       ],
       "required_test": "AT-COMP-001",
       "acceptance": "Document public capabilities and run a matched comparison using fictional cases.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "COMP-002",
@@ -4772,7 +6031,15 @@
       ],
       "required_test": "AT-COMP-002",
       "acceptance": "Document public capabilities and run a matched comparison using fictional cases.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "COMP-003",
@@ -4797,7 +6064,15 @@
       ],
       "required_test": "AT-COMP-003",
       "acceptance": "Document public capabilities and run a matched comparison using fictional cases.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "COMP-004",
@@ -4822,7 +6097,15 @@
       ],
       "required_test": "AT-COMP-004",
       "acceptance": "Document public capabilities and run a matched comparison using fictional cases.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "COMP-005",
@@ -4847,7 +6130,15 @@
       ],
       "required_test": "AT-COMP-005",
       "acceptance": "Document public capabilities and run a matched comparison using fictional cases.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "COMP-006",
@@ -4872,7 +6163,15 @@
       ],
       "required_test": "AT-COMP-006",
       "acceptance": "Document public capabilities and run a matched comparison using fictional cases.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "COMP-007",
@@ -4897,7 +6196,15 @@
       ],
       "required_test": "AT-COMP-007",
       "acceptance": "Document public capabilities and run a matched comparison using fictional cases.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "COMP-008",
@@ -4922,7 +6229,15 @@
       ],
       "required_test": "AT-COMP-008",
       "acceptance": "Document public capabilities and run a matched comparison using fictional cases.",
-      "human_approval": "Study lead"
+      "human_approval": "Study lead",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     }
   ],
   "defects": [
@@ -4962,7 +6277,17 @@
       ],
       "required_test": "AT-BUG-001",
       "acceptance": "Block schedule edits and damaged media, reject stale review snapshots and preserve unchanged r4 import.",
-      "human_approval": "Pharmacist"
+      "human_approval": "Pharmacist",
+      "verification": {
+        "automated": [
+          "T-SAFE-1"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "BUG-002",
@@ -4996,7 +6321,17 @@
       ],
       "required_test": "AT-BUG-002",
       "acceptance": "Accept only genuine JSON integers in the v1 bounded amount field.",
-      "human_approval": "Safety lead"
+      "human_approval": "Safety lead",
+      "verification": {
+        "automated": [
+          "T-SAFE-1"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     },
     {
       "id": "BUG-003",
@@ -5033,7 +6368,54 @@
       ],
       "required_test": "AT-BUG-003",
       "acceptance": "Detect silently removed or changed source facts. Require explicit reconciliation.",
-      "human_approval": "Pharmacist"
+      "human_approval": "Pharmacist",
+      "verification": {
+        "automated": [
+          "T-RECONCILE"
+        ],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
+    },
+    {
+      "id": "BUG-004",
+      "category": "Release",
+      "original_limitation": "Active package downloadable before patient release",
+      "proposed_solution": "Require the current matching frozen handoff and patient, case and manifest checks for active export.",
+      "priority": "P0",
+      "dependencies": [],
+      "status": "IN_PROGRESS",
+      "implementation": "Original route checks staff role and clinic only.",
+      "modified_files": [
+        "server/app.py"
+      ],
+      "tests": [],
+      "evidence": [],
+      "residual_risk": "Unverified distribution to the wrong patient",
+      "blocker": null,
+      "next_action": "Gate bundle export and test UI plus direct API.",
+      "last_updated": "2026-12-14T23:29:32+05:30",
+      "responsible_agent": "Codex",
+      "commit": null,
+      "expected_files": [
+        "server/app.py",
+        "apps/workstation/src/Counter.tsx",
+        "server/test_patient.py"
+      ],
+      "required_test": "AT-BUG-004",
+      "acceptance": "Deny premature and superseded download. Allow current frozen handoff and signed withdrawal.",
+      "human_approval": "Pharmacist",
+      "verification": {
+        "automated": [],
+        "end_to_end": [],
+        "physical_device": [],
+        "independent_security": [],
+        "clinical": [],
+        "regulatory": []
+      }
     }
   ],
   "blockers": [
@@ -5049,9 +6431,9 @@
         "LIM-085",
         "LIM-111"
       ],
-      "reason": "No verified hardware or emulator measurements",
+      "reason": "No connected physical device. Two installed API 37 images and WHPX found. Project-specific ANDROID_AVD_HOME is needed.",
       "impact": "No Android Keystore, PIN lockout, audio, assistive or OEM assurance",
-      "workaround": "JVM tests and browser checks only. No AVD is installed and adb lists no device.",
+      "workaround": "Use a new disposable emulator based on .cache/avd/Dose.avd/config.ini only. Never wipe Dose.",
       "resolution": "Run signed device protocol with actual hardware",
       "owner": "Device lab"
     },
@@ -5493,6 +6875,41 @@
       "passed": 162,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "B3-PY",
+      "tests": [
+        "B3-PY"
+      ],
+      "ids": [
+        "CRIT-001",
+        "CRIT-002",
+        "CRIT-003",
+        "CRIT-004",
+        "CRIT-005",
+        "LIM-083",
+        "LIM-085"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T23:29:32+05:30",
+      "passed": 162,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "B3-STAFF",
+      "tests": [
+        "B3-STAFF"
+      ],
+      "ids": [
+        "LIM-001",
+        "LIM-036"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T23:29:32+05:30",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -5513,15 +6930,15 @@
   },
   "current_task": {
     "id": "CRIT-006",
-    "status": "NOT_STARTED",
-    "last_action": "CRIT-005 verified with 5 checks: a stolen session is revoked, a stale write is refused and security events are listed without record contents.",
-    "next_action": "Simulate a checkbox mistaken for credentials and require a verified staff roster before issuance.",
-    "command": "python -m pytest -q server",
-    "result": "162 passed"
+    "status": "IN_PROGRESS",
+    "last_action": "Reproduced 162 pytest cases and 8 staff groups. Found BUG-004 and initialized a separate DoseV3 emulator.",
+    "next_action": "Create v5 professional roster migration and gate review, approval, withdrawal and release. Re-check credential expiry and actor separation within the write transaction.",
+    "command": "python -m pytest -q server and node apps/workstation/browser-test.mjs",
+    "result": "162 passed, 8 browser groups passed"
   },
-  "session": "CRIT-001 to CRIT-005 implemented and verified. The counter now verifies two patient identifiers, reconciles the latest signed revision, quarantines look-alike products, merges duplicates under supervision and revokes a stolen staff session with an audit trail. LIM-081 is PARTIALLY_IMPLEMENTED and LIM-091 is AWAITING_SECURITY_REVIEW, so engineering completion stays 2.5% of the original 120 limitations. The Plan release panel, the Voice reconciliation note and the Follow-up device handoff were exercised in a local browser against a disposable clinic.",
-  "caution": "The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. This build is not for clinical care. No Android emulator image or physical device was available on this computer during this session.",
-  "working_tree": "All change sets committed at the CRIT-005 checkpoint. No emulator AVD and no adb device were available: Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.",
+  "session": "Imported 3.0 alongside the original directive. Reopened LIM-083/085 for independent review and recovery, CRIT-001–005 for missing end-to-end gates. Preserve all existing checks.",
+  "caution": "Existing server must remain live. SQLite schema 4 at dd623c1. Legacy demo data must never be migrated in place during tests. No real professional credentials verified.",
+  "working_tree": "3.0 directive, tracker, IDs and agent instructions ready to commit. No application edits since dd623c1.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
@@ -5531,15 +6948,15 @@
   "in_progress": 0,
   "not_applicable": 0,
   "not_started": 28,
-  "partially_implemented": 83,
-  "verified": 3,
+  "partially_implemented": 85,
+  "verified": 1,
   "original_limitations": 120,
   "awaiting_external_validation": 4,
   "additional_counts": {
     "additional_critical_risks": {
-      "VERIFIED": 5,
-      "NOT_STARTED": 21,
-      "PARTIALLY_IMPLEMENTED": 3
+      "PARTIALLY_IMPLEMENTED": 8,
+      "IN_PROGRESS": 1,
+      "NOT_STARTED": 20
     },
     "gaps": {
       "VERIFIED": 1
@@ -5548,17 +6965,18 @@
       "NOT_STARTED": 8
     },
     "defects": {
-      "VERIFIED": 3
+      "VERIFIED": 3,
+      "IN_PROGRESS": 1
     }
   },
   "failed_tests": [],
   "percentages": {
-    "implementation": 2.5,
-    "engineering_verified": 2.5,
+    "implementation": 0.83,
+    "engineering_verified": 0.83,
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-14T23:16:54+05:30",
+  "last_updated": "2026-12-14T23:29:32+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "239087c32d2bcc860bfa5e33669a6d14e57f47bd"
+  "latest_commit": "dd623c129fcde68bd5fdb64dd07c656849784887"
 }

@@ -45,6 +45,8 @@ def now():
 
 
 def originals():
+    v3=(DOC/"MASTER_BUILD_DIRECTIVE_V3.md").read_bytes().replace(b"\r\n",b"\n")
+    require(hashlib.sha256(v3).hexdigest()=="8e78df1a12db6ea7a818373c45f0505a1c9bc938532043fc63dac91d6b0f83c1","v3 directive changed")
     raw = (DOC / "MASTER_PROMPT.md").read_bytes()
     require(
         hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest() == SPEC,
@@ -235,7 +237,7 @@ Dependencies — {cell(active["dependencies"])}
 Verification remaining — {active["acceptance"]}
 """
     tracker = (
-        "# Dose Rehearsal 2.0 Progress Tracker\n\n"
+        "# Dose Rehearsal 3.0 Progress Tracker\n\n"
         + meta
         + "\n\n## Original 120 limitations\n\n"
     )
@@ -310,7 +312,7 @@ Dose Rehearsal · nishaids/dose-rehearsal · {meta}
 
 ## Mission
 
-Continue MASTER_PROMPT.md from LIMITATIONS_REGISTER.md. Keep the existing fictional journey available.
+Continue MASTER_BUILD_DIRECTIVE_V3.md and MASTER_PROMPT.md from LIMITATIONS_REGISTER.md. Keep the existing fictional journey available.
 
 ## Completed during this session
 

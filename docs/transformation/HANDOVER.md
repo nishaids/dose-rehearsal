@@ -2,33 +2,33 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T23:16:54+05:30 · Buffy · development/dose-2-safety · Git checkpoint 239087c32d2bcc860bfa5e33669a6d14e57f47bd
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T23:29:32+05:30 · Codex · development/dose-2-safety · Git checkpoint dd623c129fcde68bd5fdb64dd07c656849784887
 
 ## Mission
 
-Continue MASTER_PROMPT.md from LIMITATIONS_REGISTER.md. Keep the existing fictional journey available.
+Continue MASTER_BUILD_DIRECTIVE_V3.md and MASTER_PROMPT.md from LIMITATIONS_REGISTER.md. Keep the existing fictional journey available.
 
 ## Completed during this session
 
-CRIT-001 to CRIT-005 implemented and verified. The counter now verifies two patient identifiers, reconciles the latest signed revision, quarantines look-alike products, merges duplicates under supervision and revokes a stolen staff session with an audit trail. LIM-081 is PARTIALLY_IMPLEMENTED and LIM-091 is AWAITING_SECURITY_REVIEW, so engineering completion stays 2.5% of the original 120 limitations. The Plan release panel, the Voice reconciliation note and the Follow-up device handoff were exercised in a local browser against a disposable clinic.
+Imported 3.0 alongside the original directive. Reopened LIM-083/085 for independent review and recovery, CRIT-001–005 for missing end-to-end gates. Preserve all existing checks.
 
 See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BLOCKERS.md for unresolved external gates.
 
 ## Current task
 
-CRIT-006 · NOT_STARTED · False professional attestations.
+CRIT-006 · IN_PROGRESS · False professional attestations.
 
 Independent signed review
 
-Last action — CRIT-005 verified with 5 checks: a stolen session is revoked, a stale write is refused and security events are listed without record contents.
+Last action — Reproduced 162 pytest cases and 8 staff groups. Found BUG-004 and initialized a separate DoseV3 emulator.
 
-Next action — Simulate a checkbox mistaken for credentials and require a verified staff roster before issuance.
+Next action — Create v5 professional roster migration and gate review, approval, withdrawal and release. Re-check credential expiry and actor separation within the write transaction.
 
-Files — server/app.py
+Files — server/004.sql, server/professionals.py, server/app.py, server/bundle.py, server/test_roster.py, apps/workstation/src/Counter.tsx
 
 Dependencies — —
 
-Verification remaining — Simulate checkbox mistaken for credentials. Verify verify role roster and suspend issuance.
+Verification remaining — No self-verification, no expired or unauthorized issuers, bind roster snapshot, independent reviewer and explicit simulation, check cross-clinic denial and staff browser flow.
 
 ## Current incomplete task
 
@@ -36,25 +36,25 @@ CRIT-006 · No implementation identified for this requirement.
 
 Technical issue — Unqualified approval if safeguards fail.
 
-Last engineering command — python -m pytest -q server
+Last engineering command — python -m pytest -q server and node apps/workstation/browser-test.mjs
 
-Result — 162 passed
+Result — 162 passed, 8 browser groups passed
 
 ## Exact next action
 
-Simulate a checkbox mistaken for credentials and require a verified staff roster before issuance.
+Create v5 professional roster migration and gate review, approval, withdrawal and release. Re-check credential expiry and actor separation within the write transaction.
 
 ## Pending tasks
 
-CRIT-006, CRIT-007, CRIT-008, CRIT-009, CRIT-010, CRIT-011, CRIT-012, CRIT-013, CRIT-014, CRIT-015, CRIT-016, CRIT-017. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
+CRIT-006, BUG-004, CRIT-001, CRIT-002, CRIT-003, CRIT-004, CRIT-005, CRIT-007, CRIT-008, CRIT-009, CRIT-010, CRIT-011. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
 
 ## Known errors and blockers
 
-Open test failures — —. The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. This build is not for clinical care. No Android emulator image or physical device was available on this computer during this session.
+Open test failures — —. Existing server must remain live. SQLite schema 4 at dd623c1. Legacy demo data must never be migrated in place during tests. No real professional credentials verified.
 
 ## Uncommitted changes
 
-All change sets committed at the CRIT-005 checkpoint. No emulator AVD and no adb device were available: Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.
+3.0 directive, tracker, IDs and agent instructions ready to commit. No application edits since dd623c1.
 
 ## Important decisions
 
@@ -62,7 +62,7 @@ See ARCHITECTURE_DECISIONS.md. No real records or paid calls. The local keyword 
 
 ## Verification required
 
-Simulate checkbox mistaken for credentials. Verify verify role roster and suspend issuance. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
+No self-verification, no expired or unauthorized issuers, bind roster snapshot, independent reviewer and explicit simulation, check cross-clinic denial and staff browser flow. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
 
 ## Instructions for the next agent
 

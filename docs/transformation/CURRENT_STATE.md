@@ -1,6 +1,6 @@
 # Current state
 
-2026-12-14T23:16:54+05:30 · Buffy · development/dose-2-safety · Git checkpoint 239087c32d2bcc860bfa5e33669a6d14e57f47bd
+2026-12-14T23:29:32+05:30 · Codex · development/dose-2-safety · Git checkpoint dd623c129fcde68bd5fdb64dd07c656849784887
 
 ## Runtime and recovery
 
@@ -30,20 +30,20 @@ Production extractor remains deterministic local keywords. OCR is fixture-based 
 
 ## Current task
 
-CRIT-006 · NOT_STARTED · False professional attestations.
+CRIT-006 · IN_PROGRESS · False professional attestations.
 
 Independent signed review
 
-Last action — CRIT-005 verified with 5 checks: a stolen session is revoked, a stale write is refused and security events are listed without record contents.
+Last action — Reproduced 162 pytest cases and 8 staff groups. Found BUG-004 and initialized a separate DoseV3 emulator.
 
-Next action — Simulate a checkbox mistaken for credentials and require a verified staff roster before issuance.
+Next action — Create v5 professional roster migration and gate review, approval, withdrawal and release. Re-check credential expiry and actor separation within the write transaction.
 
-Files — server/app.py
+Files — server/004.sql, server/professionals.py, server/app.py, server/bundle.py, server/test_roster.py, apps/workstation/src/Counter.tsx
 
 Dependencies — —
 
-Verification remaining — Simulate checkbox mistaken for credentials. Verify verify role roster and suspend issuance.
+Verification remaining — No self-verification, no expired or unauthorized issuers, bind roster snapshot, independent reviewer and explicit simulation, check cross-clinic denial and staff browser flow.
 
-The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. This build is not for clinical care. No Android emulator image or physical device was available on this computer during this session.
+Existing server must remain live. SQLite schema 4 at dd623c1. Legacy demo data must never be migrated in place during tests. No real professional credentials verified.
 
-All change sets committed at the CRIT-005 checkpoint. No emulator AVD and no adb device were available: Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.
+3.0 directive, tracker, IDs and agent instructions ready to commit. No application edits since dd623c1.
