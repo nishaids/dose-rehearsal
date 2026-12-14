@@ -275,6 +275,40 @@ def untraceable(result):
     return missing
 
 
+REQUIRED_FIELDS = ("pack", "amount", "time")
+OPTIONAL_FIELDS = ("food", "start", "end")
+
+
+def completeness(result):
+    """Per-field report. A high average must never hide one unresolved field."""
+    fields = {}
+    for key in REQUIRED_FIELDS + OPTIONAL_FIELDS:
+        value = result["fields"].get(key)
+        spans = [
+            span
+            for span in result["evidence"].get(key, [])
+            if value is not None
+            and str(value) in str(span.get("value") or span.get("quote", ""))
+        ]
+        fields[key] = {
+            "value": value,
+            "resolved": value is not None and bool(spans),
+            "spans": len(spans),
+        }
+    missing = [k for k in REQUIRED_FIELDS if not fields[k]["resolved"]]
+    optional = [k for k in OPTIONAL_FIELDS if not fields[k]["resolved"]]
+    resolved = sum(1 for k in fields if fields[k]["resolved"])
+    return {
+        "fields": fields,
+        "required": list(REQUIRED_FIELDS),
+        "missing": missing,
+        "optionalMissing": optional,
+        "resolved": resolved,
+        "total": len(fields),
+        "confidence": round(resolved / len(fields), 2),
+    }
+
+
 def check(d):
     resolved = bool(d.clarification and d.clarified_by)
     text = d.clarification if resolved else d.doctor + "\n" + d.pharmacist
@@ -305,6 +339,12 @@ def check(d):
     for key in untraceable(result):
         result["issues"].append(
             "Untraceable " + key + ". Transcribe the instruction before review."
+        )
+    report = completeness(result)
+    result["completeness"] = report
+    for key in report["missing"]:
+        result["issues"].append(
+            "Unresolved " + key + ". Record a confirmed value before release."
         )
     for key in ["pack", "amount", "time", "food", "start", "end"]:
         val = getattr(d, key)

@@ -146,3 +146,11 @@ Added comparison, follow-up and measured evidence. Public results derive only fr
 - server/domain.py — extract() accepts proposed model fields and keeps one only when a source span supports it; untraceable() reports fields without a span. server/test_truth.py covers both paths.
 - Not verified — No physical device, no independent security review, no hosted model wired to the span guard.
 - Next — CRIT-009, completing the source-reconciliation gate.
+
+## 2026-12-15T02:40:00+05:30 · Buffy · CRIT-011 CRIT-009
+
+- server/domain.py — completeness() reports every field, its value, span count and a resolved flag, names the required fields that are missing and keeps the average beside the list. check() now adds "Unresolved <field>" and holds the plan. extract() already refuses a field without a span.
+- server/app.py — POST /api/cases/{cid}/restore-source drops the clarification under the review role, clears the review, audits the dropped text and returns the new version.
+- apps/workstation/src/Counter.tsx — the review tab shows the unresolved fields and a "Restore the original source text" action.
+- Not verified — Neither new panel was opened in a browser.
+- Next — browser view of the completeness alert and the restore action.

@@ -5189,22 +5189,25 @@
       "priority": "P0",
       "dependencies": [],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "The clarification diff names every source field it drops or changes with the original quote, and the signer must record a reconciliation note. The original text stays in the case record. Restoring it into the draft is still a manual edit.",
+      "implementation": "The clarification diff names every source field it drops or changes with the original quote, and the signer must record a reconciliation note. A reviewer can now restore the original source text in one action: the clarification is dropped, the review is cleared, the previous text is kept in the audit trail and the source diff disappears. The plan then has to be reviewed again.",
       "modified_files": [
         "server/domain.py",
         "server/app.py",
-        "server/bundle.py"
+        "apps/workstation/src/Counter.tsx",
+        "server/test_completeness.py"
       ],
       "tests": [
-        "T-RECONCILE"
+        "T-RECONCILE",
+        "AT-CRIT-009"
       ],
       "evidence": [
+        "server/test_completeness.py",
         "server/test_reconcile.py"
       ],
-      "residual_risk": "Omitted dates or food if a reviewer writes a note without checking the quote.",
+      "residual_risk": "The restore clears the clarification; staff must still correct any field that the source does not support. The restore button was not viewed in a browser.",
       "blocker": null,
-      "next_action": "Add a one-action restore of the original source text before review.",
-      "last_updated": "2026-12-14T22:32:39+05:30",
+      "next_action": "View the restore action in the isolated browser suite.",
+      "last_updated": "2026-12-15T02:21:30+05:30",
       "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
@@ -5220,7 +5223,9 @@
       "owner": "Clinical safety lead",
       "verification": {
         "automated": [
-          "T-RECONCILE"
+          "T-RECONCILE",
+          "T3-COMP-1",
+          "T3-V10-1"
         ],
         "end_to_end": [],
         "physical_device": [],
@@ -5286,15 +5291,24 @@
       "priority": "P0",
       "dependencies": [],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Missing critical instruction if safeguards fail.",
+      "implementation": "Every case view now carries a per-field completeness report for pack, amount, time, food, start and end, with a count and an average. Release is blocked by any unresolved required field, and the review tab names each one. The average score is shown beside the list so it cannot hide a single missing field.",
+      "modified_files": [
+        "server/domain.py",
+        "server/app.py",
+        "apps/workstation/src/Counter.tsx",
+        "server/test_completeness.py"
+      ],
+      "tests": [
+        "AT-CRIT-011"
+      ],
+      "evidence": [
+        "server/test_completeness.py"
+      ],
+      "residual_risk": "The alert and the restore button compile and are type-checked, but no browser run has viewed them. Completeness counts spans, not clinical meaning.",
       "blocker": null,
-      "next_action": "Block incomplete release",
-      "last_updated": "2026-12-14T23:56:31+05:30",
-      "responsible_agent": "Codex",
+      "next_action": "View the completeness alert and the restore button in the isolated browser suite.",
+      "last_updated": "2026-12-15T02:21:30+05:30",
+      "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
         "server/domain.py"
@@ -5309,7 +5323,8 @@
       "owner": "Clinical safety lead",
       "verification": {
         "automated": [
-          "T3-PRODUCT-1"
+          "T3-COMP-1",
+          "T3-V10-1"
         ],
         "end_to_end": [],
         "physical_device": [],
@@ -7663,6 +7678,45 @@
       "passed": 240,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "T3-COMP-1",
+      "tests": [
+        "AT-CRIT-011",
+        "AT-CRIT-009",
+        "T-RECONCILE"
+      ],
+      "ids": [
+        "CRIT-011",
+        "CRIT-009"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T02:21:30+05:30",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T3-V10-1",
+      "tests": [
+        "T3-V10-1",
+        "AT-CRIT-011",
+        "AT-CRIT-021"
+      ],
+      "ids": [
+        "CRIT-011",
+        "CRIT-009",
+        "CRIT-021",
+        "CRIT-008",
+        "CRIT-014",
+        "CRIT-027",
+        "CRIT-001"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T02:21:30+05:30",
+      "passed": 244,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -7682,16 +7736,16 @@
     }
   },
   "current_task": {
-    "id": "CRIT-008",
+    "id": "CRIT-011",
     "status": "PARTIALLY_IMPLEMENTED",
-    "last_action": "Verified the clock guard on the emulator and added the span guard.",
-    "next_action": "Wire the span check into the disabled hosted provider path before enabling it.",
+    "last_action": "Added the per-field completeness gate and the one-action source restore.",
+    "next_action": "View the completeness alert and the restore button in the isolated browser suite.",
     "command": "python -m pytest -q server",
-    "result": "240 passed; emulator clock journey and restart journey passed."
+    "result": "244 passed; web build exit 0."
   },
-  "session": "Finished CRIT-014 and CRIT-027 on the DoseV3 emulator, added the CRIT-008 span guard, and recorded 240 passing server tests.",
+  "session": "Added the CRIT-011 completeness gate and the CRIT-009 source restore with 4 tests.",
   "caution": "Keep PID 9652, live dist, local credentials and revision 4 unchanged. Never use old code against upgraded data. Do not push.",
-  "working_tree": "Clean after the clock and span checkpoint.",
+  "working_tree": "Checkpoint pending for the completeness gate.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
@@ -7728,7 +7782,7 @@
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-15T02:14:12+05:30",
+  "last_updated": "2026-12-15T02:21:30+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "7ac32ea971c6da1cdb80f6924fb6c8869d20455f"
+  "latest_commit": "15d2df5339d4b900af7d09b01a37019873640bb7"
 }

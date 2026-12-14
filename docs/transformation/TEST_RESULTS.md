@@ -236,3 +236,11 @@ python -m pytest -q server/test_truth.py — 8 passed, 0 failed. A model value w
 ## 2026-12-15T02:15:00+05:30 · Buffy · T3-V9-1 · all records
 
 python -m pytest -q server — 240 passed, 0 failed, no skips. 184.23 s. One Starlette deprecation. Grown from 232 by server/test_truth.py.
+
+## 2026-12-15T02:40:00+05:30 · Buffy · T3-COMP-1 · CRIT-011 CRIT-009
+
+python -m pytest -q server/test_completeness.py — 4 passed, 0 failed. Fixture resolves every required field; a plan without a time resolves 3 of 6 (confidence 0.5) yet the required list blocks approval with "Unresolved time"; restore drops the clarification, clears the review, writes "source restored" to the audit trail, refuses a stale version (409), a second restore (422) and the presenter role (403).
+
+## 2026-12-15T02:40:00+05:30 · Buffy · T3-V10-1
+
+python -m pytest -q server — 244 passed, 0 failed, 178.52 s. One Starlette deprecation. Grown from 240 by server/test_completeness.py. npm run build --prefix apps/workstation — exit 0, 6.23 s.

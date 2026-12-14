@@ -393,6 +393,26 @@ def edit(cid: str, p: Edit, u=Depends(staff)):
     return {"ok": True}
 
 
+@app.post("/api/cases/{cid}/restore-source")
+def restore_source(cid: str, p: Version, u=Depends(staff)):
+    """Drop the clarification so the recorded source text is the plan again."""
+    with authorized_write(u) as c:
+        r = case(c, cid, u, p.version)
+        professionals.authorize(c, u["name"], u["clinic"], "review")
+        d = Draft.model_validate_json(r["draft"])
+        if not d.clarification:
+            raise HTTPException(422, "No clarification is recorded")
+        dropped = {"clarification": d.clarification, "by": d.clarified_by}
+        d.clarification = ""
+        d.clarified_by = ""
+        c.execute(
+            "update cases set draft=?,review=NULL,version=version+1 where id=?",
+            (d.model_dump_json(), cid),
+        )
+        s.audit(c, cid, u["name"], "source restored", dropped)
+    return {"ok": True}
+
+
 @app.get("/api/cases/{cid}/audio")
 def audio(cid: str, u=Depends(staff)):
     with s.db() as c:

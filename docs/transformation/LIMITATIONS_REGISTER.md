@@ -3122,14 +3122,14 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Priority** — P0
 - **Dependencies** — —
 - **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — The clarification diff names every source field it drops or changes with the original quote, and the signer must record a reconciliation note. The original text stays in the case record. Restoring it into the draft is still a manual edit.
-- **Modified files** — server/domain.py, server/app.py, server/bundle.py
-- **Tests** — T-RECONCILE
-- **Evidence** — server/test_reconcile.py
-- **Residual risk** — Omitted dates or food if a reviewer writes a note without checking the quote.
+- **Implementation** — The clarification diff names every source field it drops or changes with the original quote, and the signer must record a reconciliation note. A reviewer can now restore the original source text in one action: the clarification is dropped, the review is cleared, the previous text is kept in the audit trail and the source diff disappears. The plan then has to be reviewed again.
+- **Modified files** — server/domain.py, server/app.py, apps/workstation/src/Counter.tsx, server/test_completeness.py
+- **Tests** — T-RECONCILE, AT-CRIT-009
+- **Evidence** — server/test_completeness.py, server/test_reconcile.py
+- **Residual risk** — The restore clears the clarification; staff must still correct any field that the source does not support. The restore button was not viewed in a browser.
 - **Blocker** — —
-- **Next action** — Add a one-action restore of the original source text before review.
-- **Last updated** — 2026-12-14T22:32:39+05:30
+- **Next action** — View the restore action in the isolated browser suite.
+- **Last updated** — 2026-12-15T02:21:30+05:30
 - **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — server/domain.py
@@ -3141,7 +3141,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Compare unaffected fields
 - **Mitigation** — Restore original evidence
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': ['T-RECONCILE'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T-RECONCILE', 'T3-COMP-1', 'T3-V10-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-010 · Misinterpreted negative statements.
 
@@ -3180,15 +3180,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Priority** — P0
 - **Dependencies** — —
 - **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Missing critical instruction if safeguards fail.
+- **Implementation** — Every case view now carries a per-field completeness report for pack, amount, time, food, start and end, with a count and an average. Release is blocked by any unresolved required field, and the review tab names each one. The average score is shown beside the list so it cannot hide a single missing field.
+- **Modified files** — server/domain.py, server/app.py, apps/workstation/src/Counter.tsx, server/test_completeness.py
+- **Tests** — AT-CRIT-011
+- **Evidence** — server/test_completeness.py
+- **Residual risk** — The alert and the restore button compile and are type-checked, but no browser run has viewed them. Completeness counts spans, not clinical meaning.
 - **Blocker** — —
-- **Next action** — Block incomplete release
-- **Last updated** — 2026-12-14T23:56:31+05:30
-- **Responsible agent** — Codex
+- **Next action** — View the completeness alert and the restore button in the isolated browser suite.
+- **Last updated** — 2026-12-15T02:21:30+05:30
+- **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — server/domain.py
 - **Required test** — AT-CRIT-011
@@ -3199,7 +3199,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Per-field completeness
 - **Mitigation** — Display unresolved fields
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': ['T3-PRODUCT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-COMP-1', 'T3-V10-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-012 · Incorrect decimal points or measurement units.
 

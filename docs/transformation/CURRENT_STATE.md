@@ -1,6 +1,6 @@
 # Current state
 
-2026-12-15T02:14:12+05:30 · Buffy · development/dose-2-safety · Git checkpoint 7ac32ea971c6da1cdb80f6924fb6c8869d20455f
+2026-12-15T02:21:30+05:30 · Buffy · development/dose-2-safety · Git checkpoint 15d2df5339d4b900af7d09b01a37019873640bb7
 
 ## Runtime and recovery
 
@@ -27,20 +27,20 @@ The local deterministic extractor stays active. OCR is fixture-based English. Ex
 
 ## Current task
 
-CRIT-008 · PARTIALLY_IMPLEMENTED · AI hallucinations presented with high confidence.
+CRIT-011 · PARTIALLY_IMPLEMENTED · Unresolved instructions hidden by a successful extraction score.
 
-Reject unsupported fields
+Block incomplete release
 
-Last action — Verified the clock guard on the emulator and added the span guard.
+Last action — Added the per-field completeness gate and the one-action source restore.
 
-Next action — Wire the span check into the disabled hosted provider path before enabling it.
+Next action — View the completeness alert and the restore button in the isolated browser suite.
 
 Files — server/domain.py
 
 Dependencies — —
 
-Verification remaining — Simulate untraceable model field. Verify check matching span and manual transcription.
+Verification remaining — Simulate aggregate confidence. Verify per-field completeness and display unresolved fields.
 
 Keep PID 9652, live dist, local credentials and revision 4 unchanged. Never use old code against upgraded data. Do not push.
 
-Clean after the clock and span checkpoint.
+Checkpoint pending for the completeness gate.

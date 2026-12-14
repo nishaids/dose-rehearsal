@@ -58,6 +58,13 @@ type State = {
       clarification: string | null;
       quote: string;
     }[];
+    completeness?: {
+      missing: string[];
+      optionalMissing: string[];
+      resolved: number;
+      total: number;
+      confidence: number;
+    };
   };
 };
 export default function Counter() {
@@ -796,6 +803,18 @@ export default function Counter() {
               </label>
               {!dirty && <Recording accept={upload} />}
             </details>
+            {!!cs.checks.completeness?.missing.length && (
+              <div role="alert" className="handoff">
+                <p>
+                  Release is blocked until these fields have a confirmed value:{" "}
+                  {cs.checks.completeness.missing.join(", ")}.
+                </p>
+                <p role="status">
+                  {cs.checks.completeness.resolved} of {cs.checks.completeness.total}{" "}
+                  fields resolved. The average score cannot hide a missing field.
+                </p>
+              </div>
+            )}
             {!!cs.checks.sourceDiff?.length && (
               <div role="alert" className="handoff">
                 <p>
@@ -824,6 +843,17 @@ export default function Counter() {
                     ? "Recorded with the review and the audit trail."
                     : "At least 20 characters. This note is signed with the review."}
                 </p>
+                <button
+                  disabled={busy}
+                  onClick={() =>
+                    act(async () => {
+                      await api(url + "/restore-source", "POST", ver);
+                      await refresh();
+                    }, "Original source restored. Review again.")
+                  }
+                >
+                  Restore the original source text
+                </button>
               </div>
             )}
             <label>
