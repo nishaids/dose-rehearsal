@@ -1,6 +1,6 @@
 # Dose Rehearsal 2.0 Progress Tracker
 
-2026-12-14T23:08:59+05:30 · Buffy · development/dose-2-safety · Git checkpoint deb7e3fe0ecbb2421c6de6b3e118dcd11876883b
+2026-12-14T23:13:06+05:30 · Buffy · development/dose-2-safety · Git checkpoint fc6a41f55295810b139767bb0f5188cc3008633d
 
 ## Original 120 limitations
 
@@ -40,23 +40,23 @@ Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering coun
 
 ## Current task
 
-CRIT-004 · NOT_STARTED · Duplicate patient records.
+CRIT-005 · NOT_STARTED · Unauthorized medication changes.
 
-Unique organization patient key
+Step-up verification for changes
 
-Last action — CRIT-003 verified with 12 checks; a correct drug with the wrong formulation, strength, unit or route is quarantined in the comparison review.
+Last action — CRIT-004 verified with 8 checks; a duplicate patient is merged only with the source label, both surviving identifiers, a reason and no signed source plan.
 
-Next action — Simulate a duplicate demographic entry and add a supervised merge that needs both identities and an audit record.
+Next action — Simulate a stolen staff session, verify the version and role checks, then revoke the session and record the investigation.
 
 Files — server/app.py
 
 Dependencies — —
 
-Verification remaining — Simulate duplicate demographic entry. Verify duplicate identity review and supervised merge.
+Verification remaining — Simulate stolen staff session. Verify version and role check and revoke and investigate.
 
 ## Additional work outside the 120
 
-- additional_critical_risks — {'VERIFIED': 3, 'NOT_STARTED': 23, 'PARTIALLY_IMPLEMENTED': 3}
+- additional_critical_risks — {'VERIFIED': 4, 'NOT_STARTED': 22, 'PARTIALLY_IMPLEMENTED': 3}
 - gaps — {'VERIFIED': 1}
 - competitors — {'NOT_STARTED': 8}
 - defects — {'VERIFIED': 3}

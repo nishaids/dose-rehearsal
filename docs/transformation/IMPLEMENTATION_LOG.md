@@ -72,3 +72,8 @@ Created development/dose-2-safety from 0b04dcf. Preserved the 19 existing web ch
 - apps/workstation/src/Counter.tsx — The comparison shows the quarantine reason.
 - Not verified — No product registry, label reader or v2 issuance exists, so quarantine is a review flag. The panel was not reopened in the browser.
 - Next — CRIT-004, supervised duplicate-patient merge.
+## 2026-12-15T01:25:00+05:30 · Buffy · CRIT-004
+
+- server/app.py — Added POST /api/patients/{id}/merge. It needs the exact displayed source label, both identifiers of the surviving patient, confirmed true and a reason of at least 20 characters. It refuses a source that has any signed revision, because a signed package cannot be re-bound. It moves cases, devices and handoffs inside one clinic, deletes the duplicate and audits the merge with both identifiers, the reason and the moved counts.
+- Not verified — There is no merge screen in the workstation. The route was exercised only through tests.
+- Next — CRIT-005, stolen staff session.

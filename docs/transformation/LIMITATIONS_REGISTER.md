@@ -2853,16 +2853,16 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Unique organization patient key
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Split history if safeguards fail.
+- **Status** — VERIFIED
+- **Implementation** — The release gate reports a shared name or reused identifier before handover. A supervised merge route needs the source label exactly as shown, both identifiers of the surviving record, an explicit confirmation and a written reason. It refuses a source with any signed revision, moves cases, devices and handoffs to one patient in the same clinic and writes a patient-merged audit record.
+- **Modified files** — server/app.py, server/patients.py
+- **Tests** — T-MERGE
+- **Evidence** — server/test_duplicate_merge.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — No merge screen exists in the workstation, so staff must call the route through a local API console. The merge cannot re-sign existing packages; a source with any signed revision must be withdrawn and archived first.
 - **Blocker** — —
-- **Next action** — Unique organization patient key
-- **Last updated** — 2026-12-14T22:06:25+05:30
-- **Responsible agent** — Codex
+- **Next action** — Add a supervised merge screen and re-provision any phone after a merge.
+- **Last updated** — 2026-12-14T23:13:06+05:30
+- **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — server/app.py
 - **Required test** — AT-CRIT-004

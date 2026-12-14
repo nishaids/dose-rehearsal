@@ -579,6 +579,87 @@ def patient_check(p: Identity, u=Depends(staff)):
         return {"duplicates": patients.duplicates(c, u["clinic"], p.name, p.second)}
 
 
+class Merge(Identity):
+    into: uuid.UUID
+    source_label: str = Field(min_length=1, max_length=80)
+    reason: str = Field(min_length=20, max_length=2000)
+    confirmed: Literal[True]
+
+
+@app.post("/api/patients/{patient_id}/merge")
+def merge_patient(patient_id: str, p: Merge, u=Depends(staff)):
+    """Merge one duplicate into another under supervision, with both identities checked."""
+    with s.db(True) as c:
+        source = c.execute(
+            "select * from patients where id=? and clinic=?", (patient_id, u["clinic"])
+        ).fetchone()
+        if not source:
+            raise HTTPException(404, "Patient unavailable")
+        target = c.execute(
+            "select * from patients where id=? and clinic=?",
+            (str(p.into), u["clinic"]),
+        ).fetchone()
+        if not target:
+            raise HTTPException(404, "Surviving patient unavailable")
+        if target["id"] == source["id"]:
+            raise HTTPException(422, "Choose two different patient records")
+        if not secrets.compare_digest(p.source_label.strip(), source["label"]):
+            raise HTTPException(
+                409, "The source label does not match. Check the record again."
+            )
+        if not patients.matches(target, p.name, p.second):
+            raise HTTPException(
+                422, "Both identifiers of the surviving patient must match"
+            )
+        if c.execute(
+            "select 1 from revisions join cases on cases.id=revisions.case_id where cases.patient_id=? limit 1",
+            (source["id"],),
+        ).fetchone():
+            raise HTTPException(
+                409, "Withdraw and archive the source plan before merging records"
+            )
+        cases = c.execute(
+            "update cases set patient_id=? where patient_id=?",
+            (target["id"], source["id"]),
+        ).rowcount
+        devices = c.execute(
+            "update devices set patient_id=? where patient_id=?",
+            (target["id"], source["id"]),
+        ).rowcount
+        handoffs = c.execute(
+            "update handoffs set patient_id=? where patient_id=?",
+            (target["id"], source["id"]),
+        ).rowcount
+        c.execute("delete from patients where id=?", (source["id"],))
+        audit_case = c.execute(
+            "select id from cases where patient_id=? order by created limit 1",
+            (target["id"],),
+        ).fetchone()
+        s.audit(
+            c,
+            audit_case[0] if audit_case else None,
+            u["name"],
+            "patient merged",
+            {
+                "source": source["label"],
+                "sourceId": source["id"],
+                "into": target["label"],
+                "intoId": target["id"],
+                "reason": p.reason.strip(),
+                "cases": cases,
+                "devices": devices,
+                "handoffs": handoffs,
+            },
+        )
+    return {
+        "merged": True,
+        "into": target["label"],
+        "cases": cases,
+        "devices": devices,
+        "handoffs": handoffs,
+    }
+
+
 class Release(Identity):
     version: int
     patient: uuid.UUID

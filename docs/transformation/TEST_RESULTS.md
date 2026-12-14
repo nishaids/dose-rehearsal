@@ -94,3 +94,10 @@ LIM-081 moved from VERIFIED to PARTIALLY_IMPLEMENTED: signed manual transfer pro
 ## 2026-12-15T01:05:00+05:30 · Buffy · T-FULL-FORMULATION · CRIT-003 regression
 
 .venv/Scripts/python.exe -m pytest -q server — 149 passed, 1 Starlette AnyIO deprecation warning, 0 failed, no skips. 83.34 s. npm.cmd run build --prefix apps/workstation — built in 5.99 s, exit 0, chunk-size warning only. The new quarantine text in the comparison panel compiles; the panel was not reopened in the browser.
+## 2026-12-15T01:25:00+05:30 · Buffy · T-MERGE · CRIT-004
+
+.venv/Scripts/python.exe -m pytest -q server/test_duplicate_merge.py — 8 passed, 0 failed, no skips. 9.40 s. Covers duplicate detection before handover, a merge that moves one case and audits the source label, counts and reason, and guard cases: missing confirmation, a short reason, a wrong source label, a wrong surviving identifier, a surviving name mismatch, a source with a signed revision, a cross-clinic target, the presenter role and the other clinic's staff.
+
+## 2026-12-15T01:25:00+05:30 · Buffy · T-FULL-MERGE · CRIT-004 regression
+
+.venv/Scripts/python.exe -m pytest -q server — 157 passed, 1 Starlette AnyIO deprecation warning, 0 failed, no skips. 92.19 s.
