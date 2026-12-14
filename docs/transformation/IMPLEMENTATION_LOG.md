@@ -137,3 +137,12 @@ Added comparison, follow-up and measured evidence. Public results derive only fr
 - apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt — eight tests cover drift, rollback, forward jump, restart, bad dates and a blocked acceptance.
 - Not verified — No device clock change, no emulator journey, no view of the hold message on screen.
 - Next — emulator clock journey for the DoseV3 image.
+
+## 2026-12-15T02:15:00+05:30 · Buffy · CRIT-014 CRIT-027 CRIT-008
+
+- Reminder.kt — added the HELD verdict and a persisted clockHeld flag, so a reboot after a clock change cannot clear a hold. Staff confirmation writes a new reference and re-arms the alarm.
+- MainActivity.kt — the reminder panel shows the hold reason with a "Confirm device time" action.
+- scripts/clock_journey.py, scripts/clock_restart.py — repeatable emulator checks through adb, saved state and the alarm manager, with screenshots and a clock restore.
+- server/domain.py — extract() accepts proposed model fields and keeps one only when a source span supports it; untraceable() reports fields without a span. server/test_truth.py covers both paths.
+- Not verified — No physical device, no independent security review, no hosted model wired to the span guard.
+- Next — CRIT-009, completing the source-reconciliation gate.

@@ -3093,15 +3093,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Priority** — P0
 - **Dependencies** — —
 - **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Fabricated dose if safeguards fail.
+- **Implementation** — Every extracted field must point at a matching source span. A proposed model value is kept only when a span supports it; otherwise it is refused with an untraceable issue that asks for manual transcription. A reconciliation note cannot clear an unsupported value. The guard is tested directly but is not yet wired to a hosted model, because no hosted model is enabled.
+- **Modified files** — server/domain.py, server/test_truth.py
+- **Tests** — AT-CRIT-008
+- **Evidence** — server/test_truth.py
+- **Residual risk** — The local keyword extractor is still the only active engine, so the model path is unexercised in production use. Span matching is exact substring comparison, not semantic entailment.
 - **Blocker** — —
-- **Next action** — Reject unsupported fields
-- **Last updated** — 2026-12-14T23:56:31+05:30
-- **Responsible agent** — Codex
+- **Next action** — Wire the span check into the disabled hosted provider path before enabling it.
+- **Last updated** — 2026-12-15T02:13:49+05:30
+- **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — server/domain.py
 - **Required test** — AT-CRIT-008
@@ -3112,7 +3112,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Check matching span
 - **Mitigation** — Manual transcription
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': ['T3-PRODUCT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-TRUTH-1', 'T3-V9-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-009 · Prescription clarification that accidentally overwrites other valid instructions.
 
@@ -3266,15 +3266,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Require explicit timing policy
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — The device compares the wall clock with its monotonic clock on each reconcile. A backward move or a jump of more than ten minutes suspends scheduling, cancels the alarm and shows a hold message until staff check the time. A restart with a sane date keeps scheduling. An unreadable start or end date now suspends scheduling instead of crashing the receiver. The Asia/Kolkata zone rule already blocked scheduling and acceptance outside the approved zone.
-- **Modified files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt
-- **Tests** — AT-CRIT-014
-- **Evidence** — apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt
-- **Residual risk** — The check runs only when the app reconciles. No emulator or physical journey has changed the device clock, rebooted during an alarm, or used a remote time zone. A clock changed while the phone is off cannot be detected from the monotonic clock. Patient outcome of a missed reminder is not measured.
+- **Status** — VERIFIED
+- **Implementation** — The device compares the wall clock with the monotonic clock on each reconcile. A backward move or a jump over ten minutes cancels the alarm, records a clock hold and shows the reason. A reboot freezes the trusted reference and keeps a hold that staff must clear. Staff can confirm the time from the reminder panel; this writes a new reference and re-arms one alarm. A change outside the approved zone cancels the reminder without claiming a clock fault. Unreadable start or end dates suspend scheduling instead of crashing.
+- **Modified files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt, scripts/clock_journey.py, scripts/clock_restart.py
+- **Tests** — AT-CRIT-014, AT-CRIT-027
+- **Evidence** — artifacts/v3-clock-backward.png, artifacts/v3-clock-forward.png, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt
+- **Residual risk** — Verified on the disposable DoseV3 emulator and in JVM tests only. No physical device, no independent security review, no measured patient outcome. A clock changed while the phone is off cannot be checked without a trusted network time source. Staff confirmation is a trust decision, not a cryptographic check.
 - **Blocker** — —
-- **Next action** — Run the clock-change journey on the DoseV3 emulator and view the hold message.
-- **Last updated** — 2026-12-15T00:26:03+05:30
+- **Next action** — None for engineering. Physical device and independent review stay open.
+- **Last updated** — 2026-12-15T02:13:49+05:30
 - **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
@@ -3286,7 +3286,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Check clock and zone
 - **Mitigation** — Suspend scheduling for review
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': ['T3-CLOCK-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-CLOCK-1', 'T3-CLOCK-2'], 'end_to_end': ['T3-CLOCK-2'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-015 · Patient changing their medication without professional approval.
 
@@ -3643,15 +3643,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Suspend uncertain schedules
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — The device compares the wall clock with its monotonic clock on each reconcile. A backward move or a jump of more than ten minutes suspends scheduling, cancels the alarm and shows a hold message until staff check the time. A restart with a sane date keeps scheduling. An unreadable start or end date now suspends scheduling instead of crashing the receiver. The Asia/Kolkata zone rule already blocked scheduling and acceptance outside the approved zone.
-- **Modified files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt
-- **Tests** — AT-CRIT-014
-- **Evidence** — apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt
-- **Residual risk** — The check runs only when the app reconciles. No emulator or physical journey has changed the device clock, rebooted during an alarm, or used a remote time zone. A clock changed while the phone is off cannot be detected from the monotonic clock. Patient outcome of a missed reminder is not measured.
+- **Status** — VERIFIED
+- **Implementation** — The device compares the wall clock with the monotonic clock on each reconcile. A backward move or a jump over ten minutes cancels the alarm, records a clock hold and shows the reason. A reboot freezes the trusted reference and keeps a hold that staff must clear. Staff can confirm the time from the reminder panel; this writes a new reference and re-arms one alarm. A change outside the approved zone cancels the reminder without claiming a clock fault. Unreadable start or end dates suspend scheduling instead of crashing.
+- **Modified files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt, scripts/clock_journey.py, scripts/clock_restart.py
+- **Tests** — AT-CRIT-014, AT-CRIT-027
+- **Evidence** — artifacts/v3-clock-backward.png, artifacts/v3-clock-forward.png, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt
+- **Residual risk** — Verified on the disposable DoseV3 emulator and in JVM tests only. No physical device, no independent security review, no measured patient outcome. A clock changed while the phone is off cannot be checked without a trusted network time source. Staff confirmation is a trust decision, not a cryptographic check.
 - **Blocker** — —
-- **Next action** — Run the clock-change journey on the DoseV3 emulator and view the hold message.
-- **Last updated** — 2026-12-15T00:26:03+05:30
+- **Next action** — None for engineering. Physical device and independent review stay open.
+- **Last updated** — 2026-12-15T02:13:49+05:30
 - **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
@@ -3663,7 +3663,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Detect clock jump
 - **Mitigation** — Obtain reviewed timing
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': ['T3-CLOCK-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-CLOCK-1', 'T3-CLOCK-2'], 'end_to_end': ['T3-CLOCK-2'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-028 · Model degradation following a provider update.
 

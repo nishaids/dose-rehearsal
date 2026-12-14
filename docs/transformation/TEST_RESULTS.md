@@ -220,3 +220,19 @@ gradlew.bat testDebugUnitTest --offline — BUILD SUCCESSFUL, 29 tasks up to dat
 ## 2026-12-15T00:32:00+05:30 · Buffy · T3-CLOCK-1 · CRIT-014 CRIT-027
 
 gradlew.bat testDebugUnitTest --offline — BUILD SUCCESSFUL, 27 tests, 0 failed, 0 skipped. ClockTest 8, ContractTest 12, PinTest 4, ProofTest 3. 24 s. The first run failed two assertions in ClockTest because the test built an acceptance window outside the 15-minute tolerance; the test was corrected, not the guard. No emulator or physical device used.
+
+## 2026-12-15T02:15:00+05:30 · Buffy · T3-CLOCK-2 · CRIT-014 CRIT-027
+
+DOSE_TEST_AVD=DoseV3 python -m scripts.clock_journey and scripts.clock_restart — 8 checks passed, 0 failed. Isolated DoseV3 emulator, fictional revision 1. Backward move held with the message on screen and the alarm cancelled; corrected time re-armed one alarm; forward jump held; process death kept the hold; reboot kept the hold with no alarm; corrected time alone did not clear a post-reboot hold; staff confirmation restored one alarm; a zone change suspended the reminder without a clock fault and the zone restore re-armed it. Screenshots artifacts/v3-clock-backward.png and artifacts/v3-clock-forward.png. The emulator clock and time zone were restored afterwards. No physical device.
+
+## 2026-12-15T02:15:00+05:30 · Buffy · T3-CLOCK-1 · CRIT-014 CRIT-027
+
+gradlew.bat testDebugUnitTest — BUILD SUCCESSFUL, 30 tests, 0 failed. ClockTest 11, ContractTest 12, PinTest 4, ProofTest 3. Includes HELD, restart after a jump, and the unreadable-date hold.
+
+## 2026-12-15T02:15:00+05:30 · Buffy · T3-TRUTH-1 · CRIT-008
+
+python -m pytest -q server/test_truth.py — 8 passed, 0 failed. A model value with a span is kept; a value without a span is refused with an untraceable issue; a reconciliation note cannot clear an unsupported value.
+
+## 2026-12-15T02:15:00+05:30 · Buffy · T3-V9-1 · all records
+
+python -m pytest -q server — 240 passed, 0 failed, no skips. 184.23 s. One Starlette deprecation. Grown from 232 by server/test_truth.py.

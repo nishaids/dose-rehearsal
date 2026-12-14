@@ -14,6 +14,9 @@ object Schedule {
 
     const val DRIFT_MS = 10 * 60_000L
 
+    /** Downtime that a restart may explain without a clock hold. Longer is reported as a jump. */
+    const val DOWNTIME_MS = 24 * 60 * 60_000L
+
     data class Seen(val wall: Long, val boot: Long)
 
     enum class Verdict {
@@ -22,6 +25,7 @@ object Schedule {
         RESTART,
         ROLLBACK,
         JUMPED,
+        HELD,
     }
 
     /** Compare the wall clock against the monotonic clock. A mismatch suspends scheduling. */
@@ -29,13 +33,16 @@ object Schedule {
         when {
             prior == null -> Verdict.FIRST
             now < prior.wall - DRIFT_MS -> Verdict.ROLLBACK
-            boot < prior.boot -> Verdict.RESTART
+            boot < prior.boot ->
+                if (now > prior.wall + DRIFT_MS + DOWNTIME_MS) Verdict.JUMPED
+                else Verdict.RESTART
             kotlin.math.abs((now - prior.wall) - (boot - prior.boot)) > DRIFT_MS ->
                 Verdict.JUMPED
             else -> Verdict.OK
         }
 
-    fun reliable(v: Verdict) = v != Verdict.ROLLBACK && v != Verdict.JUMPED
+    fun reliable(v: Verdict) =
+        v != Verdict.ROLLBACK && v != Verdict.JUMPED && v != Verdict.HELD
 
     fun hold(v: Verdict): String? =
         when (v) {
@@ -43,6 +50,8 @@ object Schedule {
                 "Clock moved backwards. Reminders paused until a staff member checks the time."
             Verdict.JUMPED ->
                 "Clock jumped. Reminders paused until a staff member checks the time."
+            Verdict.HELD ->
+                "Clock changed earlier. Reminders paused until a staff member confirms the time."
             else -> null
         }
 
@@ -203,6 +212,18 @@ class Reminder : BroadcastReceiver() {
 
         fun currentZone() = ZoneId.systemDefault().rules == zone.rules
 
+        /** Staff checked the phone clock and accept it as the new reference. */
+        fun confirm(c: Context) {
+            c.getSharedPreferences("device", 0)
+                .edit()
+                .putLong("seenWall", System.currentTimeMillis())
+                .putLong("seenBoot", android.os.SystemClock.elapsedRealtime())
+                .putBoolean("clockHeld", false)
+                .remove("clockHold")
+                .commit()
+            reconcile(c)
+        }
+
         fun reconcile(c: Context, test: Boolean = false, keepAlert: Boolean = false) {
             val alarm = c.getSystemService(AlarmManager::class.java)
             val nm = c.getSystemService(NotificationManager::class.java)
@@ -224,11 +245,15 @@ class Reminder : BroadcastReceiver() {
                 prefs.getLong("seenWall", 0).takeIf { it > 0 }?.let {
                     Schedule.Seen(it, prefs.getLong("seenBoot", 0))
                 }
-            val verdict = Schedule.clock(wall, boot, prior)
+            val verdict =
+                if (prefs.getBoolean("clockHeld", false) && prior != null && boot < prior.boot)
+                    Schedule.Verdict.HELD
+                else Schedule.clock(wall, boot, prior)
             val clockOk = Schedule.reliable(verdict)
             prefs.edit().apply {
                 if (Schedule.hold(verdict)?.let { putString("clockHold", it) } == null)
                     remove("clockHold")
+                putBoolean("clockHeld", !clockOk)
                 if (clockOk) putLong("seenWall", wall).putLong("seenBoot", boot)
             }.commit()
             val due =

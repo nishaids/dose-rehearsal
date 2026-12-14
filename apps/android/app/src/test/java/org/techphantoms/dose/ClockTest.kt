@@ -50,10 +50,30 @@ class ClockTest {
     }
 
     @Test
+    fun restartAfterAForwardJumpStaysSuspended() {
+        val v = Schedule.clock(now + 3 * 24 * hour, 10, Schedule.Seen(now, 9_000))
+        assertEquals(Schedule.Verdict.JUMPED, v)
+        assertFalse(Schedule.reliable(v))
+    }
+
+    @Test
+    fun aHeldClockStaysSuspendedUntilStaffConfirm() {
+        assertFalse(Schedule.reliable(Schedule.Verdict.HELD))
+        assertNotNull(Schedule.hold(Schedule.Verdict.HELD))
+    }
+
+    @Test
     fun firstSightingOnlySetsTheBaseline() {
         val v = Schedule.clock(now, 1, null)
         assertEquals(Schedule.Verdict.FIRST, v)
         assertTrue(Schedule.reliable(v))
+    }
+
+    @Test
+    fun restoringTheClockClearsTheHold() {
+        val seen = Schedule.Seen(now, 5_000)
+        assertEquals(Schedule.Verdict.JUMPED, Schedule.clock(now + 6 * hour, 6_000, seen))
+        assertEquals(Schedule.Verdict.OK, Schedule.clock(now + 7_000, 12_000, seen))
     }
 
     @Test

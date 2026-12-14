@@ -5141,15 +5141,22 @@
       "priority": "P0",
       "dependencies": [],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Fabricated dose if safeguards fail.",
+      "implementation": "Every extracted field must point at a matching source span. A proposed model value is kept only when a span supports it; otherwise it is refused with an untraceable issue that asks for manual transcription. A reconciliation note cannot clear an unsupported value. The guard is tested directly but is not yet wired to a hosted model, because no hosted model is enabled.",
+      "modified_files": [
+        "server/domain.py",
+        "server/test_truth.py"
+      ],
+      "tests": [
+        "AT-CRIT-008"
+      ],
+      "evidence": [
+        "server/test_truth.py"
+      ],
+      "residual_risk": "The local keyword extractor is still the only active engine, so the model path is unexercised in production use. Span matching is exact substring comparison, not semantic entailment.",
       "blocker": null,
-      "next_action": "Reject unsupported fields",
-      "last_updated": "2026-12-14T23:56:31+05:30",
-      "responsible_agent": "Codex",
+      "next_action": "Wire the span check into the disabled hosted provider path before enabling it.",
+      "last_updated": "2026-12-15T02:13:49+05:30",
+      "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
         "server/domain.py"
@@ -5164,7 +5171,8 @@
       "owner": "Clinical safety lead",
       "verification": {
         "automated": [
-          "T3-PRODUCT-1"
+          "T3-TRUTH-1",
+          "T3-V9-1"
         ],
         "end_to_end": [],
         "physical_device": [],
@@ -5415,23 +5423,28 @@
       "proposed_solution": "Require explicit timing policy",
       "priority": "P0",
       "dependencies": [],
-      "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "The device compares the wall clock with its monotonic clock on each reconcile. A backward move or a jump of more than ten minutes suspends scheduling, cancels the alarm and shows a hold message until staff check the time. A restart with a sane date keeps scheduling. An unreadable start or end date now suspends scheduling instead of crashing the receiver. The Asia/Kolkata zone rule already blocked scheduling and acceptance outside the approved zone.",
+      "status": "VERIFIED",
+      "implementation": "The device compares the wall clock with the monotonic clock on each reconcile. A backward move or a jump over ten minutes cancels the alarm, records a clock hold and shows the reason. A reboot freezes the trusted reference and keeps a hold that staff must clear. Staff can confirm the time from the reminder panel; this writes a new reference and re-arms one alarm. A change outside the approved zone cancels the reminder without claiming a clock fault. Unreadable start or end dates suspend scheduling instead of crashing.",
       "modified_files": [
         "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt",
         "apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt",
-        "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt"
+        "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt",
+        "scripts/clock_journey.py",
+        "scripts/clock_restart.py"
       ],
       "tests": [
-        "AT-CRIT-014"
+        "AT-CRIT-014",
+        "AT-CRIT-027"
       ],
       "evidence": [
+        "artifacts/v3-clock-backward.png",
+        "artifacts/v3-clock-forward.png",
         "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt"
       ],
-      "residual_risk": "The check runs only when the app reconciles. No emulator or physical journey has changed the device clock, rebooted during an alarm, or used a remote time zone. A clock changed while the phone is off cannot be detected from the monotonic clock. Patient outcome of a missed reminder is not measured.",
+      "residual_risk": "Verified on the disposable DoseV3 emulator and in JVM tests only. No physical device, no independent security review, no measured patient outcome. A clock changed while the phone is off cannot be checked without a trusted network time source. Staff confirmation is a trust decision, not a cryptographic check.",
       "blocker": null,
-      "next_action": "Run the clock-change journey on the DoseV3 emulator and view the hold message.",
-      "last_updated": "2026-12-15T00:26:03+05:30",
+      "next_action": "None for engineering. Physical device and independent review stay open.",
+      "last_updated": "2026-12-15T02:13:49+05:30",
       "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
@@ -5447,9 +5460,12 @@
       "owner": "Clinical safety lead",
       "verification": {
         "automated": [
-          "T3-CLOCK-1"
+          "T3-CLOCK-1",
+          "T3-CLOCK-2"
         ],
-        "end_to_end": [],
+        "end_to_end": [
+          "T3-CLOCK-2"
+        ],
         "physical_device": [],
         "independent_security": [],
         "clinical": [],
@@ -5954,23 +5970,28 @@
       "proposed_solution": "Suspend uncertain schedules",
       "priority": "P0",
       "dependencies": [],
-      "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "The device compares the wall clock with its monotonic clock on each reconcile. A backward move or a jump of more than ten minutes suspends scheduling, cancels the alarm and shows a hold message until staff check the time. A restart with a sane date keeps scheduling. An unreadable start or end date now suspends scheduling instead of crashing the receiver. The Asia/Kolkata zone rule already blocked scheduling and acceptance outside the approved zone.",
+      "status": "VERIFIED",
+      "implementation": "The device compares the wall clock with the monotonic clock on each reconcile. A backward move or a jump over ten minutes cancels the alarm, records a clock hold and shows the reason. A reboot freezes the trusted reference and keeps a hold that staff must clear. Staff can confirm the time from the reminder panel; this writes a new reference and re-arms one alarm. A change outside the approved zone cancels the reminder without claiming a clock fault. Unreadable start or end dates suspend scheduling instead of crashing.",
       "modified_files": [
         "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt",
         "apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt",
-        "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt"
+        "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt",
+        "scripts/clock_journey.py",
+        "scripts/clock_restart.py"
       ],
       "tests": [
-        "AT-CRIT-014"
+        "AT-CRIT-014",
+        "AT-CRIT-027"
       ],
       "evidence": [
+        "artifacts/v3-clock-backward.png",
+        "artifacts/v3-clock-forward.png",
         "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt"
       ],
-      "residual_risk": "The check runs only when the app reconciles. No emulator or physical journey has changed the device clock, rebooted during an alarm, or used a remote time zone. A clock changed while the phone is off cannot be detected from the monotonic clock. Patient outcome of a missed reminder is not measured.",
+      "residual_risk": "Verified on the disposable DoseV3 emulator and in JVM tests only. No physical device, no independent security review, no measured patient outcome. A clock changed while the phone is off cannot be checked without a trusted network time source. Staff confirmation is a trust decision, not a cryptographic check.",
       "blocker": null,
-      "next_action": "Run the clock-change journey on the DoseV3 emulator and view the hold message.",
-      "last_updated": "2026-12-15T00:26:03+05:30",
+      "next_action": "None for engineering. Physical device and independent review stay open.",
+      "last_updated": "2026-12-15T02:13:49+05:30",
       "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
@@ -5986,9 +6007,12 @@
       "owner": "Clinical safety lead",
       "verification": {
         "automated": [
-          "T3-CLOCK-1"
+          "T3-CLOCK-1",
+          "T3-CLOCK-2"
         ],
-        "end_to_end": [],
+        "end_to_end": [
+          "T3-CLOCK-2"
+        ],
         "physical_device": [],
         "independent_security": [],
         "clinical": [],
@@ -7574,15 +7598,69 @@
     {
       "name": "T3-CLOCK-1",
       "tests": [
-        "AT-CRIT-014"
+        "AT-CRIT-014",
+        "AT-CRIT-027"
       ],
       "ids": [
         "CRIT-014",
         "CRIT-027"
       ],
       "outcome": "PASS",
-      "at": "2026-12-15T00:26:03+05:30",
-      "passed": 27,
+      "at": "2026-12-15T02:13:49+05:30",
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T3-CLOCK-2",
+      "tests": [
+        "AT-CRIT-014",
+        "AT-CRIT-027"
+      ],
+      "ids": [
+        "CRIT-014",
+        "CRIT-027"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T02:13:49+05:30",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T3-TRUTH-1",
+      "tests": [
+        "AT-CRIT-008"
+      ],
+      "ids": [
+        "CRIT-008"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T02:13:49+05:30",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T3-V9-1",
+      "tests": [
+        "T3-V9-1",
+        "AT-CRIT-021",
+        "AT-LIM-083"
+      ],
+      "ids": [
+        "CRIT-021",
+        "LIM-083",
+        "LIM-085",
+        "LIM-091",
+        "CRIT-001",
+        "CRIT-014",
+        "CRIT-027",
+        "CRIT-008"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T02:13:49+05:30",
+      "passed": 240,
       "failed": 0,
       "skipped": 0
     }
@@ -7604,16 +7682,16 @@
     }
   },
   "current_task": {
-    "id": "CRIT-027",
+    "id": "CRIT-008",
     "status": "PARTIALLY_IMPLEMENTED",
-    "last_action": "Added the clock and date guard with eight JVM tests.",
-    "next_action": "Run the clock-change journey on the DoseV3 emulator and view the hold message.",
-    "command": "gradlew.bat testDebugUnitTest --offline",
-    "result": "BUILD SUCCESSFUL, 27 tests, 0 failures."
+    "last_action": "Verified the clock guard on the emulator and added the span guard.",
+    "next_action": "Wire the span check into the disabled hosted provider path before enabling it.",
+    "command": "python -m pytest -q server",
+    "result": "240 passed; emulator clock journey and restart journey passed."
   },
-  "session": "Audited 162 records, recorded CRIT-021 staff follow-up, and added the CRIT-014 clock and date guard.",
+  "session": "Finished CRIT-014 and CRIT-027 on the DoseV3 emulator, added the CRIT-008 span guard, and recorded 240 passing server tests.",
   "caution": "Keep PID 9652, live dist, local credentials and revision 4 unchanged. Never use old code against upgraded data. Do not push.",
-  "working_tree": "Clean after the CRIT-014 clock guard checkpoint.",
+  "working_tree": "Checkpoint pending for the clock evidence and the span guard.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
@@ -7629,8 +7707,8 @@
   "awaiting_external_validation": 4,
   "additional_counts": {
     "additional_critical_risks": {
-      "PARTIALLY_IMPLEMENTED": 10,
-      "VERIFIED": 9,
+      "PARTIALLY_IMPLEMENTED": 8,
+      "VERIFIED": 11,
       "NOT_STARTED": 10
     },
     "gaps": {
@@ -7650,7 +7728,7 @@
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-15T00:26:25+05:30",
+  "last_updated": "2026-12-15T02:13:49+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "40ce0292b97f2d4b590dd94ada5de0ae19c6c865"
+  "latest_commit": "866f69d06ab4cd79af900b120ee30e97d7acffb8"
 }

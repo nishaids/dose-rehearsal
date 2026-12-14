@@ -67,7 +67,8 @@ patterns = {
 }
 
 
-def extract(text):
+def extract(text, proposed=None):
+    """Local spans first. A proposed model value is kept only when a span supports it."""
     fields = {}
     evidence = {}
     issues = []
@@ -121,6 +122,22 @@ def extract(text):
                 issues.append("Unsupported calendar date")
     if fields["start"] and fields["end"] and fields["end"] < fields["start"]:
         issues.append("Conflicting schedule dates")
+    if proposed:
+        for key, value in proposed.items():
+            if key not in fields or value is None:
+                continue
+            spans = evidence.get(key, [])
+            if any(
+                str(value) in str(span.get("value") or span.get("quote", ""))
+                for span in spans
+            ):
+                fields[key] = value
+            else:
+                issues.append(
+                    "Untraceable "
+                    + key
+                    + ". Transcribe the instruction before review."
+                )
     return {
         "fields": fields,
         "evidence": evidence,
@@ -243,6 +260,21 @@ def unmapped(text, result):
     return bool(re.search(r"[^\s.,;:]", remainder))
 
 
+def untraceable(result):
+    """Fields whose value has no matching source span. A value without a quote is a guess."""
+    missing = []
+    for key, value in result["fields"].items():
+        if not value:
+            continue
+        spans = result["evidence"].get(key, [])
+        if not any(
+            str(value) in str(span.get("value") or span.get("quote", ""))
+            for span in spans
+        ):
+            missing.append(key)
+    return missing
+
+
 def check(d):
     resolved = bool(d.clarification and d.clarified_by)
     text = d.clarification if resolved else d.doctor + "\n" + d.pharmacist
@@ -270,6 +302,10 @@ def check(d):
             result["issues"].append(
                 "Resolve conflicting or unsupported original instructions before approval"
             )
+    for key in untraceable(result):
+        result["issues"].append(
+            "Untraceable " + key + ". Transcribe the instruction before review."
+        )
     for key in ["pack", "amount", "time", "food", "start", "end"]:
         val = getattr(d, key)
         if isinstance(val, date):

@@ -4,13 +4,11 @@ The task ID is the limitation ID. Read the dependency before starting a successo
 
 | Id | Original limitation | Priority | Dependencies | Expected files | Required test | Acceptance | Status |
 |---|---|---|---|---|---|---|---|
-| CRIT-027 | Device-clock manipulation. | P0 | — | apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt | AT-CRIT-027 | Simulate manual clock change. Verify detect clock jump and obtain reviewed timing. | PARTIALLY_IMPLEMENTED |
-| CRIT-001 | Wrong patient selected by staff. | P0 | — | server/app.py, server/patients.py, server/003.sql, apps/workstation/src/PatientRelease.tsx | AT-CRIT-001 | Simulate shared queue. Verify two identifiers before release and freeze handoff. | PARTIALLY_IMPLEMENTED |
 | CRIT-008 | AI hallucinations presented with high confidence. | P0 | — | server/domain.py | AT-CRIT-008 | Simulate untraceable model field. Verify check matching span and manual transcription. | PARTIALLY_IMPLEMENTED |
+| CRIT-001 | Wrong patient selected by staff. | P0 | — | server/app.py, server/patients.py, server/003.sql, apps/workstation/src/PatientRelease.tsx | AT-CRIT-001 | Simulate shared queue. Verify two identifiers before release and freeze handoff. | PARTIALLY_IMPLEMENTED |
 | CRIT-009 | Prescription clarification that accidentally overwrites other valid instructions. | P0 | — | server/domain.py | AT-CRIT-009 | Simulate replacement text loses facts. Verify compare unaffected fields and restore original evidence. | PARTIALLY_IMPLEMENTED |
 | CRIT-011 | Unresolved instructions hidden by a successful extraction score. | P0 | — | server/domain.py | AT-CRIT-011 | Simulate aggregate confidence. Verify per-field completeness and display unresolved fields. | PARTIALLY_IMPLEMENTED |
 | CRIT-013 | Sound files referring to a previous medication revision. | P0 | — | server/bundle.py | AT-CRIT-013 | Simulate incomplete context hash. Verify recompute binding on review and issue and require fresh review. | PARTIALLY_IMPLEMENTED |
-| CRIT-014 | Incorrect date or clock interpretation. | P0 | — | apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt | AT-CRIT-014 | Simulate clock conversion. Verify check clock and zone and suspend scheduling for review. | PARTIALLY_IMPLEMENTED |
 | CRIT-015 | Patient changing their medication without professional approval. | P0 | — | server/app.py | AT-CRIT-015 | Simulate editable rehearsal. Verify compare plan hashes and show current approved record. | NOT_STARTED |
 | CRIT-016 | Patient believing the software replaces a doctor or pharmacist. | P0 | — | server/app.py | AT-CRIT-016 | Simulate misleading claims. Verify comprehension interview and offer assisted counselling. | NOT_STARTED |
 | CRIT-017 | Critical reminders not delivered. | P0 | — | apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt | AT-CRIT-017 | Simulate muted device or permission denied. Verify check notification state and offer alternative support. | NOT_STARTED |

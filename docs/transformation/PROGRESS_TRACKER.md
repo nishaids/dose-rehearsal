@@ -1,6 +1,6 @@
 # Dose Rehearsal 3.0 Progress Tracker
 
-2026-12-15T00:26:25+05:30 · Buffy · development/dose-2-safety · Git checkpoint 40ce0292b97f2d4b590dd94ada5de0ae19c6c865
+2026-12-15T02:13:49+05:30 · Buffy · development/dose-2-safety · Git checkpoint 866f69d06ab4cd79af900b120ee30e97d7acffb8
 
 ## Original 120 limitations
 
@@ -40,23 +40,23 @@ Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering coun
 
 ## Current task
 
-CRIT-027 · PARTIALLY_IMPLEMENTED · Device-clock manipulation.
+CRIT-008 · PARTIALLY_IMPLEMENTED · AI hallucinations presented with high confidence.
 
-Suspend uncertain schedules
+Reject unsupported fields
 
-Last action — Added the clock and date guard with eight JVM tests.
+Last action — Verified the clock guard on the emulator and added the span guard.
 
-Next action — Run the clock-change journey on the DoseV3 emulator and view the hold message.
+Next action — Wire the span check into the disabled hosted provider path before enabling it.
 
-Files — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
+Files — server/domain.py
 
 Dependencies — —
 
-Verification remaining — Simulate manual clock change. Verify detect clock jump and obtain reviewed timing.
+Verification remaining — Simulate untraceable model field. Verify check matching span and manual transcription.
 
 ## Additional work outside the 120
 
-- additional_critical_risks — {'PARTIALLY_IMPLEMENTED': 10, 'VERIFIED': 9, 'NOT_STARTED': 10}
+- additional_critical_risks — {'PARTIALLY_IMPLEMENTED': 8, 'VERIFIED': 11, 'NOT_STARTED': 10}
 - gaps — {'VERIFIED': 1}
 - competitors — {'PARTIALLY_IMPLEMENTED': 8}
 - defects — {'VERIFIED': 4}
