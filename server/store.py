@@ -1,10 +1,8 @@
-import hashlib, hmac, json, os, secrets, sqlite3, time, uuid
+import hashlib, json, os, secrets, sqlite3, time, uuid
 from pathlib import Path
 from contextlib import contextmanager
-from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric import ec
 from .domain import Draft
-from . import patients
+from . import patients, issuer
 
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "fixtures/synthetic"
@@ -33,17 +31,12 @@ def blob(b):
 
 
 def key():
-    return serialization.load_pem_private_key((HOME / "issuer.pem").read_bytes(), None)
+    with db() as c:
+        return issuer.verify(c, HOME)
 
 
 def public():
-    return (
-        key()
-        .public_key()
-        .public_bytes(
-            serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo
-        )
-    )
+    return issuer.public(key())
 
 
 def passwd(p, s):
@@ -64,21 +57,17 @@ def db(write=False):
         c.close()
 
 
-def setup():
+def setup(initial_issuer=None):
     HOME.mkdir(parents=True, exist_ok=True)
     (HOME / "media").mkdir(exist_ok=True)
-    if not (HOME / "issuer.pem").exists():
-        (HOME / "issuer.pem").write_bytes(
-            ec.generate_private_key(ec.SECP256R1()).private_bytes(
-                serialization.Encoding.PEM,
-                serialization.PrivateFormat.PKCS8,
-                serialization.NoEncryption(),
-            )
-        )
     with db(True) as c:
         version = c.execute("PRAGMA user_version").fetchone()[0]
-        if version not in (0, 2, 3, 4, 5, 6):
+        if version not in (0, 2, 3, 4, 5, 6, 7):
             raise RuntimeError("Unsupported clinic version. Use a verified backup.")
+        if version and not (HOME / "issuer.pem").is_file():
+            raise RuntimeError("Existing clinic requires the original issuer")
+        if initial_issuer is not None and version:
+            raise RuntimeError("Seeding is only for a new fixture")
         if version == 0:
             c.executescript((ROOT / "server/001.sql").read_text())
         if version < 3:
@@ -92,6 +81,7 @@ def setup():
 
         from .identity import migrate
         migrate(c, HOME)
+        issuer.migrate(c, HOME, version == 0, initial_issuer)
         c.execute("CREATE INDEX IF NOT EXISTS jobs_clinic_time ON jobs(clinic, created DESC)")
         # Only the known v2/v3 seeded fixture has a recoverable demo identity.
         if version in (2, 3) and c.execute(

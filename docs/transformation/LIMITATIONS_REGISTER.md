@@ -2049,22 +2049,22 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Implement protected key generation, storage, rotation, revocation and auditable trust management.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — Per-install P-256 signing key in plaintext.
-- **Modified files** — server/app.py, server/store.py
-- **Tests** — —
-- **Evidence** — server/app.py, server/store.py
-- **Residual risk** — Full acceptance outstanding for signing-key lifecycle
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — Encrypted PKCS#8 wrapping, public binding and legacy archive signature verification. Missing key stops setup.
+- **Modified files** — server/store.py, server/issuer.py, scripts/backup.py, server/test_identity.py
+- **Tests** — T3-V7-1
+- **Evidence** — server/store.py, server/issuer.py, scripts/backup.py, server/test_identity.py
+- **Residual risk** — Managed issuance, approved rotation and revocation distribution still required.
 - **Blocker** — —
-- **Next action** — Protect issuer keys on Windows. Refuse silent re-key on loss, verify migration and encrypted restore.
-- **Last updated** — 2026-12-14T23:56:31+05:30
+- **Next action** — Managed issuance, approved rotation and revocation distribution still required.
+- **Last updated** — 2026-12-15T00:02:54+05:30
 - **Responsible agent** — Codex
-- **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
+- **Commit** — —
 - **Expected files** — server/store.py, scripts/backup.py, server/test_identity.py
 - **Required test** — AT-LIM-086
 - **Acceptance** — Refuse missing or swapped issuer and preserve public identity across backup and restore. Retain explicit rotation as an external gate.
 - **Human approval** — Security owner
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-V7-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-087 · Issuer-specific APK rebuild
 
@@ -2529,20 +2529,20 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Separate storytelling, clinical operations and patient interfaces.
 - **Priority** — P1
 - **Dependencies** — —
-- **Status** — PARTIALLY_IMPLEMENTED
+- **Status** — IN_PROGRESS
 - **Implementation** — Separate staff route, presentation and text-free practice.
 - **Modified files** — apps/workstation/src/Story.tsx, apps/workstation/src/Scene.ts
 - **Tests** — —
 - **Evidence** — apps/workstation/src/Story.tsx, apps/workstation/src/Scene.ts
 - **Residual risk** — Full acceptance outstanding for cinematic interface obstructing tasks
 - **Blocker** — —
-- **Next action** — Separate storytelling, clinical operations and patient interfaces.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Next action** — Finish the seven-chapter story and verify the rehearsal and handoff without exposing private data.
+- **Last updated** — 2026-12-15T00:02:54+05:30
 - **Responsible agent** — Codex
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
-- **Expected files** — apps/workstation/src/Story.tsx, apps/workstation/src/Scene.ts
+- **Expected files** — apps/workstation/src/Story.tsx, apps/workstation/src/story.css, apps/workstation/active-test.mjs
 - **Required test** — AT-LIM-106
-- **Acceptance** — Separate storytelling, clinical operations and patient interfaces.
+- **Acceptance** — No judgment required to find the primary action. Keyboard, 320px and no WebGL must still work. Use measured fictional data.
 - **Human approval** — Design and QA
 - **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 

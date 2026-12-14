@@ -114,3 +114,7 @@ Block unsupported residual text in each original instruction even after clarific
 ## 2026-12-14T23:56:31+05:30 · Codex · CRIT-003 and engineering evidence
 
 Authenticated GET /api/engineering reads an allowlist of tracker fields and measured artifacts. The staff Evidence tab filters statuses, risks, tests and comparisons. Cross-check clinical and independent dimensions separately. Product hold alerts added to History and Plan. Last Edge run used the isolated build and an ephemeral signer.
+
+## 2026-12-15T00:02:54+05:30 · Codex · Signing key v7
+
+Preserve original public key while wrapping PKCS#8 locally. On Windows use a domain-separated secret derived from DPAPI-protected key material. Require verified legacy signatures and matching public key at startup. Never automatically replace a missing issuer. Restore sessions cleared and queued work interrupted. T3-V7-1 passed.

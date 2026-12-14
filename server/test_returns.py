@@ -177,22 +177,26 @@ def test_auth_limits_and_redaction(env):
 
 def test_migrate_v2_without_rewriting(tmp_path, monkeypatch):
     monkeypatch.setattr(s, "HOME", tmp_path)
+    key = ec.generate_private_key(ec.SECP256R1())
+    sig = key.sign(b"unchanged",ec.ECDSA(hashes.SHA256()))
+    (tmp_path/"issuer.pem").write_bytes(key.private_bytes(
+        serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,serialization.NoEncryption()))
     with s.db(True) as db:
         db.executescript((s.ROOT / "server/001.sql").read_text())
         db.execute("insert into users values('fixture','staff','a','x','x')")
         db.execute("insert into cases values('c','a',9,'snapshot',NULL,1)")
         db.execute(
             "insert into revisions values('c',1,?,?,'original','fixture',1)",
-            (b"unchanged", b"signature"),
+            (b"unchanged", sig),
         )
     s.setup()
     s.setup()
     with s.db() as db:
-        assert db.execute("pragma user_version").fetchone()[0] == 6
+        assert db.execute("pragma user_version").fetchone()[0] == 7
         assert db.execute("select patient_id from cases").fetchone()[0] is None
         assert tuple(
             db.execute("select manifest,signature,snapshot from revisions").fetchone()
-        ) == (b"unchanged", b"signature", "original")
+        ) == (b"unchanged", sig, "original")
         assert not db.execute("pragma foreign_key_check").fetchall()
         db.execute("pragma user_version=99")
     with pytest.raises(RuntimeError):

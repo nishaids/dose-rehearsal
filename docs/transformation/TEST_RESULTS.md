@@ -188,3 +188,15 @@ DOSE_ISOLATED_BUILD=1 node apps/workstation/browser-test.mjs — 14 passed, 0 fa
 ## 2026-12-14T23:56:31+05:30 · Codex · T3-STAFF-4 · CRIT-003 CRIT-004 CRIT-006 CRIT-001 GAP-001
 
 DOSE_ISOLATED_BUILD=1 node apps/workstation/browser-test.mjs — 15 passed, 0 failed, no skips. 6.56 s build, entry 84.46 kB gzip. Deferred scene 514.99 kB raw triggers warning. Added register search, totals and 8 matched-test evidence links. Re-ran earlier 14 groups.
+
+## 2026-12-15T00:02:54+05:30 · Codex · T3-SIGNER-1 · LIM-086 LIM-092 CRIT-025
+
+python -m pytest -q server/test_identity.py server/test_returns.py server/test_engineering.py server/test_product.py — 25 passed, 0 failed, no skips. 34.88 s. Key replacement and encrypted restore included.
+
+## 2026-12-15T00:02:54+05:30 · Codex · T3-V7-1 · LIM-086 LIM-092 LIM-104 CRIT-025 CRIT-003 CRIT-005
+
+python -m pytest -q server — 228 passed, 0 failed, no skips. 186.36 s. One Starlette deprecation. Included interrupted provider jobs on restore, wrong password, signature validation, no silent issuer regeneration and migration rollback on invalid archive.
+
+## 2026-12-15T00:02:54+05:30 · Codex · T3-ACTIVE-1 · LIM-057 LIM-062 LIM-106 LIM-107 LIM-110
+
+DOSE_ISOLATED_BUILD=1 node apps/workstation/active-test.mjs — 7 passed, 0 failed, no skips. Before seven chapters, isolated frontend served via interception on 8766. Verified all eight revision 4 preview hashes, desktop and mobile WebGL, reduced motion, no WebGL, error types and keyboard. CTA visible 371/305/357/367 ms respectively. 33 draws, 4142 triangles, nine textures and 33 geometries.

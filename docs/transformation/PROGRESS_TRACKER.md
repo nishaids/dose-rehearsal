@@ -1,6 +1,6 @@
 # Dose Rehearsal 3.0 Progress Tracker
 
-2026-12-14T23:56:31+05:30 · Codex · development/dose-2-safety · Git checkpoint 933c413d0149262cce59a153440007bc7b6fd956
+2026-12-15T00:02:54+05:30 · Codex · development/dose-2-safety · Git checkpoint 84cd46ef2f0a3ccb229ef61b301c200ca25dfe6c
 
 ## Original 120 limitations
 
@@ -40,19 +40,19 @@ Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering coun
 
 ## Current task
 
-LIM-086 · IN_PROGRESS · Signing-key lifecycle
+LIM-106 · IN_PROGRESS · Cinematic interface obstructing tasks
 
-Implement protected key generation, storage, rotation, revocation and auditable trust management.
+Separate storytelling, clinical operations and patient interfaces.
 
-Last action — Reviewed signing and backup paths.
+Last action — Reviewed the reference frames and 3D composition. Verified the prior build at desktop and mobile.
 
-Next action — Protect issuer keys on Windows. Refuse silent re-key on loss, verify migration and encrypted restore.
+Next action — Finish the seven-chapter story and verify the rehearsal and handoff without exposing private data.
 
-Files — server/store.py, scripts/backup.py, server/test_identity.py
+Files — apps/workstation/src/Story.tsx, apps/workstation/src/story.css, apps/workstation/active-test.mjs
 
 Dependencies — —
 
-Verification remaining — Refuse missing or swapped issuer and preserve public identity across backup and restore. Retain explicit rotation as an external gate.
+Verification remaining — No judgment required to find the primary action. Keyboard, 320px and no WebGL must still work. Use measured fictional data.
 
 ## Additional work outside the 120
 

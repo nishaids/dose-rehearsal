@@ -91,9 +91,9 @@ def fixture_bundle(dest):
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as temp:
+        source_home = s.HOME
         s.HOME = Path(temp)
-        shutil.copy(root / ".private/issuer.pem", s.HOME / "issuer.pem")
-        s.setup()
+        s.setup(initial_issuer=s.issuer.load(source_home, legacy=True))
         print("Isolated automated review fixture, no human attestation.")
         print(
             "Signed revision",

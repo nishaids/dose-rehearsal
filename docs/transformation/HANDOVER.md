@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T23:56:31+05:30 · Codex · development/dose-2-safety · Git checkpoint 933c413d0149262cce59a153440007bc7b6fd956
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-15T00:02:54+05:30 · Codex · development/dose-2-safety · Git checkpoint 84cd46ef2f0a3ccb229ef61b301c200ca25dfe6c
 
 ## Mission
 
@@ -10,43 +10,43 @@ Continue MASTER_BUILD_DIRECTIVE_V3.md and MASTER_PROMPT.md from LIMITATIONS_REGI
 
 ## Completed during this session
 
-Fictional catalogue checks and read-only staff engineering evidence view implemented. Re-run combined suite after key protection. Keep port 8766 unmodified.
+Issuer v7 tested in disposable clinics. Confirmed public audio hashes and existing story on isolated build. New story in progress.
 
 See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BLOCKERS.md for unresolved external gates.
 
 ## Current task
 
-LIM-086 · IN_PROGRESS · Signing-key lifecycle
+LIM-106 · IN_PROGRESS · Cinematic interface obstructing tasks
 
-Implement protected key generation, storage, rotation, revocation and auditable trust management.
+Separate storytelling, clinical operations and patient interfaces.
 
-Last action — Reviewed signing and backup paths.
+Last action — Reviewed the reference frames and 3D composition. Verified the prior build at desktop and mobile.
 
-Next action — Protect issuer keys on Windows. Refuse silent re-key on loss, verify migration and encrypted restore.
+Next action — Finish the seven-chapter story and verify the rehearsal and handoff without exposing private data.
 
-Files — server/store.py, scripts/backup.py, server/test_identity.py
+Files — apps/workstation/src/Story.tsx, apps/workstation/src/story.css, apps/workstation/active-test.mjs
 
 Dependencies — —
 
-Verification remaining — Refuse missing or swapped issuer and preserve public identity across backup and restore. Retain explicit rotation as an external gate.
+Verification remaining — No judgment required to find the primary action. Keyboard, 320px and no WebGL must still work. Use measured fictional data.
 
 ## Current incomplete task
 
-LIM-086 · Per-install P-256 signing key in plaintext.
+LIM-106 · Separate staff route, presentation and text-free practice.
 
-Technical issue — Full acceptance outstanding for signing-key lifecycle
+Technical issue — Full acceptance outstanding for cinematic interface obstructing tasks
 
-Last engineering command — git grep issuer.pem
+Last engineering command — node apps/workstation/active-test.mjs
 
-Result — Unencrypted local file and unintended replacement risk.
+Result — T3-ACTIVE-1 passed.
 
 ## Exact next action
 
-Protect issuer keys on Windows. Refuse silent re-key on loss, verify migration and encrypted restore.
+Finish the seven-chapter story and verify the rehearsal and handoff without exposing private data.
 
 ## Pending tasks
 
-LIM-086, CRIT-001, CRIT-008, CRIT-009, CRIT-011, CRIT-013, CRIT-014, CRIT-015, CRIT-016, CRIT-017, CRIT-018, CRIT-019. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
+CRIT-001, CRIT-008, CRIT-009, CRIT-011, CRIT-013, CRIT-014, CRIT-015, CRIT-016, CRIT-017, CRIT-018, CRIT-019, CRIT-020. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
 
 ## Known errors and blockers
 
@@ -54,7 +54,7 @@ Open test failures — —. Keep PID 9652, live dist, local credentials and revi
 
 ## Uncommitted changes
 
-Checkpoint includes synthetic product and dashboard, updated tests and documentary comparison.
+Seven-chapter story work pending. Live PID 9652 untouched.
 
 ## Important decisions
 
@@ -62,7 +62,7 @@ See ARCHITECTURE_DECISIONS.md. No real records or paid calls. The local keyword 
 
 ## Verification required
 
-Refuse missing or swapped issuer and preserve public identity across backup and restore. Retain explicit rotation as an external gate. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
+No judgment required to find the primary action. Keyboard, 320px and no WebGL must still work. Use measured fictional data. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
 
 ## Instructions for the next agent
 

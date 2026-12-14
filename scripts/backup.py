@@ -4,7 +4,7 @@ import argparse, getpass, io, json, os, tempfile, zipfile, sqlite3
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-from server import store as s, identity
+from server import store as s, identity, issuer
 import hashlib
 
 
@@ -23,32 +23,40 @@ def derive(password, salt):
 def backup(src, out, password):
     if out.exists():
         raise ValueError("Choose a new backup filename")
+    if not (src/"clinic.db").is_file() or not (src/"issuer.pem").is_file():
+        raise ValueError("Clinic database and issuer required")
     salt = os.urandom(16)
     nonce = os.urandom(12)
     buf = io.BytesIO()
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp) / "clinic.db"
-        with sqlite3.connect(src / "clinic.db") as a, sqlite3.connect(copy) as b:
+        with sqlite3.connect((src/"clinic.db").resolve().as_uri()+"?mode=ro",uri=True) as a, sqlite3.connect(copy) as b:
             a.backup(b)
             version = b.execute("PRAGMA user_version").fetchone()[0]
-            if version == 6:
+            if version not in (2,3,4,5,6,7):
+                raise ValueError("Unsupported clinic version")
+            if version in (6, 7):
                 identity.migrate(b, src)
+                if version == 7:
+                    issuer.verify(b, src)
         a.close()
         b.close()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
             z.write(copy, "clinic.db")
-            if version == 6:
+            if version in (6, 7):
                 z.writestr("identity.portable", identity.load(src))
             for p in src.rglob("*"):
+                if p.is_symlink() or not p.resolve().is_relative_to(src.resolve()):
+                    continue
                 if (
                     p.is_file()
                     and p.parent == src
                     and (
-                        p.name in ("issuer.pem", "device-pin.txt", "demo-logins.json","roster-logins.json")
+                        p.name in ("issuer.pem", "device-pin.txt", "demo-logins.json","roster-logins.json","public-audio.json")
                         or p.name.startswith(("training-", "adaption-"))
                     )
                     or p.is_file()
-                    and p.parent == src / "media"
+                    and p.parent in (src/"media",src/"voice-review")
                 ):
                     z.write(p, p.relative_to(src))
     out.write_bytes(
@@ -79,12 +87,20 @@ def restore(src, dest, password):
                     raise ValueError("Invalid backup entry")
                 path.parent.mkdir(exist_ok=True)
                 path.write_bytes(z.read(n))
+        if not (work/"issuer.pem").is_file() or not (work/"clinic.db").is_file():
+            raise ValueError("Incomplete backup")
         with sqlite3.connect(work / "clinic.db") as c:
             if c.execute("pragma integrity_check").fetchone()[0] != "ok" or c.execute("pragma foreign_key_check").fetchone():
                 raise ValueError("Corrupt backup")
-            if c.execute("pragma user_version").fetchone()[0] == 6:
+            version = c.execute("pragma user_version").fetchone()[0]
+            if version in (6, 7):
                 identity.migrate(c, work)
+                if version == 7:
+                    issuer.verify(c, work)
+            if version not in (2,3,4,5,6,7):
+                raise ValueError("Unsupported backup version")
             c.execute("delete from sessions")
+            c.execute("UPDATE jobs SET status='interrupted' WHERE status IN ('queued','running')")
         c.close()
         os.replace(work, dest)
 

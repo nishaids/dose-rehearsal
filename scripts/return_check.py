@@ -22,9 +22,9 @@ def alarms():
 
 
 def exercise(folder):
+    source_home = s.HOME
     s.HOME = folder
-    shutil.copy(ROOT / ".private/issuer.pem", folder / "issuer.pem")
-    s.setup()
+    s.setup(initial_issuer=s.issuer.load(source_home, legacy=True))
     from fastapi.testclient import TestClient
     from server.app import app
 
