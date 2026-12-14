@@ -53,3 +53,7 @@ apps/android/gradlew.bat testDebugUnitTest assembleDebug --offline --console=pla
 ## 2026-12-14T22:26:27+05:30 · Buffy · T-DEVICE-BUILD · LIM-085
 
 npm.cmd run build --prefix apps/workstation — built in 5.75 s, exit 0. The device handoff panel compiles into the Follow-up tab. The panel was not opened in a browser during this session.
+
+## 2026-12-14T22:32:39+05:30 · Buffy · T-RECONCILE · BUG-003 CRIT-009
+
+.venv/Scripts/python.exe -m pytest -q server/test_reconcile.py — 3 passed, 0 failed, no skips. 3.71 s. Covers the field-by-field source diff with quote, review rejected without a note, rejected with a short note, approval blocked before review, signed note and audit record, one reconciliation per issued plan, the no-diff path, and the refusal to clear a negative source with a note. Full suite after the change — 111 passed in 38.68 s. npm.cmd run build --prefix apps/workstation — built in 6.03 s, exit 0. The reconciliation panel was not opened in a browser.

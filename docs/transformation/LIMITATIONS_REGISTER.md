@@ -2993,16 +2993,16 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Require explicit reconciled change
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Omitted dates or food if safeguards fail.
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — The clarification diff names every source field it drops or changes with the original quote, and the signer must record a reconciliation note. The original text stays in the case record. Restoring it into the draft is still a manual edit.
+- **Modified files** — server/domain.py, server/app.py, server/bundle.py
+- **Tests** — T-RECONCILE
+- **Evidence** — server/test_reconcile.py
+- **Residual risk** — Omitted dates or food if a reviewer writes a note without checking the quote.
 - **Blocker** — —
-- **Next action** — Require explicit reconciled change
-- **Last updated** — 2026-12-14T22:06:25+05:30
-- **Responsible agent** — Codex
+- **Next action** — Add a one-action restore of the original source text before review.
+- **Last updated** — 2026-12-14T22:32:39+05:30
+- **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — server/domain.py
 - **Required test** — AT-CRIT-009
@@ -3834,16 +3834,16 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Detect silently removed or changed source facts. Require explicit reconciliation.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — Original recognized facts and conflicts survive clarification checks.
-- **Modified files** — server/domain.py, server/test_safety.py
-- **Tests** — T-SAFE-1
-- **Evidence** — server/test_safety.py, docs/transformation/TEST_RESULTS.md
-- **Residual risk** — Unrecognized natural language and explicit conflict resolution need more controls.
+- **Status** — VERIFIED
+- **Implementation** — A clarification is diffed field by field against the doctor and pharmacist notes, with the original quote. Each dropped or changed fact blocks review and issue until the reviewer records a reconciliation note of at least 20 characters. The note and its exact fact list are signed into the review seal and written to the audit trail. A negative or unsupported source cannot be cleared by a note.
+- **Modified files** — server/domain.py, server/app.py, server/bundle.py, server/test_reconcile.py, apps/workstation/src/Counter.tsx
+- **Tests** — T-RECONCILE
+- **Evidence** — server/test_reconcile.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Only recognised vocabulary is compared. Unmapped wording still relies on the existing unmapped-instruction check and on the reviewer.
 - **Blocker** — —
-- **Next action** — Unrecognized natural language and explicit conflict resolution need more controls.
-- **Last updated** — 2026-12-14T22:12:52+05:30
-- **Responsible agent** — Codex
+- **Next action** — Extend the source diff to unmapped phrases once the clinical vocabulary is approved.
+- **Last updated** — 2026-12-14T22:32:39+05:30
+- **Responsible agent** — Buffy
 - **Commit** — c767e11f5806b9682246dfadfe965f41d2a56ccb
 - **Expected files** — server/domain.py, server/test_safety.py
 - **Required test** — AT-BUG-003

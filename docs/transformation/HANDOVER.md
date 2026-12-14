@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T22:27:05+05:30 · Codex · development/dose-2-safety · Git checkpoint ba6d0730ecf6aa0c9386741e637411f732449bfa
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T22:32:54+05:30 · Codex · development/dose-2-safety · Git checkpoint 4ae3cf0e48d3a69c404f2c7d77facf7784ae5856
 
 ## Mission
 
@@ -10,43 +10,43 @@ Continue MASTER_PROMPT.md from LIMITATIONS_REGISTER.md. Keep the existing fictio
 
 ## Completed during this session
 
-LIM-083, LIM-081 and LIM-085 verified: signed device returns, withdrawal acknowledgement and per-phone PIN enrollment without a compiled digest.
+LIM-083, LIM-081 and LIM-085 verified with signed device returns and per-phone PIN. BUG-003 verified with a source-fact diff and signed reconciliation note.
 
 See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BLOCKERS.md for unresolved external gates.
 
 ## Current task
 
-BUG-003 · PARTIALLY_IMPLEMENTED · A clarification replaces the entire source during validation
+CRIT-001 · NOT_STARTED · Wrong patient selected by staff.
 
-Detect silently removed or changed source facts. Require explicit reconciliation.
+Require positive match and bind case
 
-Last action — Verified signed device returns, withdrawal acknowledgement and per-phone PIN enrollment. 108 Python and 19 Android JVM tests passed.
+Last action — BUG-003 verified: a clarification diff now blocks review until a signed reconciliation note is recorded.
 
-Next action — Detect a clarification that silently removes or changes source facts and require explicit reconciliation.
+Next action — Add a two-identifier release step and a frozen handoff for the shared queue.
 
-Files — server/domain.py, server/test_safety.py
+Files — server/app.py
 
 Dependencies — —
 
-Verification remaining — Detect silently removed or changed source facts. Require explicit reconciliation.
+Verification remaining — Simulate shared queue. Verify two identifiers before release and freeze handoff.
 
 ## Current incomplete task
 
-BUG-003 · Original recognized facts and conflicts survive clarification checks.
+CRIT-001 · No implementation identified for this requirement.
 
-Technical issue — Unrecognized natural language and explicit conflict resolution need more controls.
+Technical issue — Instructions reach another patient if safeguards fail.
 
-Last engineering command — python -m pytest -q server && gradlew.bat testDebugUnitTest assembleDebug --offline
+Last engineering command — python -m pytest -q server
 
-Result — 108 passed and 19 JVM tests passed
+Result — 111 passed
 
 ## Exact next action
 
-Detect a clarification that silently removes or changes source facts and require explicit reconciliation.
+Add a two-identifier release step and a frozen handoff for the shared queue.
 
 ## Pending tasks
 
-BUG-003, CRIT-001, CRIT-002, CRIT-003, CRIT-004, CRIT-005, CRIT-006, CRIT-007, CRIT-008, CRIT-009, CRIT-010, CRIT-011. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
+CRIT-001, CRIT-002, CRIT-003, CRIT-004, CRIT-005, CRIT-006, CRIT-007, CRIT-008, CRIT-009, CRIT-010, CRIT-011, CRIT-012. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
 
 ## Known errors and blockers
 
@@ -62,7 +62,7 @@ See ARCHITECTURE_DECISIONS.md. No real records or paid calls. The local keyword 
 
 ## Verification required
 
-Detect silently removed or changed source facts. Require explicit reconciliation. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
+Simulate shared queue. Verify two identifiers before release and freeze handoff. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
 
 ## Instructions for the next agent
 

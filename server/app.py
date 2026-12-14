@@ -8,7 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import Field
 from . import store as s, voice, returns
-from .domain import Draft, Strict, Attempt, check, score
+from .domain import Draft, Strict, Attempt, blocking, check, score
 from .bundle import (
     issue,
     export,
@@ -324,6 +324,7 @@ class Review(Version):
     fluent: Literal[True]
     fields: Literal[True]
     audio: str
+    reconcile: str = Field(default="", max_length=2000)
 
 
 @app.post("/api/cases/{cid}/review")
@@ -331,7 +332,22 @@ def review(cid: str, p: Review, u=Depends(staff)):
     with s.db(True) as c:
         r = case(c, cid, u, p.version)
         d = Draft.model_validate_json(r["draft"])
-        issues = check(d)["issues"]
+        note = p.reconcile.strip()
+        diff = check(d)["sourceDiff"]
+        if diff and len(note) < 20:
+            raise HTTPException(
+                422,
+                "Record why each changed source fact is replaced: "
+                + "; ".join(
+                    item["field"]
+                    + " "
+                    + str(item["source"])
+                    + " -> "
+                    + str(item["clarification"])
+                    for item in diff
+                ),
+            )
+        issues, _ = blocking(d, {"facts": diff} if diff else None)
         if not matches(c, cid, d):
             issues.append(
                 "Narration no longer matches this plan. Replace or rebind it."
@@ -342,20 +358,32 @@ def review(cid: str, p: Review, u=Depends(staff)):
             raise HTTPException(422, str(e))
         if issues or p.audio != d.audio:
             raise HTTPException(422, issues or "Audio changed")
+        record = {
+            "by": u["name"],
+            "sha": d.audio,
+            "media": media,
+            "at": time.time(),
+            "seal": review_seal(
+                cid, r["version"] + 1, d, media, note if diff else ""
+            ),
+        }
+        if diff:
+            record["reconciliation"] = {
+                "facts": diff,
+                "note": note,
+                "by": u["name"],
+                "at": time.time(),
+            }
+            s.audit(
+                c,
+                cid,
+                u["name"],
+                "source reconciliation",
+                record["reconciliation"],
+            )
         c.execute(
             "update cases set version=version+1,review=? where id=?",
-            (
-                json.dumps(
-                    {
-                        "by": u["name"],
-                        "sha": d.audio,
-                        "media": media,
-                        "at": time.time(),
-                        "seal": review_seal(cid, r["version"] + 1, d, media),
-                    }
-                ),
-                cid,
-            ),
+            (json.dumps(record), cid),
         )
         s.audit(c, cid, u["name"], "review", p.model_dump())
     return {"ok": True}

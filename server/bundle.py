@@ -2,7 +2,7 @@ import io, json, zipfile, time
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 from . import store as s
-from .domain import Draft, check
+from .domain import Draft, blocking
 
 PROMPTS = ("amount", "time", "pack", "help", "change", "success", "reminder")
 
@@ -91,20 +91,24 @@ def matches(c, cid, d):
     )
 
 
-def review_seal(cid, version, d, media):
+def review_seal(cid, version, d, media, note=""):
     from . import voice
 
-    return s.sha(
-        s.canon(["review-v2", cid, version, binding(d), d.audio, media, voice.lines()])
-    )
+    parts = ["review-v2", cid, version, binding(d), d.audio, media, voice.lines()]
+    if note:
+        parts.append(note)
+    return s.sha(s.canon(parts))
 
 
 def issue(c, row, user, withdraw=False):
     d = Draft.model_validate_json(row["draft"])
-    if not withdraw and (check(d)["issues"] or row["review"] is None):
-        raise ValueError(
-            "Resolve issues and review the exact saved script, prompts and sound"
-        )
+    recorded = json.loads(row["review"]) if row["review"] else None
+    if not withdraw:
+        issues, _ = blocking(d, (recorded or {}).get("reconciliation"))
+        if issues or recorded is None:
+            raise ValueError(
+                "Resolve issues and review the exact saved script, prompts and sound"
+            )
     revision = c.execute(
         "select coalesce(max(rev),0)+1 from revisions where case_id=?", (row["id"],)
     ).fetchone()[0]
@@ -112,9 +116,10 @@ def issue(c, row, user, withdraw=False):
         raise ValueError("No previous revision")
     files = {} if withdraw else media_for(c, row["id"], d, seed=False)
     if not withdraw:
-        review = json.loads(row["review"])
+        review = recorded
+        note = (review.get("reconciliation") or {}).get("note", "")
         if not matches(c, row["id"], d) or review.get("seal") != review_seal(
-            row["id"], row["version"], d, files
+            row["id"], row["version"], d, files, note
         ):
             raise ValueError("Instructions or media changed. Listen and review again.")
     plan = dict(

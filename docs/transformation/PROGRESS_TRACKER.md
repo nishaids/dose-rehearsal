@@ -1,6 +1,6 @@
 # Dose Rehearsal 2.0 Progress Tracker
 
-2026-12-14T22:27:05+05:30 · Codex · development/dose-2-safety · Git checkpoint ba6d0730ecf6aa0c9386741e637411f732449bfa
+2026-12-14T22:32:54+05:30 · Codex · development/dose-2-safety · Git checkpoint 4ae3cf0e48d3a69c404f2c7d77facf7784ae5856
 
 ## Original 120 limitations
 
@@ -40,23 +40,23 @@ Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering coun
 
 ## Current task
 
-BUG-003 · PARTIALLY_IMPLEMENTED · A clarification replaces the entire source during validation
+CRIT-001 · NOT_STARTED · Wrong patient selected by staff.
 
-Detect silently removed or changed source facts. Require explicit reconciliation.
+Require positive match and bind case
 
-Last action — Verified signed device returns, withdrawal acknowledgement and per-phone PIN enrollment. 108 Python and 19 Android JVM tests passed.
+Last action — BUG-003 verified: a clarification diff now blocks review until a signed reconciliation note is recorded.
 
-Next action — Detect a clarification that silently removes or changes source facts and require explicit reconciliation.
+Next action — Add a two-identifier release step and a frozen handoff for the shared queue.
 
-Files — server/domain.py, server/test_safety.py
+Files — server/app.py
 
 Dependencies — —
 
-Verification remaining — Detect silently removed or changed source facts. Require explicit reconciliation.
+Verification remaining — Simulate shared queue. Verify two identifiers before release and freeze handoff.
 
 ## Additional work outside the 120
 
-- additional_critical_risks — {'NOT_STARTED': 27, 'PARTIALLY_IMPLEMENTED': 2}
+- additional_critical_risks — {'NOT_STARTED': 26, 'PARTIALLY_IMPLEMENTED': 3}
 - gaps — {'VERIFIED': 1}
 - competitors — {'NOT_STARTED': 8}
-- defects — {'VERIFIED': 2, 'PARTIALLY_IMPLEMENTED': 1}
+- defects — {'VERIFIED': 3}

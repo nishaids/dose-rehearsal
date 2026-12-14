@@ -113,20 +113,58 @@ def extract(text):
     }
 
 
+RECONCILE = "Clarification changes or omits source "
+
+
+def source_diff(d):
+    """Source facts that a clarification drops or changes, with the original quote."""
+    if not (d.clarification and d.clarified_by):
+        return []
+    source = extract(d.doctor + "\n" + d.pharmacist)
+    plan = extract(d.clarification)["fields"]
+    out = []
+    for key, prior in source["fields"].items():
+        now = plan.get(key)
+        if prior is None or prior == now:
+            continue
+        quotes = [span["quote"] for span in source["evidence"].get(key, [])]
+        out.append(
+            {
+                "field": key,
+                "source": prior,
+                "clarification": now,
+                "quote": quotes[0] if quotes else "",
+            }
+        )
+    return out
+
+
+def blocking(d, reconciliation=None):
+    """Issues that still stop review. A recorded reconciliation covers only its exact diff."""
+    result = check(d)
+    issues = list(result["issues"])
+    if reconciliation and reconciliation.get("facts") == result["sourceDiff"]:
+        issues = [m for m in issues if not m.startswith(RECONCILE)]
+    return issues, result
+
+
 def check(d):
     resolved = bool(d.clarification and d.clarified_by)
     text = d.clarification if resolved else d.doctor + "\n" + d.pharmacist
     result = extract(text)
+    result["sourceDiff"] = source_diff(d)
     if resolved:
         source = extract(d.doctor + "\n" + d.pharmacist)
         result["sourceEvidence"] = source["evidence"]
-        for key, prior in source["fields"].items():
-            if prior is not None and prior != result["fields"][key]:
-                result["issues"].append(
-                    "Clarification changes or omits source "
-                    + key
-                    + ". Reconcile the original notes first."
-                )
+        for item in result["sourceDiff"]:
+            result["issues"].append(
+                RECONCILE
+                + item["field"]
+                + ": source says "
+                + str(item["source"])
+                + (" (\"" + item["quote"] + "\")" if item["quote"] else "")
+                + ", the clarification does not. Record why it changes."
+            )
         if any(
             msg.startswith(("Conflicting", "Unsupported")) for msg in source["issues"]
         ):

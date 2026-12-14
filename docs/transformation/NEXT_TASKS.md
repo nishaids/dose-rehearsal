@@ -4,7 +4,6 @@ The task ID is the limitation ID. Read the dependency before starting a successo
 
 | Id | Original limitation | Priority | Dependencies | Expected files | Required test | Acceptance | Status |
 |---|---|---|---|---|---|---|---|
-| BUG-003 | A clarification replaces the entire source during validation | P0 | — | server/domain.py, server/test_safety.py | AT-BUG-003 | Detect silently removed or changed source facts. Require explicit reconciliation. | PARTIALLY_IMPLEMENTED |
 | CRIT-001 | Wrong patient selected by staff. | P0 | — | server/app.py | AT-CRIT-001 | Simulate shared queue. Verify two identifiers before release and freeze handoff. | NOT_STARTED |
 | CRIT-002 | Incorrect medication-plan association. | P0 | — | server/bundle.py | AT-CRIT-002 | Simulate wrong revision pointer. Verify case and revision mismatch and reconcile latest signed receipt. | NOT_STARTED |
 | CRIT-003 | Correct drug but wrong formulation. | P0 | — | server/domain.py | AT-CRIT-003 | Simulate look-alike product. Verify compare product attributes and quarantine uncertain product. | NOT_STARTED |
@@ -13,7 +12,7 @@ The task ID is the limitation ID. Read the dependency before starting a successo
 | CRIT-006 | False professional attestations. | P0 | — | server/app.py | AT-CRIT-006 | Simulate checkbox mistaken for credentials. Verify verify role roster and suspend issuance. | NOT_STARTED |
 | CRIT-007 | Contradictory source documents. | P0 | — | server/domain.py | AT-CRIT-007 | Simulate discordant notes. Verify cross-source comparison and send to prescriber. | NOT_STARTED |
 | CRIT-008 | AI hallucinations presented with high confidence. | P0 | — | server/domain.py | AT-CRIT-008 | Simulate untraceable model field. Verify check matching span and manual transcription. | NOT_STARTED |
-| CRIT-009 | Prescription clarification that accidentally overwrites other valid instructions. | P0 | — | server/domain.py | AT-CRIT-009 | Simulate replacement text loses facts. Verify compare unaffected fields and restore original evidence. | NOT_STARTED |
+| CRIT-009 | Prescription clarification that accidentally overwrites other valid instructions. | P0 | — | server/domain.py | AT-CRIT-009 | Simulate replacement text loses facts. Verify compare unaffected fields and restore original evidence. | PARTIALLY_IMPLEMENTED |
 | CRIT-010 | Misinterpreted negative statements. | P0 | — | server/domain.py | AT-CRIT-010 | Simulate negation ignored. Verify negative phrase challenge and clarify intent. | NOT_STARTED |
 | CRIT-011 | Unresolved instructions hidden by a successful extraction score. | P0 | — | server/domain.py | AT-CRIT-011 | Simulate aggregate confidence. Verify per-field completeness and display unresolved fields. | NOT_STARTED |
 | CRIT-012 | Incorrect decimal points or measurement units. | P0 | — | server/domain.py | AT-CRIT-012 | Simulate lossy coercion. Verify strict type and unit checks and verify source. | NOT_STARTED |

@@ -39,6 +39,12 @@ type State = {
     issues: string[];
     fields: Record<string, string | number | null>;
     evidence: Record<string, { quote: string }[]>;
+    sourceDiff?: {
+      field: string;
+      source: string;
+      clarification: string | null;
+      quote: string;
+    }[];
   };
 };
 export default function Counter() {
@@ -50,6 +56,7 @@ export default function Counter() {
     [name, username] = useState("pharmacist"),
     [pwd, password] = useState("");
   const [checks, review] = useState(false),
+    [reconcile, reconciled] = useState(""),
     [heard, listen] = useState(false),
     [sample, scan] = useState("printed"),
     [ocr, transcribe] = useState(""),
@@ -734,6 +741,36 @@ export default function Counter() {
               </label>
               {!dirty && <Recording accept={upload} />}
             </details>
+            {!!cs.checks.sourceDiff?.length && (
+              <div role="alert" className="handoff">
+                <p>
+                  The clarification drops or changes these original facts. Check
+                  each one against the source note before you review.
+                </p>
+                <ul>
+                  {cs.checks.sourceDiff.map((r) => (
+                    <li key={r.field}>
+                      <strong>{r.field}</strong> — source “{r.source}”{" "}
+                      {r.quote ? `(“${r.quote}”) ` : ""}→ clarification{" "}
+                      {r.clarification ? `“${r.clarification}”` : "omits it"}
+                    </li>
+                  ))}
+                </ul>
+                <label>
+                  Reconciliation note · required
+                  <textarea
+                    value={reconcile}
+                    onChange={(e) => reconciled(e.target.value)}
+                    placeholder="Name the professional and say why each original fact changes."
+                  />
+                </label>
+                <p role="status">
+                  {reconcile.trim().length >= 20
+                    ? "Recorded with the review and the audit trail."
+                    : "At least 20 characters. This note is signed with the review."}
+                </p>
+              </div>
+            )}
             <label>
               <input
                 type="checkbox"
@@ -754,7 +791,8 @@ export default function Counter() {
                 needsVoice ||
                 !checks ||
                 !heard ||
-                cs.reviewed
+                cs.reviewed ||
+                (!!cs.checks.sourceDiff?.length && reconcile.trim().length < 20)
               }
               onClick={() =>
                 act(async () => {
@@ -764,6 +802,7 @@ export default function Counter() {
                     fluent: true,
                     fields: true,
                     audio: draft.audio,
+                    reconcile,
                   });
                   await refresh();
                 }, "Review recorded")

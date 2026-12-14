@@ -27,3 +27,12 @@ Created development/dose-2-safety from 0b04dcf. Preserved the 19 existing web ch
 - Files — server/returns.py, server/002.sql, server/conftest.py, server/test_returns.py, server/app.py, server/store.py, server/operations.py, apps/android/app/src/main/java/org/techphantoms/dose/{DeviceProof,DevicePin,MainActivity}.kt, apps/android/app/src/test/java/org/techphantoms/dose/{ProofTest,PinTest}.kt, apps/workstation/src/{DeviceReturns,Counter}.tsx, scripts/{provision,emulator_journey,device_check,return_check,sarah_device}.py, README.md
 - Not verified — Emulator journeys, Android Keystore behaviour on hardware, and the device panel in a browser.
 - Next — BUG-003 source-fact reconciliation.
+
+## 2026-12-14T22:32:39+05:30 · Buffy · BUG-003 CRIT-009
+
+- server/domain.py — Added source_diff and blocking. A clarification now yields a per-field diff with the original quote, and the reconcile issues are the only ones a signed note can clear.
+- server/app.py — Review accepts a reconciliation note, requires 20 characters when the diff is non-empty, writes the facts and note into the review record and the audit trail, and folds the note into the review seal.
+- server/bundle.py — Issuance uses the recorded reconciliation and the note-bound seal. An unsupported or negative source still blocks approval.
+- apps/workstation/src/Counter.tsx — The review tab lists each changed source fact with its quote and requires a reconciliation note.
+- Not verified — The new panel was not opened in a browser.
+- Next — CRIT-001, two identifiers before release.

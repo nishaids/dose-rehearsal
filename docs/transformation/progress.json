@@ -3979,16 +3979,24 @@
       "proposed_solution": "Require explicit reconciled change",
       "priority": "P0",
       "dependencies": [],
-      "status": "NOT_STARTED",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Omitted dates or food if safeguards fail.",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "The clarification diff names every source field it drops or changes with the original quote, and the signer must record a reconciliation note. The original text stays in the case record. Restoring it into the draft is still a manual edit.",
+      "modified_files": [
+        "server/domain.py",
+        "server/app.py",
+        "server/bundle.py"
+      ],
+      "tests": [
+        "T-RECONCILE"
+      ],
+      "evidence": [
+        "server/test_reconcile.py"
+      ],
+      "residual_risk": "Omitted dates or food if a reviewer writes a note without checking the quote.",
       "blocker": null,
-      "next_action": "Require explicit reconciled change",
-      "last_updated": "2026-12-14T22:06:25+05:30",
-      "responsible_agent": "Codex",
+      "next_action": "Add a one-action restore of the original source text before review.",
+      "last_updated": "2026-12-14T22:32:39+05:30",
+      "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
         "server/domain.py"
@@ -4938,24 +4946,27 @@
       "proposed_solution": "Detect silently removed or changed source facts. Require explicit reconciliation.",
       "priority": "P0",
       "dependencies": [],
-      "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Original recognized facts and conflicts survive clarification checks.",
+      "status": "VERIFIED",
+      "implementation": "A clarification is diffed field by field against the doctor and pharmacist notes, with the original quote. Each dropped or changed fact blocks review and issue until the reviewer records a reconciliation note of at least 20 characters. The note and its exact fact list are signed into the review seal and written to the audit trail. A negative or unsupported source cannot be cleared by a note.",
       "modified_files": [
         "server/domain.py",
-        "server/test_safety.py"
+        "server/app.py",
+        "server/bundle.py",
+        "server/test_reconcile.py",
+        "apps/workstation/src/Counter.tsx"
       ],
       "tests": [
-        "T-SAFE-1"
+        "T-RECONCILE"
       ],
       "evidence": [
-        "server/test_safety.py",
+        "server/test_reconcile.py",
         "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Unrecognized natural language and explicit conflict resolution need more controls.",
+      "residual_risk": "Only recognised vocabulary is compared. Unmapped wording still relies on the existing unmapped-instruction check and on the reviewer.",
       "blocker": null,
-      "next_action": "Unrecognized natural language and explicit conflict resolution need more controls.",
-      "last_updated": "2026-12-14T22:12:52+05:30",
-      "responsible_agent": "Codex",
+      "next_action": "Extend the source diff to unmapped phrases once the clinical vocabulary is approved.",
+      "last_updated": "2026-12-14T22:32:39+05:30",
+      "responsible_agent": "Buffy",
       "commit": "c767e11f5806b9682246dfadfe965f41d2a56ccb",
       "expected_files": [
         "server/domain.py",
@@ -5236,6 +5247,21 @@
       "passed": 19,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "T-RECONCILE",
+      "tests": [
+        "T-RECONCILE"
+      ],
+      "ids": [
+        "BUG-003",
+        "CRIT-009"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T22:32:39+05:30",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -5255,14 +5281,14 @@
     }
   },
   "current_task": {
-    "id": "BUG-003",
-    "status": "PARTIALLY_IMPLEMENTED",
-    "last_action": "Verified signed device returns, withdrawal acknowledgement and per-phone PIN enrollment. 108 Python and 19 Android JVM tests passed.",
-    "next_action": "Detect a clarification that silently removes or changes source facts and require explicit reconciliation.",
-    "command": "python -m pytest -q server && gradlew.bat testDebugUnitTest assembleDebug --offline",
-    "result": "108 passed and 19 JVM tests passed"
+    "id": "CRIT-001",
+    "status": "NOT_STARTED",
+    "last_action": "BUG-003 verified: a clarification diff now blocks review until a signed reconciliation note is recorded.",
+    "next_action": "Add a two-identifier release step and a frozen handoff for the shared queue.",
+    "command": "python -m pytest -q server",
+    "result": "111 passed"
   },
-  "session": "LIM-083, LIM-081 and LIM-085 verified: signed device returns, withdrawal acknowledgement and per-phone PIN enrollment without a compiled digest.",
+  "session": "LIM-083, LIM-081 and LIM-085 verified with signed device returns and per-phone PIN. BUG-003 verified with a source-fact diff and signed reconciliation note.",
   "caution": "The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. Never deploy this build for clinical care.",
   "working_tree": "Server returns, 002.sql migration, conftest, store, app and operations edits, plus Android proof, PIN enrollment and the workstation device panel, are in this checkpoint. SQLite v3 applies to new isolated or upgraded installations.",
   "awaiting_clinical_validation": 0,
@@ -5280,8 +5306,8 @@
   "awaiting_external_validation": 3,
   "additional_counts": {
     "additional_critical_risks": {
-      "NOT_STARTED": 27,
-      "PARTIALLY_IMPLEMENTED": 2
+      "NOT_STARTED": 26,
+      "PARTIALLY_IMPLEMENTED": 3
     },
     "gaps": {
       "VERIFIED": 1
@@ -5290,8 +5316,7 @@
       "NOT_STARTED": 8
     },
     "defects": {
-      "VERIFIED": 2,
-      "PARTIALLY_IMPLEMENTED": 1
+      "VERIFIED": 3
     }
   },
   "failed_tests": [],
@@ -5301,7 +5326,7 @@
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-14T22:27:05+05:30",
+  "last_updated": "2026-12-14T22:32:54+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "ba6d0730ecf6aa0c9386741e637411f732449bfa"
+  "latest_commit": "4ae3cf0e48d3a69c404f2c7d77facf7784ae5856"
 }
