@@ -107,16 +107,28 @@ def matches(c, cid, d):
     )
 
 
-def review_seal(cid, version, d, media, note=""):
+def review_seal(cid, version, d, media, note="", authorization=None):
     from . import voice
 
-    parts = ["review-v2", cid, version, binding(d), d.audio, media, voice.lines()]
+    parts = [
+        "review-v3",
+        cid,
+        version,
+        binding(d),
+        d.audio,
+        media,
+        voice.lines(),
+        authorization,
+    ]
     if note:
         parts.append(note)
     return s.sha(s.canon(parts))
 
 
 def issue(c, row, user, withdraw=False):
+    from . import professionals
+
+    issuer = professionals.authorize(c, user, row["clinic"], "issue")
     d = Draft.model_validate_json(row["draft"])
     recorded = json.loads(row["review"]) if row["review"] else None
     if not withdraw:
@@ -134,10 +146,20 @@ def issue(c, row, user, withdraw=False):
     if not withdraw:
         review = recorded
         note = (review.get("reconciliation") or {}).get("note", "")
-        if not matches(c, row["id"], d) or review.get("seal") != review_seal(
-            row["id"], row["version"], d, files, note
+        authorization = professionals.seal_subject(c, row, review.get("by"))
+        if (
+            review.get("authorization") != authorization
+            or not matches(c, row["id"], d)
+            or review.get("seal")
+            != review_seal(row["id"], row["version"], d, files, note, authorization)
         ):
-            raise ValueError("Instructions or media changed. Listen and review again.")
+            raise ValueError(
+                "Instructions, authority or media changed. Listen and review again."
+            )
+        if authorization["reviewer"]["subject"] == issuer["subject"]:
+            raise ValueError(
+                "A different authorized staff member must issue this reviewed plan."
+            )
     patient = c.execute(
         "select patient_id from cases where id=?", (row["id"],)
     ).fetchone()
@@ -146,6 +168,9 @@ def issue(c, row, user, withdraw=False):
     plan = dict(
         schema=1,
         issuer="tech-phantoms-demo",
+        authorizationSha256=s.sha(
+            s.canon([issuer, recorded if not withdraw else None])
+        ),
         caseId=row["id"],
         patient=patient["patient_id"],
         revision=revision,
@@ -177,7 +202,8 @@ def issue(c, row, user, withdraw=False):
         {
             "revision": revision,
             "sourceVersion": row["version"],
-            "review": row["review"],
+            "issuerAuthorization": issuer,
+            "review": recorded if not withdraw else None,
         },
     )
     return plan

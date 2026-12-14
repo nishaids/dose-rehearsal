@@ -52,7 +52,10 @@ class ContractTest {
         assertEquals(Importer.CASE, pack.plan.getString("caseId"))
         assertTrue(pack.files.getValue("guide.audio").size > 1000)
         val schema = JSONObject(File(root, "contracts/manifest-v1.schema.json").readText())
-        assertEquals(schema.getJSONArray("required").toList().toSet(), pack.plan.keys().asSequence().toSet())
+        val fields = pack.plan.keys().asSequence().toSet()
+        assertTrue(fields.containsAll(schema.getJSONArray("required").toList()))
+        assertTrue(fields.all { schema.getJSONObject("properties").has(it) })
+        assertEquals(64, pack.plan.getString("authorizationSha256").length)
     }
 
     @Test

@@ -7,6 +7,35 @@ root = Path(__file__).resolve().parents[1]
 from server import store as s
 
 
+def login_as(client, name):
+    if s.HOME.resolve() == (s.ROOT / ".private").resolve():
+        raise RuntimeError("Fixture login is only for disposable clinics")
+    path = (
+        "roster-logins.json" if name in ("checker", "registrar") else "demo-logins.json"
+    )
+    password = json.loads((s.HOME / path).read_bytes())[name]
+    client.post(
+        "/api/login", json={"name": name, "password": password}
+    ).raise_for_status()
+    return client
+
+
+def release_fixture(client, url):
+    from server.patients import DEMO
+
+    row = client.get(url).json()
+    return client.post(
+        url + "/release",
+        json=dict(
+            version=row["version"],
+            patient=row["patient"]["id"],
+            name=DEMO[0],
+            second=DEMO[1],
+            confirmed=True,
+        ),
+    ).raise_for_status()
+
+
 def fixture_bundle(dest):
     if s.HOME.resolve() == (s.ROOT / ".private").resolve():
         raise RuntimeError("Use a disposable directory for engineering fixtures")
@@ -44,8 +73,17 @@ def fixture_bundle(dest):
             ),
         )
     )
+    login_as(client, "checker")
     p = ok(client.post(url + "/approve", json={"version": state["version"] + 2})).json()
-    dest.write_bytes(ok(client.get(url + "/bundle/" + str(p["revision"]))).content)
+    # The laboratory needs unreleased fixture bytes to exercise the patient gate.
+    # Only the isolated synthetic harness may write directly from the fixture DB.
+    from server.bundle import export
+
+    with s.db() as db:
+        row = db.execute(
+            "SELECT * FROM revisions WHERE case_id=? AND rev=?", (s.CASE, p["revision"])
+        ).fetchone()
+        dest.write_bytes(export(row))
     return p
 
 

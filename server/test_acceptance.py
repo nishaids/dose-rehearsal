@@ -8,7 +8,7 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from . import store as s, providers
 from .domain import score, extract, Draft, check
 from .app import app
-from scripts.walking import fixture_bundle
+from scripts.walking import fixture_bundle, login_as, release_fixture
 from scripts.backup import backup, restore
 
 
@@ -90,6 +90,7 @@ def test_review_race(env, tmp_path):
     review(r["version"]).raise_for_status()
     v = r["version"] + 1
     assert c.put(u, json=dict(version=v - 1, draft=d)).status_code == 409
+    login_as(c,"checker")
     with ThreadPoolExecutor(2) as pool:
         codes = list(
             pool.map(

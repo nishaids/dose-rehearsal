@@ -116,3 +116,35 @@ LIM-081 moved from VERIFIED to PARTIALLY_IMPLEMENTED: signed manual transfer pro
 ## 2026-12-14T23:29:32+05:30 · Codex · B3-STAFF · LIM-001 LIM-036
 
 node apps/workstation/browser-test.mjs — 8 passed, 0 failed, no skips. Edge against current static workstation, staff API intercepted to an isolated clinic. .cache/base3staff.log. No full release check.
+
+## 2026-12-14T23:33:39+05:30 · Codex · T3-JVM · LIM-083 LIM-085 CRIT-006
+
+scripts.walking then gradlew.bat assembleDebug testDebugUnitTest --offline — 19 passed, 0 failed, no skips. 34 seconds. Signed synthetic release with authorization digest, 12 contract, four PIN, three proof checks. APK in artifacts/Dose-Rehearsal-3-debug.apk.
+
+## 2026-12-14T23:33:39+05:30 · Codex · T3-BOOT-0 · LIM-071 LIM-085
+
+python -m scripts.emulator_journey — 0 passed, 1 failed, no skips. New DoseV3 at emulator-5582 booted in 166114ms. Initial attempt stopped at Android System UI not responding before enrollment. Retrying after Wait.
+
+## 2026-12-14T23:36:04+05:30 · Codex · T3-AUTH-0 · CRIT-006 BUG-004
+
+python -m pytest -q server — 171 passed, 1 failed, no skips. 150.83 s. Roster test found a double-encoded review object in the approval audit entry. Fixed storage for new entries and will re-run.
+
+## 2026-12-14T23:36:04+05:30 · Codex · T3-BOOT-1 · LIM-085
+
+DoseV3 test after Android Wait — 0 passed, 1 failed, no skips. Detected only one PIN field before enrollment layout settled. Updated scripts/emulator_journey.py to inspect both editable controls.
+
+## 2026-12-14T23:37:39+05:30 · Codex · T3-STAFF-0 · CRIT-006 BUG-004 CRIT-005
+
+DOSE_ISOLATED_BUILD=1 node apps/workstation/browser-test.mjs — 5 passed, 1 failed, no skips. 5 groups passed before a selector timeout on the session account select. Switched to its accessible combobox role. Added signed receipt test and registry suspension.
+
+## 2026-12-14T23:42:02+05:30 · Codex · T3-AUTH-1 · CRIT-001 CRIT-002 CRIT-003 CRIT-004 CRIT-005 CRIT-006 LIM-083 BUG-004
+
+.venv/Scripts/python.exe -m pytest -q server — 172 passed, 0 failed, no skips. 154.11 s. One Starlette/AnyIO deprecation warning. Corrected nested serialization of signed authorization metadata.
+
+## 2026-12-14T23:42:02+05:30 · Codex · T3-STAFF-1 · CRIT-001 CRIT-002 CRIT-003 CRIT-005 CRIT-006 LIM-083 LIM-081 BUG-004
+
+DOSE_ISOLATED_BUILD=1 node apps/workstation/browser-test.mjs — 12 passed, 0 failed, no skips. Edge on port 8766 with isolated static build and disposable clinic. Exact combobox, enforced release, suspension, revocation, enrollment and stale withdrawal alert. Build 6.98 s, entry 82.50 kB gzip, deferred scene 132.88 kB gzip.
+
+## 2026-12-14T23:42:02+05:30 · Codex · T3-AVD-2 · LIM-071 LIM-072 LIM-085
+
+DOSE_TEST_AVD=DoseV3 python -m scripts.emulator_journey — 1 passed, 0 failed, no skips. Serial emulator-5582, revision 1 engineering fixture. PIN enrollment, Android document import, wrong selection, corrected retry, airplane mode and cold restart, muted replay control. Local artifacts/v3-android-first-attempt.png and artifacts/v3-android-offline-guide.png. No physical or audible claim.

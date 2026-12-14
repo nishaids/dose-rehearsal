@@ -1,4 +1,5 @@
 """Pipe browser requests through the real ASGI app with a disposable clinic and signer."""
+
 import base64
 import json
 import os
@@ -9,7 +10,9 @@ from fastapi.testclient import TestClient
 
 with tempfile.TemporaryDirectory(prefix="dose-ui-") as temp:
     for k in tuple(os.environ):
-        if k.startswith("DOSE_") or any(x in k for x in ("GEMINI","ADAPTION","ELEVENLABS")):
+        if k.startswith("DOSE_") or any(
+            x in k for x in ("GEMINI", "ADAPTION", "ELEVENLABS")
+        ):
             del os.environ[k]
     os.environ["DOSE_DATA"] = temp
     from server.app import app
@@ -24,10 +27,36 @@ with tempfile.TemporaryDirectory(prefix="dose-ui-") as temp:
             body = base64.b64decode(req["body"])
             if path == "/api/login":
                 login = json.loads(body)
-                assert login == dict(name="pharmacist",password="fixture")
-                login["password"] = json.loads((s.HOME/"demo-logins.json").read_bytes())["pharmacist"]
+                name = login["name"]
+                assert (
+                    name in ("pharmacist", "checker", "registrar")
+                    and login["password"] == "fixture"
+                )
+                file = (
+                    "demo-logins.json" if name == "pharmacist" else "roster-logins.json"
+                )
+                login["password"] = json.loads((s.HOME / file).read_bytes())[name]
                 body = s.canon(login)
-            r = client.request(req["method"],path,content=body,headers=req["headers"])
-            print(json.dumps(dict(status=r.status_code,headers={k:v for k,v in r.headers.items()
-                    if k in ("content-type","content-disposition","accept-ranges","content-range")},
-                    body=base64.b64encode(r.content).decode("ascii"))),flush=True)
+            r = client.request(
+                req["method"], path, content=body, headers=req["headers"]
+            )
+            print(
+                json.dumps(
+                    dict(
+                        status=r.status_code,
+                        headers={
+                            k: v
+                            for k, v in r.headers.items()
+                            if k
+                            in (
+                                "content-type",
+                                "content-disposition",
+                                "accept-ranges",
+                                "content-range",
+                            )
+                        },
+                        body=base64.b64encode(r.content).decode("ascii"),
+                    )
+                ),
+                flush=True,
+            )

@@ -4,7 +4,7 @@ import json, io, zipfile, wave
 import httpx, pytest
 from .test_acceptance import env
 from . import store as s, voice, providers
-from scripts.walking import fixture_bundle
+from scripts.walking import fixture_bundle, login_as, release_fixture
 
 
 def test_public_never_serves_engineering(env, monkeypatch):
@@ -60,9 +60,11 @@ def test_superseded_release_and_stale_media(env, tmp_path, monkeypatch):
             files={"file": ("test.wav", buf.getvalue())},
         ).raise_for_status()
     review().raise_for_status()
+    login_as(c,"checker")
     c.post(
         u + "/approve", json={"version": c.get(u).json()["version"]}
     ).raise_for_status()
+    release_fixture(c,u)
     manifest = zipfile.ZipFile(io.BytesIO(c.get(u + "/bundle/2").content)).read(
         "manifest.json"
     )

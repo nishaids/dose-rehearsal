@@ -77,7 +77,7 @@ def setup():
         )
     with db(True) as c:
         version = c.execute("PRAGMA user_version").fetchone()[0]
-        if version not in (0, 2, 3, 4):
+        if version not in (0, 2, 3, 4, 5):
             raise RuntimeError("Unsupported clinic version. Use a verified backup.")
         if version == 0:
             c.executescript((ROOT / "server/001.sql").read_text())
@@ -85,6 +85,11 @@ def setup():
             c.executescript((ROOT / "server/002.sql").read_text())
         if version < 4:
             c.executescript((ROOT / "server/003.sql").read_text())
+        if version < 5:
+            c.executescript((ROOT / "server/004.sql").read_text())
+        c.execute("BEGIN IMMEDIATE") if not c.in_transaction else None
+        from .professionals import bootstrap
+
         # Every existing case gets the fictional demo identity once per clinic.
         for row in c.execute(
             "select id,clinic from cases where patient_id is null"
@@ -94,6 +99,7 @@ def setup():
                 (patients.ensure(c, row["clinic"], *patients.DEMO), row["id"]),
             )
         if c.execute("select count(*) from users").fetchone()[0]:
+            bootstrap(c)
             return
         credentials = {}
         for name, role, clinic in [
@@ -109,6 +115,7 @@ def setup():
             )
             credentials[name] = password
         (HOME / "demo-logins.json").write_bytes(canon(credentials))
+        bootstrap(c)
         d = Draft(
             doctor="Pack B, evening after food.",
             pharmacist="Stop old pack. Use new pack.",

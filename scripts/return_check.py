@@ -1,7 +1,7 @@
 """Continue after device_check. Use a disposable workstation with the same public issuer."""
 
 from scripts.emulator_journey import ROOT, run, tap, nodes, screenshot
-from scripts.walking import fixture_bundle
+from scripts.walking import fixture_bundle, login_as, release_fixture
 from server import store as s
 from pathlib import Path
 import tempfile, shutil, json, re, time
@@ -74,9 +74,12 @@ def exercise(folder):
             "fields": True,
         },
     ).raise_for_status()
+    login_as(c,"checker")
     c.post(url + "/approve", json={"version": r["version"] + 2}).raise_for_status()
-    c.post(url + "/withdraw", json={"version": r["version"] + 3}).raise_for_status()
+    release_fixture(c,url)
     for rev in (2, 3):
+        if rev==3:
+            c.post(url + "/withdraw", json={"version": r["version"] + 3}).raise_for_status()
         name = f"Update-{rev}.dose"
         path = folder / name
         path.write_bytes(c.get(url + f"/bundle/{rev}").raise_for_status().content)

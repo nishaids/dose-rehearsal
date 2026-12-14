@@ -7,7 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.exceptions import RequestValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import Field
-from . import store as s, voice, returns, patients
+from . import store as s, voice, returns, patients, professionals
 from .domain import Draft, Strict, Attempt, blocking, check, score
 from .bundle import (
     issue,
@@ -153,7 +153,8 @@ def revoke_sessions(p: Revoke, u=Depends(staff)):
             raise HTTPException(404, "Staff account unavailable")
         count = c.execute("delete from sessions where user=?", (p.user,)).rowcount
         audit_case = c.execute(
-            "select id from cases where clinic=? order by created limit 1", (u["clinic"],)
+            "select id from cases where clinic=? order by created limit 1",
+            (u["clinic"],),
         ).fetchone()
         s.audit(
             c,
@@ -179,6 +180,7 @@ SECURITY_EVENTS = (
     "device revoked",
     "patient merged",
     "sessions revoked",
+    "roster decision",
     "source reconciliation",
     "signed practice",
     "signed receipt",
@@ -197,13 +199,30 @@ def security_events(u=Depends(staff)):
     return [dict(row) for row in rows]
 
 
+@app.get("/api/roster")
+def roster(u=Depends(actor)):
+    with s.db() as c:
+        return professionals.roster(c, u)
+
+
+@app.post("/api/roster/{account}")
+def membership(account: str, p: professionals.Decision, u=Depends(actor)):
+    with s.db(True) as c:
+        return professionals.decide(c, u, account, p)
+
+
 @app.get("/api/me")
 def me(u=Depends(actor)):
     with s.db() as c:
         cid = c.execute(
             "select id from cases where clinic=?", (u["clinic"],)
         ).fetchone()[0]
-    return {"name": u["name"], "role": u["role"], "caseId": cid}
+    return {
+        "name": u["name"],
+        "role": u["role"],
+        "caseId": cid if u["role"] == "staff" else None,
+        "roster": True,
+    }
 
 
 @app.get("/api/cases/{cid}")
@@ -232,6 +251,7 @@ def view(cid: str, u=Depends(staff)):
         "reviewed": bool(
             r["review"] and json.loads(r["review"]).get("seal") and matched
         ),
+        "reviewer": json.loads(r["review"])["by"] if r["review"] else None,
         "replaceGuide": not matched and not voice.legacy("guide", d.audio),
         "scripts": voice.lines(),
         "missingAudio": []
@@ -429,6 +449,7 @@ def review(cid: str, p: Review, u=Depends(staff)):
     with s.db(True) as c:
         r = case(c, cid, u, p.version)
         d = Draft.model_validate_json(r["draft"])
+        authorization = professionals.seal_subject(c, r, u["name"])
         note = p.reconcile.strip()
         diff = check(d)["sourceDiff"]
         if diff and len(note) < 20:
@@ -457,11 +478,12 @@ def review(cid: str, p: Review, u=Depends(staff)):
             raise HTTPException(422, issues or "Audio changed")
         record = {
             "by": u["name"],
+            "authorization": authorization,
             "sha": d.audio,
             "media": media,
             "at": time.time(),
             "seal": review_seal(
-                cid, r["version"] + 1, d, media, note if diff else ""
+                cid, r["version"] + 1, d, media, note if diff else "", authorization
             ),
         }
         if diff:
@@ -514,6 +536,26 @@ def bundle(cid: str, rev: int, u=Depends(staff)):
         ).fetchone()
         if not r:
             raise HTTPException(404, "Revision unavailable")
+        professionals.authorize(c, u["name"], u["clinic"], "issue")
+        latest = c.execute(
+            "select max(rev) from revisions where case_id=?", (cid,)
+        ).fetchone()[0]
+        if rev != latest:
+            raise HTTPException(
+                409, "Superseded version. Use read-only history for audit."
+            )
+        plan = json.loads(r["manifest"])
+        if plan["status"] == "active":
+            if not c.execute(
+                """SELECT 1 FROM handoffs h JOIN cases a ON a.id=h.case_id
+                  WHERE h.case_id=? AND h.patient_id=a.patient_id AND h.clinic=a.clinic
+                  AND h.rev=? AND h.manifest=? AND h.patient_id=?""",
+                (cid, rev, s.sha(r["manifest"]), plan.get("patient")),
+            ).fetchone():
+                raise HTTPException(
+                    409,
+                    "Verify the patient and freeze the latest handoff before download.",
+                )
         try:
             content = export(r)
         except ValueError as e:
@@ -756,6 +798,11 @@ def release(cid: str, p: Release, u=Depends(staff)):
         ).fetchone()
         if not latest or json.loads(latest["manifest"])["status"] != "active":
             raise HTTPException(422, "Issue a reviewed active plan before release")
+        professionals.authorize(c, u["name"], u["clinic"], "issue")
+        if json.loads(latest["manifest"]).get("patient") != row["id"]:
+            raise HTTPException(
+                409, "The signed patient has changed. Issue a new reviewed revision."
+            )
         manifest = s.sha(latest["manifest"])
         snapshot = json.dumps(
             {

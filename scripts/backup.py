@@ -39,7 +39,7 @@ def backup(src, out, password):
                     p.is_file()
                     and p.parent == src
                     and (
-                        p.name in ("issuer.pem", "device-pin.txt", "demo-logins.json")
+                        p.name in ("issuer.pem", "device-pin.txt", "demo-logins.json","roster-logins.json")
                         or p.name.startswith(("training-", "adaption-"))
                     )
                     or p.is_file()

@@ -1,6 +1,6 @@
 # Dose Rehearsal 3.0 Progress Tracker
 
-2026-12-14T23:29:32+05:30 · Codex · development/dose-2-safety · Git checkpoint dd623c129fcde68bd5fdb64dd07c656849784887
+2026-12-14T23:42:02+05:30 · Codex · development/dose-2-safety · Git checkpoint bb5a2d5425fc3eeae4180573379b9756ad3e6134
 
 ## Original 120 limitations
 
@@ -10,10 +10,10 @@
 - AWAITING_SECURITY_REVIEW — 1
 - BLOCKED — 2
 - IMPLEMENTED_UNVERIFIED — 0
-- IN_PROGRESS — 0
+- IN_PROGRESS — 2
 - NOT_APPLICABLE — 0
 - NOT_STARTED — 28
-- PARTIALLY_IMPLEMENTED — 85
+- PARTIALLY_IMPLEMENTED — 83
 - VERIFIED — 1
 
 Awaiting external validation — 4
@@ -40,23 +40,23 @@ Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering coun
 
 ## Current task
 
-CRIT-006 · IN_PROGRESS · False professional attestations.
+CRIT-004 · IN_PROGRESS · Duplicate patient records.
 
-Independent signed review
+Unique organization patient key
 
-Last action — Reproduced 162 pytest cases and 8 staff groups. Found BUG-004 and initialized a separate DoseV3 emulator.
+Last action — Inspected unkeyed scrypt and automatic demo association
 
-Next action — Create v5 professional roster migration and gate review, approval, withdrawal and release. Re-check credential expiry and actor separation within the write transaction.
+Next action — Harden identity digest storage and clinic binding. Verify merge UI and stale selection.
 
-Files — server/004.sql, server/professionals.py, server/app.py, server/bundle.py, server/test_roster.py, apps/workstation/src/Counter.tsx
+Files — server/patients.py, server/store.py, scripts/backup.py
 
 Dependencies — —
 
-Verification remaining — No self-verification, no expired or unauthorized issuers, bind roster snapshot, independent reviewer and explicit simulation, check cross-clinic denial and staff browser flow.
+Verification remaining — Old synthetic identities still match after upgrades. Lost key blocks access. No cross-tenant bind or orphan reassignment.
 
 ## Additional work outside the 120
 
-- additional_critical_risks — {'PARTIALLY_IMPLEMENTED': 8, 'IN_PROGRESS': 1, 'NOT_STARTED': 20}
+- additional_critical_risks — {'PARTIALLY_IMPLEMENTED': 7, 'IN_PROGRESS': 1, 'VERIFIED': 1, 'NOT_STARTED': 20}
 - gaps — {'VERIFIED': 1}
-- competitors — {'NOT_STARTED': 8}
-- defects — {'VERIFIED': 3, 'IN_PROGRESS': 1}
+- competitors — {'IN_PROGRESS': 8}
+- defects — {'VERIFIED': 4}

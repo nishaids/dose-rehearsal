@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T23:29:32+05:30 · Codex · development/dose-2-safety · Git checkpoint dd623c129fcde68bd5fdb64dd07c656849784887
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T23:42:02+05:30 · Codex · development/dose-2-safety · Git checkpoint bb5a2d5425fc3eeae4180573379b9756ad3e6134
 
 ## Mission
 
@@ -10,51 +10,51 @@ Continue MASTER_BUILD_DIRECTIVE_V3.md and MASTER_PROMPT.md from LIMITATIONS_REGI
 
 ## Completed during this session
 
-Imported 3.0 alongside the original directive. Reopened LIM-083/085 for independent review and recovery, CRIT-001–005 for missing end-to-end gates. Preserve all existing checks.
+v3 fictional authorization and frozen exports verified in disposable environments. Native Android journey passed on DoseV3. Signed return capture underway.
 
 See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BLOCKERS.md for unresolved external gates.
 
 ## Current task
 
-CRIT-006 · IN_PROGRESS · False professional attestations.
+CRIT-004 · IN_PROGRESS · Duplicate patient records.
 
-Independent signed review
+Unique organization patient key
 
-Last action — Reproduced 162 pytest cases and 8 staff groups. Found BUG-004 and initialized a separate DoseV3 emulator.
+Last action — Inspected unkeyed scrypt and automatic demo association
 
-Next action — Create v5 professional roster migration and gate review, approval, withdrawal and release. Re-check credential expiry and actor separation within the write transaction.
+Next action — Harden identity digest storage and clinic binding. Verify merge UI and stale selection.
 
-Files — server/004.sql, server/professionals.py, server/app.py, server/bundle.py, server/test_roster.py, apps/workstation/src/Counter.tsx
+Files — server/patients.py, server/store.py, scripts/backup.py
 
 Dependencies — —
 
-Verification remaining — No self-verification, no expired or unauthorized issuers, bind roster snapshot, independent reviewer and explicit simulation, check cross-clinic denial and staff browser flow.
+Verification remaining — Old synthetic identities still match after upgrades. Lost key blocks access. No cross-tenant bind or orphan reassignment.
 
 ## Current incomplete task
 
-CRIT-006 · No implementation identified for this requirement.
+CRIT-004 · The release gate reports a shared name or reused identifier before handover. A supervised merge route needs the source label exactly as shown, both identifiers of the surviving record, an explicit confirmation and a written reason. It refuses a source with any signed revision, moves cases, devices and handoffs to one patient in the same clinic and writes a patient-merged audit record.
 
-Technical issue — Unqualified approval if safeguards fail.
+Technical issue — No merge screen exists in the workstation, so staff must call the route through a local API console. The merge cannot re-sign existing packages; a source with any signed revision must be withdrawn and archived first.
 
-Last engineering command — python -m pytest -q server and node apps/workstation/browser-test.mjs
+Last engineering command — git grep patients server
 
-Result — 162 passed, 8 browser groups passed
+Result — Database-only attacker can guess identifiers.
 
 ## Exact next action
 
-Create v5 professional roster migration and gate review, approval, withdrawal and release. Re-check credential expiry and actor separation within the write transaction.
+Harden identity digest storage and clinic binding. Verify merge UI and stale selection.
 
 ## Pending tasks
 
-CRIT-006, BUG-004, CRIT-001, CRIT-002, CRIT-003, CRIT-004, CRIT-005, CRIT-007, CRIT-008, CRIT-009, CRIT-010, CRIT-011. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
+CRIT-004, CRIT-001, CRIT-002, CRIT-003, CRIT-005, CRIT-007, CRIT-008, CRIT-009, CRIT-010, CRIT-011, CRIT-012, CRIT-013. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
 
 ## Known errors and blockers
 
-Open test failures — —. Existing server must remain live. SQLite schema 4 at dd623c1. Legacy demo data must never be migrated in place during tests. No real professional credentials verified.
+Open test failures — —. Keep PID 9652, live dist, local credentials and revision 4 unchanged. Never use old code against upgraded data. Do not push.
 
 ## Uncommitted changes
 
-3.0 directive, tracker, IDs and agent instructions ready to commit. No application edits since dd623c1.
+Local checkpoint plus ongoing signed return harness and comparison evidence. Check git status.
 
 ## Important decisions
 
@@ -62,7 +62,7 @@ See ARCHITECTURE_DECISIONS.md. No real records or paid calls. The local keyword 
 
 ## Verification required
 
-No self-verification, no expired or unauthorized issuers, bind roster snapshot, independent reviewer and explicit simulation, check cross-clinic denial and staff browser flow. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
+Old synthetic identities still match after upgrades. Lost key blocks access. No cross-tenant bind or orphan reassignment. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
 
 ## Instructions for the next agent
 

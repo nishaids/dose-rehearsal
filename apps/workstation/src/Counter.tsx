@@ -4,6 +4,7 @@ import Practice from "./Practice";
 import story from "./case.json";
 import { releaseAudio } from "./Voice";
 import Recording from "./Recording";
+import Governance from "./Governance";
 import DeviceReturns from "./DeviceReturns";
 import PatientRelease, { PatientView } from "./PatientRelease";
 
@@ -27,6 +28,7 @@ type State = {
   version: number;
   draft: Draft;
   reviewed: boolean;
+  reviewer?: string;
   replaceGuide?: boolean;
   missingAudio: string[];
   scripts: Record<string, string>;
@@ -169,6 +171,21 @@ export default function Counter() {
         <a href="#rehearsal">Open the presenter rehearsal ↗</a>
       </section>
     );
+  async function signOut(){
+    await api("/api/logout", "POST");
+    user(null);
+    load(null);
+    edit(null);
+    evidence(null);
+    impact(null);
+    open("Plan");
+    note("");
+    reconciled("");
+    transcribe("");
+    setRole(false);
+    consented(false);
+  }
+  if(me.role==="registry") return <Governance registry self={me.name} logout={signOut} />;
   if (me.role !== "staff")
     return (
       <>
@@ -331,14 +348,7 @@ export default function Counter() {
           </div>
           <button
             onClick={() =>
-              act(async () => {
-                await api("/api/logout", "POST");
-                user(null);
-                load(null);
-                evidence(null);
-                impact(null);
-                open("Plan");
-              })
+              act(signOut)
             }
           >
             Sign out
@@ -352,6 +362,7 @@ export default function Counter() {
             "Practice",
             "Follow-up",
             "History",
+            ...(me.roster?["Safety"]:[]),
           ].map((t) => (
             <button
               key={t}
@@ -607,6 +618,7 @@ export default function Counter() {
             </article>
           </div>
         )}
+        {tab === "Safety" && <Governance self={me.name} logout={signOut} />}
         {tab === "Voice" && (
           <article>
             <h2>Review the Tamil narration</h2>
@@ -821,9 +833,14 @@ export default function Counter() {
             >
               Record review
             </button>{" "}
+            {cs.reviewed && cs.reviewer && (
+              <p role="status">Reviewed by {cs.reviewer}. {cs.reviewer === me.name ?
+                "Sign out. A different authorized colleague must sign in and issue this plan." :
+                "Check the reviewer, the patient and the full instruction before signing."}</p>
+            )}
             <button
               className={cs.reviewed ? "primary" : ""}
-              disabled={busy || blocked || needsVoice || !cs.reviewed}
+              disabled={busy || blocked || needsVoice || !cs.reviewed || cs.reviewer === me.name}
               onClick={() =>
                 act(async () => {
                   await api(url + "/approve", "POST", ver);
@@ -1020,9 +1037,10 @@ export default function Counter() {
                   Revision {r.rev} · {r.status} · {r.actor}
                 </summary>
                 <p>{new Date(r.at * 1000).toLocaleString()}</p>
-                <a href={url + "/bundle/" + r.rev}>
-                  Download signed Android bundle ↓
-                </a>
+                {r.rev !== revised?.rev ? <p>Superseded · retained for audit</p> :
+                  r.status === "withdrawn" || (cs.patient?.handoff?.revision===r.rev && !cs.patient?.handoff?.stale)
+                  ? <a href={url + "/bundle/" + r.rev}>Download signed Android bundle ↓</a>
+                  : <button onClick={()=>open("Plan")}>Verify patient before download</button>}
                 <pre>{r.snapshot}</pre>
               </details>
             ))}

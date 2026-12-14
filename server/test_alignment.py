@@ -114,11 +114,15 @@ def test_alignment_is_clinic_and_role_scoped(env, tmp_path):
     assert c.get(u + "/alignment").status_code == 404
 
 
-def test_old_bundle_stays_downloadable_for_audit(env, tmp_path):
+def test_old_bundle_history_retained_but_redistribution_blocked(env, tmp_path):
     c, u = env
     fixture_bundle(tmp_path / "one.dose")
     fixture_bundle(tmp_path / "two.dose")
-    for rev, expect in [(1, 200), (2, 200), (3, 404)]:
+    from scripts.walking import release_fixture
+    assert c.get(u+"/bundle/2").status_code==409
+    release_fixture(c,u)
+    assert len(c.get(u).json()["history"])==2
+    for rev, expect in [(1, 409), (2, 200), (3, 404)]:
         r = c.get(u + "/bundle/" + str(rev))
         assert r.status_code == expect
         if expect == 200:

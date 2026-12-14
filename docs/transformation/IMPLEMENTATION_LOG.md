@@ -86,3 +86,13 @@ Created development/dose-2-safety from 0b04dcf. Preserved the 19 existing web ch
 ## 2026-12-14T23:27:46+05:30 · Codex · CRIT-006 · v3 intake. Saved MASTER_BUILD_DIRECTIVE_V3.md unchanged. Reviewed dd623c1, ran tracker check, inspected repo and BLK-001. Previous dated test entries later than this session retained as reported history only. Plan full baseline, disposable AVD, clinic-scoped roster and lost-authority checks. Reopened broad assertions with missing UI, session reset, downstream binding or independent verification.
 
 ## 2026-12-14T23:29:32+05:30 · Codex · CRIT-006 and BUG-004. B3-PY and B3-STAFF passed. Added v3 digest check and independent verification fields. Found direct bundle download without patient gate. Preserve revision history but prevent unfrozen or stale distribution.
+
+## 2026-12-14T23:33:39+05:30 · Codex · CRIT-006, BUG-004. Added server/professionals.py, server/004.sql, server/test_roster.py, app and bundle checks, revised synthetic authorization fixtures. T3-JVM passed. T3-BOOT-0 failed at System UI. Next wire existing CRIT-001–005 routes and roster into the browser and finish the muted device journey.
+
+## 2026-12-14T23:36:04+05:30 · Codex · CRIT-006/BUG-004. Updated Governance.tsx, Counter.tsx, browser-test.mjs and server/bundle.py. Staff build 6.98s in .cache/web3, no write to the live dist. T3-AUTH-0 and T3-BOOT-1 need repeat.
+
+## 2026-12-14T23:37:39+05:30 · Codex · COMP-001 through COMP-008. Reviewed primary research, listings and vendor descriptions. Add weighted matrix and marked unknowns to docs/COMPETITOR_BENCHMARK.md alongside actual current results. No superiority claim.
+
+## 2026-12-14T23:42:02+05:30 · Codex · CRIT-006 / BUG-004 · SQLite 5 and registry controls
+
+New registrar and checker for the synthetic counter. Recheck membership inside release operations. Preserve v1 archive parsing. Keep test scripts isolated. See T3-AUTH-1, T3-STAFF-1 and T3-AVD-2.

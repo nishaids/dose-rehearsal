@@ -13,8 +13,15 @@ adb = (
 
 
 def run(*a, raw=False):
+    target = ["-e"]
+    if os.getenv("DOSE_TEST_AVD"):
+        if os.environ["DOSE_TEST_AVD"] != "DoseV3":
+            raise RuntimeError("Unknown test AVD")
+        target=["-s","emulator-5582"]
+        if subprocess.check_output([str(adb),*target,"emu","avd","name"],timeout=10).splitlines()[0].strip()!=b"DoseV3":
+            raise RuntimeError("Disposable AVD unavailable")
     b = subprocess.check_output(
-        [str(adb), "-e", *map(str, a)], timeout=40, stderr=subprocess.DEVNULL
+        [str(adb), *target, *map(str, a)], timeout=60, stderr=subprocess.DEVNULL
     )
     return b if raw else b.decode("utf-8", "replace")
 
@@ -25,7 +32,7 @@ def nodes():
 
 
 def tap(label, by="auto"):
-    deadline = time.time() + 22
+    deadline = time.time() + (70 if os.getenv('DOSE_TEST_AVD') else 22)
     while time.time() < deadline:
         try:
             allnodes = nodes()
@@ -57,25 +64,38 @@ def tap(label, by="auto"):
 
 
 def screenshot(name):
+    if os.getenv("DOSE_TEST_AVD"):
+        name="v3-"+name
     (ROOT / "artifacts" / (name + ".png")).write_bytes(
         run("exec-out", "screencap", "-p", raw=True)
     )
 
 def unlock_staff():
     """Enter the disposable emulator PIN. A fresh install enrolls it on the phone."""
-    pin = (ROOT / ".private/device-pin.txt").read_text().strip()
-    tap("பணியாளர்")
-    labels = [n.get("text") for n in nodes() if n.get("text")]
-    tap("android.widget.EditText")
-    run("shell", "input", "text", pin)
-    if "Repeat device PIN" in labels:
-        run("shell", "input", "keyevent", "61")
-        run("shell", "input", "text", pin)
-        run("shell", "input", "keyevent", "4")
-        tap("Set PIN")
+    if os.getenv("DOSE_TEST_AVD"):
+        import secrets
+        path=ROOT/".cache/avd/DoseV3.pin"
+        if not path.exists():
+            path.write_text("".join(secrets.SystemRandom().sample("0123456789",8)))
     else:
-        run("shell", "input", "keyevent", "4")
-        tap("Unlock")
+        path=ROOT/".private/device-pin.txt"
+    pin = path.read_text().strip()
+    tap("பணியாளர்")
+    for _ in range(8):
+        form=nodes()
+        fields=[n for n in form if n.get("class")=="android.widget.EditText"]
+        if fields: break
+        time.sleep(0.5)
+    if not fields: raise RuntimeError("Staff PIN form not available")
+    for field in fields:
+        x,y,r,b=map(int,re.findall(r"\d+",field.get("bounds")))
+        run("shell","input","tap",(x+r)//2,(y+b)//2)
+        time.sleep(1.5)
+        run("shell","input","text",pin)
+        time.sleep(0.5)
+    if "mInputShown=true" in run("shell","dumpsys","input_method"):
+        run("shell","input","keyevent","4")
+    tap("Set PIN" if len(fields)==2 else "Unlock")
 
 
 def main():

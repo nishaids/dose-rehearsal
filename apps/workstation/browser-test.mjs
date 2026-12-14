@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { unzipSync } from "fflate";
-import { createHash } from "node:crypto";
+import { createHash, generateKeyPairSync, sign } from "node:crypto";
 process.chdir(fileURLToPath(new URL("../../", import.meta.url)));
 const base = "http://127.0.0.1:8766";
 const { plan } = JSON.parse(fs.readFileSync("apps/workstation/src/case.json"));
@@ -49,7 +49,17 @@ const page = await browser.newPage({
   viewport: { width: 1440, height: 960 },
   reducedMotion: "reduce",
 });
-page.setDefaultTimeout(12000);
+page.setDefaultTimeout(22000);
+if(process.env.DOSE_ISOLATED_BUILD==="1"){
+  const { join, resolve, sep }=await import("node:path");
+  const root=resolve(".cache/web3");
+  await page.route(base+"/**",async route=>{
+    const pathname=new URL(route.request().url()).pathname;
+    const file=join(root,pathname==="/"?"index.html":pathname);
+    if(file.startsWith(root+sep)&&fs.existsSync(file)&&fs.statSync(file).isFile())return route.fulfill({path:file});
+    return route.fallback();
+  });
+}
 page.on("pageerror", (e) => errors.push(e.message));
 await page.route("**/api/**", async (route) => {
   const req = route.request(),
@@ -146,9 +156,25 @@ try {
   });
   await page.getByLabel(/As a fluent reviewer/).check();
   await button("Record review").click();
+  await page.getByText(/A different authorized colleague/).waitFor();
+  assert(await button("Approve and sign").isDisabled());
+  await button("Sign out").click();
+  await page.getByLabel("Staff account").fill("checker");
+  await page.getByLabel("Password").fill("fixture");
+  await page.getByRole("button",{name:/Sign in/}).click();
+  await button("Voice").click();
   await button("Approve and sign").click();
   await page.getByText("Signed plan ready").waitFor();
+  assert.equal((await send(path+"/bundle/1")).status,409);
+  await button("Verify patient before download").click();
+  await page.getByLabel("Full name as recorded").fill("Meena Ramesh");
+  await page.getByLabel("hospital number").fill("VIT-2041-778");
+  await page.getByLabel(/I checked both identifiers/).check();
+  await button("Verify two identifiers and release").click();
+  await page.getByText(/Frozen handoff at revision/).waitFor();
+  await button("History").click();
   await snap("issued");
+  ok("Independent roster identities and mandatory two-identifier handoff before download");
   const download = page.waitForEvent("download");
   await page.getByRole("link", { name: /Download signed Android/ }).click();
   const d = await download;
@@ -195,7 +221,29 @@ try {
   await page.getByText("Counter session recorded").waitFor();
   await button("Follow-up").click();
   await page.getByText(/Help — missing pack/).waitFor();
+  await page.getByText(/No receipt/).waitFor();
+  const keys=generateKeyPairSync("ec",{namedCurve:"prime256v1"});
+  const pub=keys.publicKey.export({type:"spki",format:"der"});
+  const payload=Buffer.from(JSON.stringify({format:"dose-return-v1",type:"receipt",caseId:manifest.caseId,
+    revision:manifest.revision,status:"active",manifest:createHash("sha256").update(z["manifest.json"]).digest("hex")}));
+  const receipt=Buffer.from(JSON.stringify({publicKey:pub.toString("base64"),payload:payload.toString("base64"),
+    signature:sign("sha256",payload,keys.privateKey).toString("base64")}));
+  await page.getByLabel("Device fingerprint").fill(createHash("sha256").update(pub).digest("hex"));
+  await page.locator(".handoff input[type=file]").setInputFiles({name:"receipt.json",mimeType:"application/json",buffer:receipt});
+  await button("Pair and verify receipt").click();
+  await page.getByText(/Signed installation receipt received/).waitFor();
   await snap("follow-up");
+  await button("Safety").click();
+  await page.getByText("Authorization history").click();
+  await page.getByText(/release authorized/).first().waitFor();
+  await page.getByText("Revoke staff sessions").click();
+  await page.getByRole("combobox",{name:"Account"}).selectOption("pharmacist");
+  await page.getByLabel("Reason without patient details").fill("Disposable test of a counter left unlocked.");
+  await page.getByLabel(/Sign out all sessions/).check();
+  await button("Confirm revocation").click();
+  await page.getByText(/Sessions revoked/).waitFor();
+  await snap("safety");
+  ok("Staff roster, release audit, session revocation and unconfirmed receipt");
   ok("Caregiver consent, silent missing pack, skip and returned session");
   await button("Evidence").click();
   const demo = page.getByText("Compare four fictional medicines");
@@ -203,6 +251,7 @@ try {
   for (const state of ["replacement", "continued", "discontinued", "started"]) {
     await page.getByText(new RegExp("^" + state + " · ")).waitFor();
   }
+  await page.getByText(/Quarantine/).first().waitFor();
   await demo.click();
   ok("Four synthetic transitions shown separately from the signable plan");
   await snap("evidence");
@@ -222,6 +271,7 @@ try {
     "History",
     "Evidence",
     "Follow-up",
+    "Safety",
   ]) {
     await button(tab).click();
     assert(
@@ -232,6 +282,28 @@ try {
     );
   }
   ok("Staff tabs at 360 px");
+  await button("History").click();
+  page.once("dialog", d=>d.accept());
+  await button("Issue withdrawal").click();
+  await page.getByText(/Issued r2 · withdrawn/).first().waitFor();
+  await button("Follow-up").click();
+  await page.getByText(/phone last confirmed revision 1/).waitFor();
+  await page.getByText(/Urgent follow-up required/).waitFor();
+  await snap("stale-receipt");
+  ok("Signed test-device enrollment and stale withdrawal receipt escalation");
+  await button("Sign out").click();
+  await page.getByLabel("Staff account").fill("registrar");
+  await page.getByLabel("Password").fill("fixture");
+  await page.getByRole("button",{name:/Sign in/}).click();
+  await page.getByText("Manage pharmacist").click();
+  const form=page.locator(".governance details[open]");
+  await form.getByRole("combobox",{name:/Decision/}).selectOption("suspend");
+  await form.locator('input[name="reason"]').fill("Training roster suspension during browser verification");
+  await form.getByRole("checkbox").check();
+  await form.getByRole("button").click();
+  await page.getByText(/pharmacist · suspended/).first().waitFor();
+  await snap("roster");
+  ok("Registry administrator suspends fictional membership on mobile");
   await button("Sign out").click();
   assert.deepEqual(errors, []);
   fs.writeFileSync(

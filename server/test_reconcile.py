@@ -1,7 +1,7 @@
 import json
 import pytest
 from .test_acceptance import env
-from scripts.walking import fixture_bundle
+from scripts.walking import fixture_bundle, login_as, release_fixture
 from . import store as s
 
 
@@ -64,6 +64,7 @@ def test_source_fact_must_be_reconciled(env, tmp_path):
     assert "Prescriber confirmed" in recorded["reconciliation"]["note"]
     assert "source reconciliation" in events
 
+    login_as(c,"checker")
     assert c.post(u + "/approve", json={"version": r["version"] + 1}).status_code == 200
     after = c.get(u).json()
     assert not after["reviewed"] and after["history"][0]["rev"] == 2
@@ -93,6 +94,7 @@ def test_matching_clarification_needs_no_note(env, tmp_path):
             heard=True,
         ),
     ).raise_for_status()
+    login_as(c,"checker")
     assert c.post(u + "/approve", json={"version": r["version"] + 1}).status_code == 200
 
 
