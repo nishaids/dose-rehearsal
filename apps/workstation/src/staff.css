@@ -5,7 +5,7 @@
 }
 .staffApp main {
   min-height: 95vh;
-  padding: 112px 4vw 70px;
+  padding: 100px 4vw 58px;
 }
 .staffApp .kicker {
   font-size: 11px;
@@ -31,8 +31,8 @@
   max-width: 1480px;
   margin: auto;
   display: grid;
-  grid-template-columns: 205px 1fr;
-  gap: 3.5vw;
+  grid-template-columns: 186px 1fr;
+  gap: 2.7vw;
 }
 .caseBody,
 .columns > *,
@@ -46,7 +46,7 @@
   align-self: start;
   padding-top: 4px;
   position: sticky;
-  top: 108px;
+  top: 98px;
 }
 .queue > div + div {
   border-left: 3px solid #076955;
@@ -106,7 +106,7 @@
 }
 .tabs {
   border-bottom: 1px solid var(--line);
-  margin-top: 18px;
+  margin-top: 10px;
   gap: clamp(12px, 1.9vw, 30px);
   flex-wrap: wrap;
 }
@@ -121,24 +121,49 @@
   box-shadow: 0 2px #076351;
   color: #07594e;
 }
-.status {
-  font-size: 14px;
-  padding: 15px 0;
-  font-weight: 550;
-  overflow-wrap: anywhere;
+.reviewBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 22px;
+  flex-wrap: wrap;
+  margin: 18px 0;
 }
-.issues,
+.reviewBar:has(.reviewActions),
 .voiceLoad {
-  border-left: 3px solid #b16336;
-  background: #fbead8;
-  color: #7d3916;
-  padding: 14px 18px;
-  margin: 0 0 18px;
+  background: #e2eee7;
+  padding: 12px 20px;
+  border-left: 3px solid #075e53;
+}
+.reviewBar.attention {
+  background: #f9eadb;
+  color: #7a3515;
+  border-left: 3px solid #a8562a;
+  padding: 12px 20px;
+}
+.reviewBar > div:first-child {
+  flex: 1 1 230px;
+}
+.issues {
+  font-size: 15px;
+  display: flex;
+  gap: 4px 16px;
+  flex-wrap: wrap;
 }
 .issues b {
-  margin-right: 16px;
+  font-weight: 690;
+}
+.status {
+  font-size: 14px;
+  font-weight: 530;
+  overflow-wrap: anywhere;
+}
+.issues + .status {
+  margin-top: 3px;
+  font-size: 13px;
 }
 .voiceLoad {
+  margin-bottom: 16px;
   background: #eef5ed;
   color: inherit;
   border-color: #075e53;
@@ -158,7 +183,7 @@
   background: #fffefa;
   border: 1px solid var(--line);
   padding: clamp(20px, 2vw, 36px);
-  border-radius: 15px;
+  border-radius: 9px;
   overflow-wrap: anywhere;
 }
 .staffApp h2 {
@@ -183,7 +208,7 @@
   object-fit: contain;
 }
 .photos img {
-  max-height: 205px;
+  max-height: 154px;
   background: #f1eee6;
 }
 .photos figcaption {
@@ -219,7 +244,7 @@
 }
 .staffApp textarea {
   resize: vertical;
-  min-height: 76px;
+  min-height: 66px;
 }
 .staffApp .grid2 {
   grid-template-columns: 1fr 1fr;
@@ -314,22 +339,71 @@
   .casehead button {
     white-space: nowrap;
   }
-  .staffApp .practice .phone {
-    width: 280px;
-  }
 }
 @media (max-width: 480px) {
   .staffApp .grid2 {
     grid-template-columns: 1fr;
   }
-  .staffApp .practice .phone {
-    width: 100%;
-    max-width: 280px;
-  }
+
   .caseBody > article:has(.practice) {
     padding: 12px;
   }
 }
-.reviewActions {
-  margin-bottom: 16px;
+.staffApp .columns article {
+  border: 0;
+  border-top: 2px solid #245851;
+  border-radius: 0;
+}
+.columns {
+  gap: 1px;
+  background: var(--line);
+  align-items: stretch;
+}
+.columns .photos img {
+  background: #1d2723;
+  object-fit: cover;
+  object-position: center;
+}
+.columns .photos figcaption {
+  font-weight: 560;
+}
+@media (max-width: 850px) {
+  .columns {
+    gap: 12px;
+    background: none;
+  }
+  .reviewBar {
+    margin: 12px 0;
+  }
+  .reviewBar.attention,
+  .reviewBar:has(.reviewActions) {
+    padding: 12px;
+  }
+  .reviewActions button {
+    width: 100%;
+  }
+  .reviewActions {
+    width: 100%;
+  }
+  .staffApp .practice .phone {
+    width: 100%;
+  }
+  .queue {
+    font-size: 13px;
+  }
+  .queue > div + div {
+    padding: 4px 10px;
+  }
+  .queue strong {
+    font-size: 15px;
+  }
+  .workspace {
+    gap: 12px;
+  }
+  .casehead .kicker {
+    font-size: 10px;
+  }
+  .staffApp .tabs button {
+    font-size: 13px;
+  }
 }

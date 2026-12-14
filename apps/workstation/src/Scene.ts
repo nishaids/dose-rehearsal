@@ -16,8 +16,8 @@ function texture(
   map.anisotropy = 4;
   return map;
 }
-const teal = "#197d70",
-  orange = "#dc6d37";
+const teal = "#086757",
+  orange = "#c45831";
 function printFace(old: boolean, side = false) {
   return texture(512, 896, (c) => {
     const ink = old ? orange : teal;
@@ -28,13 +28,13 @@ function printFace(old: boolean, side = false) {
     c.fillStyle = paper;
     c.fillRect(0, 0, 512, 896);
     c.fillStyle = ink;
-    c.fillRect(0, 701, 512, 195);
+    c.fillRect(0, 738, 512, 195);
     // Paper grain and a fine varnished pattern on the end of each carton.
     c.strokeStyle = "#fff6dc40";
     c.lineWidth = 2;
     c.save();
     c.beginPath();
-    c.rect(0, 701, 512, 200);
+    c.rect(0, 738, 512, 200);
     c.clip();
     for (let i = 0; i < 26; i++) {
       c.beginPath();
@@ -53,18 +53,18 @@ function printFace(old: boolean, side = false) {
       c.strokeStyle = ink;
       if (old) {
         c.save();
-        c.translate(256, 360);
-        c.rotate(0.235);
+        c.translate(256, 374);
+        c.rotate(0.27);
         for (const x of [-110, 30]) {
           c.beginPath();
-          c.roundRect(x, -144, 80, 288, 5);
+          c.roundRect(x, -144, 76, 307, 5);
           c.fill();
         }
         c.restore();
       } else {
         c.lineWidth = 65;
         c.beginPath();
-        c.arc(256, 360, 121, 0, Math.PI * 2);
+        c.ellipse(256, 376, 122, 118, 0, 0, Math.PI * 2);
         c.stroke();
       }
       for (let j = 0; j < 2; j++)
@@ -79,8 +79,22 @@ function printFace(old: boolean, side = false) {
           c.fill();
         }
     }
+    // Subtle edge shading on the paper and a narrow flap seam.
+    const edge = c.createLinearGradient(0, 0, 0, 896);
+    edge.addColorStop(0, "#ffffff57");
+    edge.addColorStop(0.17, "#fffdf400");
+    edge.addColorStop(0.6, "#6c462300");
+    edge.addColorStop(1, "#4228152a");
+    c.fillStyle = edge;
+    c.fillRect(0, 0, 512, 896);
+    if (side) {
+      c.fillStyle = "#5c483722";
+      c.fillRect(26, 0, 3, 896);
+      c.fillStyle = "#fffbf046";
+      c.fillRect(29, 0, 4, 896);
+    }
     let state = 777;
-    for (let i = 0; i < 65000; i++) {
+    for (let i = 0; i < 35000; i++) {
       state = (state * 16807) % 2147483647;
       const x = state % 512;
       state = (state * 16807) % 2147483647;
@@ -92,68 +106,95 @@ function printFace(old: boolean, side = false) {
     c.fillRect(0, 886, 512, 2);
   });
 }
-function screen() {
-  return texture(384, 800, (c) => {
-    const circle = (x: number, y: number, r: number, fill: string) => {
-      c.fillStyle = fill;
-      c.beginPath();
-      c.arc(x, y, r, 0, Math.PI * 2);
-      c.fill();
-    };
-    c.fillStyle = "#faf4e7";
-    c.fillRect(0, 0, 384, 800);
-    circle(192, 225, 137, "#e3e9d8");
-    c.fillStyle = "#ccbca4";
-    c.fillRect(148, 133, 112, 193);
-    c.fillStyle = "#fffcf2";
-    c.fillRect(134, 122, 112, 196);
-    c.fillStyle = teal;
-    c.fillRect(134, 274, 112, 44);
-    circle(190, 201, 35, teal);
-    circle(190, 201, 20, "#fffcf2");
-    circle(108, 450, 51, "#193e40");
-    circle(124, 434, 46, "#faf4e7");
-    circle(146, 435, 7, "#cb743a");
-    circle(129, 405, 4, "#cb743a");
-    c.save();
-    c.translate(261, 451);
-    c.rotate(-0.65);
-    circle(0, 6, 40, "#b3a691");
-    circle(0, 0, 40, "#fff");
-    c.fillStyle = "#c1b39c";
-    c.fillRect(-39, -3, 78, 6);
-    c.restore();
-    circle(192, 634, 86, "#09544d");
-    c.fillStyle = "#fff4d9";
-    c.beginPath();
-    c.moveTo(143, 618);
-    c.lineTo(160, 618);
-    c.lineTo(186, 594);
-    c.lineTo(186, 674);
-    c.lineTo(160, 650);
-    c.lineTo(143, 650);
-    c.fill();
-    c.strokeStyle = "#fff4d9";
-    c.lineWidth = 10;
-    c.lineCap = "round";
-    for (const r of [34, 54]) {
-      c.beginPath();
-      c.arc(180, 634, r, -0.71, 0.71);
-      c.stroke();
+const mat = (color: string, roughness = 0.65, metalness = 0) =>
+  new T.MeshStandardMaterial({ color, roughness, metalness });
+const mesh = (
+  parent: T.Object3D,
+  geo: T.BufferGeometry,
+  m: T.Material,
+  x: number,
+  y: number,
+  z: number,
+) => {
+  const part = new T.Mesh(geo, m);
+  part.position.set(x, y, z);
+  parent.add(part);
+  return part;
+};
+export function carton(old: boolean) {
+  const g = new T.Group();
+
+  const w = 1.32,
+    h = old ? 2.08 : 2.38,
+    d = 0.68;
+  mesh(
+    g,
+    new RoundedBoxGeometry(w, h, d, 2, 0.023),
+    mat("#c7b9a6"),
+    0,
+    h / 2,
+    0,
+  );
+  for (const side of [false, true]) {
+    const paper = new T.MeshStandardMaterial({
+      map: printFace(old, side),
+      roughness: 0.9,
+    });
+    for (const k of [1, -1]) {
+      const part = mesh(
+        g,
+        new T.PlaneGeometry((side ? d : w) - 0.012, h - 0.016),
+        paper,
+        side ? k * (w / 2 + 0.001) : 0,
+        h / 2,
+        side ? 0 : k * (d / 2 + 0.001),
+      );
+      part.rotation.y = side ? k * Math.PI * 0.5 : k === 1 ? 0 : Math.PI;
     }
-    c.fillStyle = "#262827";
-    c.beginPath();
-    c.roundRect(146, 18, 92, 24, 12);
-    c.fill();
-    c.fillRect(146, 769, 92, 6);
-    const glass = c.createLinearGradient(0, 0, 384, 800);
-    glass.addColorStop(0, "#e7f4ff2b");
-    glass.addColorStop(0.4, "#ffffff08");
-    glass.addColorStop(0.41, "#26333b10");
-    glass.addColorStop(1, "#a18e680b");
-    c.fillStyle = glass;
-    c.fillRect(0, 0, 384, 800);
-  });
+  }
+  mesh(
+    g,
+    new RoundedBoxGeometry(w - 0.025, 0.015, d - 0.03, 1, 0.007),
+    mat("#fff5df"),
+    0,
+    h + 0.002,
+    0,
+  );
+  // Slightly recessed tuck flap and crease along the folded top.
+  mesh(
+    g,
+    new RoundedBoxGeometry(w - 0.1, 0.008, d - 0.16, 2, 0.003),
+    mat("#efe7d8"),
+    0,
+    h + 0.014,
+    0.036,
+  );
+  mesh(
+    g,
+    new T.BoxGeometry(w - 0.09, 0.003, 0.013),
+    mat("#a9977c"),
+    0,
+    h + 0.014,
+    -d / 2 + 0.11,
+  );
+  return g;
+}
+export function studioLights(scene: T.Scene) {
+  const light = (
+    x: number,
+    y: number,
+    z: number,
+    color: number,
+    energy: number,
+  ) => {
+    const lamp = new T.DirectionalLight(color, energy);
+    lamp.position.set(x, y, z);
+    scene.add(lamp);
+  };
+  scene.add(new T.HemisphereLight(0xfff9ea, 0x716553, 1.38));
+  light(5, 5, 3, 0xffe1bd, 1.9);
+  light(-3, 2, 5, 0xe4f2ff, 1.28);
+  light(4, 4, -5, 0xffbd75, 2.4);
 }
 function shadow() {
   return texture(256, 256, (c) => {
@@ -179,27 +220,20 @@ function reflection(color: string) {
 export function mount(canvas: HTMLCanvasElement) {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(32, 1, 0.1, 60);
+  if (
+    !canvas.getContext("webgl2", {
+      antialias: true,
+      alpha: true,
+      powerPreference: "low-power",
+    })
+  )
+    throw new Error("WebGL unavailable");
   const renderer = new T.WebGLRenderer({
     canvas,
     alpha: true,
     antialias: true,
     powerPreference: "low-power",
   });
-  const mat = (color: string, roughness = 0.65, metalness = 0) =>
-    new T.MeshStandardMaterial({ color, roughness, metalness });
-  const mesh = (
-    parent: T.Object3D,
-    geo: T.BufferGeometry,
-    m: T.Material,
-    x: number,
-    y: number,
-    z: number,
-  ) => {
-    const part = new T.Mesh(geo, m);
-    part.position.set(x, y, z);
-    parent.add(part);
-    return part;
-  };
   const shade = shadow();
   function base(g: T.Group, w: number, d: number, color: string) {
     for (const [x, z, width, depth, opacity] of [
@@ -225,7 +259,7 @@ export function mount(canvas: HTMLCanvasElement) {
       map: reflection(color),
       transparent: true,
       depthWrite: false,
-      opacity: 0.39,
+      opacity: 0.23,
     });
     const reflected = mesh(
       g,
@@ -237,52 +271,16 @@ export function mount(canvas: HTMLCanvasElement) {
     );
     reflected.renderOrder = -1;
   }
-  function carton(old: boolean) {
-    const g = new T.Group();
-    scene.add(g);
-    const w = old ? 1.25 : 1.3,
-      h = old ? 2.02 : 2.46,
-      d = old ? 0.63 : 0.7;
-    base(g, w, d, old ? orange : teal);
-    mesh(
-      g,
-      new RoundedBoxGeometry(w, h, d, 2, 0.023),
-      mat("#e8dcc4"),
-      0,
-      h / 2,
-      0,
-    );
-    for (const side of [false, true]) {
-      const paper = new T.MeshStandardMaterial({
-        map: printFace(old, side),
-        roughness: 0.72,
-      });
-      for (const k of [1, -1]) {
-        const part = mesh(
-          g,
-          new T.PlaneGeometry((side ? d : w) - 0.012, h - 0.016),
-          paper,
-          side ? k * (w / 2 + 0.001) : 0,
-          h / 2,
-          side ? 0 : k * (d / 2 + 0.001),
-        );
-        part.rotation.y = side ? k * Math.PI * 0.5 : k === 1 ? 0 : Math.PI;
-      }
-    }
-    mesh(
-      g,
-      new RoundedBoxGeometry(w - 0.025, 0.015, d - 0.03, 1, 0.007),
-      mat("#fff5df"),
-      0,
-      h + 0.002,
-      0,
-    );
-    return g;
-  }
   const old = carton(true),
     fresh = carton(false),
     phone = new T.Group();
   scene.add(phone);
+  const display = new T.TextureLoader().load("/world/guide.png", () =>
+    schedule(),
+  );
+  display.colorSpace = T.SRGBColorSpace;
+  display.anisotropy = 4;
+  display.wrapS = display.wrapT = T.ClampToEdgeWrapping;
   const body = new T.Group();
   phone.add(body);
   const shell = (
@@ -318,42 +316,82 @@ export function mount(canvas: HTMLCanvasElement) {
       uv.setXY(i, p.getX(i) / w + 0.5, p.getY(i) / h + 0.5);
     return mesh(body, geo, m, 0, 1.42, z);
   };
-  shell(1.38, 2.82, 0.133, 0.205, -0.09, mat("#96816e", 0.3, 0.52));
-  shell(1.352, 2.8, 0.046, 0.193, 0.052, mat("#131916", 0.18, 0.2));
+  shell(1.38, 2.82, 0.138, 0.177, -0.09, mat("#767a7b", 0.26, 0.64));
+  shell(1.352, 2.8, 0.046, 0.169, 0.052, mat("#131916", 0.18, 0.2));
   shell(
-    1.245,
-    2.68,
+    1.284,
+    2.718,
     0.003,
-    0.153,
+    0.132,
     0.102,
-    new T.MeshBasicMaterial({ map: screen() }),
+    new T.MeshBasicMaterial({ map: display, color: "#eeeae4" }),
   );
-  body.rotation.x = -0.128;
+  const lens = mesh(
+    body,
+    new T.CircleGeometry(0.038, 32),
+    mat("#111419"),
+    0,
+    2.697,
+    0.121,
+  );
+  mesh(
+    lens,
+    new T.CircleGeometry(0.014, 20),
+    mat("#466373", 0.13, 0.45),
+    -0.008,
+    0.005,
+    0.001,
+  );
+  body.rotation.x = -0.108;
   for (const y of [1.56, 1.86, 2.14])
     mesh(
       body,
       new RoundedBoxGeometry(0.032, 0.209, 0.056, 2, 0.009),
-      mat("#bb9d7e", 0.2, 0.54),
+      mat("#989c9c", 0.2, 0.54),
       -0.7,
       y,
       0,
     );
   base(phone, 1.45, 0.24, "#e7d7b9");
-  const light = (
-    x: number,
-    y: number,
-    z: number,
-    color: number,
-    energy: number,
-  ) => {
-    const lamp = new T.DirectionalLight(color, energy);
-    lamp.position.set(x, y, z);
-    scene.add(lamp);
-  };
-  scene.add(new T.HemisphereLight(0xfff9ea, 0x4c443b, 1.24));
-  light(5, 5, 3, 0xffe0b9, 2.42);
-  light(-4, 2, 3, 0xb3e9ec, 0.61);
-  light(4, 4, -5, 0xffbd75, 2.4);
+  studioLights(scene);
+  base(old, 1.32, 0.68, orange);
+  base(fresh, 1.32, 0.68, teal);
+  scene.add(old, fresh);
+  const tablet = new T.Group();
+  const section = [
+    [0, 0.035],
+    [0.105, 0.034],
+    [0.138, 0.027],
+    [0.149, 0.018],
+    [0.149, -0.018],
+    [0.138, -0.027],
+    [0.105, -0.034],
+    [0, -0.035],
+  ];
+  mesh(
+    tablet,
+    new T.LatheGeometry(
+      section.reverse().map(([r, h]) => new T.Vector2(r, h)),
+      48,
+    ),
+    mat("#fff8ec", 0.88),
+    0,
+    0.038,
+    0,
+  );
+  mesh(
+    tablet,
+    new T.PlaneGeometry(0.59, 0.52),
+    new T.MeshBasicMaterial({
+      map: shade,
+      transparent: true,
+      depthWrite: false,
+    }),
+    -0.035,
+    0.001,
+    0,
+  ).rotation.x = -Math.PI / 2;
+  scene.add(tablet);
   let frame = 0,
     alive = true,
     visible = true,
@@ -391,29 +429,48 @@ export function mount(canvas: HTMLCanvasElement) {
     const end = reveal * reveal * (3 - 2 * reveal);
     px += (targetX - px) * 0.16;
     py += (targetY - py) * 0.16;
-    const focus = mobile ? 0.5 : 0.715;
-    const zoom =
-      (mobile ? Math.min(a * 1.03, 0.55) : Math.min(1.06, a * 0.622)) *
-      (1 + 0.27 * dolly - (mobile ? 0.04 : 0.1) * end);
-    const offsetY = mobile ? 0.715 + 0.028 * end : 0.55 - 0.022 * end;
+    // Approach the packs on the way into review. The home shot starts behind
+    // the opaque rehearsal surface, with the phone already closest to camera.
+    const atHome = reveal > 0;
+    const push = atHome ? 0.9 + end * 0.1 : 1 + dolly * 0.24;
+    const focus = mobile ? 0.5 : 0.721;
+    const fit = mobile ? Math.min(a * 1.09, 0.553) : Math.min(1.085, a * 0.639);
+    const zoom = fit * push * (atHome ? 1.13 : 1);
+    const offsetY = mobile ? (atHome ? 0.733 : 0.704) : atHome ? 0.529 : 0.556;
     camera.aspect = a;
     camera.setViewOffset(w, h, (0.5 - focus) * w, (0.5 - offsetY) * h, w, h);
+    const drift = atHome ? 0 : px;
     camera.position.set(
-      0.12 + px * 0.52 - 0.84 * dolly + end * 1.12,
-      1.38 + (1.36 + py * 0.24 + 0.4 * dolly) / zoom,
+      atHome ? 0.78 - 0.34 * end : 0.16 + drift * 0.65 - 0.97 * dolly,
+      1.31 + (1.62 + (atHome ? 0 : py * 0.13) + 0.21 * dolly) / zoom,
       9.2 / zoom,
     );
-    camera.lookAt(0.03, 1.37, 0);
-    old.position.set(-1.23 - end * 4.7, 0, 1.08 + end * 2.65);
-    old.rotation.y = 0.41 + 0.2 * dolly;
-    old.visible = end < 0.87;
-    fresh.position.set(0.03 - 0.88 * end, 0, 0.06 - 0.77 * end);
-    fresh.rotation.y = -0.29 + 0.5 * end;
-    phone.position.set(1.51 - 1.09 * end, 0, -0.56 + 1.72 * end);
-    phone.rotation.y = -0.36 + 0.3 * end;
+    camera.lookAt(0, 1.31, 0);
+    old.position.set(-1.13, 0, 1.04);
+    old.rotation.y = 0.52 + 0.13 * dolly;
+    old.visible = !atHome;
+    fresh.position.set(atHome ? -0.91 : 0.155, 0, atHome ? -0.27 : -0.23);
+    fresh.rotation.y = atHome ? 0.44 : -0.41;
+    phone.position.set(atHome ? 0.7 : 1.65, 0, atHome ? 0.98 : -1.46);
+    phone.rotation.y = atHome ? -0.29 : -0.61;
+    phone.scale.setScalar(atHome ? 1 : 0.839);
+    tablet.visible = atHome;
+    tablet.position.set(-0.603, 0, 1.236);
     root.style.setProperty("--drift", String(px * 6) + "px");
+    if (!display.image) return;
     renderer.render(scene, camera);
     canvas.dataset.ready = "true";
+    if (atHome) {
+      const center = body
+        .localToWorld(new T.Vector3(0, 0.62, 0.12))
+        .project(camera);
+      const guide = chapter("guide");
+      guide.style.setProperty("--speaker-x", ((center.x + 1) * w) / 2 + "px");
+      guide.style.setProperty(
+        "--speaker-y",
+        ((1 - center.y) * h) / 2 - guide.getBoundingClientRect().top + "px",
+      );
+    }
     canvas.dataset.stats = JSON.stringify({
       calls: renderer.info.render.calls,
       triangles: renderer.info.render.triangles,
@@ -469,6 +526,8 @@ export function mount(canvas: HTMLCanvasElement) {
       if ("map" in m && m.map instanceof T.Texture) m.map.dispose();
       m.dispose();
     });
+    chapter("guide")?.style.removeProperty("--speaker-x");
+    chapter("guide")?.style.removeProperty("--speaker-y");
     renderer.dispose();
   };
 }

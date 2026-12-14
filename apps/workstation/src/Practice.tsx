@@ -50,29 +50,13 @@ export function compare(a: Answer, p: Plan) {
   return result;
 }
 function Pack({ old = false }: { old?: boolean }) {
-  const tone = old ? "#cd5d29" : "#08786c";
   return (
-    <svg viewBox="0 0 86 128" aria-hidden className="carton">
-      <path
-        d="M5 10L70 5L82 12V118L69 124L5 118Z"
-        fill="#c6baa8"
-        stroke="#bbaa93"
-      />
-      <path d="M5 10L70 5V124L5 118Z" fill="#fffaf0" />
-      <path fill={tone} d="M5 93L70 94V124L5 118Z" />
-      {old ? (
-        <path d="M34 30L22 68M53 30L41 68" stroke={tone} strokeWidth="11" />
-      ) : (
-        <circle
-          cx="37"
-          cy="49"
-          r="17"
-          stroke={tone}
-          strokeWidth="9"
-          fill="none"
-        />
-      )}
-    </svg>
+    <img
+      className="carton"
+      src={old ? "/world/old.webp" : "/world/new.webp"}
+      alt=""
+      draggable={false}
+    />
   );
 }
 const pills = (n: number) => (
@@ -212,23 +196,29 @@ export default function Practice({
         : ["Choose a pack", "How many tablets?", "When would you take it?"][
             index
           ];
+  const amountText =
+    plan.amount + " whole tablet" + (plan.amount === 1 ? "" : "s");
+  const timingText = plan.time + (plan.food ? " " + plan.food + " food" : "");
+  const explanation = [
+    mismatch.includes("pack") &&
+      "The ring pack replaces the striped one. Choose only the ring pack.",
+    mismatch.includes("amount") && "The plan shows " + amountText + ".",
+    mismatch.includes("time") &&
+      "Check the timing together. The plan says " + timingText + ".",
+  ]
+    .filter(Boolean)
+    .join(" ");
   const copy = menu
     ? "Choose an icon to flag a concern silently at the counter."
     : guide
-      ? "The saved plan stays the same. Tap the speaker to hear the Tamil guide."
+      ? "Tap the speaker to hear the Tamil guide again."
       : diff
         ? silent
           ? request?.[1] +
             " · Pause and ask staff for help before trying again."
-          : "Explain the change. The ring replaces the stripes. " +
-            plan.amount +
-            " whole tablet" +
-            (plan.amount > 1 ? "s" : "") +
-            " · " +
-            plan.time +
-            (plan.food ? " · " + plan.food + " food." : ".")
+          : explanation
         : [
-            "Tap the stripes, the ring or both packs on the phone.",
+            "Tap one pack, or choose both together.",
             "Choose the picture showing the quantity.",
             "Choose the sun for morning or the moon for evening.",
           ][index];
@@ -236,8 +226,8 @@ export default function Practice({
     <div className="practice">
       <div className="coach">
         <div className="eyebrow">
-          {onDone ? "Counter" : "03"} <i />{" "}
-          {onDone ? "Issued plan" : "Interactive rehearsal"}
+          <i />
+          {onDone ? "Counter rehearsal" : "Rehearsal"}
         </div>
         {!onDone && (
           <h2>
@@ -245,9 +235,28 @@ export default function Practice({
             you would <em>take.</em>
           </h2>
         )}
-        <div className="feedback" aria-live="polite">
+        <div
+          className={"feedback " + (diff ? "explain" : guide ? "finished" : "")}
+          aria-live="polite"
+        >
           <div className="smallLabel">
-            Staff view · {onDone ? "Issued" : "Signed demo"} r{revision}
+            {index >= 0 && !menu ? (
+              <span className="stepNames">
+                {["Pack", "Amount", "Time"].map((label, i) => (
+                  <span
+                    key={label}
+                    aria-current={index === i ? "step" : undefined}
+                  >
+                    {label}
+                  </span>
+                ))}
+              </span>
+            ) : (
+              "Staff view"
+            )}
+            <span>
+              {onDone ? "Issued" : "Demo"} r{revision}
+            </span>
           </div>
           <h3>{prompt}</h3>
           <p>{copy}</p>
@@ -308,7 +317,15 @@ export default function Practice({
           )}
         </div>
       </div>
-      <div className="handset">
+      <div
+        className="handset"
+        role="group"
+        aria-label={
+          step === "pack" && !menu
+            ? "An interactive phone view shows the striped pack, ring-marked pack and both packs together."
+            : undefined
+        }
+      >
         <div
           className="phone"
           ref={phone}
@@ -353,8 +370,8 @@ export default function Practice({
                 >
                   {id === "both" ? (
                     <>
-                      <Pack old />
-                      <Pack />
+                      <Pack old={order[0] === "old"} />
+                      <Pack old={order[1] === "old"} />
                     </>
                   ) : (
                     <Pack old={id === "old"} />

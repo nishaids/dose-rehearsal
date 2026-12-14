@@ -8,9 +8,11 @@ import {
   Pause,
   Download,
   Smartphone,
-  Sunset,
+  MoonStar,
   Utensils,
   FileText,
+  LockKeyhole,
+  CheckCircle2,
   ScanLine,
   ArrowLeft,
 } from "lucide-react";
@@ -35,7 +37,10 @@ function World() {
       f = 0;
       const top = document.getElementById("guide")!.getBoundingClientRect().top;
       const n = Math.max(0, Math.min(1, 1 - top / innerHeight));
-      el.style.setProperty("--home", String(still ? +(n > 0.45) : n));
+      el.style.setProperty(
+        "--home",
+        String(still ? +(n > 0) : Math.min(1, n * 2.4)),
+      );
       el.style.setProperty(
         "--zoom",
         String(
@@ -44,7 +49,13 @@ function World() {
             : 1 + Math.min(1, Math.max(0, scrollY / innerHeight)) * 0.12,
         ),
       );
-      el.dataset.end = String(n > 0.48);
+      el.dataset.end = String(n > 0);
+      const approach = still
+        ? 0
+        : Math.min(1, Math.max(0, scrollY / innerHeight));
+      document
+        .getElementById("home")!
+        .style.setProperty("--approach", String(approach));
     };
     const tick = () => {
       if (!f) f = requestAnimationFrame(update);
@@ -96,7 +107,7 @@ function World() {
     </div>
   );
 }
-function GuideButton({ compact = false }: { compact?: boolean }) {
+function GuideButton() {
   const voice = useVoice(),
     sound = useRef<HTMLAudioElement | null>(null),
     [playing, set] = useState(false),
@@ -134,7 +145,7 @@ function GuideButton({ compact = false }: { compact?: boolean }) {
   return (
     <button
       ref={trigger}
-      className={compact ? "sound" : "cta"}
+      className="cta"
       onClick={toggle}
       disabled={voice.status === "checking"}
     >
@@ -143,9 +154,7 @@ function GuideButton({ compact = false }: { compact?: boolean }) {
         ? "Audio unavailable"
         : playing
           ? "Pause Tamil guide"
-          : compact
-            ? "Hear in Tamil"
-            : "Replay Tamil guide"}
+          : "Replay Tamil guide"}
     </button>
   );
 }
@@ -156,7 +165,7 @@ function Review() {
   return (
     <section id="notes" className="review chapter" tabIndex={-1}>
       <div className="eyebrow">
-        02 <i /> Pharmacist review
+        <i /> Pharmacist review
       </div>
       <div className="sectionTitle">
         <h2>
@@ -164,8 +173,8 @@ function Review() {
         </h2>
         <p>
           {clarified
-            ? "The prescriber supplied the amount. Staff still need to review the wording and audio."
-            : "The new pack is clear. The quantity is missing. Staff ask the prescriber to clarify."}
+            ? "The prescriber confirmed one tablet. Staff still need to review the plan and audio."
+            : "The new pack is clear. The quantity still needs confirmation."}
         </p>
       </div>
       <div className="spread">
@@ -174,53 +183,67 @@ function Review() {
             <h3>Meena’s evening plan</h3>
             <span>Fictional case</span>
           </div>
-          <div className="source">
-            <b>Discharge note</b>
-            <q>{story.source}</q>
+          <div className="notes">
+            <div className="source">
+              <b>Discharge note</b>
+              <q>{story.source}</q>
+            </div>
+            <div className="source">
+              <b>Pharmacy note</b>
+              <q>{story.stop}</q>
+            </div>
           </div>
-          <div className="source">
-            <b>Pharmacy note</b>
-            <q>{story.stop}</q>
-          </div>
-          <div className="draft">
+          <div className="draft" aria-live="polite">
             <div className="smallLabel">
               {clarified
                 ? "Clarified draft · awaiting review"
-                : "Automated draft · unapproved"}
+                : "Extracted draft · unapproved"}
             </div>
             <dl>
-              {[
-                ["Current pack", "Circle"],
-                [
-                  "Quantity",
-                  clarified ? plan.amount + " whole tablet" : "Missing",
-                ],
-                ["Time", "Evening"],
-                ["Food", "After food"],
-              ].map(([name, value]) => (
-                <div key={name}>
-                  <dt>{name}</dt>
-                  <dd className={value === "Missing" ? "missing" : ""}>
-                    {value}
-                  </dd>
-                </div>
-              ))}
+              <div>
+                <dt>Current pack</dt>
+                <dd>
+                  <i className="ringCue" />
+                  Ring
+                </dd>
+              </div>
+              <div>
+                <dt>Time</dt>
+                <dd>
+                  <MoonStar />
+                  Evening
+                </dd>
+              </div>
+              <div>
+                <dt>Food</dt>
+                <dd>
+                  <Utensils />
+                  After food
+                </dd>
+              </div>
             </dl>
-          </div>
-          <div className="block">
-            <strong>
-              {clarified
-                ? "Quantity confirmed by the fictional prescriber."
-                : "Approval blocked · amount and unit missing"}
-            </strong>
-            <p>
-              {clarified
-                ? "Before signing, staff must check the plan and listen to the matching Tamil recording."
-                : "The draft cannot supply a quantity that the note never stated."}
-            </p>
+            <div className={clarified ? "quantity resolved" : "quantity"}>
+              {clarified ? <CheckCircle2 /> : <LockKeyhole />}
+              <div>
+                <strong>
+                  {clarified
+                    ? plan.amount + " whole tablet"
+                    : "Quantity missing"}
+                </strong>
+                <span>
+                  {clarified
+                    ? "Confirmed by Dr Anu · fictional clarification"
+                    : "Approval blocked until amount and unit are confirmed."}
+                </span>
+              </div>
+            </div>
           </div>
           <div className="sheetActions">
-            <button className="inkBtn" onClick={() => set(!clarified)}>
+            <button
+              className="inkBtn"
+              aria-pressed={clarified}
+              onClick={() => set(!clarified)}
+            >
               {clarified ? "Show original note" : "Show clarification"}{" "}
               <ArrowRight />
             </button>
@@ -230,45 +253,46 @@ function Review() {
           </div>
         </article>
         <article className="photoClose">
-          <div>
-            <div className="smallLabel">
-              <ScanLine /> Gemini · saved result
-            </div>
-            <h3>{side ? "Clear retake" : "Blur detected"}</h3>
-            <p>{photo.observation}</p>
-            {!side && <p>{photo.retake}</p>}
-            <div className="switch">
-              {["Before", "Retake"].map((v, i) => (
-                <button
-                  aria-pressed={i === side}
-                  key={v}
-                  onClick={() => select(i)}
-                >
-                  {v}
-                </button>
-              ))}
-            </div>
+          <div className="smallLabel">
+            <ScanLine />
+            Gemini · saved photo check
           </div>
-          <img
-            alt={side ? "Clear ring marking" : "Blurred fictional box"}
-            src={img(side ? "new.jpg" : "retake-before.jpg")}
-          />
+          <div
+            className="comparison"
+            role="group"
+            aria-label="The staged pack-photo retake brings the teal ring and carton edges into focus."
+          >
+            {story.photos.map((item, i) => (
+              <button
+                key={item.image}
+                aria-pressed={i === side}
+                onClick={() => select(i)}
+              >
+                <img alt="" src={img(i ? "new.jpg" : "retake-before.jpg")} />
+                <span>{i ? "Retake" : "Before"}</span>
+              </button>
+            ))}
+          </div>
+          <p aria-live="polite">
+            <strong>{side ? "Clear retake" : "Blur detected"}</strong>{" "}
+            {photo.observation}
+          </p>
         </article>
         <article className="sourceClose">
           <div className="smallLabel">
-            <FileText /> Prescriber clarification
+            <FileText />
+            Dr Anu · fictional clarification
           </div>
           <q>
             {story.clarification.split("one tablet")[0]}
             <mark>one tablet</mark>
             {story.clarification.split("one tablet")[1]}
           </q>
-          <p>Dr Anu · fictional case card</p>
         </article>
       </div>
       <div className="under">
         <p>
-          Gemini checked image quality. The pharmacist confirms pack identity.
+          Gemini checks photo quality. The pharmacist confirms pack identity.
         </p>
         <a href="#rehearsal">
           Enter rehearsal <ArrowRight />
@@ -277,16 +301,16 @@ function Review() {
       <details className="runDetail">
         <summary>Model evidence &amp; review status</summary>
         <p>
-          {story.model} checked both staged photographs. The local extractor
-          drafts the instructions. A pharmacist must resolve missing or
-          conflicting details.
+          {story.model} checked both staged photographs.{" "}
+          {story.photos[0].retake} The local extractor drafts the instructions.
+          A pharmacist must resolve missing or conflicting details.
         </p>
         <p>
           Adaption · {adaption.model} · {adaption.status} ·{" "}
           {adaption.iterations} iteration. Provider win rate{" "}
           {(adaption.providerWinRate * 100).toFixed(2)}%. Held-out extraction
-          accuracy has not been measured for the trained model. The draft uses
-          no trained checkpoint.
+          accuracy has not been measured for the trained model. Hosted
+          evaluation is pending.
         </p>
         <p>Run {adaption.run}</p>
       </details>
@@ -352,6 +376,11 @@ export default function Story() {
     <>
       <World />
       <section id="home" className="opening chapter" tabIndex={-1}>
+        <span
+          className="srOnly"
+          role="img"
+          aria-label="Two fictional medicine cartons beside a phone on a pharmacy counter."
+        />
         <div className="copy">
           <div className="eyebrow">
             <i /> Discharge pharmacy
@@ -362,8 +391,7 @@ export default function Story() {
             <em>One change.</em>
           </h1>
           <p>
-            Meena has both packs at home, but her evening medication plan has
-            changed.
+            Meena still has both packs at home. Her evening plan has changed.
           </p>
           <a
             className="cta"
@@ -380,14 +408,6 @@ export default function Story() {
             </span>{" "}
             Scroll to explore
           </a>
-          <div className="rail">
-            {["home", "notes", "rehearsal", "guide"].map((id, i) => (
-              <a aria-label={"Chapter " + (i + 1)} key={id} href={"#" + id}>
-                0{i + 1}
-              </a>
-            ))}
-          </div>
-          <GuideButton compact />
         </div>
       </section>
       <Review />
@@ -396,17 +416,22 @@ export default function Story() {
       </section>
       <section id="guide" className="homeGuide chapter" tabIndex={-1}>
         <div className="copy">
+          <span
+            className="srOnly"
+            role="img"
+            aria-label="The ring-marked carton sits beside a phone showing the text-free replay guide."
+          />
           <div className="eyebrow">
-            04 <i /> Phone preview
+            <i /> Phone preview
           </div>
           <h2>
             The same guide,
             <br />
             <em>at home.</em>
           </h2>
-          <p>Meena can listen offline on Android.</p>
+          <p>Meena can replay the Tamil guide offline on Android.</p>
           <div className="cueLine">
-            <Sunset /> Evening <Utensils /> After food{" "}
+            <MoonStar /> Evening <Utensils /> After food{" "}
             <span className="pillIcon" /> One tablet
           </div>
           <GuideButton />
@@ -423,10 +448,9 @@ export default function Story() {
             <Smartphone /> How it reaches Android <ChevronRight />
           </button>
           <small>
-            Fictional revision {plan.revision} · {release.voice}, audio by
-            ElevenLabs
+            {release.voice} · Audio by ElevenLabs
             <br />
-            Voice and wording selected. Pharmacist review pending.
+            Fictional revision {plan.revision} · Pharmacist review pending
           </small>
         </div>
         {transfer && <Transfer close={() => set(false)} />}

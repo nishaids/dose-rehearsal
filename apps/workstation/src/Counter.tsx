@@ -291,7 +291,7 @@ export default function Counter() {
   return (
     <section className="workspace">
       <aside className="queue">
-        <div className="kicker">Case queue · 1</div>
+        <div className="kicker">Case queue</div>
         <div>
           <strong>Meena</strong>
           <small>Discharge · evening</small>
@@ -310,7 +310,6 @@ export default function Counter() {
             ? "Issued r" + revised.rev + " · " + revised.status
             : "No issued revision"}
         </p>
-        <small>Fictional records only</small>
       </aside>
       <div className="caseBody">
         <header className="casehead">
@@ -357,30 +356,99 @@ export default function Counter() {
             </button>
           ))}
         </div>
-        <div className="status" role="status">
-          {msg ||
-            "Draft " +
-              cs.version +
-              " · " +
-              (dirty
-                ? "Unsaved edits"
-                : cs.reviewed
-                  ? "Review recorded"
-                  : cs.checks.issues.length + " open checks")}
-        </div>
-        {["Plan", "Voice"].includes(tab) && blocked && (
-          <div className="issues" role="alert">
-            <b>Approval blocked</b>{" "}
-            {dirty
-              ? "Save changes to recheck source evidence."
-              : cs.checks.issues.join(" · ")}
+        <div
+          className={
+            "reviewBar " +
+            (blocked && ["Plan", "Voice"].includes(tab) ? "attention" : "")
+          }
+        >
+          <div>
+            {["Plan", "Voice"].includes(tab) && blocked && (
+              <div className="issues" role="alert">
+                <b>Approval blocked</b>
+                {dirty
+                  ? "Save changes to recheck the source."
+                  : cs.checks.issues.join(" · ")}
+              </div>
+            )}
+            <div className="status" role="status">
+              {msg ||
+                "Draft " +
+                  cs.version +
+                  " · " +
+                  (dirty
+                    ? "Unsaved edits"
+                    : cs.reviewed
+                      ? "Review recorded"
+                      : blocked
+                        ? "Needs clarification"
+                        : needsVoice
+                          ? "Voice review pending"
+                          : "Ready for listening review")}
+            </div>
           </div>
-        )}
+          {tab === "Plan" && (
+            <div className="reviewActions">
+              {blocked && !dirty && (
+                <button
+                  className="primary"
+                  disabled={
+                    busy ||
+                    draft.doctor !== story.source ||
+                    draft.pharmacist !== story.stop
+                  }
+                  onClick={() => {
+                    field("clarification", story.clarification);
+                    field("clarified_by", "Dr Anu · fictional case card");
+                    field("amount", 1);
+                    if (cs.missingAudio.includes("guide"))
+                      field("script", cs.scripts.guide);
+                  }}
+                >
+                  Use fictional clarification
+                </button>
+              )}
+              {dirty && (
+                <button
+                  className="primary"
+                  disabled={busy || !dirty}
+                  onClick={() => act(save, "Draft saved")}
+                >
+                  Save draft
+                </button>
+              )}
+              {!blocked && (
+                <button
+                  className="primary"
+                  disabled={blocked}
+                  onClick={() => {
+                    open("Voice");
+                    note("");
+                    window.scrollTo(0, 0);
+                  }}
+                >
+                  Review voice →
+                </button>
+              )}
+            </div>
+          )}
+        </div>
         {tab === "Plan" && (
           <div className="columns">
             <article>
               <div className="kicker">Source evidence</div>
-              <h2>At discharge</h2>
+              <h2>Discharge notes</h2>
+              {(["doctor", "pharmacist"] as const).map((k) => (
+                <label key={k}>
+                  {k === "doctor"
+                    ? "Doctor’s instruction"
+                    : "Pharmacist’s note"}
+                  <textarea
+                    value={draft[k]}
+                    onChange={(e) => field(k, e.target.value)}
+                  />
+                </label>
+              ))}
               <div className="row photos">
                 {["old", "new"].map((k) => (
                   <figure key={k}>
@@ -393,17 +461,6 @@ export default function Counter() {
                   </figure>
                 ))}
               </div>
-              {(["doctor", "pharmacist"] as const).map((k) => (
-                <label key={k}>
-                  {k === "doctor"
-                    ? "Doctor’s instruction"
-                    : "Pharmacist’s note"}
-                  <textarea
-                    value={draft[k]}
-                    onChange={(e) => field(k, e.target.value)}
-                  />
-                </label>
-              ))}
               <details>
                 <summary>Read a printed fixture</summary>
                 <select
@@ -447,51 +504,8 @@ export default function Counter() {
               </details>
             </article>
             <article>
-              <div className="kicker">Automated draft · staff review</div>
+              <div className="kicker">Draft for staff review</div>
               <h2>Confirm the change</h2>
-              <div className="reviewActions">
-                {blocked && !dirty && (
-                  <button
-                    className="primary"
-                    disabled={
-                      busy ||
-                      draft.doctor !== story.source ||
-                      draft.pharmacist !== story.stop
-                    }
-                    onClick={() => {
-                      field("clarification", story.clarification);
-                      field("clarified_by", "Dr Anu · fictional case card");
-                      field("amount", 1);
-                      if (cs.missingAudio.includes("guide"))
-                        field("script", cs.scripts.guide);
-                    }}
-                  >
-                    Use fictional clarification
-                  </button>
-                )}
-                {dirty && (
-                  <button
-                    className="primary"
-                    disabled={busy || !dirty}
-                    onClick={() => act(save, "Draft saved")}
-                  >
-                    Save draft
-                  </button>
-                )}
-                {!blocked && (
-                  <button
-                    className="primary"
-                    disabled={blocked}
-                    onClick={() => {
-                      open("Voice");
-                      note("");
-                      window.scrollTo(0, 0);
-                    }}
-                  >
-                    Review voice →
-                  </button>
-                )}
-              </div>
               <div className="grid2">
                 {select("Current pack", "pack", ["new", "old"])}
                 {select("Whole tablets", "amount", ["1", "2", "3"])}
