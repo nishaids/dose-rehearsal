@@ -1,0 +1,12 @@
+PRAGMA journal_mode=WAL;
+CREATE TABLE IF NOT EXISTS users(name TEXT PRIMARY KEY,role TEXT NOT NULL,clinic TEXT NOT NULL,salt TEXT NOT NULL,hash TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,user TEXT REFERENCES users(name),expires REAL);
+CREATE TABLE IF NOT EXISTS cases(id TEXT PRIMARY KEY,clinic TEXT,version INTEGER,draft TEXT,review TEXT,created REAL);
+CREATE TABLE IF NOT EXISTS revisions(case_id TEXT REFERENCES cases(id),rev INTEGER,manifest BLOB NOT NULL,signature BLOB NOT NULL,snapshot TEXT,actor TEXT,at REAL,PRIMARY KEY(case_id,rev));
+CREATE TRIGGER IF NOT EXISTS immutable BEFORE UPDATE ON revisions BEGIN SELECT RAISE(ABORT,'Immutable revision'); END;
+CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY,case_id TEXT REFERENCES cases(id),actor TEXT,event TEXT,data TEXT,at REAL);
+CREATE TABLE IF NOT EXISTS results(id TEXT PRIMARY KEY,case_id TEXT,rev INTEGER,data TEXT,at REAL,FOREIGN KEY(case_id,rev) REFERENCES revisions(case_id,rev));
+CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY,clinic TEXT,kind TEXT,input TEXT,status TEXT,result TEXT,created REAL);
+CREATE TABLE IF NOT EXISTS prompts(case_id TEXT REFERENCES cases(id), name TEXT, hash TEXT, PRIMARY KEY(case_id,name));
+CREATE TABLE IF NOT EXISTS narration(case_id TEXT REFERENCES cases(id), hash TEXT, binding TEXT, PRIMARY KEY(case_id,hash));
+PRAGMA user_version=2;

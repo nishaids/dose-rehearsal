@@ -1,0 +1,173 @@
+import re
+from datetime import date
+from typing import Literal
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
+class Draft(Strict):
+    doctor: str = Field(min_length=1, max_length=2000)
+    pharmacist: str = Field(max_length=2000)
+    clarification: str = Field(default="", max_length=2000)
+    clarified_by: str = Field(default="", max_length=100)
+    pack: Literal["new", "old"] | None = None
+    amount: int | None = Field(default=None, ge=1, le=3)
+    time: Literal["morning", "evening"] | None = None
+    food: Literal["after", "before"] | None = None
+    start: date | None = None
+    end: date | None = None
+    clock: str | None = Field(default=None, pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d$")
+    script: str = Field(min_length=1, max_length=1400)
+    audio: str = Field(pattern="^[a-f0-9]{64}$")
+
+    @model_validator(mode="after")
+    def dates(self):
+        if self.start and self.end and self.end < self.start:
+            raise ValueError("End precedes start")
+        return self
+
+
+AMOUNTS = {
+    "one": 1,
+    "oru": 1,
+    "1": 1,
+    "two": 2,
+    "rendu": 2,
+    "2": 2,
+    "three": 3,
+    "moonu": 3,
+    "3": 3,
+}
+patterns = {
+    "pack": {
+        "new": r"\b(?:pack b|new pack|pudhu pack|circle pack)\b",
+        "old": r"\b(?:use|take) (?:the )?(?:old pack|pack a)\b",
+    },
+    "time": {
+        "morning": r"\b(morning|kaalai|kalai)\b",
+        "evening": r"\b(evening|maalai|malai)\b",
+    },
+    "food": {
+        "after": r"\b(after (?:food|meals?)|saapta apram)\b",
+        "before": r"\b(before (?:food|meals?)|saapadu mun)\b",
+    },
+    "amount": {
+        v: r"\b(?:"
+        + "|".join(w for w, n in AMOUNTS.items() if n == v)
+        + r")\s+(?:whole )?(?:tablet|maathirai|mathirai)s?\b"
+        for v in (1, 2, 3)
+    },
+    "unit": {"tablet": r"\b(tablets?|maathirai|mathirai)\b"},
+    "stop": {
+        "old": r"\b(stop (?:the )?(?:old pack|pack a)|replace (?:the )?old pack|pazhaya pack vendaam)\b"
+    },
+}
+
+
+def extract(text):
+    fields = {}
+    evidence = {}
+    issues = []
+    for key, choices in patterns.items():
+        hits = [
+            (value, m)
+            for value, pat in choices.items()
+            for m in re.finditer(pat, text, re.I)
+        ]
+        evidence[key] = [
+            {"value": v, "quote": m.group(), "start": m.start(), "end": m.end()}
+            for v, m in hits
+        ]
+        vals = {v for v, _ in hits}
+        fields[key] = next(iter(vals)) if len(vals) == 1 else None
+        if len(vals) > 1:
+            issues.append("Conflicting " + key)
+    for key, pat in {
+        "start": r"(?:from|start) (\d{4}-\d\d-\d\d)",
+        "end": r"(?:until|through|end) (\d{4}-\d\d-\d\d)",
+    }.items():
+        hits = list(re.finditer(pat, text, re.I))
+        fields[key] = hits[0][1] if len(hits) == 1 else None
+        evidence[key] = [
+            {"quote": m[0], "start": m.start(), "end": m.end()} for m in hits
+        ]
+        if len(hits) > 1:
+            issues.append("Conflicting " + key)
+    for key in ["pack", "amount", "time", "unit", "stop"]:
+        if fields[key] is None:
+            issues.append("Confirm " + key)
+    if re.search(
+        r"\b(prn|as needed|taper|half|quarter|mg|ml|capsule|both|either|twice|not|continue|except|alternate|unclear|unknown|pack [c-z]|\d+/\d+|\d+\.\d+|four|five|\d{2,} tablets?)\b",
+        text,
+        re.I,
+    ):
+        issues.append("Unsupported or ambiguous instruction")
+    return {
+        "fields": fields,
+        "evidence": evidence,
+        "issues": issues,
+        "engine": "Local keyword baseline",
+    }
+
+
+def check(d):
+    resolved = bool(d.clarification and d.clarified_by)
+    text = d.clarification if resolved else d.doctor + "\n" + d.pharmacist
+    result = extract(text)
+    for key in ["pack", "amount", "time", "food", "start", "end"]:
+        val = getattr(d, key)
+        if isinstance(val, date):
+            val = val.isoformat()
+        if val != result["fields"][key]:
+            result["issues"].append("Source does not support " + key)
+    if d.pack != "new":
+        result["issues"].append("Confirm replacement pack mapping")
+    # Approval supports only the fixed vocabulary verified against these two packs.
+    covered = list(text)
+    for spans in result["evidence"].values():
+        for span in spans:
+            covered[span["start"] : span["end"]] = " " * (span["end"] - span["start"])
+    remainder = "".join(covered)
+    remainder = re.sub(
+        r"\b(?:use|take|the|at|in|from|and|only|each|every|day|daily|of)\b",
+        " ",
+        remainder,
+        flags=re.I,
+    )
+    if re.search(r"[\w/]", remainder):
+        result["issues"].append(
+            "Unmapped instruction. Record a complete fixed-schedule clarification."
+        )
+    if d.clock and d.time and ((int(d.clock[:2]) < 12) != (d.time == "morning")):
+        result["issues"].append("Clock conflicts with the confirmed time of day")
+    if bool(d.clarification) != bool(d.clarified_by):
+        result["issues"].append("Identify the clarifying professional and instruction")
+    return result
+
+
+def score(plan, choice, amount, time):
+    if choice in ("skip", "unsure"):
+        return [choice]
+    out = {"both": ["extra_old_pack"], "old": ["wrong_pack"], "new": []}[choice].copy()
+    if amount != plan["amount"]:
+        out.append("wrong_amount")
+    if time != plan["time"]:
+        out.append("wrong_time")
+    return out
+
+
+class Attempt(Strict):
+    choice: Literal["new", "old", "both", "unsure", "skip"]
+    amount: int | None = Field(default=None, ge=1, le=3)
+    time: Literal["morning", "evening"] | None = None
+
+    @model_validator(mode="after")
+    def complete(self):
+        if self.choice not in ("skip", "unsure") and (
+            self.amount is None or self.time is None
+        ):
+            raise ValueError("Complete the attempt")
+        return self

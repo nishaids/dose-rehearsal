@@ -1,0 +1,129 @@
+{
+  "$defs": {
+    "Attempt": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "enum": [
+            "new",
+            "old",
+            "both",
+            "unsure",
+            "skip"
+          ],
+          "title": "Choice",
+          "type": "string"
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "maximum": 3,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount"
+        },
+        "time": {
+          "anyOf": [
+            {
+              "enum": [
+                "morning",
+                "evening"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "title": "Attempt",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "format": "uuid",
+      "title": "Id",
+      "type": "string"
+    },
+    "caseId": {
+      "format": "uuid",
+      "title": "Caseid",
+      "type": "string"
+    },
+    "revision": {
+      "title": "Revision",
+      "type": "integer"
+    },
+    "role": {
+      "enum": [
+        "patient",
+        "caregiver"
+      ],
+      "title": "Role",
+      "type": "string"
+    },
+    "consent": {
+      "default": false,
+      "title": "Consent",
+      "type": "boolean"
+    },
+    "practiceDate": {
+      "format": "date",
+      "title": "Practicedate",
+      "type": "string"
+    },
+    "attempts": {
+      "items": {
+        "$ref": "#/$defs/Attempt"
+      },
+      "maxItems": 32,
+      "title": "Attempts",
+      "type": "array"
+    },
+    "help": {
+      "items": {
+        "enum": [
+          "unsure",
+          "old_plan",
+          "missing_pack",
+          "cost",
+          "staff"
+        ],
+        "type": "string"
+      },
+      "maxItems": 32,
+      "title": "Help",
+      "type": "array"
+    },
+    "reopened24h": {
+      "default": false,
+      "title": "Reopened24H",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "caseId",
+    "revision",
+    "role",
+    "practiceDate",
+    "attempts",
+    "help"
+  ],
+  "title": "Summary",
+  "type": "object"
+}

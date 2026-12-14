@@ -1,0 +1,149 @@
+{
+  "plan": {
+    "amount": 1,
+    "audioSha256": "d97a4a1800d42d063236c8b3d4ed33bb2be287996bdd9b69b3f5d38184199640",
+    "caseId": "f18457a2-89b9-48bf-b95b-af661b258810",
+    "clock": "19:30",
+    "end": null,
+    "food": "after",
+    "issuer": "tech-phantoms-demo",
+    "media": {
+      "amount.wav": "3141535491eedc9584cd7f64376c2969ef88e38d292aa9eaf7ad3ccba8c98247",
+      "change.wav": "f849e20c548a48eb5ff27c49b63a4e8cd4f5a15aeb5d1dbf9c2c75d899cc981e",
+      "guide.audio": "d97a4a1800d42d063236c8b3d4ed33bb2be287996bdd9b69b3f5d38184199640",
+      "help.wav": "cb81e42431b4c19ae2067f8fe2791953f1b710518b7d59d7d662ff08999cf7ab",
+      "new.jpg": "32d484c26b5dee0446c4a4cf3bde4694ba90c12b63c89ca0e721c8ca3a80d6c5",
+      "old.jpg": "98c39b17a39745ccc7684465051214ef78e5e182dc81985386f508372f4292a3",
+      "pack.wav": "dc94578a5621db89a5204db7e480d706f09446e9d1057e3b5d6ce56f1fafc8ca",
+      "reminder.wav": "a4833fef657ce696266273f4ceb0b71eb2b81461a80231d2aa1ff748d3828af1",
+      "success.wav": "ef344ffeffc29c052b1c1c57d56814543c3adc3b36d7c4792397f9435a59db05",
+      "time.wav": "8309d6e17f73919739d38a7caff487db80586c9a409743bb74dfcc8ca7300f3d"
+    },
+    "pack": "new",
+    "packs": {
+      "new": "current",
+      "old": "stopped"
+    },
+    "revision": 4,
+    "schema": 1,
+    "start": null,
+    "status": "active",
+    "time": "evening",
+    "zone": "Asia/Kolkata"
+  },
+  "source": "Pack B, evening after food.",
+  "stop": "Stop old pack. Use new pack.",
+  "draft": {
+    "fields": {
+      "pack": "new",
+      "time": "evening",
+      "food": "after",
+      "amount": null,
+      "unit": null,
+      "stop": "old",
+      "start": null,
+      "end": null
+    },
+    "evidence": {
+      "pack": [
+        {
+          "value": "new",
+          "quote": "Pack B",
+          "start": 0,
+          "end": 6
+        },
+        {
+          "value": "new",
+          "quote": "new pack",
+          "start": 47,
+          "end": 55
+        }
+      ],
+      "time": [
+        {
+          "value": "evening",
+          "quote": "evening",
+          "start": 8,
+          "end": 15
+        }
+      ],
+      "food": [
+        {
+          "value": "after",
+          "quote": "after food",
+          "start": 16,
+          "end": 26
+        }
+      ],
+      "amount": [],
+      "unit": [],
+      "stop": [
+        {
+          "value": "old",
+          "quote": "Stop old pack",
+          "start": 28,
+          "end": 41
+        }
+      ],
+      "start": [],
+      "end": []
+    },
+    "issues": [
+      "Confirm amount",
+      "Confirm unit"
+    ],
+    "engine": "Local keyword baseline"
+  },
+  "clarification": "Use new pack, one tablet, evening after food. Stop old pack.",
+  "release": {
+    "approval": "User selected A and approved eight lines",
+    "attribution": "Audio by ElevenLabs",
+    "bundleSha256": "f85073134ef574aba82804577a253558144b96ae6f084d002051f08758d8378b",
+    "clips": {
+      "amount": "f971d36ee05852c8b6db841d77e7e26cde7ca7b527fba3afb713a0f9c226ad43",
+      "change": "896d987b6403a6b894e69edac0b8bd9da4522f4289af77c4b600694792b92cf0",
+      "guide": "54dbcbd6588d9c05caafa816947ae57927ec88546010de777b990013b1a60da1",
+      "help": "495c391151db46c3f6ffc4055f7751ccaf0f105d504c3c897a4a502c707cf89f",
+      "pack": "583bc115cddaf4803724640ce62919a79dcb5895f1a8494d24b990ddc23b9174",
+      "reminder": "69edd03f3cff35426f616782791ff1d58ecb19e36ea2cd630897ba0ef52d7397",
+      "success": "b629313786272797c4fa4e0cea98ba7068bc311033686d6911acc3bb022ea09c",
+      "time": "24000a81acd1ca02e2ad8a187020f5ad23cb0326788ac5c19d7101b79931c7eb"
+    },
+    "pharmacistAttestation": false,
+    "revision": 4,
+    "sample": "29fa5c68a7c2a9d2ff163c0ee6abbc7c7e627f58f29ac6b3d3755299d3269907",
+    "scope": "Isolated fictional demonstration only",
+    "script": "97439a50ea71e334f456f158502aa115211013c95a5a1fe076bc1fbccf5242e2",
+    "voice": "Sarah"
+  },
+  "photos": [
+    {
+      "flag": "blur",
+      "image": "before",
+      "observation": "The entire image is significantly out of focus, making the symbol and corners indistinguishable.",
+      "retake": "Retake the photo with steady hands and ensure the camera lens is properly focused on the box surface."
+    },
+    {
+      "flag": "clear",
+      "image": "after",
+      "observation": "The image is clear with sharp edges on the symbol and box corners.",
+      "retake": "no retake needed"
+    }
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "adaption": {
+    "run": "fe7860b9-7dee-4c18-b640-c67de67e2b46",
+    "model": "Qwen/Qwen3.5-9B",
+    "status": "succeeded",
+    "iterations": 1.0,
+    "providerWinRate": 0.2108
+  },
+  "device": {
+    "revision": 4,
+    "airplane": true,
+    "coldRestart": true,
+    "mutedAVD": true,
+    "playback": "started for app UID",
+    "previousRevision": 2
+  }
+}

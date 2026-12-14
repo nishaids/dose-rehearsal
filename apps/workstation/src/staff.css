@@ -1,0 +1,335 @@
+.staffApp {
+  background: #f4f5ef;
+  color: #163b36;
+  font-size: 15px;
+}
+.staffApp main {
+  min-height: 95vh;
+  padding: 112px 4vw 70px;
+}
+.staffApp .kicker {
+  font-size: 11px;
+  color: #52665d;
+  letter-spacing: 0.12em;
+}
+.staffApp .login {
+  max-width: 465px;
+  margin: 6vh auto;
+  background: #fffdfa;
+  padding: clamp(24px, 4vw, 54px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.staffApp .login h1 {
+  font: 56px/1 var(--display);
+  margin: 16px 0 36px;
+}
+.login .primary {
+  width: 100%;
+}
+.workspace {
+  max-width: 1480px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 205px 1fr;
+  gap: 3.5vw;
+}
+.caseBody,
+.columns > *,
+.grid2 > *,
+.row > *,
+.casehead > *,
+.workspace > * {
+  min-width: 0;
+}
+.queue {
+  align-self: start;
+  padding-top: 4px;
+  position: sticky;
+  top: 108px;
+}
+.queue > div + div {
+  border-left: 3px solid #076955;
+  padding: 14px 16px;
+  background: #e0ebe1;
+  margin: 22px 0 14px;
+  display: grid;
+  gap: 3px;
+}
+.queue strong {
+  font-size: 18px;
+}
+.queue b {
+  font-size: 13px;
+  margin-top: 10px;
+}
+.queue small,
+.queue p {
+  font-size: 13px;
+  color: #52665d;
+}
+.casehead,
+.tabs,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.casehead {
+  justify-content: space-between;
+}
+.casehead h1 {
+  font-weight: 550;
+  font-size: clamp(26px, 2.6vw, 42px);
+  letter-spacing: -0.05em;
+  margin-top: 4px;
+}
+.staffApp main button:not(.practice *) {
+  border: 1px solid #9dafaa;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 4px 6px 4px 0;
+  min-height: 44px;
+}
+.staffApp main button:enabled:hover:not(.practice *) {
+  background: #e0eee8;
+}
+.staffApp main button.primary {
+  background: #075e53;
+  color: #fff;
+  border-color: #075e53;
+}
+.staffApp main button.primary:enabled:hover {
+  background: #06443d;
+}
+.tabs {
+  border-bottom: 1px solid var(--line);
+  margin-top: 18px;
+  gap: clamp(12px, 1.9vw, 30px);
+  flex-wrap: wrap;
+}
+.staffApp main .tabs button:not(.practice *) {
+  border: 0;
+  border-radius: 0;
+  padding: 0 1px;
+  margin: 0;
+  color: #48615b;
+}
+.staffApp main .tabs button.selected:not(.practice *) {
+  box-shadow: 0 2px #076351;
+  color: #07594e;
+}
+.status {
+  font-size: 14px;
+  padding: 15px 0;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.issues,
+.voiceLoad {
+  border-left: 3px solid #b16336;
+  background: #fbead8;
+  color: #7d3916;
+  padding: 14px 18px;
+  margin: 0 0 18px;
+}
+.issues b {
+  margin-right: 16px;
+}
+.voiceLoad {
+  background: #eef5ed;
+  color: inherit;
+  border-color: #075e53;
+}
+.voiceLoad p {
+  margin-top: 0;
+}
+.columns,
+.grid2 {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: start;
+}
+.columns article,
+.caseBody > article {
+  background: #fffefa;
+  border: 1px solid var(--line);
+  padding: clamp(20px, 2vw, 36px);
+  border-radius: 15px;
+  overflow-wrap: anywhere;
+}
+.staffApp h2 {
+  font-size: 25px;
+  font-weight: 550;
+  margin: 4px 0 18px;
+  letter-spacing: -0.04em;
+}
+.photos {
+  align-items: start;
+  margin-bottom: 22px;
+}
+.photos figure {
+  flex: 1;
+}
+.photos img,
+.scan {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  margin: 0 auto 8px;
+  object-fit: contain;
+}
+.photos img {
+  max-height: 205px;
+  background: #f1eee6;
+}
+.photos figcaption {
+  font-size: 13px;
+}
+.staffApp label {
+  display: block;
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.staffApp :is(input, textarea, select) {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px;
+  margin: 6px 0 0;
+  display: block;
+  background: #fff;
+  border: 1px solid #acbbb3;
+  border-radius: 7px;
+  font-size: 15px;
+  min-height: 44px;
+  font-weight: 430;
+}
+.staffApp input[type="checkbox"] {
+  display: inline-block;
+  margin: 0 8px 0 0;
+  width: 19px;
+  height: 19px;
+  min-height: 0;
+  vertical-align: middle;
+  accent-color: #08554c;
+}
+.staffApp textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+.staffApp .grid2 {
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+.staffApp details {
+  border-block: 1px solid var(--line);
+  margin: 16px 0;
+  padding: 14px 0;
+}
+.staffApp details[open] > summary {
+  margin-bottom: 16px;
+}
+.staffApp pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  max-height: 250px;
+  overflow: auto;
+  background: #eef1e9;
+  padding: 14px;
+}
+.staffApp main a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.staffApp .practice {
+  padding: 20px 0;
+  grid-template-columns: 1fr minmax(330px, 1fr);
+}
+.staffApp .practice .phone {
+  width: 305px;
+}
+.staffApp .practice .handset {
+  isolation: isolate;
+}
+.staffApp article > dl div {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+@media (max-width: 1180px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .queue {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: static;
+    flex-wrap: wrap;
+  }
+  .queue > div + div {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 0;
+    padding: 6px 12px;
+    flex-wrap: wrap;
+  }
+  .queue b,
+  .queue p {
+    margin: 0;
+  }
+}
+@media (max-width: 850px) {
+  .staffApp main {
+    padding: 88px 4vw 56px;
+  }
+  .columns,
+  .staffApp .practice {
+    grid-template-columns: 1fr;
+  }
+  .queue > small,
+  .queue div small {
+    display: none;
+  }
+  .tabs {
+    gap: 0 18px;
+  }
+  .queue {
+    gap: 8px 14px;
+  }
+  .staffApp .practice {
+    display: flex;
+    flex-direction: column;
+  }
+  .casehead button {
+    white-space: nowrap;
+  }
+  .staffApp .practice .phone {
+    width: 280px;
+  }
+}
+@media (max-width: 480px) {
+  .staffApp .grid2 {
+    grid-template-columns: 1fr;
+  }
+  .staffApp .practice .phone {
+    width: 100%;
+    max-width: 280px;
+  }
+  .caseBody > article:has(.practice) {
+    padding: 12px;
+  }
+}
+.reviewActions {
+  margin-bottom: 16px;
+}
