@@ -1849,21 +1849,21 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Develop a safe revision-delivery and acknowledgment protocol, including human follow-up for unreachable patients.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — VERIFIED
-- **Implementation** — Withdrawal receipts bind to the latest signed revision. The workstation shows acknowledgement, rejects stale receipts and marks a missing withdrawal receipt as urgent in-person follow-up.
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — Withdrawal receipts bind to the latest signed revision. The workstation shows acknowledgement, rejects stale receipts, marks a missing withdrawal receipt as urgent and the phone binds to the patient. Automated tests pass. Signed manual transfer is still the only channel: the workstation cannot withdraw guidance from an unreachable phone, so the earlier guide stays visible until staff reach the patient in person.
 - **Modified files** — server/returns.py, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/DeviceReturns.tsx
 - **Tests** — T-RETURNS
 - **Evidence** — server/test_returns.py, docs/transformation/TEST_RESULTS.md
-- **Residual risk** — No remote channel exists. An unreachable phone keeps showing the earlier guide until staff reach the patient in person.
+- **Residual risk** — No remote channel exists. An unreachable phone keeps showing the earlier guide until staff reach the patient in person. This is a partial mitigation, not full resolution of disconnected withdrawal.
 - **Blocker** — —
 - **Next action** — Plan a patient-contact escalation route for unreachable devices.
-- **Last updated** — 2026-12-14T22:26:27+05:30
+- **Last updated** — 2026-12-14T22:58:15+05:30
 - **Responsible agent** — Buffy
 - **Commit** — ba6d073
 - **Expected files** — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
 - **Required test** — AT-LIM-081
 - **Acceptance** — Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.
-- **Human approval** — Device QA
+- **Human approval** — Clinical lead and device QA
 
 ## LIM-082 · Device replacement and recovery
 
@@ -2079,21 +2079,21 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Implement automated security testing and document the requirement for independent penetration testing.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — VERIFIED
-- **Implementation** — server/test_security.py runs adversarial HTTP checks: the local action header and same-origin rule, host allow-list, forged and expired sessions, role split, cookie flags, the 9 MB body limit, path and injection probes, non-echoing validation errors and closed schema and documentation routes. The openapi route was found public and is now disabled. The independent penetration test requirement stays recorded in BLOCKERS.md.
+- **Status** — AWAITING_SECURITY_REVIEW
+- **Implementation** — server/test_security.py runs adversarial HTTP checks: the local action header and same-origin rule, host allow-list, forged and expired sessions, role split, cookie flags, the 9 MB body limit, path and injection probes, non-echoing validation errors and closed schema and documentation routes. The openapi route was found public and is now disabled. Automated tests do not replace an independent penetration test.
 - **Modified files** — server/app.py, server/test_security.py
 - **Tests** — T-SECURITY
 - **Evidence** — server/test_security.py, docs/transformation/TEST_RESULTS.md
-- **Residual risk** — These are self-authored checks. An independent penetration test and dependency audit are still outstanding under BLK-005.
+- **Residual risk** — These are self-authored checks. No external penetration test, dependency audit or hostile review has been done, so the security risk is not resolved.
 - **Blocker** — BLK-005
-- **Next action** — Commission an independent penetration test before any server is shared beyond loopback.
-- **Last updated** — 2026-12-14T22:35:13+05:30
+- **Next action** — Commission an independent penetration test before any shared server.
+- **Last updated** — 2026-12-14T22:58:15+05:30
 - **Responsible agent** — Buffy
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
 - **Expected files** — server/test_acceptance.py
 - **Required test** — AT-LIM-091
 - **Acceptance** — Implement automated security testing and document the requirement for independent penetration testing.
-- **Human approval** — Security owner
+- **Human approval** — Independent security reviewer
 
 ## LIM-092 · Encryption at rest
 
@@ -2769,18 +2769,18 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Require positive match and bind case
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Instructions reach another patient if safeguards fail.
+- **Status** — VERIFIED
+- **Implementation** — Each case is bound to one patient row that stores only a short label and salted scrypt hashes of the full name and a second identifier. Release requires both identifiers, an explicit staff confirmation, the selected patient context and the current case version. Duplicate names and reused identifiers block the release. Every release freezes a handoff row with the revision and manifest hash, and the panel marks it stale after a newer issue. Signed manifests carry the patient binding; returns and device pairing reject a package for another patient. Release authorisation is written to the audit trail.
+- **Modified files** — server/patients.py, server/003.sql, server/app.py, server/returns.py, server/bundle.py, server/store.py, contracts/manifest-v1.schema.json, apps/workstation/src/PatientRelease.tsx, apps/workstation/src/Counter.tsx
+- **Tests** — T-PATIENT
+- **Evidence** — server/test_patient.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — The gate still depends on staff reading the selected label carefully, and the prototype has one case per clinic, so a real shared queue is not exercised. Hashes protect the stored identifiers but not a compromised workstation. No independent clinical or usability review.
 - **Blocker** — —
-- **Next action** — Require positive match and bind case
-- **Last updated** — 2026-12-14T22:06:25+05:30
-- **Responsible agent** — Codex
+- **Next action** — Add a second patient case and test queue switching with two live cases.
+- **Last updated** — 2026-12-14T22:58:15+05:30
+- **Responsible agent** — Buffy
 - **Commit** — —
-- **Expected files** — server/app.py
+- **Expected files** — server/app.py, server/patients.py, server/003.sql, apps/workstation/src/PatientRelease.tsx
 - **Required test** — AT-CRIT-001
 - **Acceptance** — Simulate shared queue. Verify two identifiers before release and freeze handoff.
 - **Human approval** — Clinical safety and security leads

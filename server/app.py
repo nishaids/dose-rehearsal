@@ -7,7 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.exceptions import RequestValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import Field
-from . import store as s, voice, returns
+from . import store as s, voice, returns, patients
 from .domain import Draft, Strict, Attempt, blocking, check, score
 from .bundle import (
     issue,
@@ -162,6 +162,7 @@ def view(cid: str, u=Depends(staff)):
                 (cid,),
             )
         ]
+        summary = patient_summary(c, cid, u["clinic"])
     return {
         "id": cid,
         "version": r["version"],
@@ -180,6 +181,35 @@ def view(cid: str, u=Depends(staff)):
         ],
         "checks": check(d),
         "history": hist,
+        "patient": summary,
+    }
+
+
+def patient_summary(c, cid, clinic):
+    row = patients.for_case(c, cid)
+    if not row or row["clinic"] != clinic:
+        return None
+    latest = c.execute(
+        "select rev from revisions where case_id=? order by rev desc limit 1", (cid,)
+    ).fetchone()
+    hand = c.execute(
+        "select * from handoffs where case_id=? order by at desc, rowid desc limit 1",
+        (cid,),
+    ).fetchone()
+    return {
+        "id": row["id"],
+        "label": row["label"],
+        "secondKind": row["second_kind"],
+        "revision": latest["rev"] if latest else None,
+        "handoff": None
+        if not hand
+        else {
+            "id": hand["id"],
+            "revision": hand["rev"],
+            "at": hand["at"],
+            "actor": hand["actor"],
+            "stale": bool(latest and latest["rev"] != hand["rev"]),
+        },
     }
 
 
@@ -484,6 +514,123 @@ def save_session(c, p, u):
         (str(p.id), str(p.caseId), p.revision, data, time.time()),
     )
     return {"duplicate": bool(old), "scores": out["scores"]}
+
+
+@app.get("/api/patients")
+def patient_list(u=Depends(staff)):
+    with s.db() as c:
+        return [
+            {"id": row["id"], "label": row["label"], "secondKind": row["second_kind"]}
+            for row in patients.rows(c, u["clinic"])
+        ]
+
+
+class Identity(Strict):
+    name: str = Field(min_length=1, max_length=120)
+    second: str = Field(min_length=1, max_length=120)
+
+
+@app.post("/api/patients/check")
+def patient_check(p: Identity, u=Depends(staff)):
+    with s.db() as c:
+        return {"duplicates": patients.duplicates(c, u["clinic"], p.name, p.second)}
+
+
+class Release(Identity):
+    version: int
+    patient: uuid.UUID
+    confirmed: Literal[True]
+
+
+@app.post("/api/cases/{cid}/release")
+def release(cid: str, p: Release, u=Depends(staff)):
+    """Freeze the issued plan against two identifiers before staff hand it over."""
+    with s.db(True) as c:
+        r = case(c, cid, u, p.version)
+        row = patients.for_case(c, cid)
+        if not row:
+            raise HTTPException(409, "Bind the patient before release")
+        if row["id"] != str(p.patient):
+            raise HTTPException(
+                409, "Patient context changed. Check the patient and confirm again."
+            )
+        clash = patients.duplicates(c, u["clinic"], p.name, p.second, exclude=row["id"])
+        if clash:
+            raise HTTPException(
+                409,
+                "Similar patient record exists. Resolve duplicates in person: "
+                + "; ".join(x["label"] + " — " + x["reason"] for x in clash),
+            )
+        if not patients.matches(row, p.name, p.second):
+            raise HTTPException(
+                422, "Both patient identifiers must match before release"
+            )
+        latest = c.execute(
+            "select rev,manifest from revisions where case_id=? order by rev desc limit 1",
+            (cid,),
+        ).fetchone()
+        if not latest or json.loads(latest["manifest"])["status"] != "active":
+            raise HTTPException(422, "Issue a reviewed active plan before release")
+        manifest = s.sha(latest["manifest"])
+        snapshot = json.dumps(
+            {
+                "caseId": cid,
+                "patientId": row["id"],
+                "patientLabel": row["label"],
+                "clinic": u["clinic"],
+                "revision": latest["rev"],
+                "manifest": manifest,
+                "status": "active",
+                "zone": "Asia/Kolkata",
+                "identifiers": ["full name", row["second_kind"]],
+            },
+            sort_keys=True,
+        )
+        prior = c.execute(
+            "select 1 from handoffs where case_id=? and rev=?", (cid, latest["rev"])
+        ).fetchone()
+        c.execute(
+            "insert or ignore into handoffs values(?,?,?,?,?,?,?,?,?)",
+            (
+                str(uuid.uuid4()),
+                cid,
+                row["id"],
+                u["clinic"],
+                latest["rev"],
+                manifest,
+                snapshot,
+                u["name"],
+                time.time(),
+            ),
+        )
+        hand = c.execute(
+            "select * from handoffs where case_id=? and rev=?", (cid, latest["rev"])
+        ).fetchone()
+        s.audit(
+            c,
+            cid,
+            u["name"],
+            "release authorized",
+            {
+                "handoff": hand["id"],
+                "revision": hand["rev"],
+                "manifest": hand["manifest"],
+                "identifiers": ["full name", row["second_kind"]],
+                "duplicate": bool(prior),
+            },
+        )
+    return {
+        "released": True,
+        "duplicate": bool(prior),
+        "handoff": {
+            "id": hand["id"],
+            "revision": hand["rev"],
+            "manifest": hand["manifest"],
+            "at": hand["at"],
+            "actor": hand["actor"],
+            "patient": hand["snapshot"],
+        },
+    }
 
 
 @app.get("/api/cases/{cid}/device")

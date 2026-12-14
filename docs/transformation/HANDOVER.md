@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T22:35:42+05:30 · Buffy · development/dose-2-safety · Git checkpoint 7d347cbb879e800aa5d057b038a3175d5c187807
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T22:58:55+05:30 · Buffy · development/dose-2-safety · Git checkpoint c399c89a5f1d456b615b3148f97144d5cf210c2f
 
 ## Mission
 
@@ -10,51 +10,51 @@ Continue MASTER_PROMPT.md from LIMITATIONS_REGISTER.md. Keep the existing fictio
 
 ## Completed during this session
 
-LIM-083, LIM-081, LIM-085, BUG-003 and LIM-091 verified: signed device returns, per-phone PIN, source-fact reconciliation and automated security checks.
+CRIT-001 implemented and verified: privacy-preserving patient identity, a two-identifier release gate, duplicate detection, patient-bound signed packages and devices, frozen handoffs and an audited release. The Plan release panel, the Voice reconciliation note and the Follow-up device handoff were opened and exercised in a browser against a disposable clinic. LIM-081 is now PARTIALLY_IMPLEMENTED because signed manual transfer does not withdraw guidance from an unreachable phone. LIM-091 is AWAITING_SECURITY_REVIEW because self-authored checks are not a penetration test.
 
 See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BLOCKERS.md for unresolved external gates.
 
 ## Current task
 
-CRIT-001 · NOT_STARTED · Wrong patient selected by staff.
+CRIT-002 · NOT_STARTED · Incorrect medication-plan association.
 
-Require positive match and bind case
+Check signed subject and issuer
 
-Last action — LIM-091 verified with 12 adversarial HTTP checks; the public openapi route was closed.
+Last action — CRIT-001 verified with 9 automated checks and a browser release run; LIM-081 and LIM-091 reclassified to record their open verification gaps.
 
-Next action — Add a two-identifier release step and a frozen handoff for the shared queue.
+Next action — Simulate a wrong revision pointer and reject case and revision mismatches against the latest signed receipt.
 
-Files — server/app.py
+Files — server/bundle.py
 
 Dependencies — —
 
-Verification remaining — Simulate shared queue. Verify two identifiers before release and freeze handoff.
+Verification remaining — Simulate wrong revision pointer. Verify case and revision mismatch and reconcile latest signed receipt.
 
 ## Current incomplete task
 
-CRIT-001 · No implementation identified for this requirement.
+CRIT-002 · No implementation identified for this requirement.
 
-Technical issue — Instructions reach another patient if safeguards fail.
+Technical issue — Wrong instructions if safeguards fail.
 
 Last engineering command — python -m pytest -q server
 
-Result — 123 passed
+Result — 132 passed
 
 ## Exact next action
 
-Add a two-identifier release step and a frozen handoff for the shared queue.
+Simulate a wrong revision pointer and reject case and revision mismatches against the latest signed receipt.
 
 ## Pending tasks
 
-CRIT-001, CRIT-002, CRIT-003, CRIT-004, CRIT-005, CRIT-006, CRIT-007, CRIT-008, CRIT-009, CRIT-010, CRIT-011, CRIT-012. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
+CRIT-002, CRIT-003, CRIT-004, CRIT-005, CRIT-006, CRIT-007, CRIT-008, CRIT-009, CRIT-010, CRIT-011, CRIT-012, CRIT-013. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
 
 ## Known errors and blockers
 
-Open test failures — —. The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. Never deploy this build for clinical care.
+Open test failures — —. The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. This build is not for clinical care. No Android emulator image or physical device was available on this computer during this session.
 
 ## Uncommitted changes
 
-Clean at this checkpoint. Signed device returns, the v3 migration, the per-phone PIN and the reconciliation flow are committed. SQLite v3 applies to new isolated or upgraded installations.
+Clean at this checkpoint. Patient identity (schema v4), the release gate and the frozen handoff are committed. No emulator AVD and no adb device were available, so Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.
 
 ## Important decisions
 
@@ -62,7 +62,7 @@ See ARCHITECTURE_DECISIONS.md. No real records or paid calls. The local keyword 
 
 ## Verification required
 
-Simulate shared queue. Verify two identifiers before release and freeze handoff. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
+Simulate wrong revision pointer. Verify case and revision mismatch and reconcile latest signed receipt. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
 
 ## Instructions for the next agent
 

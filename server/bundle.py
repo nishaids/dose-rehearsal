@@ -122,10 +122,16 @@ def issue(c, row, user, withdraw=False):
             row["id"], row["version"], d, files, note
         ):
             raise ValueError("Instructions or media changed. Listen and review again.")
+    patient = c.execute(
+        "select patient_id from cases where id=?", (row["id"],)
+    ).fetchone()
+    if not patient or not patient["patient_id"]:
+        raise ValueError("Bind the patient before issuing")
     plan = dict(
         schema=1,
         issuer="tech-phantoms-demo",
         caseId=row["id"],
+        patient=patient["patient_id"],
         revision=revision,
         status="withdrawn" if withdraw else "active",
         zone="Asia/Kolkata",

@@ -11,6 +11,7 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from fastapi import HTTPException
 from pydantic import Field, ValidationError
 from .domain import Strict
+from . import patients
 from . import store as s
 
 
@@ -87,6 +88,13 @@ def verify(c, cid, proof):
         )
     if event.type == "practice" and event.status != "active":
         raise HTTPException(422, "No practice on withdrawn revisions")
+    plan = json.loads(row["manifest"])
+    try:
+        patients.check_package(c, cid, plan)
+    except ValueError as exc:
+        raise HTTPException(
+            409, str(exc) + ". Do not install this package on the phone."
+        ) from exc
     return event, s.sha(raw)
 
 
@@ -102,12 +110,21 @@ def enroll(c, cid, user, p):
         (fingerprint, cid),
     ).fetchone():
         raise HTTPException(409, "Device unavailable or case already paired")
+    patient = patients.for_case(c, cid)
+    if not patient:
+        raise HTTPException(409, "Bind the patient before pairing a phone")
     c.execute(
-        "INSERT INTO devices VALUES(?,?,?,?,NULL)",
-        (fingerprint, cid, user, time.time()),
+        "INSERT INTO devices(fingerprint,case_id,patient_id,enrolled_by,enrolled_at,revoked_at) VALUES(?,?,?,?,?,NULL)",
+        (fingerprint, cid, patient["id"], user, time.time()),
     )
-    s.audit(c, cid, user, "device enrolled", {"fingerprint": fingerprint})
-    return {"enrolled": True}
+    s.audit(
+        c,
+        cid,
+        user,
+        "device enrolled",
+        {"fingerprint": fingerprint, "patient": patient["label"]},
+    )
+    return {"enrolled": True, "patient": patient["label"]}
 
 
 def revoke(c, cid, user, fingerprint):

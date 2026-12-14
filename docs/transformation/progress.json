@@ -2519,8 +2519,8 @@
       "proposed_solution": "Develop a safe revision-delivery and acknowledgment protocol, including human follow-up for unreachable patients.",
       "priority": "P0",
       "dependencies": [],
-      "status": "VERIFIED",
-      "implementation": "Withdrawal receipts bind to the latest signed revision. The workstation shows acknowledgement, rejects stale receipts and marks a missing withdrawal receipt as urgent in-person follow-up.",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Withdrawal receipts bind to the latest signed revision. The workstation shows acknowledgement, rejects stale receipts, marks a missing withdrawal receipt as urgent and the phone binds to the patient. Automated tests pass. Signed manual transfer is still the only channel: the workstation cannot withdraw guidance from an unreachable phone, so the earlier guide stays visible until staff reach the patient in person.",
       "modified_files": [
         "server/returns.py",
         "server/app.py",
@@ -2534,10 +2534,10 @@
         "server/test_returns.py",
         "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "No remote channel exists. An unreachable phone keeps showing the earlier guide until staff reach the patient in person.",
+      "residual_risk": "No remote channel exists. An unreachable phone keeps showing the earlier guide until staff reach the patient in person. This is a partial mitigation, not full resolution of disconnected withdrawal.",
       "blocker": null,
       "next_action": "Plan a patient-contact escalation route for unreachable devices.",
-      "last_updated": "2026-12-14T22:26:27+05:30",
+      "last_updated": "2026-12-14T22:58:15+05:30",
       "responsible_agent": "Buffy",
       "commit": "ba6d073",
       "expected_files": [
@@ -2549,7 +2549,7 @@
       ],
       "required_test": "AT-LIM-081",
       "acceptance": "Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.",
-      "human_approval": "Device QA"
+      "human_approval": "Clinical lead and device QA"
     },
     {
       "id": "LIM-082",
@@ -2854,8 +2854,8 @@
       "proposed_solution": "Implement automated security testing and document the requirement for independent penetration testing.",
       "priority": "P0",
       "dependencies": [],
-      "status": "VERIFIED",
-      "implementation": "server/test_security.py runs adversarial HTTP checks: the local action header and same-origin rule, host allow-list, forged and expired sessions, role split, cookie flags, the 9 MB body limit, path and injection probes, non-echoing validation errors and closed schema and documentation routes. The openapi route was found public and is now disabled. The independent penetration test requirement stays recorded in BLOCKERS.md.",
+      "status": "AWAITING_SECURITY_REVIEW",
+      "implementation": "server/test_security.py runs adversarial HTTP checks: the local action header and same-origin rule, host allow-list, forged and expired sessions, role split, cookie flags, the 9 MB body limit, path and injection probes, non-echoing validation errors and closed schema and documentation routes. The openapi route was found public and is now disabled. Automated tests do not replace an independent penetration test.",
       "modified_files": [
         "server/app.py",
         "server/test_security.py"
@@ -2867,10 +2867,10 @@
         "server/test_security.py",
         "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "These are self-authored checks. An independent penetration test and dependency audit are still outstanding under BLK-005.",
+      "residual_risk": "These are self-authored checks. No external penetration test, dependency audit or hostile review has been done, so the security risk is not resolved.",
       "blocker": "BLK-005",
-      "next_action": "Commission an independent penetration test before any server is shared beyond loopback.",
-      "last_updated": "2026-12-14T22:35:13+05:30",
+      "next_action": "Commission an independent penetration test before any shared server.",
+      "last_updated": "2026-12-14T22:58:15+05:30",
       "responsible_agent": "Buffy",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
@@ -2878,7 +2878,7 @@
       ],
       "required_test": "AT-LIM-091",
       "acceptance": "Implement automated security testing and document the requirement for independent penetration testing.",
-      "human_approval": "Security owner"
+      "human_approval": "Independent security reviewer"
     },
     {
       "id": "LIM-092",
@@ -3743,19 +3743,37 @@
       "proposed_solution": "Require positive match and bind case",
       "priority": "P0",
       "dependencies": [],
-      "status": "NOT_STARTED",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Instructions reach another patient if safeguards fail.",
+      "status": "VERIFIED",
+      "implementation": "Each case is bound to one patient row that stores only a short label and salted scrypt hashes of the full name and a second identifier. Release requires both identifiers, an explicit staff confirmation, the selected patient context and the current case version. Duplicate names and reused identifiers block the release. Every release freezes a handoff row with the revision and manifest hash, and the panel marks it stale after a newer issue. Signed manifests carry the patient binding; returns and device pairing reject a package for another patient. Release authorisation is written to the audit trail.",
+      "modified_files": [
+        "server/patients.py",
+        "server/003.sql",
+        "server/app.py",
+        "server/returns.py",
+        "server/bundle.py",
+        "server/store.py",
+        "contracts/manifest-v1.schema.json",
+        "apps/workstation/src/PatientRelease.tsx",
+        "apps/workstation/src/Counter.tsx"
+      ],
+      "tests": [
+        "T-PATIENT"
+      ],
+      "evidence": [
+        "server/test_patient.py",
+        "docs/transformation/TEST_RESULTS.md"
+      ],
+      "residual_risk": "The gate still depends on staff reading the selected label carefully, and the prototype has one case per clinic, so a real shared queue is not exercised. Hashes protect the stored identifiers but not a compromised workstation. No independent clinical or usability review.",
       "blocker": null,
-      "next_action": "Require positive match and bind case",
-      "last_updated": "2026-12-14T22:06:25+05:30",
-      "responsible_agent": "Codex",
+      "next_action": "Add a second patient case and test queue switching with two live cases.",
+      "last_updated": "2026-12-14T22:58:15+05:30",
+      "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
-        "server/app.py"
+        "server/app.py",
+        "server/patients.py",
+        "server/003.sql",
+        "apps/workstation/src/PatientRelease.tsx"
       ],
       "required_test": "AT-CRIT-001",
       "acceptance": "Simulate shared queue. Verify two identifiers before release and freeze handoff.",
@@ -4990,11 +5008,13 @@
         "LIM-076",
         "LIM-079",
         "LIM-057",
-        "LIM-109"
+        "LIM-109",
+        "LIM-085",
+        "LIM-111"
       ],
-      "reason": "No verified hardware measurements",
-      "impact": "No audio, assistive or OEM assurance",
-      "workaround": "Emulator and browser checks only",
+      "reason": "No verified hardware or emulator measurements",
+      "impact": "No Android Keystore, PIN lockout, audio, assistive or OEM assurance",
+      "workaround": "JVM tests and browser checks only. No AVD is installed and adb lists no device.",
       "resolution": "Run signed device protocol with actual hardware",
       "owner": "Device lab"
     },
@@ -5280,6 +5300,49 @@
       "passed": 12,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "T-PATIENT",
+      "tests": [
+        "T-PATIENT"
+      ],
+      "ids": [
+        "CRIT-001"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T22:58:15+05:30",
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T-FULL-PATIENT",
+      "tests": [
+        "T-PY-FULL"
+      ],
+      "ids": [
+        "CRIT-001",
+        "LIM-081"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T22:58:15+05:30",
+      "passed": 132,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T-UI-CRIT-001",
+      "tests": [
+        "T-UI"
+      ],
+      "ids": [
+        "CRIT-001"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T22:58:15+05:30",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -5299,32 +5362,33 @@
     }
   },
   "current_task": {
-    "id": "CRIT-001",
+    "id": "CRIT-002",
     "status": "NOT_STARTED",
-    "last_action": "LIM-091 verified with 12 adversarial HTTP checks; the public openapi route was closed.",
-    "next_action": "Add a two-identifier release step and a frozen handoff for the shared queue.",
+    "last_action": "CRIT-001 verified with 9 automated checks and a browser release run; LIM-081 and LIM-091 reclassified to record their open verification gaps.",
+    "next_action": "Simulate a wrong revision pointer and reject case and revision mismatches against the latest signed receipt.",
     "command": "python -m pytest -q server",
-    "result": "123 passed"
+    "result": "132 passed"
   },
-  "session": "LIM-083, LIM-081, LIM-085, BUG-003 and LIM-091 verified: signed device returns, per-phone PIN, source-fact reconciliation and automated security checks.",
-  "caution": "The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. Never deploy this build for clinical care.",
-  "working_tree": "Clean at this checkpoint. Signed device returns, the v3 migration, the per-phone PIN and the reconciliation flow are committed. SQLite v3 applies to new isolated or upgraded installations.",
+  "session": "CRIT-001 implemented and verified: privacy-preserving patient identity, a two-identifier release gate, duplicate detection, patient-bound signed packages and devices, frozen handoffs and an audited release. The Plan release panel, the Voice reconciliation note and the Follow-up device handoff were opened and exercised in a browser against a disposable clinic. LIM-081 is now PARTIALLY_IMPLEMENTED because signed manual transfer does not withdraw guidance from an unreachable phone. LIM-091 is AWAITING_SECURITY_REVIEW because self-authored checks are not a penetration test.",
+  "caution": "The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. This build is not for clinical care. No Android emulator image or physical device was available on this computer during this session.",
+  "working_tree": "Clean at this checkpoint. Patient identity (schema v4), the release gate and the frozen handoff are committed. No emulator AVD and no adb device were available, so Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
-  "awaiting_security_review": 0,
+  "awaiting_security_review": 1,
   "blocked": 2,
   "implemented_unverified": 0,
   "in_progress": 0,
   "not_applicable": 0,
   "not_started": 28,
-  "partially_implemented": 82,
-  "verified": 5,
+  "partially_implemented": 83,
+  "verified": 3,
   "original_limitations": 120,
-  "awaiting_external_validation": 3,
+  "awaiting_external_validation": 4,
   "additional_counts": {
     "additional_critical_risks": {
-      "NOT_STARTED": 26,
+      "VERIFIED": 1,
+      "NOT_STARTED": 25,
       "PARTIALLY_IMPLEMENTED": 3
     },
     "gaps": {
@@ -5339,12 +5403,12 @@
   },
   "failed_tests": [],
   "percentages": {
-    "implementation": 4.17,
-    "engineering_verified": 4.17,
+    "implementation": 2.5,
+    "engineering_verified": 2.5,
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-14T22:35:42+05:30",
+  "last_updated": "2026-12-14T22:58:55+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "7d347cbb879e800aa5d057b038a3175d5c187807"
+  "latest_commit": "c399c89a5f1d456b615b3148f97144d5cf210c2f"
 }

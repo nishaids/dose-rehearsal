@@ -7,6 +7,7 @@
     "schema",
     "issuer",
     "caseId",
+    "patient",
     "revision",
     "status",
     "zone",
@@ -29,6 +30,10 @@
       "const": "tech-phantoms-demo"
     },
     "caseId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "patient": {
       "type": "string",
       "format": "uuid"
     },

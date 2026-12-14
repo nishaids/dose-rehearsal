@@ -61,3 +61,22 @@ npm.cmd run build --prefix apps/workstation — built in 5.75 s, exit 0. The dev
 ## 2026-12-14T22:35:13+05:30 · Buffy · T-SECURITY · LIM-091
 
 .venv/Scripts/python.exe -m pytest -q server/test_security.py — 12 passed, 0 failed, no skips. 5.65 s. The first run failed one check: /openapi.json answered 200 without a session. The route is now disabled and the check passes. Full suite after the change — 123 passed in 42.92 s. These are self-authored checks and are not an independent penetration test.
+## 2026-12-15T00:20:00+05:30 · Buffy · T-PATIENT · CRIT-001
+
+.venv/Scripts/python.exe -m pytest -q server/test_patient.py — 9 passed, 0 failed, no skips. 14.13 s. Covers the patient view label and second-identifier kind, missing confirmation, wrong name, wrong second identifier and empty identifiers (422), a successful release with frozen handoff, idempotent repeat, audit events, a different patient context and a stale draft version (409), release before an issued plan and after a withdrawal (422), role and cross-clinic refusal, duplicate name and reused second identifier, release refused while a similar record exists, the patient-binding check on a package, a forged manifest for another patient rejected by the signed-return route (409), a frozen handoff that goes stale after revision 2, a device bound to the patient, two concurrent releases producing one handoff, and a privacy listing with no raw name or identifier.
+
+## 2026-12-15T00:20:00+05:30 · Buffy · T-FULL-PATIENT · CRIT-001 LIM-081 regression
+
+.venv/Scripts/python.exe -m pytest -q server — 132 passed, 1 Starlette AnyIO deprecation warning, 0 failed, no skips. 80.27 s. The schema v4 migration, the patient-bound manifest and the device patient column do not break the existing acceptance, returns, reconciliation, transitions, safety and security suites.
+
+## 2026-12-15T00:20:00+05:30 · Buffy · T-DEVICE-JVM-2 · CRIT-001 LIM-083
+
+apps/android/gradlew.bat testDebugUnitTest --offline --rerun-tasks --console=plain — BUILD SUCCESSFUL in 1m 3s, 29 actionable tasks executed, exit 0. The JVM contract suite re-ran against the regenerated artifacts/engineering-fixture.dose and the manifest schema that now requires the patient field. Physical Keystore and PIN lockout persistence were not run: the SDK has no AVD and adb reported no attached device.
+
+## 2026-12-15T00:20:00+05:30 · Buffy · T-UI-CRIT-001 · CRIT-001
+
+Local Chromium against a disposable clinic on 127.0.0.1:8799 with DOSE_DATA in the system temp folder and DOSE_ENGINEERING=1. Signed in as the seeded pharmacist. The Plan tab showed the release gate with “Meena R.” and “hospital number”. A wrong full name with the correct number was refused with “Both patient identifiers must match before release” and the panel also showed the similar-record warning. Correct identifiers and the confirmation checkbox produced “Released and frozen at revision 1”; the handoff line then read “This snapshot still matches the latest signed revision.” The Plan draft panel saved a changed source note and cleared the stale clarification. The Voice tab showed the source-diff alert for the time field with the original quote and the required reconciliation note. The Follow-up tab showed the device handoff for revision 1 with “No receipt” and the in-person instruction. Stale-context, concurrency and false-claim paths were exercised by the automated suite, not by the browser. No screenshot was saved.
+
+## 2026-12-15T00:20:00+05:30 · Buffy · classification correction
+
+LIM-081 moved from VERIFIED to PARTIALLY_IMPLEMENTED: signed manual transfer proves a receipt but cannot withdraw guidance from an unreachable phone, so the hazard is not fully resolved. LIM-091 moved from VERIFIED to AWAITING_SECURITY_REVIEW: the 12 automated HTTP checks pass, but no independent penetration test has been done. Engineering completion dropped from 4.17% to 2.5% because the tracker now separates implementation, automated verification and outstanding external review.

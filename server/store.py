@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from .domain import Draft
+from . import patients
 
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "fixtures/synthetic"
@@ -76,12 +77,22 @@ def setup():
         )
     with db(True) as c:
         version = c.execute("PRAGMA user_version").fetchone()[0]
-        if version not in (0, 2, 3):
+        if version not in (0, 2, 3, 4):
             raise RuntimeError("Unsupported clinic version. Use a verified backup.")
         if version == 0:
             c.executescript((ROOT / "server/001.sql").read_text())
         if version < 3:
             c.executescript((ROOT / "server/002.sql").read_text())
+        if version < 4:
+            c.executescript((ROOT / "server/003.sql").read_text())
+        # Every existing case gets the fictional demo identity once per clinic.
+        for row in c.execute(
+            "select id,clinic from cases where patient_id is null"
+        ).fetchall():
+            c.execute(
+                "update cases set patient_id=? where id=?",
+                (patients.ensure(c, row["clinic"], *patients.DEMO), row["id"]),
+            )
         if c.execute("select count(*) from users").fetchone()[0]:
             return
         credentials = {}
@@ -109,8 +120,14 @@ def setup():
         )
         for cid, clinic in [(CASE, "counter"), (str(uuid.uuid4()), "annex")]:
             c.execute(
-                "insert into cases values(?,?,1,?,NULL,?)",
-                (cid, clinic, d.model_dump_json(), time.time()),
+                "insert into cases(id,clinic,version,draft,review,created,patient_id) values(?,?,1,?,NULL,?,?)",
+                (
+                    cid,
+                    clinic,
+                    d.model_dump_json(),
+                    time.time(),
+                    patients.ensure(c, clinic, *patients.DEMO),
+                ),
             )
 
 

@@ -5,6 +5,8 @@ import story from "./case.json";
 import { releaseAudio } from "./Voice";
 import Recording from "./Recording";
 import DeviceReturns from "./DeviceReturns";
+import PatientRelease, { PatientView } from "./PatientRelease";
+
 type Draft = {
   doctor: string;
   pharmacist: string;
@@ -35,6 +37,7 @@ type State = {
     at: number;
     snapshot: string;
   }[];
+  patient: PatientView | null;
   checks: {
     issues: string[];
     fields: Record<string, string | number | null>;
@@ -302,7 +305,7 @@ export default function Counter() {
       <aside className="queue">
         <div className="kicker">Case queue</div>
         <div>
-          <strong>Meena</strong>
+          <strong>{cs.patient?.label ?? "Meena"}</strong>
           <small>Discharge · evening</small>
           <b>
             {blocked
@@ -324,7 +327,7 @@ export default function Counter() {
         <header className="casehead">
           <div>
             <div className="kicker">Discharge pharmacy · fictional case</div>
-            <h1>Meena’s evening plan</h1>
+            <h1>{cs.patient ? cs.patient.label + "’s plan" : "Meena’s evening plan"}</h1>
           </div>
           <button
             onClick={() =>
@@ -442,6 +445,14 @@ export default function Counter() {
             </div>
           )}
         </div>
+        {tab === "Plan" && (
+          <PatientRelease
+            url={url}
+            version={cs.version}
+            patient={cs.patient}
+            refresh={() => refresh()}
+          />
+        )}
         {tab === "Plan" && (
           <div className="columns">
             <article>

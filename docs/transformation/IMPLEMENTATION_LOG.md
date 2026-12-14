@@ -43,3 +43,16 @@ Created development/dose-2-safety from 0b04dcf. Preserved the 19 existing web ch
 - server/app.py — Found /openapi.json answering 200 without a session and disabled openapi_url with docs_url and redoc_url.
 - Not verified — No independent penetration test, dependency audit or shared-server hardening. Recorded under BLK-005.
 - Next — CRIT-001, two identifiers before release.
+## 2026-12-15T00:20:00+05:30 · Buffy · CRIT-001
+
+- server/003.sql — Schema v4 adds patients with a label, a second-identifier kind, one per-patient salt and salted scrypt hashes of the full name and the second identifier. It adds cases.patient_id, devices.patient_id and a handoffs table with one frozen row per case revision.
+- server/patients.py — Label, identify, duplicate, bind and package checks. Both identifiers must match with constant-time compare. A shared name or a reused identifier is reported as a duplicate without revealing the raw value.
+- server/store.py — Migrates v2 and v3 databases to v4 without rewriting revisions, backfills the fictional demo identity once per clinic and binds the seeded cases.
+- server/bundle.py — The signed manifest now carries the patient UUID, and issuance refuses a case without a patient.
+- server/returns.py — Signed returns and device pairing reject a package for another patient, and each paired device stores its patient.
+- server/app.py — Adds the patient listing, the duplicate check, the case patient view and the release route. Release needs the current version, the selected patient, both identifiers, an explicit confirmation and the latest active signed revision. It freezes one handoff row, is idempotent and audits every authorisation.
+- apps/workstation/src/PatientRelease.tsx — Plan-tab release gate with the label, the second-identifier kind, duplicate warning, confirmation checkbox and frozen-handoff state.
+- apps/workstation/src/Counter.tsx — Shows the patient label in the queue and heading and mounts the gate.
+- Incomplete — One case per clinic, so a real shared queue is not simulated. The gate relies on staff reading the label. No independent clinical, usability or security review.
+- Blocked — Android Keystore, PIN lockout across restarts and emulator journeys: no AVD is installed and adb lists no device (BLK-001).
+- Next — CRIT-002, reject a wrong revision pointer against the latest signed receipt.

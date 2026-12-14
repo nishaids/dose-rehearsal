@@ -121,6 +121,23 @@
   box-shadow: 0 2px #076351;
   color: #07594e;
 }
+.releaseGate {
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-left: 3px solid #075e53;
+  border-radius: 9px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+}
+.releaseGate h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 4px 0 8px;
+}
+.releaseGate p {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
 .reviewBar {
   display: flex;
   justify-content: space-between;
