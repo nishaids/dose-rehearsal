@@ -136,6 +136,67 @@ def case(c, cid, u, version=None):
     return r
 
 
+class Revoke(Strict):
+    user: str = Field(min_length=1, max_length=80)
+    reason: str = Field(min_length=20, max_length=2000)
+    confirmed: Literal[True]
+
+
+@app.post("/api/sessions/revoke")
+def revoke_sessions(p: Revoke, u=Depends(staff)):
+    """Drop every session for one staff account and record why."""
+    with s.db(True) as c:
+        target = c.execute(
+            "select name,clinic from users where name=?", (p.user,)
+        ).fetchone()
+        if not target or target["clinic"] != u["clinic"]:
+            raise HTTPException(404, "Staff account unavailable")
+        count = c.execute("delete from sessions where user=?", (p.user,)).rowcount
+        audit_case = c.execute(
+            "select id from cases where clinic=? order by created limit 1", (u["clinic"],)
+        ).fetchone()
+        s.audit(
+            c,
+            audit_case[0] if audit_case else None,
+            u["name"],
+            "sessions revoked",
+            {
+                "account": p.user,
+                "reason": p.reason.strip(),
+                "sessions": count,
+            },
+        )
+    return {"revoked": count}
+
+
+SECURITY_EVENTS = (
+    "edit",
+    "review",
+    "approve",
+    "withdraw",
+    "release authorized",
+    "device enrolled",
+    "device revoked",
+    "patient merged",
+    "sessions revoked",
+    "source reconciliation",
+    "signed practice",
+    "signed receipt",
+)
+
+
+@app.get("/api/security/events")
+def security_events(u=Depends(staff)):
+    """Recent authorisation events for one clinic, without record contents."""
+    with s.db() as c:
+        rows = c.execute(
+            "select event,actor,at from audit where event in (%s) and case_id in (select id from cases where clinic=?) order by at desc limit 100"
+            % ",".join("?" for _ in SECURITY_EVENTS),
+            (*SECURITY_EVENTS, u["clinic"]),
+        ).fetchall()
+    return [dict(row) for row in rows]
+
+
 @app.get("/api/me")
 def me(u=Depends(actor)):
     with s.db() as c:

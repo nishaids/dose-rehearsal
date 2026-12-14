@@ -101,3 +101,10 @@ LIM-081 moved from VERIFIED to PARTIALLY_IMPLEMENTED: signed manual transfer pro
 ## 2026-12-15T01:25:00+05:30 · Buffy · T-FULL-MERGE · CRIT-004 regression
 
 .venv/Scripts/python.exe -m pytest -q server — 157 passed, 1 Starlette AnyIO deprecation warning, 0 failed, no skips. 92.19 s.
+## 2026-12-15T01:45:00+05:30 · Buffy · T-SESSIONS · CRIT-005
+
+.venv/Scripts/python.exe -m pytest -q server/test_session_security.py — 5 passed, 0 failed, no skips. 5.20 s. Covers a copied session cookie that keeps working until revocation, a revocation that needs a reason and confirmation, both copies dropping to 401, a stale edit from the copied session refused with 409, the presenter role refused on every staff route, cross-clinic revocation refused, and a security-event list that exposes only event, actor and time.
+
+## 2026-12-15T01:45:00+05:30 · Buffy · T-FULL-SESSIONS · CRIT-005 regression
+
+.venv/Scripts/python.exe -m pytest -q server — 162 passed, 1 Starlette AnyIO deprecation warning, 0 failed, no skips. 95.72 s.

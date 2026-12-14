@@ -1,6 +1,6 @@
 # Current state
 
-2026-12-14T23:13:06+05:30 · Buffy · development/dose-2-safety · Git checkpoint fc6a41f55295810b139767bb0f5188cc3008633d
+2026-12-14T23:16:39+05:30 · Buffy · development/dose-2-safety · Git checkpoint f1513172c774cf911cb06509f596dc28708a4775
 
 ## Runtime and recovery
 
@@ -30,20 +30,20 @@ Production extractor remains deterministic local keywords. OCR is fixture-based 
 
 ## Current task
 
-CRIT-005 · NOT_STARTED · Unauthorized medication changes.
+CRIT-006 · NOT_STARTED · False professional attestations.
 
-Step-up verification for changes
+Independent signed review
 
-Last action — CRIT-004 verified with 8 checks; a duplicate patient is merged only with the source label, both surviving identifiers, a reason and no signed source plan.
+Last action — CRIT-005 verified with 5 checks: a stolen session is revoked, a stale write is refused and security events are listed without record contents.
 
-Next action — Simulate a stolen staff session, verify the version and role checks, then revoke the session and record the investigation.
+Next action — Simulate a checkbox mistaken for credentials and require a verified staff roster before issuance.
 
 Files — server/app.py
 
 Dependencies — —
 
-Verification remaining — Simulate stolen staff session. Verify version and role check and revoke and investigate.
+Verification remaining — Simulate checkbox mistaken for credentials. Verify verify role roster and suspend issuance.
 
 The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. This build is not for clinical care. No Android emulator image or physical device was available on this computer during this session.
 
-All change sets committed at the CRIT-004 checkpoint. No emulator AVD and no adb device were available: Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.
+All change sets committed at the CRIT-005 checkpoint. No emulator AVD and no adb device were available: Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.

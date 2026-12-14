@@ -4,7 +4,6 @@ The task ID is the limitation ID. Read the dependency before starting a successo
 
 | Id | Original limitation | Priority | Dependencies | Expected files | Required test | Acceptance | Status |
 |---|---|---|---|---|---|---|---|
-| CRIT-005 | Unauthorized medication changes. | P0 | — | server/app.py | AT-CRIT-005 | Simulate stolen staff session. Verify version and role check and revoke and investigate. | NOT_STARTED |
 | CRIT-006 | False professional attestations. | P0 | — | server/app.py | AT-CRIT-006 | Simulate checkbox mistaken for credentials. Verify verify role roster and suspend issuance. | NOT_STARTED |
 | CRIT-007 | Contradictory source documents. | P0 | — | server/domain.py | AT-CRIT-007 | Simulate discordant notes. Verify cross-source comparison and send to prescriber. | NOT_STARTED |
 | CRIT-008 | AI hallucinations presented with high confidence. | P0 | — | server/domain.py | AT-CRIT-008 | Simulate untraceable model field. Verify check matching span and manual transcription. | NOT_STARTED |

@@ -3911,16 +3911,23 @@
       "proposed_solution": "Step-up verification for changes",
       "priority": "P0",
       "dependencies": [],
-      "status": "NOT_STARTED",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Altered instructions if safeguards fail.",
+      "status": "VERIFIED",
+      "implementation": "Every write still needs the current draft version, so a stale stolen session gets 409 instead of overwriting. Role checks keep the presenter account out of every staff route. A staff member can revoke all sessions for one account in the clinic with a written reason and an audit record, and /api/security/events lists recent authorisation events with actor and time only.",
+      "modified_files": [
+        "server/app.py"
+      ],
+      "tests": [
+        "T-SESSIONS"
+      ],
+      "evidence": [
+        "server/test_session_security.py",
+        "docs/transformation/TEST_RESULTS.md"
+      ],
+      "residual_risk": "Sessions are opaque cookies with an eight-hour fixed expiry and no per-device binding or re-authentication for a sensitive action. Revocation is manual and does not reach a stolen phone that still holds an installed plan.",
       "blocker": null,
-      "next_action": "Step-up verification for changes",
-      "last_updated": "2026-12-14T22:06:25+05:30",
-      "responsible_agent": "Codex",
+      "next_action": "Add per-device session binding and re-authentication before a release.",
+      "last_updated": "2026-12-14T23:16:39+05:30",
+      "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
         "server/app.py"
@@ -5458,6 +5465,34 @@
       "passed": 157,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "T-SESSIONS",
+      "tests": [
+        "T-SESSIONS"
+      ],
+      "ids": [
+        "CRIT-005"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T23:16:39+05:30",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T-FULL-SESSIONS",
+      "tests": [
+        "T-PY-FULL"
+      ],
+      "ids": [
+        "CRIT-005"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T23:16:39+05:30",
+      "passed": 162,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -5477,16 +5512,16 @@
     }
   },
   "current_task": {
-    "id": "CRIT-005",
+    "id": "CRIT-006",
     "status": "NOT_STARTED",
-    "last_action": "CRIT-004 verified with 8 checks; a duplicate patient is merged only with the source label, both surviving identifiers, a reason and no signed source plan.",
-    "next_action": "Simulate a stolen staff session, verify the version and role checks, then revoke the session and record the investigation.",
+    "last_action": "CRIT-005 verified with 5 checks: a stolen session is revoked, a stale write is refused and security events are listed without record contents.",
+    "next_action": "Simulate a checkbox mistaken for credentials and require a verified staff roster before issuance.",
     "command": "python -m pytest -q server",
-    "result": "157 passed"
+    "result": "162 passed"
   },
-  "session": "CRIT-001 to CRIT-004 implemented and verified: two-identifier release with a frozen handoff, revision-pointer reconciliation, look-alike product quarantine and a supervised duplicate merge. LIM-081 is PARTIALLY_IMPLEMENTED and LIM-091 is AWAITING_SECURITY_REVIEW, so engineering completion stays 2.5% of the original 120 limitations.",
+  "session": "CRIT-001 to CRIT-005 implemented and verified. The counter now verifies two patient identifiers, reconciles the latest signed revision, quarantines look-alike products, merges duplicates under supervision and revokes a stolen staff session with an audit trail. LIM-081 is PARTIALLY_IMPLEMENTED and LIM-091 is AWAITING_SECURITY_REVIEW, so engineering completion stays 2.5% of the original 120 limitations. The Plan release panel, the Voice reconciliation note and the Follow-up device handoff were exercised in a local browser against a disposable clinic.",
   "caution": "The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. This build is not for clinical care. No Android emulator image or physical device was available on this computer during this session.",
-  "working_tree": "All change sets committed at the CRIT-004 checkpoint. No emulator AVD and no adb device were available: Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.",
+  "working_tree": "All change sets committed at the CRIT-005 checkpoint. No emulator AVD and no adb device were available: Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
@@ -5502,8 +5537,8 @@
   "awaiting_external_validation": 4,
   "additional_counts": {
     "additional_critical_risks": {
-      "VERIFIED": 4,
-      "NOT_STARTED": 22,
+      "VERIFIED": 5,
+      "NOT_STARTED": 21,
       "PARTIALLY_IMPLEMENTED": 3
     },
     "gaps": {
@@ -5523,7 +5558,7 @@
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-14T23:13:06+05:30",
+  "last_updated": "2026-12-14T23:16:39+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "fc6a41f55295810b139767bb0f5188cc3008633d"
+  "latest_commit": "f1513172c774cf911cb06509f596dc28708a4775"
 }
