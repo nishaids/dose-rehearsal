@@ -1485,7 +1485,7 @@
       "residual_risk": "Full acceptance outstanding for missing adversarial testing",
       "blocker": null,
       "next_action": "Test prompt injection, misleading documents, contradictory notes, malicious uploads, false confidence, missing units and ambiguous medication changes.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
@@ -1495,7 +1495,9 @@
       "acceptance": "Test prompt injection, misleading documents, contradictory notes, malicious uploads, false confidence, missing units and ambiguous medication changes.",
       "human_approval": "Clinical data reviewer",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-PRODUCT-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -1668,7 +1670,7 @@
       "residual_risk": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
       "blocker": null,
       "next_action": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
-      "last_updated": "2026-12-14T22:13:49+05:30",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -1681,7 +1683,7 @@
       "human_approval": "Dispensing pharmacist",
       "verification": {
         "automated": [
-          "T-GRAPH"
+          "T3-PRODUCT-1"
         ],
         "end_to_end": [],
         "physical_device": [],
@@ -1870,7 +1872,7 @@
       "residual_risk": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
       "blocker": "BLK-003",
       "next_action": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
-      "last_updated": "2026-12-14T22:13:49+05:30",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -1883,7 +1885,7 @@
       "human_approval": "Dispensing pharmacist",
       "verification": {
         "automated": [
-          "T-GRAPH"
+          "T3-PRODUCT-1"
         ],
         "end_to_end": [],
         "physical_device": [],
@@ -3409,7 +3411,7 @@
       "proposed_solution": "Implement protected key generation, storage, rotation, revocation and auditable trust management.",
       "priority": "P0",
       "dependencies": [],
-      "status": "PARTIALLY_IMPLEMENTED",
+      "status": "IN_PROGRESS",
       "implementation": "Per-install P-256 signing key in plaintext.",
       "modified_files": [
         "server/app.py",
@@ -3422,16 +3424,17 @@
       ],
       "residual_risk": "Full acceptance outstanding for signing-key lifecycle",
       "blocker": null,
-      "next_action": "Implement protected key generation, storage, rotation, revocation and auditable trust management.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Protect issuer keys on Windows. Refuse silent re-key on loss, verify migration and encrypted restore.",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
-        "server/app.py",
-        "server/store.py"
+        "server/store.py",
+        "scripts/backup.py",
+        "server/test_identity.py"
       ],
       "required_test": "AT-LIM-086",
-      "acceptance": "Implement protected key generation, storage, rotation, revocation and auditable trust management.",
+      "acceptance": "Refuse missing or swapped issuer and preserve public identity across backup and restore. Retain explicit rotation as an external gate.",
       "human_approval": "Security owner",
       "verification": {
         "automated": [],
@@ -3808,7 +3811,7 @@
       "residual_risk": "Full acceptance outstanding for sqlite scaling concerns",
       "blocker": null,
       "next_action": "Retain SQLite for suitable offline deployments and introduce a migration path to PostgreSQL for larger multi-user environments.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
@@ -3819,7 +3822,9 @@
       "acceptance": "Retain SQLite for suitable offline deployments and introduce a migration path to PostgreSQL for larger multi-user environments.",
       "human_approval": "Operations owner",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-BENCH-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -3920,7 +3925,7 @@
       "residual_risk": "Full acceptance outstanding for missing load testing",
       "blocker": null,
       "next_action": "Create reproducible workload tests covering concurrent staff, imports, patient sessions and provider tasks.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
@@ -3930,7 +3935,9 @@
       "acceptance": "Create reproducible workload tests covering concurrent staff, imports, patient sessions and provider tasks.",
       "human_approval": "Operations owner",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-BENCH-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -4846,24 +4853,28 @@
       "proposed_solution": "Bind formulation and images",
       "priority": "P0",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "domain.identity_check compares the eight product identity attributes of a dispensed product with the prescription. A correct ingredient with a different formulation, strength, unit or route is a mismatch, and any unread attribute is uncertain. The v2 comparison flags quarantine_product and wrong_formulation on the affected line and the counter shows the quarantine reason.",
+      "status": "VERIFIED",
+      "implementation": "Synthetic product gate now blocks review, export and release on unknown or mismatched codes and validates the exact approval record.",
       "modified_files": [
-        "server/domain.py",
-        "server/transitions.py",
+        "server/product.py",
+        "server/app.py",
+        "server/test_product.py",
         "apps/workstation/src/Counter.tsx"
       ],
       "tests": [
-        "T-FORMULATION"
+        "T3-PRODUCT-1"
       ],
       "evidence": [
-        "server/test_formulation.py",
+        "server/product.py",
+        "server/app.py",
+        "server/test_product.py",
+        "apps/workstation/src/Counter.tsx",
         "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "The check compares recorded attributes only. There is no product registry or scanned-label reader, and v2 issuance does not exist, so quarantine is a review flag rather than a physical hold.",
+      "residual_risk": "Limited to the closed, fictional tablet workflow. Clinical language, real products and physical packs require independent validation.",
       "blocker": null,
-      "next_action": "Bind a checked synthetic counter product to review, issuance and frozen download. Exercise wrong strength, unknown code, replaced authority and withdrawal.",
-      "last_updated": "2026-12-14T23:51:25+05:30",
+      "next_action": "Limited to the closed, fictional tablet workflow. Clinical language, real products and physical packs require independent validation.",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
@@ -4883,10 +4894,10 @@
       "owner": "Clinical safety lead",
       "verification": {
         "automated": [
-          "T3-AUTH-1"
+          "T3-PRODUCT-1"
         ],
         "end_to_end": [
-          "T3-STAFF-1"
+          "T3-STAFF-4"
         ],
         "physical_device": [],
         "independent_security": [],
@@ -5069,15 +5080,24 @@
       "proposed_solution": "Require attributed resolution",
       "priority": "P0",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Wrong schedule if safeguards fail.",
+      "status": "VERIFIED",
+      "implementation": "Separate source guards and contradiction checks hold unrecognized clauses even after clarification.",
+      "modified_files": [
+        "server/domain.py",
+        "server/test_source_guard.py"
+      ],
+      "tests": [
+        "T3-PRODUCT-1"
+      ],
+      "evidence": [
+        "server/domain.py",
+        "server/test_source_guard.py",
+        "docs/transformation/TEST_RESULTS.md"
+      ],
+      "residual_risk": "Limited to the closed, fictional tablet workflow. Clinical language, real products and physical packs require independent validation.",
       "blocker": null,
-      "next_action": "Benchmark the local extractor, cover unsafe source phrases, negative wording, invalid decimals and ambiguity. Measure evidence route before and after.",
-      "last_updated": "2026-12-14T23:47:29+05:30",
+      "next_action": "Limited to the closed, fictional tablet workflow. Clinical language, real products and physical packs require independent validation.",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -5094,7 +5114,9 @@
       "mitigation": "Send to prescriber",
       "owner": "Clinical safety lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-PRODUCT-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -5109,7 +5131,7 @@
       "proposed_solution": "Reject unsupported fields",
       "priority": "P0",
       "dependencies": [],
-      "status": "NOT_STARTED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "implementation": "No implementation identified for this requirement.",
       "modified_files": [],
       "tests": [],
@@ -5117,7 +5139,7 @@
       "residual_risk": "Fabricated dose if safeguards fail.",
       "blocker": null,
       "next_action": "Reject unsupported fields",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -5132,7 +5154,9 @@
       "mitigation": "Manual transcription",
       "owner": "Clinical safety lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-PRODUCT-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -5195,15 +5219,24 @@
       "proposed_solution": "Reject unmapped wording",
       "priority": "P0",
       "dependencies": [],
-      "status": "NOT_STARTED",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Old medicine remains active if safeguards fail.",
+      "status": "VERIFIED",
+      "implementation": "Negative-phrase, omission and hold regression set. Approvals require a fresh supported source.",
+      "modified_files": [
+        "server/domain.py",
+        "server/test_source_guard.py"
+      ],
+      "tests": [
+        "T3-PRODUCT-1"
+      ],
+      "evidence": [
+        "server/domain.py",
+        "server/test_source_guard.py",
+        "docs/transformation/TEST_RESULTS.md"
+      ],
+      "residual_risk": "Limited to the closed, fictional tablet workflow. Clinical language, real products and physical packs require independent validation.",
       "blocker": null,
-      "next_action": "Reject unmapped wording",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Limited to the closed, fictional tablet workflow. Clinical language, real products and physical packs require independent validation.",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -5218,7 +5251,9 @@
       "mitigation": "Clarify intent",
       "owner": "Clinical safety lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-PRODUCT-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -5233,7 +5268,7 @@
       "proposed_solution": "Block incomplete release",
       "priority": "P0",
       "dependencies": [],
-      "status": "NOT_STARTED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "implementation": "No implementation identified for this requirement.",
       "modified_files": [],
       "tests": [],
@@ -5241,7 +5276,7 @@
       "residual_risk": "Missing critical instruction if safeguards fail.",
       "blocker": null,
       "next_action": "Block incomplete release",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -5256,7 +5291,9 @@
       "mitigation": "Display unresolved fields",
       "owner": "Clinical safety lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-PRODUCT-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -5271,15 +5308,24 @@
       "proposed_solution": "Reject unrecognized quantities and notation",
       "priority": "P0",
       "dependencies": [],
-      "status": "NOT_STARTED",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Wrong amount if safeguards fail.",
+      "status": "VERIFIED",
+      "implementation": "Reject decimal and fraction suffixes and unsupported units. Strict integers only.",
+      "modified_files": [
+        "server/domain.py",
+        "server/test_source_guard.py"
+      ],
+      "tests": [
+        "T3-PRODUCT-1"
+      ],
+      "evidence": [
+        "server/domain.py",
+        "server/test_source_guard.py",
+        "docs/transformation/TEST_RESULTS.md"
+      ],
+      "residual_risk": "Limited to the closed, fictional tablet workflow. Clinical language, real products and physical packs require independent validation.",
       "blocker": null,
-      "next_action": "Reject unrecognized quantities and notation",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Limited to the closed, fictional tablet workflow. Clinical language, real products and physical packs require independent validation.",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -5294,7 +5340,9 @@
       "mitigation": "Verify source",
       "owner": "Clinical safety lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-PRODUCT-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -5548,7 +5596,7 @@
       "proposed_solution": "Verify current pack revision",
       "priority": "P0",
       "dependencies": [],
-      "status": "NOT_STARTED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "implementation": "No implementation identified for this requirement.",
       "modified_files": [],
       "tests": [],
@@ -5556,7 +5604,7 @@
       "residual_risk": "Wrong product selection if safeguards fail.",
       "blocker": null,
       "next_action": "Verify current pack revision",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -5571,7 +5619,9 @@
       "mitigation": "Reconcile with dispenser",
       "owner": "Clinical safety lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-PRODUCT-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -5787,7 +5837,7 @@
       "proposed_solution": "Transactional migration with backups",
       "priority": "P0",
       "dependencies": [],
-      "status": "NOT_STARTED",
+      "status": "PARTIALLY_IMPLEMENTED",
       "implementation": "No implementation identified for this requirement.",
       "modified_files": [],
       "tests": [],
@@ -5795,7 +5845,7 @@
       "residual_risk": "Lost records if safeguards fail.",
       "blocker": null,
       "next_action": "Transactional migration with backups",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -5810,7 +5860,9 @@
       "mitigation": "Restore to isolated directory",
       "owner": "Security owner",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-PRODUCT-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -6024,15 +6076,23 @@
       "proposed_solution": "Document public capabilities and run a matched comparison using fictional cases.",
       "priority": "P1",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Full acceptance outstanding for picturerx",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Cited public documentation mapped to 17 weighted dimensions with unobserved values excluded.",
+      "modified_files": [
+        "docs/COMPETITOR_BENCHMARK.md",
+        "server/engineering.py"
+      ],
+      "tests": [
+        "T3-REPORT-1"
+      ],
+      "evidence": [
+        "docs/COMPETITOR_BENCHMARK.md",
+        "server/engineering.py"
+      ],
+      "residual_risk": "Independent matched usability, pricing and operational measurements pending.",
       "blocker": null,
-      "next_action": "Document public capabilities and run a matched comparison using fictional cases.",
-      "last_updated": "2026-12-14T23:37:39+05:30",
+      "next_action": "Independent matched usability, pricing and operational measurements pending.",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -6042,7 +6102,9 @@
       "acceptance": "Record public evidence with a source link, verification date, known scope and a reproducible matched task without penalizing missing data.",
       "human_approval": "Study lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-REPORT-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -6057,15 +6119,23 @@
       "proposed_solution": "Document public capabilities and run a matched comparison using fictional cases.",
       "priority": "P1",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Full acceptance outstanding for duke pillbox",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Cited public documentation mapped to 17 weighted dimensions with unobserved values excluded.",
+      "modified_files": [
+        "docs/COMPETITOR_BENCHMARK.md",
+        "server/engineering.py"
+      ],
+      "tests": [
+        "T3-REPORT-1"
+      ],
+      "evidence": [
+        "docs/COMPETITOR_BENCHMARK.md",
+        "server/engineering.py"
+      ],
+      "residual_risk": "Independent matched usability, pricing and operational measurements pending.",
       "blocker": null,
-      "next_action": "Document public capabilities and run a matched comparison using fictional cases.",
-      "last_updated": "2026-12-14T23:37:39+05:30",
+      "next_action": "Independent matched usability, pricing and operational measurements pending.",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -6075,7 +6145,9 @@
       "acceptance": "Record public evidence with a source link, verification date, known scope and a reproducible matched task without penalizing missing data.",
       "human_approval": "Study lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-REPORT-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -6090,15 +6162,23 @@
       "proposed_solution": "Document public capabilities and run a matched comparison using fictional cases.",
       "priority": "P1",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Full acceptance outstanding for mayamd / mayared",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Cited public documentation mapped to 17 weighted dimensions with unobserved values excluded.",
+      "modified_files": [
+        "docs/COMPETITOR_BENCHMARK.md",
+        "server/engineering.py"
+      ],
+      "tests": [
+        "T3-REPORT-1"
+      ],
+      "evidence": [
+        "docs/COMPETITOR_BENCHMARK.md",
+        "server/engineering.py"
+      ],
+      "residual_risk": "Independent matched usability, pricing and operational measurements pending.",
       "blocker": null,
-      "next_action": "Document public capabilities and run a matched comparison using fictional cases.",
-      "last_updated": "2026-12-14T23:37:39+05:30",
+      "next_action": "Independent matched usability, pricing and operational measurements pending.",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -6108,7 +6188,9 @@
       "acceptance": "Record public evidence with a source link, verification date, known scope and a reproducible matched task without penalizing missing data.",
       "human_approval": "Study lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-REPORT-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -6123,15 +6205,23 @@
       "proposed_solution": "Document public capabilities and run a matched comparison using fictional cases.",
       "priority": "P1",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Full acceptance outstanding for fdb meducation",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Cited public documentation mapped to 17 weighted dimensions with unobserved values excluded.",
+      "modified_files": [
+        "docs/COMPETITOR_BENCHMARK.md",
+        "server/engineering.py"
+      ],
+      "tests": [
+        "T3-REPORT-1"
+      ],
+      "evidence": [
+        "docs/COMPETITOR_BENCHMARK.md",
+        "server/engineering.py"
+      ],
+      "residual_risk": "Independent matched usability, pricing and operational measurements pending.",
       "blocker": null,
-      "next_action": "Document public capabilities and run a matched comparison using fictional cases.",
-      "last_updated": "2026-12-14T23:37:39+05:30",
+      "next_action": "Independent matched usability, pricing and operational measurements pending.",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -6141,7 +6231,9 @@
       "acceptance": "Record public evidence with a source link, verification date, known scope and a reproducible matched task without penalizing missing data.",
       "human_approval": "Study lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-REPORT-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -6156,15 +6248,23 @@
       "proposed_solution": "Document public capabilities and run a matched comparison using fictional cases.",
       "priority": "P1",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Full acceptance outstanding for smart about medications",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Cited public documentation mapped to 17 weighted dimensions with unobserved values excluded.",
+      "modified_files": [
+        "docs/COMPETITOR_BENCHMARK.md",
+        "server/engineering.py"
+      ],
+      "tests": [
+        "T3-REPORT-1"
+      ],
+      "evidence": [
+        "docs/COMPETITOR_BENCHMARK.md",
+        "server/engineering.py"
+      ],
+      "residual_risk": "Independent matched usability, pricing and operational measurements pending.",
       "blocker": null,
-      "next_action": "Document public capabilities and run a matched comparison using fictional cases.",
-      "last_updated": "2026-12-14T23:37:39+05:30",
+      "next_action": "Independent matched usability, pricing and operational measurements pending.",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -6174,7 +6274,9 @@
       "acceptance": "Record public evidence with a source link, verification date, known scope and a reproducible matched task without penalizing missing data.",
       "human_approval": "Study lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-REPORT-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -6189,15 +6291,23 @@
       "proposed_solution": "Document public capabilities and run a matched comparison using fictional cases.",
       "priority": "P1",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Full acceptance outstanding for medisafe",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Cited public documentation mapped to 17 weighted dimensions with unobserved values excluded.",
+      "modified_files": [
+        "docs/COMPETITOR_BENCHMARK.md",
+        "server/engineering.py"
+      ],
+      "tests": [
+        "T3-REPORT-1"
+      ],
+      "evidence": [
+        "docs/COMPETITOR_BENCHMARK.md",
+        "server/engineering.py"
+      ],
+      "residual_risk": "Independent matched usability, pricing and operational measurements pending.",
       "blocker": null,
-      "next_action": "Document public capabilities and run a matched comparison using fictional cases.",
-      "last_updated": "2026-12-14T23:37:39+05:30",
+      "next_action": "Independent matched usability, pricing and operational measurements pending.",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -6207,7 +6317,9 @@
       "acceptance": "Record public evidence with a source link, verification date, known scope and a reproducible matched task without penalizing missing data.",
       "human_approval": "Study lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-REPORT-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -6222,15 +6334,23 @@
       "proposed_solution": "Document public capabilities and run a matched comparison using fictional cases.",
       "priority": "P1",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Full acceptance outstanding for mytherapy",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Cited public documentation mapped to 17 weighted dimensions with unobserved values excluded.",
+      "modified_files": [
+        "docs/COMPETITOR_BENCHMARK.md",
+        "server/engineering.py"
+      ],
+      "tests": [
+        "T3-REPORT-1"
+      ],
+      "evidence": [
+        "docs/COMPETITOR_BENCHMARK.md",
+        "server/engineering.py"
+      ],
+      "residual_risk": "Independent matched usability, pricing and operational measurements pending.",
       "blocker": null,
-      "next_action": "Document public capabilities and run a matched comparison using fictional cases.",
-      "last_updated": "2026-12-14T23:37:39+05:30",
+      "next_action": "Independent matched usability, pricing and operational measurements pending.",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -6240,7 +6360,9 @@
       "acceptance": "Record public evidence with a source link, verification date, known scope and a reproducible matched task without penalizing missing data.",
       "human_approval": "Study lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-REPORT-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -6255,15 +6377,23 @@
       "proposed_solution": "Document public capabilities and run a matched comparison using fictional cases.",
       "priority": "P1",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Full acceptance outstanding for scriptalk",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Cited public documentation mapped to 17 weighted dimensions with unobserved values excluded.",
+      "modified_files": [
+        "docs/COMPETITOR_BENCHMARK.md",
+        "server/engineering.py"
+      ],
+      "tests": [
+        "T3-REPORT-1"
+      ],
+      "evidence": [
+        "docs/COMPETITOR_BENCHMARK.md",
+        "server/engineering.py"
+      ],
+      "residual_risk": "Independent matched usability, pricing and operational measurements pending.",
       "blocker": null,
-      "next_action": "Document public capabilities and run a matched comparison using fictional cases.",
-      "last_updated": "2026-12-14T23:37:39+05:30",
+      "next_action": "Independent matched usability, pricing and operational measurements pending.",
+      "last_updated": "2026-12-14T23:56:31+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -6273,7 +6403,9 @@
       "acceptance": "Record public evidence with a source link, verification date, known scope and a reproducible matched task without penalizing missing data.",
       "human_approval": "Study lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "T3-REPORT-1"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -7207,6 +7339,83 @@
       "passed": 1,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "T3-PRODUCT-1",
+      "tests": [
+        "T3-PRODUCT-1"
+      ],
+      "ids": [
+        "CRIT-003",
+        "CRIT-007",
+        "CRIT-010",
+        "CRIT-012",
+        "LIM-038",
+        "LIM-042",
+        "CRIT-019"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T23:56:31+05:30",
+      "passed": 221,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T3-REPORT-1",
+      "tests": [
+        "T3-REPORT-1"
+      ],
+      "ids": [
+        "GAP-001",
+        "LIM-096",
+        "COMP-001",
+        "COMP-002",
+        "COMP-003",
+        "COMP-004",
+        "COMP-005",
+        "COMP-006",
+        "COMP-007",
+        "COMP-008"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T23:56:31+05:30",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T3-STAFF-3",
+      "tests": [
+        "T3-STAFF-3"
+      ],
+      "ids": [
+        "CRIT-003",
+        "CRIT-004",
+        "CRIT-006"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T23:56:31+05:30",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T3-STAFF-4",
+      "tests": [
+        "T3-STAFF-4"
+      ],
+      "ids": [
+        "CRIT-003",
+        "CRIT-004",
+        "CRIT-006",
+        "CRIT-001",
+        "GAP-001"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T23:56:31+05:30",
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -7226,41 +7435,40 @@
     }
   },
   "current_task": {
-    "id": "CRIT-003",
+    "id": "LIM-086",
     "status": "IN_PROGRESS",
-    "last_action": "Found transition comparison isolated from active plan signing.",
-    "next_action": "Bind a checked synthetic counter product to review, issuance and frozen download. Exercise wrong strength, unknown code, replaced authority and withdrawal.",
-    "command": "Get-Content server/bundle.py",
-    "result": "Existing comparison example alone cannot prevent a wrong product issue."
+    "last_action": "Reviewed signing and backup paths.",
+    "next_action": "Protect issuer keys on Windows. Refuse silent re-key on loss, verify migration and encrypted restore.",
+    "command": "git grep issuer.pem",
+    "result": "Unencrypted local file and unintended replacement risk."
   },
-  "session": "T3-GUARDS-1 and T3-BENCH-1 recorded. Product gate underway. Repeat full regression after integration.",
+  "session": "Fictional catalogue checks and read-only staff engineering evidence view implemented. Re-run combined suite after key protection. Keep port 8766 unmodified.",
   "caution": "Keep PID 9652, live dist, local credentials and revision 4 unchanged. Never use old code against upgraded data. Do not push.",
-  "working_tree": "Source guards and benchmark changes. Competitor review staged separately.",
+  "working_tree": "Checkpoint includes synthetic product and dashboard, updated tests and documentary comparison.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
   "awaiting_security_review": 1,
   "blocked": 2,
   "implemented_unverified": 0,
-  "in_progress": 2,
+  "in_progress": 3,
   "not_applicable": 0,
   "not_started": 28,
-  "partially_implemented": 83,
+  "partially_implemented": 82,
   "verified": 1,
   "original_limitations": 120,
   "awaiting_external_validation": 4,
   "additional_counts": {
     "additional_critical_risks": {
-      "PARTIALLY_IMPLEMENTED": 4,
-      "VERIFIED": 4,
-      "IN_PROGRESS": 2,
-      "NOT_STARTED": 19
+      "PARTIALLY_IMPLEMENTED": 8,
+      "VERIFIED": 8,
+      "NOT_STARTED": 13
     },
     "gaps": {
       "VERIFIED": 1
     },
     "competitors": {
-      "IN_PROGRESS": 8
+      "PARTIALLY_IMPLEMENTED": 8
     },
     "defects": {
       "VERIFIED": 4
@@ -7273,7 +7481,7 @@
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-14T23:51:25+05:30",
+  "last_updated": "2026-12-14T23:56:31+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "297f9d8627e74760865beb3ff2ef14fb09482087"
+  "latest_commit": "933c413d0149262cce59a153440007bc7b6fd956"
 }

@@ -24,6 +24,8 @@ def test_source_fact_must_be_reconciled(env, tmp_path):
     )
     r = c.get(u).json()
 
+    c.post(u+"/product", json={"version":r["version"], "code":"SIM-B"}).raise_for_status()
+    r = c.get(u).json()
     diff = r["checks"]["sourceDiff"]
     assert [x["field"] for x in diff] == ["time"]
     assert diff[0]["source"] == "morning" and diff[0]["clarification"] == "evening"

@@ -62,7 +62,9 @@ def authorize(c, account, clinic, action):
 
 
 def seal_subject(c, case, account):
+    from .product import checked
     return {
+        "product": checked(c, case),
         "reviewer": authorize(c, account, case["clinic"], "review"),
         "patient": case["patient_id"],
         "case": case["id"],

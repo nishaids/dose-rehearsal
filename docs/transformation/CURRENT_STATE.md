@@ -1,6 +1,6 @@
 # Current state
 
-2026-12-14T23:51:25+05:30 · Codex · development/dose-2-safety · Git checkpoint 297f9d8627e74760865beb3ff2ef14fb09482087
+2026-12-14T23:56:31+05:30 · Codex · development/dose-2-safety · Git checkpoint 933c413d0149262cce59a153440007bc7b6fd956
 
 ## Runtime and recovery
 
@@ -27,20 +27,20 @@ The local deterministic extractor stays active. OCR is fixture-based English. Ex
 
 ## Current task
 
-CRIT-003 · IN_PROGRESS · Correct drug but wrong formulation.
+LIM-086 · IN_PROGRESS · Signing-key lifecycle
 
-Bind formulation and images
+Implement protected key generation, storage, rotation, revocation and auditable trust management.
 
-Last action — Found transition comparison isolated from active plan signing.
+Last action — Reviewed signing and backup paths.
 
-Next action — Bind a checked synthetic counter product to review, issuance and frozen download. Exercise wrong strength, unknown code, replaced authority and withdrawal.
+Next action — Protect issuer keys on Windows. Refuse silent re-key on loss, verify migration and encrypted restore.
 
-Files — server/product.py, server/app.py, server/professionals.py, apps/workstation/src/Counter.tsx, server/test_product.py
+Files — server/store.py, scripts/backup.py, server/test_identity.py
 
 Dependencies — —
 
-Verification remaining — No review on uncertain product. Subsequent quarantine blocks older exports. Preserve signed withdrawal and test a corrected match.
+Verification remaining — Refuse missing or swapped issuer and preserve public identity across backup and restore. Retain explicit rotation as an external gate.
 
 Keep PID 9652, live dist, local credentials and revision 4 unchanged. Never use old code against upgraded data. Do not push.
 
-Source guards and benchmark changes. Competitor review staged separately.
+Checkpoint includes synthetic product and dashboard, updated tests and documentary comparison.

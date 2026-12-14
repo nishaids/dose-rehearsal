@@ -172,3 +172,19 @@ python -m pytest -q server/test_source_guard.py — 31 passed, 0 failed, no skip
 ## 2026-12-14T23:51:25+05:30 · Codex · T3-BENCH-1 · LIM-099 LIM-096 LIM-021 CRIT-008
 
 python -m scripts.benchmarks after — 1 passed, 0 failed, no skips. 60 held-out synthetic examples, 320 quoted fields and 160 missing. Serial evidence p95 25.952 to 11.53 ms. Two staff mixed p95 85.776 ms including receipt and signed practice imports and local fallback. No hosted evaluation.
+
+## 2026-12-14T23:56:31+05:30 · Codex · T3-PRODUCT-1 · CRIT-003 CRIT-007 CRIT-010 CRIT-012 LIM-038 LIM-042 CRIT-019
+
+python -m pytest -q -x server — 221 passed, 0 failed, no skips. 170.15 s. Warning on AnyIO alias. Synthetic product catalogue includes wrong strength and wrong formulation. A quarantine invalidates review and active package export. Withdrawal remains possible.
+
+## 2026-12-14T23:56:31+05:30 · Codex · T3-REPORT-1 · GAP-001 LIM-096 COMP-001 COMP-002 COMP-003 COMP-004 COMP-005 COMP-006 COMP-007 COMP-008
+
+python -m pytest -q -x server/test_engineering.py — 3 passed, 0 failed, no skips. 2.52 s. Role access, report provenance, comparison arithmetic, fixture cache refresh.
+
+## 2026-12-14T23:56:31+05:30 · Codex · T3-STAFF-3 · CRIT-003 CRIT-004 CRIT-006
+
+DOSE_ISOLATED_BUILD=1 node apps/workstation/browser-test.mjs — 14 passed, 0 failed, no skips. Quarantine SIM-B-2 then compare SIM-B before voice review. Existing 13 groups passed.
+
+## 2026-12-14T23:56:31+05:30 · Codex · T3-STAFF-4 · CRIT-003 CRIT-004 CRIT-006 CRIT-001 GAP-001
+
+DOSE_ISOLATED_BUILD=1 node apps/workstation/browser-test.mjs — 15 passed, 0 failed, no skips. 6.56 s build, entry 84.46 kB gzip. Deferred scene 514.99 kB raw triggers warning. Added register search, totals and 8 matched-test evidence links. Re-ran earlier 14 groups.

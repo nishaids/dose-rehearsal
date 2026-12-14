@@ -61,6 +61,8 @@ def fixture_bundle(dest):
         clock="18:30",
     )
     ok(client.put(url, json={"version": state["version"], "draft": d}))
+    ok(client.post(url + "/product", json={"version":state["version"]+1, "code":"SIM-B"}))
+    state["version"] += 1
     ok(
         client.post(
             url + "/review",

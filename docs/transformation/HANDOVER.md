@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T23:51:25+05:30 · Codex · development/dose-2-safety · Git checkpoint 297f9d8627e74760865beb3ff2ef14fb09482087
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T23:56:31+05:30 · Codex · development/dose-2-safety · Git checkpoint 933c413d0149262cce59a153440007bc7b6fd956
 
 ## Mission
 
@@ -10,43 +10,43 @@ Continue MASTER_BUILD_DIRECTIVE_V3.md and MASTER_PROMPT.md from LIMITATIONS_REGI
 
 ## Completed during this session
 
-T3-GUARDS-1 and T3-BENCH-1 recorded. Product gate underway. Repeat full regression after integration.
+Fictional catalogue checks and read-only staff engineering evidence view implemented. Re-run combined suite after key protection. Keep port 8766 unmodified.
 
 See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BLOCKERS.md for unresolved external gates.
 
 ## Current task
 
-CRIT-003 · IN_PROGRESS · Correct drug but wrong formulation.
+LIM-086 · IN_PROGRESS · Signing-key lifecycle
 
-Bind formulation and images
+Implement protected key generation, storage, rotation, revocation and auditable trust management.
 
-Last action — Found transition comparison isolated from active plan signing.
+Last action — Reviewed signing and backup paths.
 
-Next action — Bind a checked synthetic counter product to review, issuance and frozen download. Exercise wrong strength, unknown code, replaced authority and withdrawal.
+Next action — Protect issuer keys on Windows. Refuse silent re-key on loss, verify migration and encrypted restore.
 
-Files — server/product.py, server/app.py, server/professionals.py, apps/workstation/src/Counter.tsx, server/test_product.py
+Files — server/store.py, scripts/backup.py, server/test_identity.py
 
 Dependencies — —
 
-Verification remaining — No review on uncertain product. Subsequent quarantine blocks older exports. Preserve signed withdrawal and test a corrected match.
+Verification remaining — Refuse missing or swapped issuer and preserve public identity across backup and restore. Retain explicit rotation as an external gate.
 
 ## Current incomplete task
 
-CRIT-003 · domain.identity_check compares the eight product identity attributes of a dispensed product with the prescription. A correct ingredient with a different formulation, strength, unit or route is a mismatch, and any unread attribute is uncertain. The v2 comparison flags quarantine_product and wrong_formulation on the affected line and the counter shows the quarantine reason.
+LIM-086 · Per-install P-256 signing key in plaintext.
 
-Technical issue — The check compares recorded attributes only. There is no product registry or scanned-label reader, and v2 issuance does not exist, so quarantine is a review flag rather than a physical hold.
+Technical issue — Full acceptance outstanding for signing-key lifecycle
 
-Last engineering command — Get-Content server/bundle.py
+Last engineering command — git grep issuer.pem
 
-Result — Existing comparison example alone cannot prevent a wrong product issue.
+Result — Unencrypted local file and unintended replacement risk.
 
 ## Exact next action
 
-Bind a checked synthetic counter product to review, issuance and frozen download. Exercise wrong strength, unknown code, replaced authority and withdrawal.
+Protect issuer keys on Windows. Refuse silent re-key on loss, verify migration and encrypted restore.
 
 ## Pending tasks
 
-CRIT-003, CRIT-001, CRIT-007, CRIT-008, CRIT-009, CRIT-010, CRIT-011, CRIT-012, CRIT-013, CRIT-014, CRIT-015, CRIT-016. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
+LIM-086, CRIT-001, CRIT-008, CRIT-009, CRIT-011, CRIT-013, CRIT-014, CRIT-015, CRIT-016, CRIT-017, CRIT-018, CRIT-019. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
 
 ## Known errors and blockers
 
@@ -54,7 +54,7 @@ Open test failures — —. Keep PID 9652, live dist, local credentials and revi
 
 ## Uncommitted changes
 
-Source guards and benchmark changes. Competitor review staged separately.
+Checkpoint includes synthetic product and dashboard, updated tests and documentary comparison.
 
 ## Important decisions
 
@@ -62,7 +62,7 @@ See ARCHITECTURE_DECISIONS.md. No real records or paid calls. The local keyword 
 
 ## Verification required
 
-No review on uncertain product. Subsequent quarantine blocks older exports. Preserve signed withdrawal and test a corrected match. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
+Refuse missing or swapped issuer and preserve public identity across backup and restore. Retain explicit rotation as an external gate. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
 
 ## Instructions for the next agent
 

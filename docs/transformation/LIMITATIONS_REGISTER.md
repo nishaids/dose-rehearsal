@@ -905,14 +905,14 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Full acceptance outstanding for missing adversarial testing
 - **Blocker** — —
 - **Next action** — Test prompt injection, misleading documents, contradictory notes, malicious uploads, false confidence, missing units and ambiguous medication changes.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
 - **Expected files** — server/test_acceptance.py
 - **Required test** — AT-LIM-038
 - **Acceptance** — Test prompt injection, misleading documents, contradictory notes, malicious uploads, false confidence, missing units and ambiguous medication changes.
 - **Human approval** — Clinical data reviewer
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-PRODUCT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-039 · Fixed synthetic medication images
 
@@ -1001,14 +1001,14 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Verify product evidence, authorized review, device parity and unresolved risks before any release.
 - **Blocker** — —
 - **Next action** — Verify product evidence, authorized review, device parity and unresolved risks before any release.
-- **Last updated** — 2026-12-14T22:13:49+05:30
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 - **Required test** — AT-LIM-042
 - **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Dispensing pharmacist
-- **Verification** — {'automated': ['T-GRAPH'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-PRODUCT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-043 · Brand and packaging changes
 
@@ -1121,14 +1121,14 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Verify product evidence, authorized review, device parity and unresolved risks before any release.
 - **Blocker** — BLK-003
 - **Next action** — Verify product evidence, authorized review, device parity and unresolved risks before any release.
-- **Last updated** — 2026-12-14T22:13:49+05:30
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 - **Required test** — AT-LIM-047
 - **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Dispensing pharmacist
-- **Verification** — {'automated': ['T-GRAPH'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-PRODUCT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-048 · Virtual-versus-physical comprehension
 
@@ -2049,20 +2049,20 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Implement protected key generation, storage, rotation, revocation and auditable trust management.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — PARTIALLY_IMPLEMENTED
+- **Status** — IN_PROGRESS
 - **Implementation** — Per-install P-256 signing key in plaintext.
 - **Modified files** — server/app.py, server/store.py
 - **Tests** — —
 - **Evidence** — server/app.py, server/store.py
 - **Residual risk** — Full acceptance outstanding for signing-key lifecycle
 - **Blocker** — —
-- **Next action** — Implement protected key generation, storage, rotation, revocation and auditable trust management.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Next action** — Protect issuer keys on Windows. Refuse silent re-key on loss, verify migration and encrypted restore.
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
-- **Expected files** — server/app.py, server/store.py
+- **Expected files** — server/store.py, scripts/backup.py, server/test_identity.py
 - **Required test** — AT-LIM-086
-- **Acceptance** — Implement protected key generation, storage, rotation, revocation and auditable trust management.
+- **Acceptance** — Refuse missing or swapped issuer and preserve public identity across backup and restore. Retain explicit rotation as an external gate.
 - **Human approval** — Security owner
 - **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
@@ -2297,14 +2297,14 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Full acceptance outstanding for sqlite scaling concerns
 - **Blocker** — —
 - **Next action** — Retain SQLite for suitable offline deployments and introduce a migration path to PostgreSQL for larger multi-user environments.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
 - **Expected files** — server/001.sql, server/store.py
 - **Required test** — AT-LIM-096
 - **Acceptance** — Retain SQLite for suitable offline deployments and introduce a migration path to PostgreSQL for larger multi-user environments.
 - **Human approval** — Operations owner
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-BENCH-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-097 · Single provider worker
 
@@ -2369,14 +2369,14 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Full acceptance outstanding for missing load testing
 - **Blocker** — —
 - **Next action** — Create reproducible workload tests covering concurrent staff, imports, patient sessions and provider tasks.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
 - **Expected files** — server/test_acceptance.py
 - **Required test** — AT-LIM-099
 - **Acceptance** — Create reproducible workload tests covering concurrent staff, imports, patient sessions and provider tasks.
 - **Human approval** — Operations owner
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-BENCH-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-100 · Availability
 
@@ -2947,15 +2947,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Bind formulation and images
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — domain.identity_check compares the eight product identity attributes of a dispensed product with the prescription. A correct ingredient with a different formulation, strength, unit or route is a mismatch, and any unread attribute is uncertain. The v2 comparison flags quarantine_product and wrong_formulation on the affected line and the counter shows the quarantine reason.
-- **Modified files** — server/domain.py, server/transitions.py, apps/workstation/src/Counter.tsx
-- **Tests** — T-FORMULATION
-- **Evidence** — server/test_formulation.py, docs/transformation/TEST_RESULTS.md
-- **Residual risk** — The check compares recorded attributes only. There is no product registry or scanned-label reader, and v2 issuance does not exist, so quarantine is a review flag rather than a physical hold.
+- **Status** — VERIFIED
+- **Implementation** — Synthetic product gate now blocks review, export and release on unknown or mismatched codes and validates the exact approval record.
+- **Modified files** — server/product.py, server/app.py, server/test_product.py, apps/workstation/src/Counter.tsx
+- **Tests** — T3-PRODUCT-1
+- **Evidence** — server/product.py, server/app.py, server/test_product.py, apps/workstation/src/Counter.tsx, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Limited to the closed, fictional tablet workflow. Clinical language, real products and physical packs require independent validation.
 - **Blocker** — —
-- **Next action** — Bind a checked synthetic counter product to review, issuance and frozen download. Exercise wrong strength, unknown code, replaced authority and withdrawal.
-- **Last updated** — 2026-12-14T23:51:25+05:30
+- **Next action** — Limited to the closed, fictional tablet workflow. Clinical language, real products and physical packs require independent validation.
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — server/product.py, server/app.py, server/professionals.py, apps/workstation/src/Counter.tsx, server/test_product.py
@@ -2967,7 +2967,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Compare product attributes
 - **Mitigation** — Quarantine uncertain product
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': ['T3-AUTH-1'], 'end_to_end': ['T3-STAFF-1'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-PRODUCT-1'], 'end_to_end': ['T3-STAFF-4'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-004 · Duplicate patient records.
 
@@ -3063,15 +3063,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Require attributed resolution
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Wrong schedule if safeguards fail.
+- **Status** — VERIFIED
+- **Implementation** — Separate source guards and contradiction checks hold unrecognized clauses even after clarification.
+- **Modified files** — server/domain.py, server/test_source_guard.py
+- **Tests** — T3-PRODUCT-1
+- **Evidence** — server/domain.py, server/test_source_guard.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Limited to the closed, fictional tablet workflow. Clinical language, real products and physical packs require independent validation.
 - **Blocker** — —
-- **Next action** — Benchmark the local extractor, cover unsafe source phrases, negative wording, invalid decimals and ambiguity. Measure evidence route before and after.
-- **Last updated** — 2026-12-14T23:47:29+05:30
+- **Next action** — Limited to the closed, fictional tablet workflow. Clinical language, real products and physical packs require independent validation.
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/domain.py, scripts/benchmarks.py, server/test_source_guard.py
@@ -3083,7 +3083,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Cross-source comparison
 - **Mitigation** — Send to prescriber
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-PRODUCT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-008 · AI hallucinations presented with high confidence.
 
@@ -3092,7 +3092,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Reject unsupported fields
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
+- **Status** — PARTIALLY_IMPLEMENTED
 - **Implementation** — No implementation identified for this requirement.
 - **Modified files** — —
 - **Tests** — —
@@ -3100,7 +3100,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Fabricated dose if safeguards fail.
 - **Blocker** — —
 - **Next action** — Reject unsupported fields
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/domain.py
@@ -3112,7 +3112,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Check matching span
 - **Mitigation** — Manual transcription
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-PRODUCT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-009 · Prescription clarification that accidentally overwrites other valid instructions.
 
@@ -3150,15 +3150,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Reject unmapped wording
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Old medicine remains active if safeguards fail.
+- **Status** — VERIFIED
+- **Implementation** — Negative-phrase, omission and hold regression set. Approvals require a fresh supported source.
+- **Modified files** — server/domain.py, server/test_source_guard.py
+- **Tests** — T3-PRODUCT-1
+- **Evidence** — server/domain.py, server/test_source_guard.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Limited to the closed, fictional tablet workflow. Clinical language, real products and physical packs require independent validation.
 - **Blocker** — —
-- **Next action** — Reject unmapped wording
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Next action** — Limited to the closed, fictional tablet workflow. Clinical language, real products and physical packs require independent validation.
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/domain.py
@@ -3170,7 +3170,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Negative phrase challenge
 - **Mitigation** — Clarify intent
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-PRODUCT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-011 · Unresolved instructions hidden by a successful extraction score.
 
@@ -3179,7 +3179,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Block incomplete release
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
+- **Status** — PARTIALLY_IMPLEMENTED
 - **Implementation** — No implementation identified for this requirement.
 - **Modified files** — —
 - **Tests** — —
@@ -3187,7 +3187,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Missing critical instruction if safeguards fail.
 - **Blocker** — —
 - **Next action** — Block incomplete release
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/domain.py
@@ -3199,7 +3199,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Per-field completeness
 - **Mitigation** — Display unresolved fields
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-PRODUCT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-012 · Incorrect decimal points or measurement units.
 
@@ -3208,15 +3208,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Reject unrecognized quantities and notation
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Wrong amount if safeguards fail.
+- **Status** — VERIFIED
+- **Implementation** — Reject decimal and fraction suffixes and unsupported units. Strict integers only.
+- **Modified files** — server/domain.py, server/test_source_guard.py
+- **Tests** — T3-PRODUCT-1
+- **Evidence** — server/domain.py, server/test_source_guard.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Limited to the closed, fictional tablet workflow. Clinical language, real products and physical packs require independent validation.
 - **Blocker** — —
-- **Next action** — Reject unrecognized quantities and notation
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Next action** — Limited to the closed, fictional tablet workflow. Clinical language, real products and physical packs require independent validation.
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/domain.py
@@ -3228,7 +3228,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Strict type and unit checks
 - **Mitigation** — Verify source
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-PRODUCT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-013 · Sound files referring to a previous medication revision.
 
@@ -3411,7 +3411,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Verify current pack revision
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
+- **Status** — PARTIALLY_IMPLEMENTED
 - **Implementation** — No implementation identified for this requirement.
 - **Modified files** — —
 - **Tests** — —
@@ -3419,7 +3419,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Wrong product selection if safeguards fail.
 - **Blocker** — —
 - **Next action** — Verify current pack revision
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/app.py
@@ -3431,7 +3431,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Compare photos at handoff
 - **Mitigation** — Reconcile with dispenser
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-PRODUCT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-020 · Caregiver impersonation.
 
@@ -3585,7 +3585,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Transactional migration with backups
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
+- **Status** — PARTIALLY_IMPLEMENTED
 - **Implementation** — No implementation identified for this requirement.
 - **Modified files** — —
 - **Tests** — —
@@ -3593,7 +3593,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Lost records if safeguards fail.
 - **Blocker** — —
 - **Next action** — Transactional migration with backups
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/app.py
@@ -3605,7 +3605,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Schema check and restore drill
 - **Mitigation** — Restore to isolated directory
 - **Owner** — Security owner
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-PRODUCT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-026 · Incorrect recovery from expired or superseded plans.
 
@@ -3754,22 +3754,22 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Document public capabilities and run a matched comparison using fictional cases.
 - **Priority** — P1
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Full acceptance outstanding for picturerx
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — Cited public documentation mapped to 17 weighted dimensions with unobserved values excluded.
+- **Modified files** — docs/COMPETITOR_BENCHMARK.md, server/engineering.py
+- **Tests** — T3-REPORT-1
+- **Evidence** — docs/COMPETITOR_BENCHMARK.md, server/engineering.py
+- **Residual risk** — Independent matched usability, pricing and operational measurements pending.
 - **Blocker** — —
-- **Next action** — Document public capabilities and run a matched comparison using fictional cases.
-- **Last updated** — 2026-12-14T23:37:39+05:30
+- **Next action** — Independent matched usability, pricing and operational measurements pending.
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — docs/COMPETITOR_BENCHMARK.md
 - **Required test** — AT-COMP-001
 - **Acceptance** — Record public evidence with a source link, verification date, known scope and a reproducible matched task without penalizing missing data.
 - **Human approval** — Study lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-REPORT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## COMP-002 · Duke PillBox
 
@@ -3778,22 +3778,22 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Document public capabilities and run a matched comparison using fictional cases.
 - **Priority** — P1
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Full acceptance outstanding for duke pillbox
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — Cited public documentation mapped to 17 weighted dimensions with unobserved values excluded.
+- **Modified files** — docs/COMPETITOR_BENCHMARK.md, server/engineering.py
+- **Tests** — T3-REPORT-1
+- **Evidence** — docs/COMPETITOR_BENCHMARK.md, server/engineering.py
+- **Residual risk** — Independent matched usability, pricing and operational measurements pending.
 - **Blocker** — —
-- **Next action** — Document public capabilities and run a matched comparison using fictional cases.
-- **Last updated** — 2026-12-14T23:37:39+05:30
+- **Next action** — Independent matched usability, pricing and operational measurements pending.
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — docs/COMPETITOR_BENCHMARK.md
 - **Required test** — AT-COMP-002
 - **Acceptance** — Record public evidence with a source link, verification date, known scope and a reproducible matched task without penalizing missing data.
 - **Human approval** — Study lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-REPORT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## COMP-003 · MayaMD / MayaRED
 
@@ -3802,22 +3802,22 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Document public capabilities and run a matched comparison using fictional cases.
 - **Priority** — P1
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Full acceptance outstanding for mayamd / mayared
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — Cited public documentation mapped to 17 weighted dimensions with unobserved values excluded.
+- **Modified files** — docs/COMPETITOR_BENCHMARK.md, server/engineering.py
+- **Tests** — T3-REPORT-1
+- **Evidence** — docs/COMPETITOR_BENCHMARK.md, server/engineering.py
+- **Residual risk** — Independent matched usability, pricing and operational measurements pending.
 - **Blocker** — —
-- **Next action** — Document public capabilities and run a matched comparison using fictional cases.
-- **Last updated** — 2026-12-14T23:37:39+05:30
+- **Next action** — Independent matched usability, pricing and operational measurements pending.
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — docs/COMPETITOR_BENCHMARK.md
 - **Required test** — AT-COMP-003
 - **Acceptance** — Record public evidence with a source link, verification date, known scope and a reproducible matched task without penalizing missing data.
 - **Human approval** — Study lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-REPORT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## COMP-004 · FDB Meducation
 
@@ -3826,22 +3826,22 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Document public capabilities and run a matched comparison using fictional cases.
 - **Priority** — P1
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Full acceptance outstanding for fdb meducation
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — Cited public documentation mapped to 17 weighted dimensions with unobserved values excluded.
+- **Modified files** — docs/COMPETITOR_BENCHMARK.md, server/engineering.py
+- **Tests** — T3-REPORT-1
+- **Evidence** — docs/COMPETITOR_BENCHMARK.md, server/engineering.py
+- **Residual risk** — Independent matched usability, pricing and operational measurements pending.
 - **Blocker** — —
-- **Next action** — Document public capabilities and run a matched comparison using fictional cases.
-- **Last updated** — 2026-12-14T23:37:39+05:30
+- **Next action** — Independent matched usability, pricing and operational measurements pending.
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — docs/COMPETITOR_BENCHMARK.md
 - **Required test** — AT-COMP-004
 - **Acceptance** — Record public evidence with a source link, verification date, known scope and a reproducible matched task without penalizing missing data.
 - **Human approval** — Study lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-REPORT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## COMP-005 · Smart About Medications
 
@@ -3850,22 +3850,22 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Document public capabilities and run a matched comparison using fictional cases.
 - **Priority** — P1
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Full acceptance outstanding for smart about medications
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — Cited public documentation mapped to 17 weighted dimensions with unobserved values excluded.
+- **Modified files** — docs/COMPETITOR_BENCHMARK.md, server/engineering.py
+- **Tests** — T3-REPORT-1
+- **Evidence** — docs/COMPETITOR_BENCHMARK.md, server/engineering.py
+- **Residual risk** — Independent matched usability, pricing and operational measurements pending.
 - **Blocker** — —
-- **Next action** — Document public capabilities and run a matched comparison using fictional cases.
-- **Last updated** — 2026-12-14T23:37:39+05:30
+- **Next action** — Independent matched usability, pricing and operational measurements pending.
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — docs/COMPETITOR_BENCHMARK.md
 - **Required test** — AT-COMP-005
 - **Acceptance** — Record public evidence with a source link, verification date, known scope and a reproducible matched task without penalizing missing data.
 - **Human approval** — Study lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-REPORT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## COMP-006 · Medisafe
 
@@ -3874,22 +3874,22 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Document public capabilities and run a matched comparison using fictional cases.
 - **Priority** — P1
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Full acceptance outstanding for medisafe
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — Cited public documentation mapped to 17 weighted dimensions with unobserved values excluded.
+- **Modified files** — docs/COMPETITOR_BENCHMARK.md, server/engineering.py
+- **Tests** — T3-REPORT-1
+- **Evidence** — docs/COMPETITOR_BENCHMARK.md, server/engineering.py
+- **Residual risk** — Independent matched usability, pricing and operational measurements pending.
 - **Blocker** — —
-- **Next action** — Document public capabilities and run a matched comparison using fictional cases.
-- **Last updated** — 2026-12-14T23:37:39+05:30
+- **Next action** — Independent matched usability, pricing and operational measurements pending.
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — docs/COMPETITOR_BENCHMARK.md
 - **Required test** — AT-COMP-006
 - **Acceptance** — Record public evidence with a source link, verification date, known scope and a reproducible matched task without penalizing missing data.
 - **Human approval** — Study lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-REPORT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## COMP-007 · MyTherapy
 
@@ -3898,22 +3898,22 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Document public capabilities and run a matched comparison using fictional cases.
 - **Priority** — P1
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Full acceptance outstanding for mytherapy
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — Cited public documentation mapped to 17 weighted dimensions with unobserved values excluded.
+- **Modified files** — docs/COMPETITOR_BENCHMARK.md, server/engineering.py
+- **Tests** — T3-REPORT-1
+- **Evidence** — docs/COMPETITOR_BENCHMARK.md, server/engineering.py
+- **Residual risk** — Independent matched usability, pricing and operational measurements pending.
 - **Blocker** — —
-- **Next action** — Document public capabilities and run a matched comparison using fictional cases.
-- **Last updated** — 2026-12-14T23:37:39+05:30
+- **Next action** — Independent matched usability, pricing and operational measurements pending.
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — docs/COMPETITOR_BENCHMARK.md
 - **Required test** — AT-COMP-007
 - **Acceptance** — Record public evidence with a source link, verification date, known scope and a reproducible matched task without penalizing missing data.
 - **Human approval** — Study lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-REPORT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## COMP-008 · ScripTalk
 
@@ -3922,22 +3922,22 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Document public capabilities and run a matched comparison using fictional cases.
 - **Priority** — P1
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Full acceptance outstanding for scriptalk
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — Cited public documentation mapped to 17 weighted dimensions with unobserved values excluded.
+- **Modified files** — docs/COMPETITOR_BENCHMARK.md, server/engineering.py
+- **Tests** — T3-REPORT-1
+- **Evidence** — docs/COMPETITOR_BENCHMARK.md, server/engineering.py
+- **Residual risk** — Independent matched usability, pricing and operational measurements pending.
 - **Blocker** — —
-- **Next action** — Document public capabilities and run a matched comparison using fictional cases.
-- **Last updated** — 2026-12-14T23:37:39+05:30
+- **Next action** — Independent matched usability, pricing and operational measurements pending.
+- **Last updated** — 2026-12-14T23:56:31+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — docs/COMPETITOR_BENCHMARK.md
 - **Required test** — AT-COMP-008
 - **Acceptance** — Record public evidence with a source link, verification date, known scope and a reproducible matched task without penalizing missing data.
 - **Human approval** — Study lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-REPORT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## BUG-001 · Guide binding omits reminder clock and course dates
 

@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.exceptions import RequestValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import Field
-from . import store as s, voice, returns, patients, professionals
+from . import store as s, voice, returns, patients, professionals, product
 from .domain import Draft, Strict, Attempt, blocking, check, score
 from .bundle import (
     issue,
@@ -206,6 +206,7 @@ SECURITY_EVENTS = (
     "device revoked",
     "patient merged",
     "merge requested",
+    "product checked",
     "sessions revoked",
     "roster decision",
     "source reconciliation",
@@ -224,6 +225,15 @@ def security_events(u=Depends(staff)):
             (*SECURITY_EVENTS, u["clinic"]),
         ).fetchall()
     return [dict(row) for row in rows]
+
+
+@app.get("/api/engineering")
+def engineering(u=Depends(staff)):
+    from .engineering import report
+    try:
+        return report()
+    except (OSError, KeyError, TypeError, ValueError):
+        raise HTTPException(503, "Engineering evidence unavailable. Check the local records.")
 
 
 @app.get("/api/roster")
@@ -284,11 +294,21 @@ def view(cid: str, u=Depends(staff)):
             )
         ]
         summary = patient_summary(c, cid, u["clinic"])
+        observed = product.current(c, r)
+        pack_hold = False
+        if hist and hist[0]["status"] == "active":
+            latest = c.execute("SELECT manifest FROM revisions WHERE case_id=? AND rev=?", (cid, hist[0]["rev"])).fetchone()
+            try:
+                product.require_release(c, r, json.loads(latest[0]))
+            except HTTPException:
+                pack_hold = True
     return {
         "id": cid,
         "version": r["version"],
         "draft": d,
         "reviewed": reviewed,
+        "product": observed,
+        "packHold": pack_hold,
         "reviewer": reviewer,
         "replaceGuide": not matched and not voice.legacy("guide", d.audio),
         "scripts": voice.lines(),
@@ -474,6 +494,17 @@ def cue(cid: str, prompt: str, u=Depends(staff)):
     )
 
 
+@app.post("/api/cases/{cid}/product")
+def inspect_pack(cid: str, p: product.Observation, u=Depends(staff)):
+    with authorized_write(u) as c:
+        row = case(c, cid, u, p.version)
+        professionals.authorize(c, u["name"], u["clinic"], "review")
+        observation = product.compare(row, p.code)
+        s.audit(c, cid, u["name"], "product checked", observation)
+        c.execute("UPDATE cases SET review=NULL,version=version+1 WHERE id=?", (cid,))
+        return observation["comparison"]
+
+
 class Review(Version):
     heard: Literal[True]
     fluent: Literal[True]
@@ -568,7 +599,7 @@ def withdraw(cid: str, p: Version, u=Depends(staff)):
 @app.get("/api/cases/{cid}/bundle/{rev}")
 def bundle(cid: str, rev: int, u=Depends(staff)):
     with s.db() as c:
-        case(c, cid, u)
+        source = case(c, cid, u)
         r = c.execute(
             "select * from revisions where case_id=? and rev=?", (cid, rev)
         ).fetchone()
@@ -584,6 +615,7 @@ def bundle(cid: str, rev: int, u=Depends(staff)):
             )
         plan = json.loads(r["manifest"])
         if plan["status"] == "active":
+            product.require_release(c, source, plan)
             if not c.execute(
                 """SELECT 1 FROM handoffs h JOIN cases a ON a.id=h.case_id
                   WHERE h.case_id=? AND h.patient_id=a.patient_id AND h.clinic=a.clinic
@@ -875,6 +907,7 @@ def release(cid: str, p: Release, u=Depends(staff)):
             raise HTTPException(
                 409, "The signed patient has changed. Issue a new reviewed revision."
             )
+        product.require_release(c, r, json.loads(latest["manifest"]))
         manifest = s.sha(latest["manifest"])
         snapshot = json.dumps(
             {

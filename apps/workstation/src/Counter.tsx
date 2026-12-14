@@ -4,6 +4,7 @@ import Practice from "./Practice";
 import story from "./case.json";
 import { releaseAudio } from "./Voice";
 import Recording from "./Recording";
+import Engineering from "./Engineering";
 import Governance from "./Governance";
 import DeviceReturns from "./DeviceReturns";
 import PatientRelease, { PatientView } from "./PatientRelease";
@@ -27,6 +28,12 @@ type State = {
   id: string;
   version: number;
   draft: Draft;
+  packHold?: boolean;
+  product?: {
+    code:string|null;
+    comparison:{quarantine:boolean;reason:string;differing:string[]};
+    observed?:{name:string;strength:string;unit:string;formulation:string;route:string}|null
+  } | null;
   reviewed: boolean;
   reviewer?: string;
   replaceGuide?: boolean;
@@ -63,6 +70,7 @@ export default function Counter() {
   const [checks, review] = useState(false),
     [reconcile, reconciled] = useState(""),
     [heard, listen] = useState(false),
+    [packCode, setPackCode] = useState(""),
     [sample, scan] = useState("printed"),
     [ocr, transcribe] = useState(""),
     [ev, evidence] = useState<any>(null),
@@ -322,7 +330,7 @@ export default function Counter() {
       <aside className="queue">
         <div className="kicker">Case queue</div>
         <div>
-          <strong>{cs.patient?.label ?? "Meena"}</strong>
+          <strong>{cs.patient?.label ?? "Unassigned"}</strong>
           <small>Discharge · evening</small>
           <b>
             {blocked
@@ -457,7 +465,9 @@ export default function Counter() {
           )}
         </div>
         {tab === "Plan" && (
+          cs.packHold ? <p role="alert">Release on hold. Check the pack in Voice, review and sign a fresh plan. Contact the recipient if a previous copy was handed over.</p> :
           <PatientRelease
+            key={cs.id+":"+cs.patient?.id+":"+cs.version}
             url={url}
             version={cs.version}
             patient={cs.patient}
@@ -621,6 +631,27 @@ export default function Counter() {
         {tab === "Safety" && <Governance self={me.name} logout={signOut} />}
         {tab === "Voice" && (
           <article>
+            {cs.product !== undefined && <section className="packCheck" aria-label="Counter pack verification">
+              <h2>Check the replacement pack</h2>
+              <p>Fictional order · Practice B, 1 mg tablet, oral. Compare the ring pack at the counter.</p>
+              <details>
+                <summary>Fictional labels for this rehearsal</summary>
+                <p>SIM-A · old striped pack<br/>SIM-B-2 · similar pack, 2 mg<br/>SIM-B-XR · extended release<br/>SIM-B · ring pack, 1 mg</p>
+                <p>Training codes only. This check cannot identify real medicine.</p>
+              </details>
+              <form onSubmit={e=>{e.preventDefault(); void act(async()=>{
+                await api(url+"/product","POST",{...ver,code:packCode.trim()});
+                setPackCode("");
+                await refresh();
+              })}}>
+                <label>Fictional pack code<input autoComplete="off" value={packCode} onChange={e=>setPackCode(e.target.value)} maxLength={48} required/></label>
+                <button disabled={dirty||busy||!packCode.trim()}>Check pack</button>
+              </form>
+              {cs.product?.observed && <p>Observed · {cs.product.observed.name}, {cs.product.observed.strength} {cs.product.observed.unit} {cs.product.observed.formulation}, {cs.product.observed.route}</p>}
+              {cs.product?.comparison.quarantine ?
+                <p role="alert">Quarantine this pack. {cs.product.comparison.reason}. {cs.product.comparison.differing.join(", ")}. Set it aside and check a replacement. Review and download are blocked.</p>
+                : <p role="status">{cs.product ? "Fictional product matched · "+cs.product.code : "Pack check required before review."}</p>}
+            </section>}
             <h2>Review the Tamil narration</h2>
             {cs.replaceGuide && (
               <p role="alert">The saved guide belongs to an earlier draft. Replace it and check the dates, reminder and spoken instructions before review.</p>
@@ -814,6 +845,7 @@ export default function Counter() {
                 needsVoice ||
                 !checks ||
                 !heard ||
+                (cs.product !== undefined && (!cs.product || cs.product.comparison.quarantine)) ||
                 cs.reviewed ||
                 (!!cs.checks.sourceDiff?.length && reconcile.trim().length < 20)
               }
@@ -856,6 +888,7 @@ export default function Counter() {
         {tab === "Evidence" && (
           <article>
             <h2>Provider evidence</h2>
+            {me.roster && <Engineering available={ev?.available} />}
             {ev?.transitionDemo && (
               <details>
                 <summary>Compare four fictional medicines</summary>
@@ -1038,6 +1071,7 @@ export default function Counter() {
                 </summary>
                 <p>{new Date(r.at * 1000).toLocaleString()}</p>
                 {r.rev !== revised?.rev ? <p>Superseded · retained for audit</p> :
+                  cs.packHold ? <p role="alert">Download on hold. Check the replacement pack and issue a new revision.</p> :
                   r.status === "withdrawn" || (cs.patient?.handoff?.revision===r.rev && !cs.patient?.handoff?.stale)
                   ? <a href={url + "/bundle/" + r.rev}>Download signed Android bundle ↓</a>
                   : <button onClick={()=>open("Plan")}>Verify patient before download</button>}

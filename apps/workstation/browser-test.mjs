@@ -149,6 +149,18 @@ try {
   ok(
     "Clarification persisted, all eight existing clips imported, review still required",
   );
+  if(process.env.DOSE_ISOLATED_BUILD==="1"){
+    for (const code of ["SIM-B-2","SIM-B"]){
+      await page.getByLabel("Fictional pack code").fill(code);
+      await button("Check pack").click();
+      if(code==="SIM-B-2"){
+        await page.getByText(/Quarantine this pack.*strength/).waitFor();
+        assert(await button("Record review").isDisabled());
+        await snap("quarantine");
+      } else await page.getByText(/Fictional product matched/).waitFor();
+    }
+    ok("Look-alike wrong strength quarantined, corrected fictional pack verified");
+  }
   await snap("voice");
   await page.locator("article>audio").evaluate(async (a) => {
     a.playbackRate = 8;
@@ -246,6 +258,20 @@ try {
   ok("Staff roster, release audit, session revocation and unconfirmed receipt");
   ok("Caregiver consent, silent missing pack, skip and returned session");
   await button("Evidence").click();
+  if(process.env.DOSE_ISOLATED_BUILD==="1"){
+    const panel=page.locator("details.engineering");
+    await panel.locator("summary").first().click();
+    await panel.getByText("29 matching records").waitFor();
+    await panel.getByLabel("Register group").selectOption("LIM-");
+    await panel.getByText("120 matching records").waitFor();
+    await panel.getByLabel("Search records").fill("LIM-057");
+    await panel.getByText(/LIM-057 · Assistive/).click();
+    await panel.getByText("Comparison sources").click();
+    assert.equal(await panel.locator("h4").count(),8);
+    await snap("engineering");
+    await panel.locator("summary").first().click();
+    ok("Engineering evidence, original and additional records, accessibility and comparison sources");
+  }
   const demo = page.getByText("Compare four fictional medicines");
   await demo.click();
   for (const state of ["replacement", "continued", "discontinued", "started"]) {

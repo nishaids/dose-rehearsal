@@ -17,3 +17,7 @@ Retain signed manifest v1 reading. New issues bind an authorization digest to se
 ## 2026-12-14T23:49:58+05:30 · Codex · Identity and merge scope
 
 HMAC wraps prior scrypt digests without collecting plaintext. Separate key is user-protected on Windows and portable only inside authenticated backup. On-disk labels and historical backups still require protection. Preserve original handoffs. Refuse merges with signed history or dependent devices.
+
+## 2026-12-14T23:56:31+05:30 · Codex · Fictional catalogue only
+
+A typed training code identifies a known fixture. The observed product and source binding are part of the reviewer snapshot and signed digest. Changed observations invalidate release. Neither Gemini blur detection nor a training code verifies a real pack.

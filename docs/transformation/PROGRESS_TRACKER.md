@@ -1,6 +1,6 @@
 # Dose Rehearsal 3.0 Progress Tracker
 
-2026-12-14T23:51:25+05:30 · Codex · development/dose-2-safety · Git checkpoint 297f9d8627e74760865beb3ff2ef14fb09482087
+2026-12-14T23:56:31+05:30 · Codex · development/dose-2-safety · Git checkpoint 933c413d0149262cce59a153440007bc7b6fd956
 
 ## Original 120 limitations
 
@@ -10,10 +10,10 @@
 - AWAITING_SECURITY_REVIEW — 1
 - BLOCKED — 2
 - IMPLEMENTED_UNVERIFIED — 0
-- IN_PROGRESS — 2
+- IN_PROGRESS — 3
 - NOT_APPLICABLE — 0
 - NOT_STARTED — 28
-- PARTIALLY_IMPLEMENTED — 83
+- PARTIALLY_IMPLEMENTED — 82
 - VERIFIED — 1
 
 Awaiting external validation — 4
@@ -40,23 +40,23 @@ Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering coun
 
 ## Current task
 
-CRIT-003 · IN_PROGRESS · Correct drug but wrong formulation.
+LIM-086 · IN_PROGRESS · Signing-key lifecycle
 
-Bind formulation and images
+Implement protected key generation, storage, rotation, revocation and auditable trust management.
 
-Last action — Found transition comparison isolated from active plan signing.
+Last action — Reviewed signing and backup paths.
 
-Next action — Bind a checked synthetic counter product to review, issuance and frozen download. Exercise wrong strength, unknown code, replaced authority and withdrawal.
+Next action — Protect issuer keys on Windows. Refuse silent re-key on loss, verify migration and encrypted restore.
 
-Files — server/product.py, server/app.py, server/professionals.py, apps/workstation/src/Counter.tsx, server/test_product.py
+Files — server/store.py, scripts/backup.py, server/test_identity.py
 
 Dependencies — —
 
-Verification remaining — No review on uncertain product. Subsequent quarantine blocks older exports. Preserve signed withdrawal and test a corrected match.
+Verification remaining — Refuse missing or swapped issuer and preserve public identity across backup and restore. Retain explicit rotation as an external gate.
 
 ## Additional work outside the 120
 
-- additional_critical_risks — {'PARTIALLY_IMPLEMENTED': 4, 'VERIFIED': 4, 'IN_PROGRESS': 2, 'NOT_STARTED': 19}
+- additional_critical_risks — {'PARTIALLY_IMPLEMENTED': 8, 'VERIFIED': 8, 'NOT_STARTED': 13}
 - gaps — {'VERIFIED': 1}
-- competitors — {'IN_PROGRESS': 8}
+- competitors — {'PARTIALLY_IMPLEMENTED': 8}
 - defects — {'VERIFIED': 4}

@@ -110,3 +110,7 @@ Database-only guesses now also need a separate secret. DPAPI for Windows, restri
 ## 2026-12-14T23:51:25+05:30 · Codex · Source and benchmark
 
 Block unsupported residual text in each original instruction even after clarification. Reject decimal suffix guesses and calendar errors. Reuse public synthetic image computations by content and index clinic jobs. No patient or provider cache.
+
+## 2026-12-14T23:56:31+05:30 · Codex · CRIT-003 and engineering evidence
+
+Authenticated GET /api/engineering reads an allowlist of tracker fields and measured artifacts. The staff Evidence tab filters statuses, risks, tests and comparisons. Cross-check clinical and independent dimensions separately. Product hold alerts added to History and Plan. Last Edge run used the isolated build and an ephemeral signer.
