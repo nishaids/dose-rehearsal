@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T23:42:02+05:30 · Codex · development/dose-2-safety · Git checkpoint bb5a2d5425fc3eeae4180573379b9756ad3e6134
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T23:44:58+05:30 · Codex · development/dose-2-safety · Git checkpoint 31c48149aa0e31a93998562c70d036f20d9a0bb9
 
 ## Mission
 
@@ -10,7 +10,7 @@ Continue MASTER_BUILD_DIRECTIVE_V3.md and MASTER_PROMPT.md from LIMITATIONS_REGI
 
 ## Completed during this session
 
-v3 fictional authorization and frozen exports verified in disposable environments. Native Android journey passed on DoseV3. Signed return capture underway.
+Signed Android receipt and practice verified. v6 identity and access regressions running, merge hardening in progress.
 
 See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BLOCKERS.md for unresolved external gates.
 
@@ -20,15 +20,15 @@ CRIT-004 · IN_PROGRESS · Duplicate patient records.
 
 Unique organization patient key
 
-Last action — Inspected unkeyed scrypt and automatic demo association
+Last action — Identified current merge accepts unrelated records via display label
 
-Next action — Harden identity digest storage and clinic binding. Verify merge UI and stale selection.
+Next action — Require source and destination identifiers, shared hospital number and independent authorization in the counter and browser test.
 
-Files — server/patients.py, server/store.py, scripts/backup.py
+Files — server/app.py, apps/workstation/src/Governance.tsx, scripts/ui_fixture.py, server/test_duplicate_merge.py, apps/workstation/browser-test.mjs
 
 Dependencies — —
 
-Verification remaining — Old synthetic identities still match after upgrades. Lost key blocks access. No cross-tenant bind or orphan reassignment.
+Verification remaining — Refuse unmatched pairs, same-actor confirmation, stale proposals and signed sources. Verify two staff via Edge.
 
 ## Current incomplete task
 
@@ -36,13 +36,13 @@ CRIT-004 · The release gate reports a shared name or reused identifier before h
 
 Technical issue — No merge screen exists in the workstation, so staff must call the route through a local API console. The merge cannot re-sign existing packages; a source with any signed revision must be withdrawn and archived first.
 
-Last engineering command — git grep patients server
+Last engineering command — Get-Content server/test_duplicate_merge.py
 
-Result — Database-only attacker can guess identifiers.
+Result — Current test allows unrelated source. Preserve guards and add regression.
 
 ## Exact next action
 
-Harden identity digest storage and clinic binding. Verify merge UI and stale selection.
+Require source and destination identifiers, shared hospital number and independent authorization in the counter and browser test.
 
 ## Pending tasks
 
@@ -54,7 +54,7 @@ Open test failures — —. Keep PID 9652, live dist, local credentials and revi
 
 ## Uncommitted changes
 
-Local checkpoint plus ongoing signed return harness and comparison evidence. Check git status.
+Server identity / session changes under test, competitor evidence under review. Android harness committed separately.
 
 ## Important decisions
 
@@ -62,7 +62,7 @@ See ARCHITECTURE_DECISIONS.md. No real records or paid calls. The local keyword 
 
 ## Verification required
 
-Old synthetic identities still match after upgrades. Lost key blocks access. No cross-tenant bind or orphan reassignment. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
+Refuse unmatched pairs, same-actor confirmation, stale proposals and signed sources. Verify two staff via Edge. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
 
 ## Instructions for the next agent
 

@@ -148,3 +148,7 @@ DOSE_ISOLATED_BUILD=1 node apps/workstation/browser-test.mjs — 12 passed, 0 fa
 ## 2026-12-14T23:42:02+05:30 · Codex · T3-AVD-2 · LIM-071 LIM-072 LIM-085
 
 DOSE_TEST_AVD=DoseV3 python -m scripts.emulator_journey — 1 passed, 0 failed, no skips. Serial emulator-5582, revision 1 engineering fixture. PIN enrollment, Android document import, wrong selection, corrected retry, airplane mode and cold restart, muted replay control. Local artifacts/v3-android-first-attempt.png and artifacts/v3-android-offline-guide.png. No physical or audible claim.
+
+## 2026-12-14T23:44:58+05:30 · Codex · T3-PROOF-1 · CRIT-002 LIM-081 LIM-085 CRIT-018
+
+DOSE_TEST_AVD=DoseV3 python -m scripts.avd_proof — 1 passed, 0 failed, no skips. Persistent unlock and real Android Keystore. Exported receipt and practice via Android picker. Checked against actual signed fixture in fresh TestClient database. Unpaired rejected, paired accepted, extra_old_pack then match, duplicate suppressed and revoked blocked. No real device, withdrawal or hardware attestation.

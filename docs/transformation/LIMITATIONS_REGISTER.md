@@ -2938,7 +2938,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Case and revision mismatch
 - **Mitigation** — Reconcile latest signed receipt
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': ['T3-AUTH-1'], 'end_to_end': ['T3-STAFF-1'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-AUTH-1'], 'end_to_end': ['T3-STAFF-1', 'T3-PROOF-1'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-003 · Correct drug but wrong formulation.
 
@@ -2983,13 +2983,13 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Evidence** — server/test_duplicate_merge.py, docs/transformation/TEST_RESULTS.md
 - **Residual risk** — No merge screen exists in the workstation, so staff must call the route through a local API console. The merge cannot re-sign existing packages; a source with any signed revision must be withdrawn and archived first.
 - **Blocker** — —
-- **Next action** — Harden identity digest storage and clinic binding. Verify merge UI and stale selection.
-- **Last updated** — 2026-12-14T23:42:02+05:30
+- **Next action** — Require source and destination identifiers, shared hospital number and independent authorization in the counter and browser test.
+- **Last updated** — 2026-12-14T23:44:58+05:30
 - **Responsible agent** — Buffy
 - **Commit** — —
-- **Expected files** — server/patients.py, server/store.py, scripts/backup.py
+- **Expected files** — server/app.py, apps/workstation/src/Governance.tsx, scripts/ui_fixture.py, server/test_duplicate_merge.py, apps/workstation/browser-test.mjs
 - **Required test** — AT-CRIT-004
-- **Acceptance** — Old synthetic identities still match after upgrades. Lost key blocks access. No cross-tenant bind or orphan reassignment.
+- **Acceptance** — Refuse unmatched pairs, same-actor confirmation, stale proposals and signed sources. Verify two staff via Edge.
 - **Human approval** — Clinical safety and security leads
 - **Cause** — Duplicate demographic entry
 - **Harm** — Split history

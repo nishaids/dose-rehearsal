@@ -4830,7 +4830,8 @@
           "T3-AUTH-1"
         ],
         "end_to_end": [
-          "T3-STAFF-1"
+          "T3-STAFF-1",
+          "T3-PROOF-1"
         ],
         "physical_device": [],
         "independent_security": [],
@@ -4912,17 +4913,19 @@
       ],
       "residual_risk": "No merge screen exists in the workstation, so staff must call the route through a local API console. The merge cannot re-sign existing packages; a source with any signed revision must be withdrawn and archived first.",
       "blocker": null,
-      "next_action": "Harden identity digest storage and clinic binding. Verify merge UI and stale selection.",
-      "last_updated": "2026-12-14T23:42:02+05:30",
+      "next_action": "Require source and destination identifiers, shared hospital number and independent authorization in the counter and browser test.",
+      "last_updated": "2026-12-14T23:44:58+05:30",
       "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
-        "server/patients.py",
-        "server/store.py",
-        "scripts/backup.py"
+        "server/app.py",
+        "apps/workstation/src/Governance.tsx",
+        "scripts/ui_fixture.py",
+        "server/test_duplicate_merge.py",
+        "apps/workstation/browser-test.mjs"
       ],
       "required_test": "AT-CRIT-004",
-      "acceptance": "Old synthetic identities still match after upgrades. Lost key blocks access. No cross-tenant bind or orphan reassignment.",
+      "acceptance": "Refuse unmatched pairs, same-actor confirmation, stale proposals and signed sources. Verify two staff via Edge.",
       "human_approval": "Clinical safety and security leads",
       "cause": "Duplicate demographic entry",
       "harm": "Split history",
@@ -6466,8 +6469,8 @@
         "LIM-111"
       ],
       "reason": "No connected physical device. Two installed API 37 images and WHPX found. Project-specific ANDROID_AVD_HOME is needed.",
-      "impact": "No Android Keystore, PIN lockout, audio, assistive or OEM assurance",
-      "workaround": "Use a new disposable emulator based on .cache/avd/Dose.avd/config.ini only. Never wipe Dose.",
+      "impact": "API 37 emulator enrollment, cold start and Keystore return exercised. No physical device, audible playback, OEM or assistive evidence.",
+      "workaround": "Use only DoseV3 on emulator-5582. Never wipe Dose.",
       "resolution": "Run signed device protocol with actual hardware",
       "owner": "Device lab"
     },
@@ -7082,6 +7085,23 @@
       "passed": 1,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "T3-PROOF-1",
+      "tests": [
+        "T3-PROOF-1"
+      ],
+      "ids": [
+        "CRIT-002",
+        "LIM-081",
+        "LIM-085",
+        "CRIT-018"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T23:44:58+05:30",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -7103,14 +7123,14 @@
   "current_task": {
     "id": "CRIT-004",
     "status": "IN_PROGRESS",
-    "last_action": "Inspected unkeyed scrypt and automatic demo association",
-    "next_action": "Harden identity digest storage and clinic binding. Verify merge UI and stale selection.",
-    "command": "git grep patients server",
-    "result": "Database-only attacker can guess identifiers."
+    "last_action": "Identified current merge accepts unrelated records via display label",
+    "next_action": "Require source and destination identifiers, shared hospital number and independent authorization in the counter and browser test.",
+    "command": "Get-Content server/test_duplicate_merge.py",
+    "result": "Current test allows unrelated source. Preserve guards and add regression."
   },
-  "session": "v3 fictional authorization and frozen exports verified in disposable environments. Native Android journey passed on DoseV3. Signed return capture underway.",
+  "session": "Signed Android receipt and practice verified. v6 identity and access regressions running, merge hardening in progress.",
   "caution": "Keep PID 9652, live dist, local credentials and revision 4 unchanged. Never use old code against upgraded data. Do not push.",
-  "working_tree": "Local checkpoint plus ongoing signed return harness and comparison evidence. Check git status.",
+  "working_tree": "Server identity / session changes under test, competitor evidence under review. Android harness committed separately.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
@@ -7148,7 +7168,7 @@
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-14T23:42:02+05:30",
+  "last_updated": "2026-12-14T23:44:58+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "bb5a2d5425fc3eeae4180573379b9756ad3e6134"
+  "latest_commit": "31c48149aa0e31a93998562c70d036f20d9a0bb9"
 }

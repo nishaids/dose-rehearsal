@@ -1,6 +1,6 @@
 # Dose Rehearsal 3.0 Progress Tracker
 
-2026-12-14T23:42:02+05:30 · Codex · development/dose-2-safety · Git checkpoint bb5a2d5425fc3eeae4180573379b9756ad3e6134
+2026-12-14T23:44:58+05:30 · Codex · development/dose-2-safety · Git checkpoint 31c48149aa0e31a93998562c70d036f20d9a0bb9
 
 ## Original 120 limitations
 
@@ -44,15 +44,15 @@ CRIT-004 · IN_PROGRESS · Duplicate patient records.
 
 Unique organization patient key
 
-Last action — Inspected unkeyed scrypt and automatic demo association
+Last action — Identified current merge accepts unrelated records via display label
 
-Next action — Harden identity digest storage and clinic binding. Verify merge UI and stale selection.
+Next action — Require source and destination identifiers, shared hospital number and independent authorization in the counter and browser test.
 
-Files — server/patients.py, server/store.py, scripts/backup.py
+Files — server/app.py, apps/workstation/src/Governance.tsx, scripts/ui_fixture.py, server/test_duplicate_merge.py, apps/workstation/browser-test.mjs
 
 Dependencies — —
 
-Verification remaining — Old synthetic identities still match after upgrades. Lost key blocks access. No cross-tenant bind or orphan reassignment.
+Verification remaining — Refuse unmatched pairs, same-actor confirmation, stale proposals and signed sources. Verify two staff via Edge.
 
 ## Additional work outside the 120
 

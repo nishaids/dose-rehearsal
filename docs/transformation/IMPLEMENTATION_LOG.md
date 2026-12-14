@@ -96,3 +96,7 @@ Created development/dose-2-safety from 0b04dcf. Preserved the 19 existing web ch
 ## 2026-12-14T23:42:02+05:30 · Codex · CRIT-006 / BUG-004 · SQLite 5 and registry controls
 
 New registrar and checker for the synthetic counter. Recheck membership inside release operations. Preserve v1 archive parsing. Keep test scripts isolated. See T3-AUTH-1, T3-STAFF-1 and T3-AVD-2.
+
+## 2026-12-14T23:44:58+05:30 · Codex · Android Keystore proof
+
+T3-PROOF-1 passed after T3-AVD-2. Test the installed revision before regenerating any artifact. This flow imports the signed fixture into a temporary database to match the exact manifest. No signing key exported.
