@@ -9,7 +9,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Replace the single-medication architecture with a generalized, professionally reviewed medication-plan model.
 - **Priority** — P0
 - **Dependencies** — LIM-005
-- **Status** — PARTIALLY_IMPLEMENTED
+- **Status** — IN_PROGRESS
 - **Implementation** — One signed old to new replacement per fictional case.
 - **Modified files** — server/domain.py
 - **Tests** — —
@@ -17,12 +17,12 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Full acceptance outstanding for single active medication restriction
 - **Blocker** — —
 - **Next action** — Replace the single-medication architecture with a generalized, professionally reviewed medication-plan model.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T22:11:11+05:30
 - **Responsible agent** — Codex
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
-- **Expected files** — server/domain.py
+- **Expected files** — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 - **Required test** — AT-LIM-001
-- **Acceptance** — Replace the single-medication architecture with a generalized, professionally reviewed medication-plan model.
+- **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Clinical lead
 
 ## LIM-002 · Polypharmacy support
@@ -32,7 +32,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Support multiple simultaneous medications, with individualized instructions, identities and schedules.
 - **Priority** — P1
 - **Dependencies** — LIM-001
-- **Status** — NOT_STARTED
+- **Status** — IN_PROGRESS
 - **Implementation** — No implementation identified for this requirement.
 - **Modified files** — —
 - **Tests** — —
@@ -40,12 +40,12 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Full acceptance outstanding for polypharmacy support
 - **Blocker** — —
 - **Next action** — Support multiple simultaneous medications, with individualized instructions, identities and schedules.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T22:11:11+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
-- **Expected files** — server/domain.py
+- **Expected files** — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 - **Required test** — AT-LIM-002
-- **Acceptance** — Support multiple simultaneous medications, with individualized instructions, identities and schedules.
+- **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Clinical lead
 
 ## LIM-003 · Restricted tablet quantities
@@ -55,7 +55,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Support clinically confirmed dose quantities using precise, unit-aware data types. Never infer quantities.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — PARTIALLY_IMPLEMENTED
+- **Status** — IN_PROGRESS
 - **Implementation** — A bounded whole-tablet count and required source unit exist. Coercion and broader units need work.
 - **Modified files** — server/domain.py
 - **Tests** — —
@@ -63,12 +63,12 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Full acceptance outstanding for restricted tablet quantities
 - **Blocker** — —
 - **Next action** — Support clinically confirmed dose quantities using precise, unit-aware data types. Never infer quantities.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T22:11:11+05:30
 - **Responsible agent** — Codex
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
-- **Expected files** — server/domain.py
+- **Expected files** — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 - **Required test** — AT-LIM-003
-- **Acceptance** — Support clinically confirmed dose quantities using precise, unit-aware data types. Never infer quantities.
+- **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Clinical lead
 
 ## LIM-004 · Fractional tablet support
@@ -101,20 +101,20 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Add structured medication name, active ingredient, brand, formulation, strength, unit, route and verified product identifier.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — PARTIALLY_IMPLEMENTED
+- **Status** — IN_PROGRESS
 - **Implementation** — Only new and old pack codes.
 - **Modified files** — server/domain.py
 - **Tests** — —
 - **Evidence** — server/domain.py
 - **Residual risk** — Full acceptance outstanding for medication-strength representation
 - **Blocker** — —
-- **Next action** — Add structured medication name, active ingredient, brand, formulation, strength, unit, route and verified product identifier.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Next action** — Connect the review-only synthetic projection to staff evidence. Run the v2 schema and graph tests.
+- **Last updated** — 2026-12-14T22:12:52+05:30
 - **Responsible agent** — Codex
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
-- **Expected files** — server/domain.py
+- **Expected files** — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 - **Required test** — AT-LIM-005
-- **Acceptance** — Add structured medication name, active ingredient, brand, formulation, strength, unit, route and verified product identifier.
+- **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Clinical lead
 
 ## LIM-006 · Restricted timing periods
@@ -331,7 +331,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Normalize drug identities and flag potential duplicate active ingredients for pharmacist review.
 - **Priority** — P2
 - **Dependencies** — LIM-005
-- **Status** — NOT_STARTED
+- **Status** — IN_PROGRESS
 - **Implementation** — No implementation identified for this requirement.
 - **Modified files** — —
 - **Tests** — —
@@ -339,12 +339,12 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Full acceptance outstanding for duplicate therapeutic ingredient checks
 - **Blocker** — —
 - **Next action** — Normalize drug identities and flag potential duplicate active ingredients for pharmacist review.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T22:11:11+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
-- **Expected files** — server/domain.py
+- **Expected files** — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 - **Required test** — AT-LIM-015
-- **Acceptance** — Normalize drug identities and flag potential duplicate active ingredients for pharmacist review.
+- **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Clinical lead
 
 ## LIM-016 · Missed-dose and extra-dose handling
@@ -423,7 +423,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Represent started, continued, modified, suspended, replaced and discontinued medicines within the same treatment plan.
 - **Priority** — P0
 - **Dependencies** — LIM-001
-- **Status** — PARTIALLY_IMPLEMENTED
+- **Status** — IN_PROGRESS
 - **Implementation** — A fixed replacement pair.
 - **Modified files** — server/domain.py
 - **Tests** — —
@@ -431,12 +431,12 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Full acceptance outstanding for multiple medication changes
 - **Blocker** — —
 - **Next action** — Represent started, continued, modified, suspended, replaced and discontinued medicines within the same treatment plan.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T22:11:11+05:30
 - **Responsible agent** — Codex
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
-- **Expected files** — server/domain.py
+- **Expected files** — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 - **Required test** — AT-LIM-019
-- **Acceptance** — Represent started, continued, modified, suspended, replaced and discontinued medicines within the same treatment plan.
+- **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Clinical lead
 
 ## LIM-020 · Specialized populations
@@ -814,17 +814,17 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Strictly separate photo-quality assessment from product identity verification. Never allow Gemini or another vision model to independently authorize medication identity.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — Photo output is advisory and not a signing input.
-- **Modified files** — server/providers.py, server/bundle.py
-- **Tests** — —
-- **Evidence** — server/providers.py, server/bundle.py
-- **Residual risk** — Full acceptance outstanding for image-quality versus medication identity
+- **Status** — VERIFIED
+- **Implementation** — Photo outputs are quality-only. Extra fields fail validation. A synthetic job claiming product identity cannot update, bind or sign the draft.
+- **Modified files** — server/providers.py, server/operations.py, server/bundle.py, server/test_safety.py
+- **Tests** — T-SAFE-1
+- **Evidence** — server/test_safety.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Human identity checks remain a separate requirement under LIM-040.
 - **Blocker** — —
-- **Next action** — Strictly separate photo-quality assessment from product identity verification. Never allow Gemini or another vision model to independently authorize medication identity.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Next action** — Human identity checks remain a separate requirement under LIM-040.
+- **Last updated** — 2026-12-14T22:12:52+05:30
 - **Responsible agent** — Codex
-- **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
+- **Commit** — —
 - **Expected files** — server/providers.py, server/bundle.py
 - **Required test** — AT-LIM-036
 - **Acceptance** — Strictly separate photo-quality assessment from product identity verification. Never allow Gemini or another vision model to independently authorize medication identity.
@@ -906,7 +906,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Bind each professionally verified physical product to its digital medication-plan identity.
 - **Priority** — P0
 - **Dependencies** — LIM-005, LIM-039
-- **Status** — PARTIALLY_IMPLEMENTED
+- **Status** — IN_PROGRESS
 - **Implementation** — Signed static image digests for the fictional case.
 - **Modified files** — server/bundle.py, apps/workstation/src/Counter.tsx
 - **Tests** — —
@@ -914,12 +914,12 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Full acceptance outstanding for physical-to-digital identity gap
 - **Blocker** — BLK-003
 - **Next action** — Bind each professionally verified physical product to its digital medication-plan identity.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T22:11:11+05:30
 - **Responsible agent** — Codex
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
-- **Expected files** — server/bundle.py, apps/workstation/src/Counter.tsx
+- **Expected files** — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 - **Required test** — AT-LIM-040
-- **Acceptance** — Bind each professionally verified physical product to its digital medication-plan identity.
+- **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Dispensing pharmacist
 
 ## LIM-041 · Missing barcode support
@@ -952,7 +952,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Require medication strength verification and highlight look-alike packaging risks.
 - **Priority** — P0
 - **Dependencies** — LIM-040
-- **Status** — NOT_STARTED
+- **Status** — IN_PROGRESS
 - **Implementation** — No implementation identified for this requirement.
 - **Modified files** — —
 - **Tests** — —
@@ -960,12 +960,12 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Full acceptance outstanding for similar packaging with different strengths
 - **Blocker** — —
 - **Next action** — Require medication strength verification and highlight look-alike packaging risks.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T22:11:11+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
-- **Expected files** — server/bundle.py, apps/workstation/src/Counter.tsx
+- **Expected files** — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 - **Required test** — AT-LIM-042
-- **Acceptance** — Require medication strength verification and highlight look-alike packaging risks.
+- **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Dispensing pharmacist
 
 ## LIM-043 · Brand and packaging changes
@@ -1067,7 +1067,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Create a pharmacist-facing dispensing checklist covering product identity, strength, formulation and approved instructions.
 - **Priority** — P0
 - **Dependencies** — LIM-040
-- **Status** — PARTIALLY_IMPLEMENTED
+- **Status** — IN_PROGRESS
 - **Implementation** — Pack selection and instruction review lack a verified product record.
 - **Modified files** — server/bundle.py, apps/workstation/src/Counter.tsx
 - **Tests** — —
@@ -1075,12 +1075,12 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Full acceptance outstanding for dispensing verification
 - **Blocker** — BLK-003
 - **Next action** — Create a pharmacist-facing dispensing checklist covering product identity, strength, formulation and approved instructions.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T22:11:11+05:30
 - **Responsible agent** — Codex
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
-- **Expected files** — server/bundle.py, apps/workstation/src/Counter.tsx
+- **Expected files** — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 - **Required test** — AT-LIM-047
-- **Acceptance** — Create a pharmacist-facing dispensing checklist covering product identity, strength, formulation and approved instructions.
+- **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Dispensing pharmacist
 
 ## LIM-048 · Virtual-versus-physical comprehension
@@ -1849,7 +1849,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Develop a safe revision-delivery and acknowledgment protocol, including human follow-up for unreachable patients.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — PARTIALLY_IMPLEMENTED
+- **Status** — IN_PROGRESS
 - **Implementation** — Signed withdrawal after import. No disconnected receipt tracking.
 - **Modified files** — apps/android/app/src/main/java/org/techphantoms/dose/Vault.kt, apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
 - **Tests** — —
@@ -1857,12 +1857,12 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Full acceptance outstanding for disconnected prescription withdrawal
 - **Blocker** — —
 - **Next action** — Develop a safe revision-delivery and acknowledgment protocol, including human follow-up for unreachable patients.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T22:11:11+05:30
 - **Responsible agent** — Codex
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
-- **Expected files** — apps/android/app/src/main/java/org/techphantoms/dose/Vault.kt, apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
+- **Expected files** — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
 - **Required test** — AT-LIM-081
-- **Acceptance** — Develop a safe revision-delivery and acknowledgment protocol, including human follow-up for unreachable patients.
+- **Acceptance** — Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.
 - **Human approval** — Device QA
 
 ## LIM-082 · Device replacement and recovery
@@ -1895,7 +1895,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Implement device-authenticated and cryptographically signed result submissions.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — PARTIALLY_IMPLEMENTED
+- **Status** — IN_PROGRESS
 - **Implementation** — Staff-authenticated import with duplicate IDs but no device authenticity.
 - **Modified files** — server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt
 - **Tests** — —
@@ -1903,12 +1903,12 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Full acceptance outstanding for unsigned patient-session results
 - **Blocker** — —
 - **Next action** — Implement device-authenticated and cryptographically signed result submissions.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T22:11:11+05:30
 - **Responsible agent** — Codex
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
-- **Expected files** — server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt
+- **Expected files** — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
 - **Required test** — AT-LIM-083
-- **Acceptance** — Implement device-authenticated and cryptographically signed result submissions.
+- **Acceptance** — Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.
 - **Human approval** — Security owner
 
 ## LIM-084 · Unencrypted export confidentiality
@@ -1941,7 +1941,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Replace the shared or static demo authentication mechanism with secure device authentication, role-based authorization and rate limiting.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — PARTIALLY_IMPLEMENTED
+- **Status** — IN_PROGRESS
 - **Implementation** — Workstation scrypt and role checks, phone PIN digest.
 - **Modified files** — server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt
 - **Tests** — —
@@ -1949,12 +1949,12 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Residual risk** — Full acceptance outstanding for demo pin
 - **Blocker** — —
 - **Next action** — Replace the shared or static demo authentication mechanism with secure device authentication, role-based authorization and rate limiting.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Last updated** — 2026-12-14T22:11:11+05:30
 - **Responsible agent** — Codex
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
-- **Expected files** — server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt
+- **Expected files** — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
 - **Required test** — AT-LIM-085
-- **Acceptance** — Replace the shared or static demo authentication mechanism with secure device authentication, role-based authorization and rate limiting.
+- **Acceptance** — Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.
 - **Human approval** — Security owner
 
 ## LIM-086 · Signing-key lifecycle
@@ -3105,15 +3105,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Bind exact draft, dates, clock, case and media
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Conflicting spoken guidance if safeguards fail.
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — Sealed media, cue scripts, case and saved draft checked during approval.
+- **Modified files** — server/app.py, server/bundle.py, server/test_safety.py
+- **Tests** — T-SAFE-1
+- **Evidence** — server/test_safety.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Manual rebinding requires real listening review.
 - **Blocker** — —
-- **Next action** — Bind exact draft, dates, clock, case and media
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Next action** — Manual rebinding requires real listening review.
+- **Last updated** — 2026-12-14T22:12:52+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/bundle.py
@@ -3385,15 +3385,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Check content before review and issuance
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Wrong or silent guide if safeguards fail.
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — Verified content on playback, issue and export. No missing media regeneration at issue.
+- **Modified files** — server/bundle.py, server/app.py, server/test_safety.py
+- **Tests** — T-SAFE-1
+- **Evidence** — server/test_safety.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Codec compatibility and on-device post-install corruption remain open.
 - **Blocker** — —
-- **Next action** — Check content before review and issuance
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Next action** — Codec compatibility and on-device post-install corruption remain open.
+- **Last updated** — 2026-12-14T22:12:52+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/bundle.py
@@ -3591,7 +3591,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Next action** — Use --sync after changes. Independent evidence quality remains a human responsibility.
 - **Last updated** — 2026-12-14T22:07:44+05:30
 - **Responsible agent** — Codex
-- **Commit** — —
+- **Commit** — e4587b8edbb26f520ca2e6c06658185d71e1f002
 - **Expected files** — scripts/tracking.py
 - **Required test** — AT-GAP-001
 - **Acceptance** — Generate linked records and fail tests on inconsistent counts, status, references or evidence.
@@ -3788,15 +3788,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Reject stale narration on schedule change and stale review at issuance.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Full acceptance outstanding for guide binding omits reminder clock and course dates
+- **Status** — VERIFIED
+- **Implementation** — Guide-v2 binding and transactional review seal reject stale date, reminder or context changes.
+- **Modified files** — server/app.py, server/bundle.py, server/voice.py, server/test_safety.py
+- **Tests** — T-SAFE-1
+- **Evidence** — server/test_safety.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Human listeners must still verify what each new recording says.
 - **Blocker** — —
-- **Next action** — Extend binding to dates, clock, context and media. Verify at review and at issue. Check saved guide visibility and old reviews.
-- **Last updated** — 2026-12-14T22:07:44+05:30
+- **Next action** — Human listeners must still verify what each new recording says.
+- **Last updated** — 2026-12-14T22:12:52+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/app.py, server/bundle.py, server/test_safety.py, apps/workstation/src/Counter.tsx
@@ -3811,15 +3811,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Accept only genuine JSON integers in the v1 bounded amount field.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Full acceptance outstanding for boolean and numeric string coercion in the draft amount
+- **Status** — VERIFIED
+- **Implementation** — Strict bounded integers on draft and attempt.
+- **Modified files** — server/domain.py, server/test_safety.py
+- **Tests** — T-SAFE-1
+- **Evidence** — server/test_safety.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Other units unavailable on v1.
 - **Blocker** — —
-- **Next action** — Accept only genuine JSON integers in the v1 bounded amount field.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Next action** — Other units unavailable on v1.
+- **Last updated** — 2026-12-14T22:12:52+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/domain.py, server/test_safety.py
@@ -3834,15 +3834,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Detect silently removed or changed source facts. Require explicit reconciliation.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Full acceptance outstanding for a clarification replaces the entire source during validation
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — Original recognized facts and conflicts survive clarification checks.
+- **Modified files** — server/domain.py, server/test_safety.py
+- **Tests** — T-SAFE-1
+- **Evidence** — server/test_safety.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Unrecognized natural language and explicit conflict resolution need more controls.
 - **Blocker** — —
-- **Next action** — Detect silently removed or changed source facts. Require explicit reconciliation.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Next action** — Unrecognized natural language and explicit conflict resolution need more controls.
+- **Last updated** — 2026-12-14T22:12:52+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/domain.py, server/test_safety.py

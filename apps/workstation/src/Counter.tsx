@@ -24,6 +24,7 @@ type State = {
   version: number;
   draft: Draft;
   reviewed: boolean;
+  replaceGuide?: boolean;
   missingAudio: string[];
   scripts: Record<string, string>;
   history: {
@@ -590,6 +591,9 @@ export default function Counter() {
         {tab === "Voice" && (
           <article>
             <h2>Review the Tamil narration</h2>
+            {cs.replaceGuide && (
+              <p role="alert">The saved guide belongs to an earlier draft. Replace it and check the dates, reminder and spoken instructions before review.</p>
+            )}
             {needsVoice && (
               <div className="voiceLoad">
                 <p>

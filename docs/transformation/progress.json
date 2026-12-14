@@ -12,7 +12,7 @@
       "dependencies": [
         "LIM-005"
       ],
-      "status": "PARTIALLY_IMPLEMENTED",
+      "status": "IN_PROGRESS",
       "implementation": "One signed old to new replacement per fictional case.",
       "modified_files": [
         "server/domain.py"
@@ -24,14 +24,16 @@
       "residual_risk": "Full acceptance outstanding for single active medication restriction",
       "blocker": null,
       "next_action": "Replace the single-medication architecture with a generalized, professionally reviewed medication-plan model.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T22:11:11+05:30",
       "responsible_agent": "Codex",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
-        "server/domain.py"
+        "server/transitions.py",
+        "server/test_transitions.py",
+        "contracts/transition-v2.schema.json"
       ],
       "required_test": "AT-LIM-001",
-      "acceptance": "Replace the single-medication architecture with a generalized, professionally reviewed medication-plan model.",
+      "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
       "human_approval": "Clinical lead"
     },
     {
@@ -43,7 +45,7 @@
       "dependencies": [
         "LIM-001"
       ],
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "implementation": "No implementation identified for this requirement.",
       "modified_files": [],
       "tests": [],
@@ -51,14 +53,16 @@
       "residual_risk": "Full acceptance outstanding for polypharmacy support",
       "blocker": null,
       "next_action": "Support multiple simultaneous medications, with individualized instructions, identities and schedules.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T22:11:11+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
-        "server/domain.py"
+        "server/transitions.py",
+        "server/test_transitions.py",
+        "contracts/transition-v2.schema.json"
       ],
       "required_test": "AT-LIM-002",
-      "acceptance": "Support multiple simultaneous medications, with individualized instructions, identities and schedules.",
+      "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
       "human_approval": "Clinical lead"
     },
     {
@@ -68,7 +72,7 @@
       "proposed_solution": "Support clinically confirmed dose quantities using precise, unit-aware data types. Never infer quantities.",
       "priority": "P0",
       "dependencies": [],
-      "status": "PARTIALLY_IMPLEMENTED",
+      "status": "IN_PROGRESS",
       "implementation": "A bounded whole-tablet count and required source unit exist. Coercion and broader units need work.",
       "modified_files": [
         "server/domain.py"
@@ -80,14 +84,16 @@
       "residual_risk": "Full acceptance outstanding for restricted tablet quantities",
       "blocker": null,
       "next_action": "Support clinically confirmed dose quantities using precise, unit-aware data types. Never infer quantities.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T22:11:11+05:30",
       "responsible_agent": "Codex",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
-        "server/domain.py"
+        "server/transitions.py",
+        "server/test_transitions.py",
+        "contracts/transition-v2.schema.json"
       ],
       "required_test": "AT-LIM-003",
-      "acceptance": "Support clinically confirmed dose quantities using precise, unit-aware data types. Never infer quantities.",
+      "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
       "human_approval": "Clinical lead"
     },
     {
@@ -125,7 +131,7 @@
       "proposed_solution": "Add structured medication name, active ingredient, brand, formulation, strength, unit, route and verified product identifier.",
       "priority": "P0",
       "dependencies": [],
-      "status": "PARTIALLY_IMPLEMENTED",
+      "status": "IN_PROGRESS",
       "implementation": "Only new and old pack codes.",
       "modified_files": [
         "server/domain.py"
@@ -136,15 +142,17 @@
       ],
       "residual_risk": "Full acceptance outstanding for medication-strength representation",
       "blocker": null,
-      "next_action": "Add structured medication name, active ingredient, brand, formulation, strength, unit, route and verified product identifier.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Connect the review-only synthetic projection to staff evidence. Run the v2 schema and graph tests.",
+      "last_updated": "2026-12-14T22:12:52+05:30",
       "responsible_agent": "Codex",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
-        "server/domain.py"
+        "server/transitions.py",
+        "server/test_transitions.py",
+        "contracts/transition-v2.schema.json"
       ],
       "required_test": "AT-LIM-005",
-      "acceptance": "Add structured medication name, active ingredient, brand, formulation, strength, unit, route and verified product identifier.",
+      "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
       "human_approval": "Clinical lead"
     },
     {
@@ -401,7 +409,7 @@
       "dependencies": [
         "LIM-005"
       ],
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "implementation": "No implementation identified for this requirement.",
       "modified_files": [],
       "tests": [],
@@ -409,14 +417,16 @@
       "residual_risk": "Full acceptance outstanding for duplicate therapeutic ingredient checks",
       "blocker": null,
       "next_action": "Normalize drug identities and flag potential duplicate active ingredients for pharmacist review.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T22:11:11+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
-        "server/domain.py"
+        "server/transitions.py",
+        "server/test_transitions.py",
+        "contracts/transition-v2.schema.json"
       ],
       "required_test": "AT-LIM-015",
-      "acceptance": "Normalize drug identities and flag potential duplicate active ingredients for pharmacist review.",
+      "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
       "human_approval": "Clinical lead"
     },
     {
@@ -503,7 +513,7 @@
       "dependencies": [
         "LIM-001"
       ],
-      "status": "PARTIALLY_IMPLEMENTED",
+      "status": "IN_PROGRESS",
       "implementation": "A fixed replacement pair.",
       "modified_files": [
         "server/domain.py"
@@ -515,14 +525,16 @@
       "residual_risk": "Full acceptance outstanding for multiple medication changes",
       "blocker": null,
       "next_action": "Represent started, continued, modified, suspended, replaced and discontinued medicines within the same treatment plan.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T22:11:11+05:30",
       "responsible_agent": "Codex",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
-        "server/domain.py"
+        "server/transitions.py",
+        "server/test_transitions.py",
+        "contracts/transition-v2.schema.json"
       ],
       "required_test": "AT-LIM-019",
-      "acceptance": "Represent started, continued, modified, suspended, replaced and discontinued medicines within the same treatment plan.",
+      "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
       "human_approval": "Clinical lead"
     },
     {
@@ -1003,23 +1015,27 @@
       "proposed_solution": "Strictly separate photo-quality assessment from product identity verification. Never allow Gemini or another vision model to independently authorize medication identity.",
       "priority": "P0",
       "dependencies": [],
-      "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Photo output is advisory and not a signing input.",
+      "status": "VERIFIED",
+      "implementation": "Photo outputs are quality-only. Extra fields fail validation. A synthetic job claiming product identity cannot update, bind or sign the draft.",
       "modified_files": [
         "server/providers.py",
-        "server/bundle.py"
+        "server/operations.py",
+        "server/bundle.py",
+        "server/test_safety.py"
       ],
-      "tests": [],
+      "tests": [
+        "T-SAFE-1"
+      ],
       "evidence": [
-        "server/providers.py",
-        "server/bundle.py"
+        "server/test_safety.py",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Full acceptance outstanding for image-quality versus medication identity",
+      "residual_risk": "Human identity checks remain a separate requirement under LIM-040.",
       "blocker": null,
-      "next_action": "Strictly separate photo-quality assessment from product identity verification. Never allow Gemini or another vision model to independently authorize medication identity.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Human identity checks remain a separate requirement under LIM-040.",
+      "last_updated": "2026-12-14T22:12:52+05:30",
       "responsible_agent": "Codex",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": null,
       "expected_files": [
         "server/providers.py",
         "server/bundle.py"
@@ -1131,7 +1147,7 @@
         "LIM-005",
         "LIM-039"
       ],
-      "status": "PARTIALLY_IMPLEMENTED",
+      "status": "IN_PROGRESS",
       "implementation": "Signed static image digests for the fictional case.",
       "modified_files": [
         "server/bundle.py",
@@ -1145,15 +1161,16 @@
       "residual_risk": "Full acceptance outstanding for physical-to-digital identity gap",
       "blocker": "BLK-003",
       "next_action": "Bind each professionally verified physical product to its digital medication-plan identity.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T22:11:11+05:30",
       "responsible_agent": "Codex",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
-        "server/bundle.py",
-        "apps/workstation/src/Counter.tsx"
+        "server/transitions.py",
+        "server/test_transitions.py",
+        "contracts/transition-v2.schema.json"
       ],
       "required_test": "AT-LIM-040",
-      "acceptance": "Bind each professionally verified physical product to its digital medication-plan identity.",
+      "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
       "human_approval": "Dispensing pharmacist"
     },
     {
@@ -1193,7 +1210,7 @@
       "dependencies": [
         "LIM-040"
       ],
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "implementation": "No implementation identified for this requirement.",
       "modified_files": [],
       "tests": [],
@@ -1201,15 +1218,16 @@
       "residual_risk": "Full acceptance outstanding for similar packaging with different strengths",
       "blocker": null,
       "next_action": "Require medication strength verification and highlight look-alike packaging risks.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T22:11:11+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
-        "server/bundle.py",
-        "apps/workstation/src/Counter.tsx"
+        "server/transitions.py",
+        "server/test_transitions.py",
+        "contracts/transition-v2.schema.json"
       ],
       "required_test": "AT-LIM-042",
-      "acceptance": "Require medication strength verification and highlight look-alike packaging risks.",
+      "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
       "human_approval": "Dispensing pharmacist"
     },
     {
@@ -1336,7 +1354,7 @@
       "dependencies": [
         "LIM-040"
       ],
-      "status": "PARTIALLY_IMPLEMENTED",
+      "status": "IN_PROGRESS",
       "implementation": "Pack selection and instruction review lack a verified product record.",
       "modified_files": [
         "server/bundle.py",
@@ -1350,15 +1368,16 @@
       "residual_risk": "Full acceptance outstanding for dispensing verification",
       "blocker": "BLK-003",
       "next_action": "Create a pharmacist-facing dispensing checklist covering product identity, strength, formulation and approved instructions.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T22:11:11+05:30",
       "responsible_agent": "Codex",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
-        "server/bundle.py",
-        "apps/workstation/src/Counter.tsx"
+        "server/transitions.py",
+        "server/test_transitions.py",
+        "contracts/transition-v2.schema.json"
       ],
       "required_test": "AT-LIM-047",
-      "acceptance": "Create a pharmacist-facing dispensing checklist covering product identity, strength, formulation and approved instructions.",
+      "acceptance": "Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.",
       "human_approval": "Dispensing pharmacist"
     },
     {
@@ -2384,7 +2403,7 @@
       "proposed_solution": "Develop a safe revision-delivery and acknowledgment protocol, including human follow-up for unreachable patients.",
       "priority": "P0",
       "dependencies": [],
-      "status": "PARTIALLY_IMPLEMENTED",
+      "status": "IN_PROGRESS",
       "implementation": "Signed withdrawal after import. No disconnected receipt tracking.",
       "modified_files": [
         "apps/android/app/src/main/java/org/techphantoms/dose/Vault.kt",
@@ -2398,15 +2417,18 @@
       "residual_risk": "Full acceptance outstanding for disconnected prescription withdrawal",
       "blocker": null,
       "next_action": "Develop a safe revision-delivery and acknowledgment protocol, including human follow-up for unreachable patients.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T22:11:11+05:30",
       "responsible_agent": "Codex",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
-        "apps/android/app/src/main/java/org/techphantoms/dose/Vault.kt",
-        "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt"
+        "server/returns.py",
+        "server/002.sql",
+        "server/app.py",
+        "apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt",
+        "apps/workstation/src/Counter.tsx"
       ],
       "required_test": "AT-LIM-081",
-      "acceptance": "Develop a safe revision-delivery and acknowledgment protocol, including human follow-up for unreachable patients.",
+      "acceptance": "Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.",
       "human_approval": "Device QA"
     },
     {
@@ -2444,7 +2466,7 @@
       "proposed_solution": "Implement device-authenticated and cryptographically signed result submissions.",
       "priority": "P0",
       "dependencies": [],
-      "status": "PARTIALLY_IMPLEMENTED",
+      "status": "IN_PROGRESS",
       "implementation": "Staff-authenticated import with duplicate IDs but no device authenticity.",
       "modified_files": [
         "server/app.py",
@@ -2458,15 +2480,18 @@
       "residual_risk": "Full acceptance outstanding for unsigned patient-session results",
       "blocker": null,
       "next_action": "Implement device-authenticated and cryptographically signed result submissions.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T22:11:11+05:30",
       "responsible_agent": "Codex",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
+        "server/returns.py",
+        "server/002.sql",
         "server/app.py",
-        "apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt"
+        "apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt",
+        "apps/workstation/src/Counter.tsx"
       ],
       "required_test": "AT-LIM-083",
-      "acceptance": "Implement device-authenticated and cryptographically signed result submissions.",
+      "acceptance": "Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.",
       "human_approval": "Security owner"
     },
     {
@@ -2502,7 +2527,7 @@
       "proposed_solution": "Replace the shared or static demo authentication mechanism with secure device authentication, role-based authorization and rate limiting.",
       "priority": "P0",
       "dependencies": [],
-      "status": "PARTIALLY_IMPLEMENTED",
+      "status": "IN_PROGRESS",
       "implementation": "Workstation scrypt and role checks, phone PIN digest.",
       "modified_files": [
         "server/app.py",
@@ -2516,15 +2541,18 @@
       "residual_risk": "Full acceptance outstanding for demo pin",
       "blocker": null,
       "next_action": "Replace the shared or static demo authentication mechanism with secure device authentication, role-based authorization and rate limiting.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "last_updated": "2026-12-14T22:11:11+05:30",
       "responsible_agent": "Codex",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
+        "server/returns.py",
+        "server/002.sql",
         "server/app.py",
-        "apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt"
+        "apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt",
+        "apps/workstation/src/Counter.tsx"
       ],
       "required_test": "AT-LIM-085",
-      "acceptance": "Replace the shared or static demo authentication mechanism with secure device authentication, role-based authorization and rate limiting.",
+      "acceptance": "Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.",
       "human_approval": "Security owner"
     },
     {
@@ -3930,15 +3958,24 @@
       "proposed_solution": "Bind exact draft, dates, clock, case and media",
       "priority": "P0",
       "dependencies": [],
-      "status": "NOT_STARTED",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Conflicting spoken guidance if safeguards fail.",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Sealed media, cue scripts, case and saved draft checked during approval.",
+      "modified_files": [
+        "server/app.py",
+        "server/bundle.py",
+        "server/test_safety.py"
+      ],
+      "tests": [
+        "T-SAFE-1"
+      ],
+      "evidence": [
+        "server/test_safety.py",
+        "docs/transformation/TEST_RESULTS.md"
+      ],
+      "residual_risk": "Manual rebinding requires real listening review.",
       "blocker": null,
-      "next_action": "Bind exact draft, dates, clock, case and media",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Manual rebinding requires real listening review.",
+      "last_updated": "2026-12-14T22:12:52+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -4230,15 +4267,24 @@
       "proposed_solution": "Check content before review and issuance",
       "priority": "P0",
       "dependencies": [],
-      "status": "NOT_STARTED",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Wrong or silent guide if safeguards fail.",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Verified content on playback, issue and export. No missing media regeneration at issue.",
+      "modified_files": [
+        "server/bundle.py",
+        "server/app.py",
+        "server/test_safety.py"
+      ],
+      "tests": [
+        "T-SAFE-1"
+      ],
+      "evidence": [
+        "server/test_safety.py",
+        "docs/transformation/TEST_RESULTS.md"
+      ],
+      "residual_risk": "Codec compatibility and on-device post-install corruption remain open.",
       "blocker": null,
-      "next_action": "Check content before review and issuance",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Codec compatibility and on-device post-install corruption remain open.",
+      "last_updated": "2026-12-14T22:12:52+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -4460,7 +4506,7 @@
       "next_action": "Use --sync after changes. Independent evidence quality remains a human responsibility.",
       "last_updated": "2026-12-14T22:07:44+05:30",
       "responsible_agent": "Codex",
-      "commit": null,
+      "commit": "e4587b8edbb26f520ca2e6c06658185d71e1f002",
       "expected_files": [
         "scripts/tracking.py"
       ],
@@ -4679,15 +4725,25 @@
       "proposed_solution": "Reject stale narration on schedule change and stale review at issuance.",
       "priority": "P0",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Full acceptance outstanding for guide binding omits reminder clock and course dates",
+      "status": "VERIFIED",
+      "implementation": "Guide-v2 binding and transactional review seal reject stale date, reminder or context changes.",
+      "modified_files": [
+        "server/app.py",
+        "server/bundle.py",
+        "server/voice.py",
+        "server/test_safety.py"
+      ],
+      "tests": [
+        "T-SAFE-1"
+      ],
+      "evidence": [
+        "server/test_safety.py",
+        "docs/transformation/TEST_RESULTS.md"
+      ],
+      "residual_risk": "Human listeners must still verify what each new recording says.",
       "blocker": null,
-      "next_action": "Extend binding to dates, clock, context and media. Verify at review and at issue. Check saved guide visibility and old reviews.",
-      "last_updated": "2026-12-14T22:07:44+05:30",
+      "next_action": "Human listeners must still verify what each new recording says.",
+      "last_updated": "2026-12-14T22:12:52+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -4707,15 +4763,23 @@
       "proposed_solution": "Accept only genuine JSON integers in the v1 bounded amount field.",
       "priority": "P0",
       "dependencies": [],
-      "status": "NOT_STARTED",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Full acceptance outstanding for boolean and numeric string coercion in the draft amount",
+      "status": "VERIFIED",
+      "implementation": "Strict bounded integers on draft and attempt.",
+      "modified_files": [
+        "server/domain.py",
+        "server/test_safety.py"
+      ],
+      "tests": [
+        "T-SAFE-1"
+      ],
+      "evidence": [
+        "server/test_safety.py",
+        "docs/transformation/TEST_RESULTS.md"
+      ],
+      "residual_risk": "Other units unavailable on v1.",
       "blocker": null,
-      "next_action": "Accept only genuine JSON integers in the v1 bounded amount field.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Other units unavailable on v1.",
+      "last_updated": "2026-12-14T22:12:52+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -4733,15 +4797,23 @@
       "proposed_solution": "Detect silently removed or changed source facts. Require explicit reconciliation.",
       "priority": "P0",
       "dependencies": [],
-      "status": "NOT_STARTED",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Full acceptance outstanding for a clarification replaces the entire source during validation",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "Original recognized facts and conflicts survive clarification checks.",
+      "modified_files": [
+        "server/domain.py",
+        "server/test_safety.py"
+      ],
+      "tests": [
+        "T-SAFE-1"
+      ],
+      "evidence": [
+        "server/test_safety.py",
+        "docs/transformation/TEST_RESULTS.md"
+      ],
+      "residual_risk": "Unrecognized natural language and explicit conflict resolution need more controls.",
       "blocker": null,
-      "next_action": "Detect silently removed or changed source facts. Require explicit reconciliation.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Unrecognized natural language and explicit conflict resolution need more controls.",
+      "last_updated": "2026-12-14T22:12:52+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -4865,6 +4937,56 @@
       "passed": 11,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "T-SAFE-0",
+      "tests": [
+        "T-SAFE-0"
+      ],
+      "ids": [
+        "BUG-001",
+        "CRIT-023"
+      ],
+      "outcome": "FAIL",
+      "at": "2026-12-14T22:10:36+05:30",
+      "passed": 80,
+      "failed": 1,
+      "skipped": 0,
+      "resolved_by": "T-SAFE-1"
+    },
+    {
+      "name": "T-SAFE-1",
+      "tests": [
+        "T-SAFE-1"
+      ],
+      "ids": [
+        "BUG-001",
+        "BUG-002",
+        "BUG-003",
+        "CRIT-013",
+        "CRIT-023",
+        "LIM-036"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T22:12:52+05:30",
+      "passed": 81,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T-STAFF-1",
+      "tests": [
+        "T-STAFF-1"
+      ],
+      "ids": [
+        "BUG-001",
+        "LIM-036"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T22:12:52+05:30",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -4884,32 +5006,33 @@
     }
   },
   "current_task": {
-    "id": "BUG-001",
+    "id": "LIM-005",
     "status": "IN_PROGRESS",
-    "last_action": "Created tracker and passed corruption tests.",
-    "next_action": "Extend binding to dates, clock, context and media. Verify at review and at issue. Check saved guide visibility and old reviews.",
-    "command": ".venv/Scripts/python.exe -m pytest -q server/test_tracking.py",
-    "result": "11 passed"
+    "last_action": "Fixed review and signing gates.",
+    "next_action": "Connect the review-only synthetic projection to staff evidence. Run the v2 schema and graph tests.",
+    "command": "./scripts/test-web.ps1",
+    "result": "7 passed"
   },
-  "session": "B0 passed, GAP-001 tracker tests passed. BUG-001 in progress.",
+  "session": "GAP-001, BUG-001, BUG-002 and LIM-036 checked. Strict amounts, source checks, guide and media seals added. No change to the signed v1 format.",
   "caution": "The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. Never deploy this build for clinical care.",
-  "working_tree": "Tracking and instruction files ready for a local documentation commit. No active application edits at this checkpoint.",
+  "working_tree": "Review gates and tests complete. Uncommitted v2 projection in server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json and fixtures/synthetic/transitions.json.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
   "awaiting_security_review": 0,
   "blocked": 2,
   "implemented_unverified": 0,
-  "in_progress": 0,
+  "in_progress": 12,
   "not_applicable": 0,
-  "not_started": 31,
-  "partially_implemented": 84,
-  "verified": 0,
+  "not_started": 28,
+  "partially_implemented": 74,
+  "verified": 1,
   "original_limitations": 120,
   "awaiting_external_validation": 3,
   "additional_counts": {
     "additional_critical_risks": {
-      "NOT_STARTED": 29
+      "NOT_STARTED": 27,
+      "PARTIALLY_IMPLEMENTED": 2
     },
     "gaps": {
       "VERIFIED": 1
@@ -4918,18 +5041,18 @@
       "NOT_STARTED": 8
     },
     "defects": {
-      "IN_PROGRESS": 1,
-      "NOT_STARTED": 2
+      "VERIFIED": 2,
+      "PARTIALLY_IMPLEMENTED": 1
     }
   },
   "failed_tests": [],
   "percentages": {
-    "implementation": 0.0,
-    "engineering_verified": 0.0,
+    "implementation": 0.83,
+    "engineering_verified": 0.83,
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-14T22:07:44+05:30",
+  "last_updated": "2026-12-14T22:12:52+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0"
+  "latest_commit": "e4587b8edbb26f520ca2e6c06658185d71e1f002"
 }

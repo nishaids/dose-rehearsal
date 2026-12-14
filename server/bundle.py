@@ -7,13 +7,22 @@ from .domain import Draft, check
 PROMPTS = ("amount", "time", "pack", "help", "change", "success", "reminder")
 
 
-def media_for(c, cid, d):
-    files = {
-        name: s.blob((s.FIX / name).read_bytes())
-        for name in ["old.jpg", "new.jpg"] + [name + ".wav" for name in PROMPTS]
+def media_for(c, cid, d, *, seed=True):
+    # Never allow fixture caching to silently repair missing imported media.
+    verified_media(d.audio)
+    prompts = {
+        row["name"]: row["hash"]
+        for row in c.execute("select name,hash from prompts where case_id=?", (cid,))
     }
-    for row in c.execute("select name,hash from prompts where case_id=?", (cid,)):
-        files[row["name"] + ".wav"] = row["hash"]
+    for h in prompts.values():
+        verified_media(h)
+    cache = s.blob if seed else s.sha
+    files = {
+        name: cache((s.FIX / name).read_bytes())
+        for name in ["old.jpg", "new.jpg"] + [name + ".wav" for name in PROMPTS]
+        if name.removesuffix(".wav") not in prompts
+    }
+    files.update({name + ".wav": digest for name, digest in prompts.items()})
     files["guide.audio"] = d.audio
     from . import voice
 
@@ -27,13 +36,67 @@ def media_for(c, cid, d):
             raise ValueError(
                 "Replace engineering audio before review: " + ", ".join(missing)
             )
-    if sum((s.HOME / "media" / h).stat().st_size for h in files.values()) > 12_000_000:
-        raise ValueError("Combined media exceeds the phone limit of 12 MB")
+    total = 0
+    for digest in files.values():
+        total += len(verified_media(digest))
+    # Leave space for the manifest and DER signature inside the phone limit.
+    if total > 12_000_000 - 16_128:
+        raise ValueError("Combined media exceeds the phone import limit")
     return files
 
 
+def verified_media(digest):
+    if len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
+        raise ValueError("Invalid media reference")
+    try:
+        with (s.HOME / "media" / digest).open("rb") as stream:
+            data = stream.read(8_000_001)
+    except OSError as exc:
+        raise ValueError("Missing media. Replace and review again.") from exc
+    if len(data) > 8_000_000 or s.sha(data) != digest:
+        raise ValueError("Damaged media. Replace and review again.")
+    return data
+
+
 def binding(d):
-    return s.sha(s.canon([d.script, d.pack, d.amount, d.time, d.food]))
+    # narration is also scoped by case ID and audio digest in the database.
+    return s.sha(
+        s.canon(
+            [
+                "guide-v2",
+                "ta",
+                "Asia/Kolkata",
+                d.model_dump(mode="json", exclude={"audio"}),
+            ]
+        )
+    )
+
+
+def matches(c, cid, d):
+    from . import voice
+
+    if voice.legacy("guide", d.audio):
+        return voice.engineering() and (d.pack, d.amount, d.time, d.food, d.script) == (
+            "new",
+            1,
+            "evening",
+            "after",
+            json.loads((s.FIX / "scripts.json").read_bytes())["guide"],
+        )
+    return bool(
+        c.execute(
+            "select 1 from narration where case_id=? and hash=? and binding=?",
+            (cid, d.audio, binding(d)),
+        ).fetchone()
+    )
+
+
+def review_seal(cid, version, d, media):
+    from . import voice
+
+    return s.sha(
+        s.canon(["review-v2", cid, version, binding(d), d.audio, media, voice.lines()])
+    )
 
 
 def issue(c, row, user, withdraw=False):
@@ -47,9 +110,13 @@ def issue(c, row, user, withdraw=False):
     ).fetchone()[0]
     if withdraw and revision == 1:
         raise ValueError("No previous revision")
-    files = {} if withdraw else media_for(c, row["id"], d)
-    if not withdraw and json.loads(row["review"]).get("media") != files:
-        raise ValueError("Media changed. Listen and review again.")
+    files = {} if withdraw else media_for(c, row["id"], d, seed=False)
+    if not withdraw:
+        review = json.loads(row["review"])
+        if not matches(c, row["id"], d) or review.get("seal") != review_seal(
+            row["id"], row["version"], d, files
+        ):
+            raise ValueError("Instructions or media changed. Listen and review again.")
     plan = dict(
         schema=1,
         issuer="tech-phantoms-demo",
@@ -95,8 +162,6 @@ def export(row):
         z.writestr("manifest.json", row["manifest"])
         z.writestr("signature.der", row["signature"])
         for name, h in json.loads(row["manifest"])["media"].items():
-            b = (s.HOME / "media" / h).read_bytes()
-            if s.sha(b) != h:
-                raise ValueError("Media checksum failed")
+            b = verified_media(h)
             z.writestr(name, b)
     return out.getvalue()

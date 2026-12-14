@@ -117,11 +117,20 @@ def routes(app):
         return HTMLResponse(page + "</html>", headers={"Cache-Control": "no-store"})
 
     @app.get("/tamil-preview/{name}")
-    def play(name: str):
+    def play(name: str, v: str | None = None):
         path = preview_file(name)
         if not path:
             raise HTTPException(404)
-        return FileResponse(path, headers={"Cache-Control": "no-store"})
+        from fastapi import Response
+
+        content = path.read_bytes()
+        if v is not None and s.sha(content) != v:
+            raise HTTPException(
+                410, "This recording has changed. Check the released version."
+            )
+        return Response(
+            content, media_type="audio/mpeg", headers={"Cache-Control": "no-store"}
+        )
 
 
 def sample_text():

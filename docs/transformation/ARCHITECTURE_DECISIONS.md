@@ -7,3 +7,5 @@ Conversation memory cannot survive a CLI change. Separate manual counters drift.
 ## ADR-002 · 2026-12-14 · Accepted · Compatibility boundary
 
 The currently installed Room importer understands only manifest v1. Extending the signed payload in place could silently change interpretation. Preserve the v1 signer and reader. Keep broader medication modeling in a separate, non-issuable domain until reviewed product identity, professional roles and client parity exist. This duplicates some representations and deliberately withholds clinical activation. Keep local FastAPI, Compose and React and use isolated fixtures for review and signing tests.
+
+## 2026-12-14T22:12:52+05:30 · Codex · ADR-003 · Accepted · A guide digest alone cannot capture a timing change. Bind serialized draft, language and schedule to the guide and hash review version, case, prompts and media. Legacy seals fail closed. A fresh listening review costs staff time. This detects drift, not a malicious database administrator. Previous signed files remain valid.

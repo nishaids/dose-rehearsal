@@ -14,7 +14,7 @@ class Draft(Strict):
     clarification: str = Field(default="", max_length=2000)
     clarified_by: str = Field(default="", max_length=100)
     pack: Literal["new", "old"] | None = None
-    amount: int | None = Field(default=None, ge=1, le=3)
+    amount: int | None = Field(default=None, ge=1, le=3, strict=True)
     time: Literal["morning", "evening"] | None = None
     food: Literal["after", "before"] | None = None
     start: date | None = None
@@ -117,6 +117,22 @@ def check(d):
     resolved = bool(d.clarification and d.clarified_by)
     text = d.clarification if resolved else d.doctor + "\n" + d.pharmacist
     result = extract(text)
+    if resolved:
+        source = extract(d.doctor + "\n" + d.pharmacist)
+        result["sourceEvidence"] = source["evidence"]
+        for key, prior in source["fields"].items():
+            if prior is not None and prior != result["fields"][key]:
+                result["issues"].append(
+                    "Clarification changes or omits source "
+                    + key
+                    + ". Reconcile the original notes first."
+                )
+        if any(
+            msg.startswith(("Conflicting", "Unsupported")) for msg in source["issues"]
+        ):
+            result["issues"].append(
+                "Resolve conflicting or unsupported original instructions before approval"
+            )
     for key in ["pack", "amount", "time", "food", "start", "end"]:
         val = getattr(d, key)
         if isinstance(val, date):
@@ -137,7 +153,7 @@ def check(d):
         remainder,
         flags=re.I,
     )
-    if re.search(r"[\w/]", remainder):
+    if re.search(r"[^\s.,;:]", remainder):
         result["issues"].append(
             "Unmapped instruction. Record a complete fixed-schedule clarification."
         )
@@ -161,7 +177,7 @@ def score(plan, choice, amount, time):
 
 class Attempt(Strict):
     choice: Literal["new", "old", "both", "unsure", "skip"]
-    amount: int | None = Field(default=None, ge=1, le=3)
+    amount: int | None = Field(default=None, ge=1, le=3, strict=True)
     time: Literal["morning", "evening"] | None = None
 
     @model_validator(mode="after")

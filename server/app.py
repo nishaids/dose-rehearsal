@@ -8,7 +8,16 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import Field
 from . import store as s, voice
 from .domain import Draft, Strict, Attempt, check, score
-from .bundle import issue, export, media_for, binding, PROMPTS
+from .bundle import (
+    issue,
+    export,
+    media_for,
+    binding,
+    PROMPTS,
+    matches,
+    review_seal,
+    verified_media,
+)
 
 s.setup()
 app = FastAPI(title="Dose Rehearsal · fictional counter", docs_url=None, redoc_url=None)
@@ -114,7 +123,8 @@ def view(cid: str, u=Depends(staff)):
             x["name"]: x["hash"]
             for x in c.execute("select name,hash from prompts where case_id=?", (cid,))
         }
-        recorded["guide"] = d.audio
+        matched = matches(c, cid, d)
+        recorded["guide"] = d.audio if matched else None
         hist = [
             dict(x)
             for x in c.execute(
@@ -126,7 +136,10 @@ def view(cid: str, u=Depends(staff)):
         "id": cid,
         "version": r["version"],
         "draft": d,
-        "reviewed": bool(r["review"]),
+        "reviewed": bool(
+            r["review"] and json.loads(r["review"]).get("seal") and matched
+        ),
+        "replaceGuide": not matched and not voice.legacy("guide", d.audio),
         "scripts": voice.lines(),
         "missingAudio": []
         if voice.engineering()
@@ -183,13 +196,20 @@ def edit(cid: str, p: Edit, u=Depends(staff)):
 def audio(cid: str, u=Depends(staff)):
     with s.db() as c:
         d = Draft.model_validate_json(case(c, cid, u)["draft"])
+        if not matches(c, cid, d):
+            raise HTTPException(404, "Replace the guide for this saved plan")
     if not voice.engineering() and voice.legacy("guide", d.audio):
         raise HTTPException(404, "Record or import the guide")
-    return FileResponse(
-        s.HOME / "media" / d.audio,
-        media_type="audio/mpeg"
-        if (s.HOME / "media" / d.audio).read_bytes()[:4] != b"RIFF"
-        else "audio/wav",
+    return play_verified(d.audio)
+
+
+def play_verified(digest):
+    try:
+        data = verified_media(digest)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc))
+    return Response(
+        data, media_type="audio/wav" if data[:4] == b"RIFF" else "audio/mpeg"
     )
 
 
@@ -267,9 +287,10 @@ def cue(cid: str, prompt: str, u=Depends(staff)):
         ).fetchone()
     if not voice.engineering() and (not row or voice.legacy(prompt, row[0])):
         raise HTTPException(404, "Record or import this prompt")
-    return FileResponse(
-        s.HOME / "media" / row[0] if row else s.FIX / (prompt + ".wav"),
-        media_type="audio/wav",
+    return (
+        play_verified(row[0])
+        if row
+        else FileResponse(s.FIX / (prompt + ".wav"), media_type="audio/wav")
     )
 
 
@@ -286,25 +307,7 @@ def review(cid: str, p: Review, u=Depends(staff)):
         r = case(c, cid, u, p.version)
         d = Draft.model_validate_json(r["draft"])
         issues = check(d)["issues"]
-        if d.audio == s.sha((s.FIX / "guide.wav").read_bytes()) and (
-            d.amount,
-            d.time,
-            d.food,
-            d.script,
-        ) != (
-            1,
-            "evening",
-            "after",
-            json.loads((s.FIX / "scripts.json").read_bytes())["guide"],
-        ):
-            issues.append("Import or generate a matching narration")
-        if (
-            d.audio != s.sha((s.FIX / "guide.wav").read_bytes())
-            and not c.execute(
-                "select 1 from narration where case_id=? and hash=? and binding=?",
-                (cid, d.audio, binding(d)),
-            ).fetchone()
-        ):
+        if not matches(c, cid, d):
             issues.append(
                 "Narration no longer matches this plan. Replace or rebind it."
             )
@@ -318,7 +321,13 @@ def review(cid: str, p: Review, u=Depends(staff)):
             "update cases set version=version+1,review=? where id=?",
             (
                 json.dumps(
-                    {"by": u["name"], "sha": d.audio, "media": media, "at": time.time()}
+                    {
+                        "by": u["name"],
+                        "sha": d.audio,
+                        "media": media,
+                        "at": time.time(),
+                        "seal": review_seal(cid, r["version"] + 1, d, media),
+                    }
                 ),
                 cid,
             ),
@@ -355,8 +364,12 @@ def bundle(cid: str, rev: int, u=Depends(staff)):
         ).fetchone()
         if not r:
             raise HTTPException(404, "Revision unavailable")
+        try:
+            content = export(r)
+        except ValueError as e:
+            raise HTTPException(422, str(e))
         return Response(
-            export(r),
+            content,
             media_type="application/zip",
             headers={
                 "Content-Disposition": f'attachment; filename="Meena-r{rev}.dose"'
@@ -427,20 +440,8 @@ def revision_audio(cid: str, rev: int, prompt: str = "guide", u=Depends(staff)):
         plan = json.loads(r[0])
         if plan["status"] != "active":
             raise HTTPException(410, "Withdrawn")
-        file = (
-            s.HOME
-            / "media"
-            / (
-                plan["audioSha256"]
-                if prompt == "guide"
-                else plan["media"][prompt + ".wav"]
-            )
-        )
-        return FileResponse(
-            file,
-            media_type="audio/wav"
-            if file.read_bytes()[:4] == b"RIFF"
-            else "audio/mpeg",
+        return play_verified(
+            plan["audioSha256"] if prompt == "guide" else plan["media"][prompt + ".wav"]
         )
 
 

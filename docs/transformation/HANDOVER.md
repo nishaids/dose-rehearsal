@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T22:07:44+05:30 · Codex · development/dose-2-safety · Git checkpoint c219fa7c305a339140980dd0060a43ee2b2d85a0
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T22:12:52+05:30 · Codex · development/dose-2-safety · Git checkpoint e4587b8edbb26f520ca2e6c06658185d71e1f002
 
 ## Mission
 
@@ -10,43 +10,43 @@ Continue MASTER_PROMPT.md from LIMITATIONS_REGISTER.md. Keep the existing fictio
 
 ## Completed during this session
 
-B0 passed, GAP-001 tracker tests passed. BUG-001 in progress.
+GAP-001, BUG-001, BUG-002 and LIM-036 checked. Strict amounts, source checks, guide and media seals added. No change to the signed v1 format.
 
 See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BLOCKERS.md for unresolved external gates.
 
 ## Current task
 
-BUG-001 · IN_PROGRESS · Guide binding omits reminder clock and course dates
+LIM-005 · IN_PROGRESS · Medication-strength representation
 
-Reject stale narration on schedule change and stale review at issuance.
+Add structured medication name, active ingredient, brand, formulation, strength, unit, route and verified product identifier.
 
-Last action — Created tracker and passed corruption tests.
+Last action — Fixed review and signing gates.
 
-Next action — Extend binding to dates, clock, context and media. Verify at review and at issue. Check saved guide visibility and old reviews.
+Next action — Connect the review-only synthetic projection to staff evidence. Run the v2 schema and graph tests.
 
-Files — server/app.py, server/bundle.py, server/test_safety.py, apps/workstation/src/Counter.tsx
+Files — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 
 Dependencies — —
 
-Verification remaining — Block schedule edits and damaged media, reject stale review snapshots and preserve unchanged r4 import.
+Verification remaining — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 
 ## Current incomplete task
 
-BUG-001 · No implementation identified for this requirement.
+LIM-005 · Only new and old pack codes.
 
-Technical issue — Full acceptance outstanding for guide binding omits reminder clock and course dates
+Technical issue — Full acceptance outstanding for medication-strength representation
 
-Last engineering command — .venv/Scripts/python.exe -m pytest -q server/test_tracking.py
+Last engineering command — ./scripts/test-web.ps1
 
-Result — 11 passed
+Result — 7 passed
 
 ## Exact next action
 
-Extend binding to dates, clock, context and media. Verify at review and at issue. Check saved guide visibility and old reviews.
+Connect the review-only synthetic projection to staff evidence. Run the v2 schema and graph tests.
 
 ## Pending tasks
 
-BUG-001, BUG-002, BUG-003, CRIT-001, CRIT-002, CRIT-003, CRIT-004, CRIT-005, CRIT-006, CRIT-007, CRIT-008, CRIT-009. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
+LIM-005, BUG-003, CRIT-001, CRIT-002, CRIT-003, CRIT-004, CRIT-005, CRIT-006, CRIT-007, CRIT-008, CRIT-009, CRIT-010. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
 
 ## Known errors and blockers
 
@@ -54,7 +54,7 @@ Open test failures — —. The active port 8766 runs the pre-2.0 Python process
 
 ## Uncommitted changes
 
-Tracking and instruction files ready for a local documentation commit. No active application edits at this checkpoint.
+Review gates and tests complete. Uncommitted v2 projection in server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json and fixtures/synthetic/transitions.json.
 
 ## Important decisions
 
@@ -62,7 +62,7 @@ See ARCHITECTURE_DECISIONS.md. No real records or paid calls. The local keyword 
 
 ## Verification required
 
-Block schedule edits and damaged media, reject stale review snapshots and preserve unchanged r4 import. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
+Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
 
 ## Instructions for the next agent
 

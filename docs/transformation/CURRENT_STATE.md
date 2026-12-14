@@ -1,6 +1,6 @@
 # Current state
 
-2026-12-14T22:07:44+05:30 · Codex · development/dose-2-safety · Git checkpoint c219fa7c305a339140980dd0060a43ee2b2d85a0
+2026-12-14T22:12:52+05:30 · Codex · development/dose-2-safety · Git checkpoint e4587b8edbb26f520ca2e6c06658185d71e1f002
 
 ## Runtime and recovery
 
@@ -30,20 +30,20 @@ Production extractor remains deterministic local keywords. OCR is fixture-based 
 
 ## Current task
 
-BUG-001 · IN_PROGRESS · Guide binding omits reminder clock and course dates
+LIM-005 · IN_PROGRESS · Medication-strength representation
 
-Reject stale narration on schedule change and stale review at issuance.
+Add structured medication name, active ingredient, brand, formulation, strength, unit, route and verified product identifier.
 
-Last action — Created tracker and passed corruption tests.
+Last action — Fixed review and signing gates.
 
-Next action — Extend binding to dates, clock, context and media. Verify at review and at issue. Check saved guide visibility and old reviews.
+Next action — Connect the review-only synthetic projection to staff evidence. Run the v2 schema and graph tests.
 
-Files — server/app.py, server/bundle.py, server/test_safety.py, apps/workstation/src/Counter.tsx
+Files — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 
 Dependencies — —
 
-Verification remaining — Block schedule edits and damaged media, reject stale review snapshots and preserve unchanged r4 import.
+Verification remaining — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 
 The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. Never deploy this build for clinical care.
 
-Tracking and instruction files ready for a local documentation commit. No active application edits at this checkpoint.
+Review gates and tests complete. Uncommitted v2 projection in server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json and fixtures/synthetic/transitions.json.

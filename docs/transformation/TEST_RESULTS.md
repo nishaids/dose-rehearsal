@@ -13,3 +13,15 @@ All times IST on 2026-12-14 unless a later entry says otherwise. See ENVIRONMENT
 ## 2026-12-14T22:07:44+05:30 · Codex · T-LEDGER · GAP-001
 
 .venv/Scripts/python.exe -m pytest -q server/test_tracking.py — 11 passed, 0 failed, no skips. 1.28 s. Includes status drift, duplicates, forged completion, stale register, missing links and dependency cycles.
+
+## 2026-12-14T22:10:36+05:30 · Codex · T-SAFE-0 · BUG-001 CRIT-023
+
+.venv/Scripts/python.exe -m pytest -q server — 80 passed, 1 failed, no skips. 33.32s. Missing fixture with same digest as a prompt was silently rehydrated by media_for. Fix by validating uploads before seeding and performing read-only issuance.
+
+## 2026-12-14T22:12:52+05:30 · Codex · T-SAFE-1 · BUG-001 BUG-002 BUG-003 CRIT-013 CRIT-023 LIM-036
+
+.venv/Scripts/python.exe -m pytest -q server — 81 passed, 0 failed, no skips. 33.70 seconds. Starlette deprecation warning. Missing and damaged files now reject approval. Unchanged revision import and supersession covered.
+
+## 2026-12-14T22:12:52+05:30 · Codex · T-STAFF-1 · BUG-001 LIM-036
+
+./scripts/test-web.ps1 — 7 passed, 0 failed, no skips. Edge isolated staff journey. Initial shell quoting typo prevented a launch. Correct invocation passed.
