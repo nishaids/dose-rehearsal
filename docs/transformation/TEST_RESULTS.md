@@ -57,3 +57,7 @@ npm.cmd run build --prefix apps/workstation — built in 5.75 s, exit 0. The dev
 ## 2026-12-14T22:32:39+05:30 · Buffy · T-RECONCILE · BUG-003 CRIT-009
 
 .venv/Scripts/python.exe -m pytest -q server/test_reconcile.py — 3 passed, 0 failed, no skips. 3.71 s. Covers the field-by-field source diff with quote, review rejected without a note, rejected with a short note, approval blocked before review, signed note and audit record, one reconciliation per issued plan, the no-diff path, and the refusal to clear a negative source with a note. Full suite after the change — 111 passed in 38.68 s. npm.cmd run build --prefix apps/workstation — built in 6.03 s, exit 0. The reconciliation panel was not opened in a browser.
+
+## 2026-12-14T22:35:13+05:30 · Buffy · T-SECURITY · LIM-091
+
+.venv/Scripts/python.exe -m pytest -q server/test_security.py — 12 passed, 0 failed, no skips. 5.65 s. The first run failed one check: /openapi.json answered 200 without a session. The route is now disabled and the check passes. Full suite after the change — 123 passed in 42.92 s. These are self-authored checks and are not an independent penetration test.

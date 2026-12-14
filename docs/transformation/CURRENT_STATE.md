@@ -1,6 +1,6 @@
 # Current state
 
-2026-12-14T22:32:54+05:30 · Codex · development/dose-2-safety · Git checkpoint 4ae3cf0e48d3a69c404f2c7d77facf7784ae5856
+2026-12-14T22:35:24+05:30 · Codex · development/dose-2-safety · Git checkpoint 2641ed098474d58e59f499bc794a52be7a3dee33
 
 ## Runtime and recovery
 
@@ -34,7 +34,7 @@ CRIT-001 · NOT_STARTED · Wrong patient selected by staff.
 
 Require positive match and bind case
 
-Last action — BUG-003 verified: a clarification diff now blocks review until a signed reconciliation note is recorded.
+Last action — LIM-091 verified with 12 adversarial HTTP checks; the public openapi route was closed.
 
 Next action — Add a two-identifier release step and a frozen handoff for the shared queue.
 

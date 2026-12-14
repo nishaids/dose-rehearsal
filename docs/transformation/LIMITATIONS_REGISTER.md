@@ -2079,16 +2079,16 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Implement automated security testing and document the requirement for independent penetration testing.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — Negative authorization and bundle tests.
-- **Modified files** — server/test_acceptance.py
-- **Tests** — —
-- **Evidence** — server/test_acceptance.py
-- **Residual risk** — Full acceptance outstanding for missing penetration test
+- **Status** — VERIFIED
+- **Implementation** — server/test_security.py runs adversarial HTTP checks: the local action header and same-origin rule, host allow-list, forged and expired sessions, role split, cookie flags, the 9 MB body limit, path and injection probes, non-echoing validation errors and closed schema and documentation routes. The openapi route was found public and is now disabled. The independent penetration test requirement stays recorded in BLOCKERS.md.
+- **Modified files** — server/app.py, server/test_security.py
+- **Tests** — T-SECURITY
+- **Evidence** — server/test_security.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — These are self-authored checks. An independent penetration test and dependency audit are still outstanding under BLK-005.
 - **Blocker** — BLK-005
-- **Next action** — Implement automated security testing and document the requirement for independent penetration testing.
-- **Last updated** — 2026-12-14T22:06:25+05:30
-- **Responsible agent** — Codex
+- **Next action** — Commission an independent penetration test before any server is shared beyond loopback.
+- **Last updated** — 2026-12-14T22:35:13+05:30
+- **Responsible agent** — Buffy
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
 - **Expected files** — server/test_acceptance.py
 - **Required test** — AT-LIM-091

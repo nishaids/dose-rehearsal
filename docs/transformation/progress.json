@@ -2854,20 +2854,24 @@
       "proposed_solution": "Implement automated security testing and document the requirement for independent penetration testing.",
       "priority": "P0",
       "dependencies": [],
-      "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Negative authorization and bundle tests.",
+      "status": "VERIFIED",
+      "implementation": "server/test_security.py runs adversarial HTTP checks: the local action header and same-origin rule, host allow-list, forged and expired sessions, role split, cookie flags, the 9 MB body limit, path and injection probes, non-echoing validation errors and closed schema and documentation routes. The openapi route was found public and is now disabled. The independent penetration test requirement stays recorded in BLOCKERS.md.",
       "modified_files": [
-        "server/test_acceptance.py"
+        "server/app.py",
+        "server/test_security.py"
       ],
-      "tests": [],
+      "tests": [
+        "T-SECURITY"
+      ],
       "evidence": [
-        "server/test_acceptance.py"
+        "server/test_security.py",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Full acceptance outstanding for missing penetration test",
+      "residual_risk": "These are self-authored checks. An independent penetration test and dependency audit are still outstanding under BLK-005.",
       "blocker": "BLK-005",
-      "next_action": "Implement automated security testing and document the requirement for independent penetration testing.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
-      "responsible_agent": "Codex",
+      "next_action": "Commission an independent penetration test before any server is shared beyond loopback.",
+      "last_updated": "2026-12-14T22:35:13+05:30",
+      "responsible_agent": "Buffy",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
         "server/test_acceptance.py"
@@ -5262,6 +5266,20 @@
       "passed": 3,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "T-SECURITY",
+      "tests": [
+        "T-SECURITY"
+      ],
+      "ids": [
+        "LIM-091"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T22:35:13+05:30",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -5283,12 +5301,12 @@
   "current_task": {
     "id": "CRIT-001",
     "status": "NOT_STARTED",
-    "last_action": "BUG-003 verified: a clarification diff now blocks review until a signed reconciliation note is recorded.",
+    "last_action": "LIM-091 verified with 12 adversarial HTTP checks; the public openapi route was closed.",
     "next_action": "Add a two-identifier release step and a frozen handoff for the shared queue.",
     "command": "python -m pytest -q server",
-    "result": "111 passed"
+    "result": "123 passed"
   },
-  "session": "LIM-083, LIM-081 and LIM-085 verified with signed device returns and per-phone PIN. BUG-003 verified with a source-fact diff and signed reconciliation note.",
+  "session": "LIM-083, LIM-081, LIM-085, BUG-003 and LIM-091 verified: signed device returns, per-phone PIN, source-fact reconciliation and automated security checks.",
   "caution": "The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. Never deploy this build for clinical care.",
   "working_tree": "Server returns, 002.sql migration, conftest, store, app and operations edits, plus Android proof, PIN enrollment and the workstation device panel, are in this checkpoint. SQLite v3 applies to new isolated or upgraded installations.",
   "awaiting_clinical_validation": 0,
@@ -5300,8 +5318,8 @@
   "in_progress": 0,
   "not_applicable": 0,
   "not_started": 28,
-  "partially_implemented": 83,
-  "verified": 4,
+  "partially_implemented": 82,
+  "verified": 5,
   "original_limitations": 120,
   "awaiting_external_validation": 3,
   "additional_counts": {
@@ -5321,12 +5339,12 @@
   },
   "failed_tests": [],
   "percentages": {
-    "implementation": 3.33,
-    "engineering_verified": 3.33,
+    "implementation": 4.17,
+    "engineering_verified": 4.17,
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-14T22:32:54+05:30",
+  "last_updated": "2026-12-14T22:35:24+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "4ae3cf0e48d3a69c404f2c7d77facf7784ae5856"
+  "latest_commit": "2641ed098474d58e59f499bc794a52be7a3dee33"
 }

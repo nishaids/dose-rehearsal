@@ -36,3 +36,10 @@ Created development/dose-2-safety from 0b04dcf. Preserved the 19 existing web ch
 - apps/workstation/src/Counter.tsx — The review tab lists each changed source fact with its quote and requires a reconciliation note.
 - Not verified — The new panel was not opened in a browser.
 - Next — CRIT-001, two identifiers before release.
+
+## 2026-12-14T22:35:13+05:30 · Buffy · LIM-091
+
+- server/test_security.py — Added adversarial HTTP tests for the local action header, the same-origin rule, the host allow-list, forged and expired sessions, the role split, cookie flags, the body limit, path and injection probes, error redaction and closed schema routes.
+- server/app.py — Found /openapi.json answering 200 without a session and disabled openapi_url with docs_url and redoc_url.
+- Not verified — No independent penetration test, dependency audit or shared-server hardening. Recorded under BLK-005.
+- Next — CRIT-001, two identifiers before release.

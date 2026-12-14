@@ -1,6 +1,6 @@
 # Dose Rehearsal 2.0 Progress Tracker
 
-2026-12-14T22:32:54+05:30 · Codex · development/dose-2-safety · Git checkpoint 4ae3cf0e48d3a69c404f2c7d77facf7784ae5856
+2026-12-14T22:35:24+05:30 · Codex · development/dose-2-safety · Git checkpoint 2641ed098474d58e59f499bc794a52be7a3dee33
 
 ## Original 120 limitations
 
@@ -13,12 +13,12 @@
 - IN_PROGRESS — 0
 - NOT_APPLICABLE — 0
 - NOT_STARTED — 28
-- PARTIALLY_IMPLEMENTED — 83
-- VERIFIED — 4
+- PARTIALLY_IMPLEMENTED — 82
+- VERIFIED — 5
 
 Awaiting external validation — 3
 
-implementation 3.33% · engineering verified 3.33% · clinical validation 0.0% · production readiness 0.0%
+implementation 4.17% · engineering verified 4.17% · clinical validation 0.0% · production readiness 0.0%
 
 Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering counts VERIFIED only. External percentages count signed-off gates listed in progress.json. Partial includes work underway and unverified implementations.
 
@@ -32,11 +32,11 @@ Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering coun
 | Accessibility | 12 | 0 | 10 | 2 |
 | Patient comprehension | 10 | 0 | 7 | 3 |
 | Offline and mobile | 12 | 1 | 7 | 4 |
-| Security and privacy | 12 | 2 | 8 | 2 |
+| Security and privacy | 12 | 3 | 7 | 2 |
 | Backend and scalability | 10 | 0 | 8 | 2 |
 | UI and performance | 8 | 0 | 7 | 1 |
 | Clinical and commercial readiness | 8 | 0 | 6 | 2 |
-| Total | 120 | 4 | 83 | 33 |
+| Total | 120 | 5 | 82 | 33 |
 
 ## Current task
 
@@ -44,7 +44,7 @@ CRIT-001 · NOT_STARTED · Wrong patient selected by staff.
 
 Require positive match and bind case
 
-Last action — BUG-003 verified: a clarification diff now blocks review until a signed reconciliation note is recorded.
+Last action — LIM-091 verified with 12 adversarial HTTP checks; the public openapi route was closed.
 
 Next action — Add a two-identifier release step and a frozen handoff for the shared queue.
 

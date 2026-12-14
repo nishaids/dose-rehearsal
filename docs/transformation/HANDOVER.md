@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T22:32:54+05:30 · Codex · development/dose-2-safety · Git checkpoint 4ae3cf0e48d3a69c404f2c7d77facf7784ae5856
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T22:35:24+05:30 · Codex · development/dose-2-safety · Git checkpoint 2641ed098474d58e59f499bc794a52be7a3dee33
 
 ## Mission
 
@@ -10,7 +10,7 @@ Continue MASTER_PROMPT.md from LIMITATIONS_REGISTER.md. Keep the existing fictio
 
 ## Completed during this session
 
-LIM-083, LIM-081 and LIM-085 verified with signed device returns and per-phone PIN. BUG-003 verified with a source-fact diff and signed reconciliation note.
+LIM-083, LIM-081, LIM-085, BUG-003 and LIM-091 verified: signed device returns, per-phone PIN, source-fact reconciliation and automated security checks.
 
 See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BLOCKERS.md for unresolved external gates.
 
@@ -20,7 +20,7 @@ CRIT-001 · NOT_STARTED · Wrong patient selected by staff.
 
 Require positive match and bind case
 
-Last action — BUG-003 verified: a clarification diff now blocks review until a signed reconciliation note is recorded.
+Last action — LIM-091 verified with 12 adversarial HTTP checks; the public openapi route was closed.
 
 Next action — Add a two-identifier release step and a frozen handoff for the shared queue.
 
@@ -38,7 +38,7 @@ Technical issue — Instructions reach another patient if safeguards fail.
 
 Last engineering command — python -m pytest -q server
 
-Result — 111 passed
+Result — 123 passed
 
 ## Exact next action
 
