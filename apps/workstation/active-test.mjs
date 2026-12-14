@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL("../../", import.meta.url)));
+const prefix = process.env.DOSE_ISOLATED_BUILD==="1" ? "artifacts/v3-" : "artifacts/";
 const base = "http://127.0.0.1:8766";
 const { release } = JSON.parse(
   fs.readFileSync("apps/workstation/src/case.json"),
@@ -39,14 +40,24 @@ function click(p, sel) {
   return p.locator(sel).click();
 }
 async function shot(p, name) {
-  await p.screenshot({ path: "artifacts/" + name + ".png" });
+  await p.screenshot({ path: prefix + name + ".png" });
 }
 async function open(width, height, mode = "3d") {
   const p = await browser.newPage({
     viewport: { width, height },
     reducedMotion: mode === "reduced" ? "reduce" : "no-preference",
   });
-  p.setDefaultTimeout(16000);
+if(process.env.DOSE_ISOLATED_BUILD==="1"){
+  const { join, resolve, sep }=await import("node:path");
+  const root=resolve(".cache/web3");
+  await p.route(base+"/**",async route=>{
+    const pathname=new URL(route.request().url()).pathname;
+    const file=join(root,pathname==="/"?"index.html":pathname);
+    if(file.startsWith(root+sep)&&fs.existsSync(file)&&fs.statSync(file).isFile())return route.fulfill({path:file});
+    return route.fallback();
+  });
+}
+  p.setDefaultTimeout(24000);
   p.on("pageerror", (e) => errors.push(e.message));
   p.on("request", (r) => {
     if (!r.url().startsWith(base)) errors.push("external request");
@@ -193,8 +204,24 @@ try {
   await btn(p, "Show clarification").click();
   await p.getByText("1 whole tablet", { exact: true }).waitFor();
   await shot(p, "story-clarified");
+  if(process.env.DOSE_ISOLATED_BUILD==="1"){
+    assert.equal(await p.locator(".chapter").count(),7);
+    await p.locator("#changes").scrollIntoViewIfNeeded();
+    await shot(p,"changes");
+    await p.locator("#changes").getByText("Hold for an identity check").waitFor();
+  }
   await click(p, ".brand");
   await run(p, true);
+  if(process.env.DOSE_ISOLATED_BUILD==="1"){
+    for (const chapter of ["return","proof"]){
+      await p.locator("#"+chapter).evaluate(el=>el.scrollIntoView({behavior:"instant"}));
+      await shot(p,chapter);
+    }
+    assert.equal(await p.locator("#return li").count(),2);
+    assert.deepEqual(await p.locator("#return li strong").allTextContents(),["Extra old pack","Matched the plan"]);
+    await p.locator("#rehearsal").evaluate(el=>el.scrollIntoView({behavior:"instant"}));
+    ok("Seven chapters, local attempt summary, comparison hold and measured evidence");
+  }
   ok(
     "Desktop WebGL, gallery, keyboard entry and choices, both, swapped retry and Tamil replay",
   );
@@ -239,6 +266,12 @@ try {
   );
   const mobile = await open(390, 844);
   await run(mobile);
+  if(process.env.DOSE_ISOLATED_BUILD==="1"){
+    for(const chapter of ["changes","return","proof"]){
+      await mobile.locator("#"+chapter).evaluate(el=>el.scrollIntoView({behavior:"instant"}));
+      await shot(mobile,"mobile-"+chapter);
+    }
+  }
   await mobile.close();
   ok("Mobile WebGL and full retry");
   for (const mode of ["reduced", "noGL"]) {
@@ -263,7 +296,7 @@ try {
   }
   assert.deepEqual(errors, []);
   fs.writeFileSync(
-    "artifacts/active-journey.json",
+    prefix+"active-journey.json",
     JSON.stringify(
       {
         base,

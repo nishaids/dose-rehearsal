@@ -1,0 +1,34 @@
+{
+  "transitions": [
+    {
+      "before": "Practice A",
+      "after": "Practice B",
+      "change": "replacement",
+      "hold": true
+    },
+    {
+      "before": "Practice C",
+      "after": "Practice C",
+      "change": "continued",
+      "hold": false
+    },
+    {
+      "before": "Practice D",
+      "after": "Practice D",
+      "change": "discontinued",
+      "hold": false
+    },
+    {
+      "before": null,
+      "after": "Practice E",
+      "change": "started",
+      "hold": false
+    }
+  ],
+  "measured": "2026-12-14",
+  "examples": 60,
+  "quoted": 320,
+  "flagged": 40,
+  "p95": 85.776,
+  "comparisons": 8
+}

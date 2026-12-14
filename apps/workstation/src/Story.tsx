@@ -19,6 +19,7 @@ import {
 import { img } from "./api";
 import story from "./case.json";
 import Practice from "./Practice";
+import study from "./study.json";
 import { useVoice, playOnly } from "./Voice";
 const { plan, release, adaption, device } = story;
 function World() {
@@ -372,6 +373,7 @@ function Transfer({ close }: { close: () => void }) {
 }
 export default function Story() {
   const [transfer, set] = useState(false);
+  const [results, remember] = useState<string[]>([]);
   return (
     <>
       <World />
@@ -411,8 +413,31 @@ export default function Story() {
         </div>
       </section>
       <Review />
+      <section id="changes" className="chapter shift" tabIndex={-1}>
+        <div>
+          <div className="eyebrow"><i/> A fictional comparison</div>
+          <h2>What stays,<br/><em>what changes.</em></h2>
+          <p>Meena’s striped pack was replaced by the ring pack. The pharmacist checks the actual pack before handover.</p>
+          <div className="packPair">
+            <figure><img loading="lazy" width="380" height="220" src="/world/old.webp" alt="Old pack with stripes"/><figcaption>Old · set aside</figcaption></figure>
+            <ArrowRight aria-hidden="true"/>
+            <figure><img loading="lazy" width="380" height="220" src="/world/new.webp" alt="Replacement marked with a ring"/><figcaption>Replacement</figcaption></figure>
+          </div>
+        </div>
+        <div>
+          <h3>Four changes to check</h3>
+          <p>A separate training example. Only the two-pack rehearsal continues below.</p>
+          <dl>{study.transitions.map(x=><div key={x.change}>
+            <dt>{x.change==="replacement"?"Replaced":x.change}</dt>
+            <dd>{x.change==="replacement"?x.before+" → ":""}{x.after}
+            {x.hold&&<small>Hold for an identity check</small>}</dd>
+          </div>)}</dl>
+          <p>Missing pack views block this example from release. Training codes cannot verify physical medicines.</p>
+          <a className="inkBtn" href="#rehearsal">Begin rehearsal <ArrowRight/></a>
+        </div>
+      </section>
       <section id="rehearsal" className="rehearse chapter" tabIndex={-1}>
-        <Practice />
+        <Practice onPractice={remember}/>
       </section>
       <section id="guide" className="homeGuide chapter" tabIndex={-1}>
         <div className="copy">
@@ -454,6 +479,40 @@ export default function Story() {
           </small>
         </div>
         {transfer && <Transfer close={() => set(false)} />}
+      </section>
+      <section id="return" className="chapter resultsSpread" tabIndex={-1}>
+        <div>
+          <div className="eyebrow"><i/> Back at the counter</div>
+          <h2>What did<br/><em>Meena show?</em></h2>
+          <p>A signed Android return lets staff check the device and revision, see the choices and decide what to explain next.</p>
+          <a className="inkBtn" href="#counter">Open staff follow-up <ArrowUpRight/></a>
+        </div>
+        <div>
+          <h3>This browser rehearsal</h3>
+          <p>Local preview only. Nothing here was sent to a pharmacist.</p>
+          {results.length ? <ol>{results.map((r,i)=><li key={i}><span>Attempt {i+1}</span><strong>{r}</strong></li>)}</ol>
+          : <p><a href="#rehearsal">Try the pack choices <ArrowRight/></a> to see your result here.</p>}
+          <details><summary>What came back from Android?</summary>
+            <p>In a separate emulator test, the workstation verified the signed receipt and both attempts. It recorded an extra old pack, then a match. The same return counted once, and a revoked phone was rejected.</p>
+            <p>Test T3-PROOF-1 · Synthetic revision 1. The revision 4 guide above is a separate recording demonstration.</p>
+          </details>
+        </div>
+      </section>
+      <section id="proof" className="chapter proofSpread" tabIndex={-1}>
+        <div>
+          <div className="eyebrow"><i/> Engineering evidence · {study.measured}</div>
+          <h2>What we<br/><em>checked.</em></h2>
+          <p>All cases are fictional. Independent clinical, language, security and physical-device reviews remain open.</p>
+        </div>
+        <div>
+          <dl>
+            <div><dt>{study.examples}</dt><dd>Generated notes tested locally. {study.flagged} flagged for review and {study.quoted} populated fields linked to source quotes.</dd></div>
+            <div><dt>{Math.round(study.p95)} ms</dt><dd>95th percentile response time for two simulated staff members on a temporary clinic.</dd></div>
+            <div><dt>{study.comparisons}</dt><dd>Public product and study comparisons. No head-to-head clinical study.</dd></div>
+          </dl>
+          <p>Staff can inspect the test history and open risks under Evidence in the workspace.</p>
+          <a href="#home">Return to the counter <ArrowRight/></a>
+        </div>
       </section>
     </>
   );

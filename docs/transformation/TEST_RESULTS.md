@@ -200,3 +200,19 @@ python -m pytest -q server — 228 passed, 0 failed, no skips. 186.36 s. One Sta
 ## 2026-12-15T00:02:54+05:30 · Codex · T3-ACTIVE-1 · LIM-057 LIM-062 LIM-106 LIM-107 LIM-110
 
 DOSE_ISOLATED_BUILD=1 node apps/workstation/active-test.mjs — 7 passed, 0 failed, no skips. Before seven chapters, isolated frontend served via interception on 8766. Verified all eight revision 4 preview hashes, desktop and mobile WebGL, reduced motion, no WebGL, error types and keyboard. CTA visible 371/305/357/367 ms respectively. 33 draws, 4142 triangles, nine textures and 33 geometries.
+
+## 2026-12-15T00:20:50+05:30 · Buffy · T3-V8-1 · CRIT-021 CRIT-001 LIM-083 LIM-085 LIM-091
+
+python -m pytest -q server — 232 passed, 0 failed, no skips. 176.63 s. One Starlette deprecation. Includes server/test_intervention.py, four tests, and the earlier 228. The suite collection is the authority; the earlier report of 228 did not include the follow-up tests.
+
+## 2026-12-15T00:20:50+05:30 · Buffy · T3-FOLLOWUP-1 · CRIT-021
+
+python -m pytest -q server/test_intervention.py — 4 passed, 0 failed, no skips. Unenrolled return refused (404), unsigned return never enters the signed queue, needsAttention counts then clears, duplicate and premature closure refused (409, 422), old revision cannot be rehearsed again, other staff 404 and presenter 403, case version unchanged.
+
+## 2026-12-15T00:20:50+05:30 · Buffy · T3-WEB-2 · CRIT-021 CRIT-001 CRIT-005 CRIT-007 CRIT-020
+
+DOSE_ISOLATED_BUILD=1 node apps/workstation/browser-test.mjs — 16 passed, 0 failed, no skips, exit 0. Isolated Vite build 6.19 s, exit 0. Includes "Verified practice import, staff escalation and independent local review history" and "Signed test-device enrollment and stale withdrawal receipt escalation". Local artifact artifacts/counter-follow-up.png. No physical device was used.
+
+## 2026-12-15T00:20:50+05:30 · Buffy · Android JVM baseline
+
+gradlew.bat testDebugUnitTest --offline — BUILD SUCCESSFUL, 29 tasks up to date, 3 s. Up-to-date tasks only; no test was re-executed in this run.

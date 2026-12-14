@@ -118,3 +118,14 @@ Authenticated GET /api/engineering reads an allowlist of tracker fields and meas
 ## 2026-12-15T00:02:54+05:30 · Codex · Signing key v7
 
 Preserve original public key while wrapping PKCS#8 locally. On Windows use a domain-separated secret derived from DPAPI-protected key material. Require verified legacy signatures and matching public key at startup. Never automatically replace a missing issuer. Restore sessions cleared and queued work interrupted. T3-V7-1 passed.
+
+## 2026-12-15T00:04:31+05:30 · Codex · Seven-chapter build
+
+Added comparison, follow-up and measured evidence. Public results derive only from local selections. Comparison source is the same synthetic transition model as the workstation. No private API imports. Endpoint review found results received before supersession still counted as current.
+
+## 2026-12-15T00:20:50+05:30 · Buffy · Audit and CRIT-021
+
+- docs/transformation/PROGRESS_AUDIT.md — Exact audit of 162 records against Git and measured runs: 1 verified original limitation, 119 remaining, 42 additional records, 148 remaining tasks by priority, 0.83% engineering, 0% clinical.
+- CRIT-021 VERIFIED — server/operations.py marks older revisions superseded and recomputes them against the latest, counts signed mismatch or help events that still need staff follow-up, and returns the recorded disposition. server/app.py adds the pharmacist review route with the case version and previous audit id, refuses duplicate or premature closure, and answers localOnly. apps/workstation/src/Intervention.tsx records the disposition and states that no phone is notified.
+- Not verified — Response times, telephone escalation and night staffing. No independent security review of the route.
+- Next — CRIT-014, unverified clock or time zone before scheduling.

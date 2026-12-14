@@ -74,11 +74,13 @@ const steps = ["pack", "amount", "time"];
 export default function Practice({
   plan = story.plan,
   onDone,
+  onPractice,
   audio,
   revision = story.plan.revision,
 }: {
   plan?: Plan;
   onDone?: (a: Answer[], help: string[]) => void;
+  onPractice?: (results:string[])=>void;
   audio?: string;
   revision?: number;
 }) {
@@ -102,6 +104,7 @@ export default function Practice({
         .map((key) => issues[key])
         .join(" · ") || "Matched the plan",
   );
+  useEffect(()=>{onPractice?.(results)},[attempts,onPractice]);
   const mismatch = results.at(-1) || "",
     silent = mismatch === "Help requested";
   const cue = diff

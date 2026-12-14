@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-15T00:02:54+05:30 · Codex · development/dose-2-safety · Git checkpoint 84cd46ef2f0a3ccb229ef61b301c200ca25dfe6c
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-15T00:20:50+05:30 · Buffy · development/dose-2-safety · Git checkpoint fbf2f7e786261d4cb88e53fb02b5a9603744fd65
 
 ## Mission
 
@@ -10,43 +10,43 @@ Continue MASTER_BUILD_DIRECTIVE_V3.md and MASTER_PROMPT.md from LIMITATIONS_REGI
 
 ## Completed during this session
 
-Issuer v7 tested in disposable clinics. Confirmed public audio hashes and existing story on isolated build. New story in progress.
+Audited 162 records against Git and measured evidence, recorded CRIT-021 staff follow-up, and continued the P0 queue at CRIT-014.
 
 See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BLOCKERS.md for unresolved external gates.
 
 ## Current task
 
-LIM-106 · IN_PROGRESS · Cinematic interface obstructing tasks
+CRIT-014 · IN_PROGRESS · Incorrect date or clock interpretation.
 
-Separate storytelling, clinical operations and patient interfaces.
+Require explicit timing policy
 
-Last action — Reviewed the reference frames and 3D composition. Verified the prior build at desktop and mobile.
+Last action — Audited the repository and recorded CRIT-021 as verified.
 
-Next action — Finish the seven-chapter story and verify the rehearsal and handoff without exposing private data.
+Next action — Reject an unverified clock or time zone before a reminder is scheduled.
 
-Files — apps/workstation/src/Story.tsx, apps/workstation/src/story.css, apps/workstation/active-test.mjs
+Files — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
 
 Dependencies — —
 
-Verification remaining — No judgment required to find the primary action. Keyboard, 320px and no WebGL must still work. Use measured fictional data.
+Verification remaining — Simulate clock conversion. Verify check clock and zone and suspend scheduling for review.
 
 ## Current incomplete task
 
-LIM-106 · Separate staff route, presentation and text-free practice.
+CRIT-014 · No implementation identified for this requirement.
 
-Technical issue — Full acceptance outstanding for cinematic interface obstructing tasks
+Technical issue — Mistimed cue if safeguards fail.
 
-Last engineering command — node apps/workstation/active-test.mjs
+Last engineering command — python -m pytest -q server
 
-Result — T3-ACTIVE-1 passed.
+Result — 232 passed; isolated browser suite 16 groups passed.
 
 ## Exact next action
 
-Finish the seven-chapter story and verify the rehearsal and handoff without exposing private data.
+Reject an unverified clock or time zone before a reminder is scheduled.
 
 ## Pending tasks
 
-CRIT-001, CRIT-008, CRIT-009, CRIT-011, CRIT-013, CRIT-014, CRIT-015, CRIT-016, CRIT-017, CRIT-018, CRIT-019, CRIT-020. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
+CRIT-014, CRIT-001, CRIT-008, CRIT-009, CRIT-011, CRIT-013, CRIT-015, CRIT-016, CRIT-017, CRIT-018, CRIT-019, CRIT-020. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
 
 ## Known errors and blockers
 
@@ -54,7 +54,7 @@ Open test failures — —. Keep PID 9652, live dist, local credentials and revi
 
 ## Uncommitted changes
 
-Seven-chapter story work pending. Live PID 9652 untouched.
+Checkpoint pending for the audited follow-up work.
 
 ## Important decisions
 
@@ -62,7 +62,7 @@ See ARCHITECTURE_DECISIONS.md. No real records or paid calls. The local keyword 
 
 ## Verification required
 
-No judgment required to find the primary action. Keyboard, 320px and no WebGL must still work. Use measured fictional data. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
+Simulate clock conversion. Verify check clock and zone and suspend scheduling for review. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
 
 ## Instructions for the next agent
 

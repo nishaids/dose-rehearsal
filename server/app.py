@@ -207,6 +207,7 @@ SECURITY_EVENTS = (
     "patient merged",
     "merge requested",
     "product checked",
+    "staff intervention",
     "sessions revoked",
     "roster decision",
     "source reconciliation",
@@ -354,7 +355,7 @@ def patient_summary(c, cid, clinic):
 
 
 class Version(Strict):
-    version: int
+    version: int = Field(strict=True, ge=1)
 
 
 class Edit(Version):
@@ -868,7 +869,7 @@ def merge_patient(patient_id: str, p: Merge, u=Depends(staff)):
 
 
 class Release(Identity):
-    version: int
+    version: int = Field(strict=True, ge=1)
     patient: uuid.UUID
     confirmed: Literal[True]
 
@@ -1003,6 +1004,50 @@ def signed_return(cid: str, p: returns.Envelope, u=Depends(staff)):
             lambda db, summary, _: save_session(db, summary, u),
             Summary,
         )
+
+
+class Intervention(Version):
+    previous: int = Field(strict=True, ge=0)
+    action: Literal["rehearse_again", "escalate", "review_complete"]
+    reason: str = Field(min_length=20, max_length=300)
+
+
+@app.post("/api/cases/{cid}/follow-up/{event_id}")
+def intervene(cid: str, event_id: uuid.UUID, p: Intervention, u=Depends(staff)):
+    with authorized_write(u) as c:
+        r = case(c, cid, u, p.version)
+        member = professionals.authorize(c, u["name"], u["clinic"], "review")
+        event = c.execute(
+            """SELECT r.data,r.rev FROM results r JOIN device_returns d
+            ON d.event_id=r.id AND d.case_id=r.case_id AND d.rev=r.rev AND d.kind='practice'
+            WHERE r.case_id=? AND r.id=?""", (cid, str(event_id))
+        ).fetchone()
+        if not event:
+            raise HTTPException(404, "Verified device practice unavailable")
+        data = json.loads(event["data"])
+        if not (data["help"] or any(data["scores"])):
+            raise HTTPException(422, "No recorded mismatch or assistance request")
+        previous = c.execute(
+            """SELECT id,data FROM audit WHERE case_id=? AND event='staff intervention'
+               AND json_extract(data,'$.result')=? ORDER BY id DESC LIMIT 1""",
+            (cid, str(event_id)),
+        ).fetchone()
+        if p.previous != (previous["id"] if previous else 0):
+            raise HTTPException(409, "Another staff member responded. Refresh follow-up.")
+        if previous and json.loads(previous["data"])["action"] == "review_complete":
+            raise HTTPException(409, "This review has already been completed")
+        if not previous and p.action == "review_complete":
+            raise HTTPException(422, "Record the intervention before marking the review complete")
+        state = pointer(c, cid, event["rev"])["state"]
+        if p.action == "rehearse_again" and state == "current":
+            author = c.execute("SELECT manifest FROM revisions WHERE case_id=? AND rev=?", (cid,event["rev"])).fetchone()
+            product.require_release(c,r,json.loads(author[0]))
+        if p.action == "rehearse_again" and state != "current":
+            raise HTTPException(409, "Previous plan. Escalate for a current plan check.")
+        s.audit(c, cid, u["name"], "staff intervention",
+                dict(result=str(event_id),revision=event["rev"],state=state,subject=member["subject"],
+                     action=p.action,reason=p.reason,previous=p.previous,caseVersion=r["version"]))
+        return dict(action=p.action, localOnly=True)
 
 
 @app.get("/api/cases/{cid}/revision-audio/{rev}")

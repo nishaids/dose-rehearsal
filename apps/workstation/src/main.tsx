@@ -13,8 +13,11 @@ import "./staff.css";
 const chapters = [
   ["home", "The story"],
   ["notes", "Review"],
+  ["changes", "Changes"],
   ["rehearsal", "Rehearsal"],
   ["guide", "At home"],
+  ["return", "Follow-up"],
+  ["proof", "Evidence"],
 ];
 function Brand() {
   return (

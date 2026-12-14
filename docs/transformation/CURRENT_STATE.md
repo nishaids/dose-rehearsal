@@ -1,6 +1,6 @@
 # Current state
 
-2026-12-15T00:02:54+05:30 · Codex · development/dose-2-safety · Git checkpoint 84cd46ef2f0a3ccb229ef61b301c200ca25dfe6c
+2026-12-15T00:20:50+05:30 · Buffy · development/dose-2-safety · Git checkpoint fbf2f7e786261d4cb88e53fb02b5a9603744fd65
 
 ## Runtime and recovery
 
@@ -27,20 +27,20 @@ The local deterministic extractor stays active. OCR is fixture-based English. Ex
 
 ## Current task
 
-LIM-106 · IN_PROGRESS · Cinematic interface obstructing tasks
+CRIT-014 · IN_PROGRESS · Incorrect date or clock interpretation.
 
-Separate storytelling, clinical operations and patient interfaces.
+Require explicit timing policy
 
-Last action — Reviewed the reference frames and 3D composition. Verified the prior build at desktop and mobile.
+Last action — Audited the repository and recorded CRIT-021 as verified.
 
-Next action — Finish the seven-chapter story and verify the rehearsal and handoff without exposing private data.
+Next action — Reject an unverified clock or time zone before a reminder is scheduled.
 
-Files — apps/workstation/src/Story.tsx, apps/workstation/src/story.css, apps/workstation/active-test.mjs
+Files — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
 
 Dependencies — —
 
-Verification remaining — No judgment required to find the primary action. Keyboard, 320px and no WebGL must still work. Use measured fictional data.
+Verification remaining — Simulate clock conversion. Verify check clock and zone and suspend scheduling for review.
 
 Keep PID 9652, live dist, local credentials and revision 4 unchanged. Never use old code against upgraded data. Do not push.
 
-Seven-chapter story work pending. Live PID 9652 untouched.
+Checkpoint pending for the audited follow-up work.

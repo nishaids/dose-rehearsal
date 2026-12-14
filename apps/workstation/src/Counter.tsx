@@ -1,3 +1,4 @@
+import Intervention from "./Intervention";
 import { useEffect, useState } from "react";
 import { api, img, err, Answer } from "./api";
 import Practice from "./Practice";
@@ -1196,8 +1197,9 @@ export default function Counter() {
                       <ReactMetric key={k} k={k} v={v} />
                     ))}
                 </dl>
+                {metrics.needsAttention!==undefined&&<p role="status">Signed returns awaiting follow-up · {metrics.needsAttention}</p>}
                 {metrics.sessions.map((r: any) => (
-                  <p key={r.id}>
+                  <div className="returnedSession" key={r.id}><p>
                     {r.role} · revision {r.revision} · {r.deviceVerified ? "Signed device" : "Unverified source"} ·{" "}
                     {r.scores.map((v: string[], i: number) => (
                       <span key={i}>
@@ -1207,7 +1209,11 @@ export default function Counter() {
                     ))}
                     {r.help?.length > 0 &&
                       " · Help — " + r.help.join(", ").replaceAll("_", " ")}
+                  {r.superseded&&" · Earlier revision, excluded from current totals"}
                   </p>
+                  {metrics.needsAttention!==undefined&&<Intervention url={url} version={cs.version} result={r} hold={cs.packHold}
+                    refresh={async()=>impact(await api(url+"/impact"))}/>}
+                  </div>
                 ))}
               </>
             )}

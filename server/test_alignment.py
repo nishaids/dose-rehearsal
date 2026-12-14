@@ -38,13 +38,13 @@ def test_superseded_session_is_flagged_and_excluded(env, tmp_path):
 
     stale = c.post("/api/results", json=session(1))
     assert stale.status_code == 200, stale.text
-    assert c.get(u + "/impact").json()["patientSessions"] == 1
+    assert c.get(u + "/impact").json()["patientSessions"] == 0
 
     impact = c.get(u + "/impact").json()
-    assert impact["supersededSessions"] == 1
+    assert impact["supersededSessions"] == 2
     assert impact["supersededRevisions"] == [1]
-    assert impact["attempts"] == 2
-    assert [r["superseded"] for r in impact["sessions"]] == [False, True]
+    assert impact["attempts"] == 0
+    assert [r["superseded"] for r in impact["sessions"]] == [True, True]
     assert impact["sessions"][1]["latestRevision"] == 2
 
 

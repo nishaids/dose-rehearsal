@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { unzipSync } from "fflate";
-import { createHash, generateKeyPairSync, sign } from "node:crypto";
+import { createHash, generateKeyPairSync, sign, randomUUID } from "node:crypto";
 process.chdir(fileURLToPath(new URL("../../", import.meta.url)));
 const base = "http://127.0.0.1:8766";
 const { plan } = JSON.parse(fs.readFileSync("apps/workstation/src/case.json"));
@@ -244,6 +244,25 @@ try {
   await page.locator(".handoff input[type=file]").setInputFiles({name:"receipt.json",mimeType:"application/json",buffer:receipt});
   await button("Pair and verify receipt").click();
   await page.getByText(/Signed installation receipt received/).waitFor();
+  if(process.env.DOSE_ISOLATED_BUILD==="1"){
+    const signed = Buffer.from(JSON.stringify({...JSON.parse(payload.toString()),type:"practice",
+      summary:{caseId:manifest.caseId,revision:1,id:randomUUID(),role:"patient",practiceDate:new Date().toISOString().slice(0,10),
+      attempts:[{choice:"both",amount:1,time:"evening"},{choice:"new",amount:1,time:"evening"}],help:["staff"]}}));
+    const envelope = Buffer.from(JSON.stringify({publicKey:pub.toString("base64"),payload:signed.toString("base64"),
+      signature:sign("sha256",signed,keys.privateKey).toString("base64")}));
+    await page.locator(".handoff input[type=file]").setInputFiles({name:"practice.json",mimeType:"application/json",buffer:envelope});
+    await button("Verify signed file").click();
+    await page.getByText(/Signed returns awaiting follow-up · 1/).waitFor();
+    for (const action of ["escalate","review_complete"]){
+      await page.getByText("Record staff follow-up").click();
+      await page.getByLabel("Staff action").selectOption(action);
+      await page.getByLabel("Follow-up note without identifiers").fill("Fictional supervised review for the two-pack choice.");
+      await button("Save local follow-up").click();
+      await page.getByText("checker · "+action.replaceAll("_"," ")+" · Fictional",{exact:false}).waitFor();
+    }
+    await page.getByText(/Signed returns awaiting follow-up · 0/).waitFor();
+    ok("Verified practice import, staff escalation and independent local review history");
+  }
   await snap("follow-up");
   await button("Safety").click();
   await page.getByText("Authorization history").click();

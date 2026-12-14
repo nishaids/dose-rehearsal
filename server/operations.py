@@ -267,10 +267,19 @@ def install(app, staff, case):
     def impact(cid: str, u=Depends(staff)):
         with s.db() as c:
             case(c, cid, u)
+            latest = c.execute("SELECT max(rev) FROM revisions WHERE case_id=?", (cid,)).fetchone()[0]
+            actions = {}
+            for event in c.execute(
+                "SELECT id,actor,data,at FROM audit WHERE case_id=? AND event='staff intervention' ORDER BY id", (cid,)
+            ):
+                info = json.loads(event["data"])
+                actions[info["result"]] = dict(id=event["id"], actor=event["actor"], at=event["at"],
+                                                action=info["action"], reason=info["reason"])
             sessions = [
-                {**json.loads(r[0]), "deviceVerified": bool(r[1])}
+                {**json.loads(r[0]), "deviceVerified": bool(r[1]), "superseded":r[3] != latest,
+                 "latestRevision":latest, "intervention":actions.get(r[2])}
                 for r in c.execute(
-                    "SELECT r.data,d.event_id FROM results r LEFT JOIN device_returns d ON d.event_id=r.id AND d.case_id=r.case_id AND d.rev=r.rev AND d.kind='practice' WHERE r.case_id=? ORDER BY r.at",
+                    "SELECT r.data,d.event_id,r.id,r.rev FROM results r LEFT JOIN device_returns d ON d.event_id=r.id AND d.case_id=r.case_id AND d.rev=r.rev AND d.kind='practice' WHERE r.case_id=? ORDER BY r.at",
                     (cid,),
                 )
             ]
@@ -285,6 +294,9 @@ def install(app, staff, case):
         tried = [r for r in patients if r["attempts"]]
         return dict(
             sessions=sessions,
+            needsAttention=sum(bool(row["deviceVerified"] and
+                (row["help"] or any(row["scores"])) and
+                (row["intervention"] or {}).get("action") != "review_complete") for row in sessions),
             participants=int(bool(patients)),
             patientSessions=len(patients),
             signedDeviceSessions=sum(r["deviceVerified"] for r in current),

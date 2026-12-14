@@ -439,3 +439,7 @@
 .engineering input,.engineering select {width:100%; min-width:0}
 .engineering h3 {margin-top:1.5rem}
 .engineering a {text-decoration:underline; color:#185654}
+
+.returnedSession {border-top:1px solid #bccdc7;padding-block:.6rem;overflow-wrap:anywhere}
+.returnedSession form {display:grid;gap:1rem;max-width:42rem}
+.returnedSession :is(input,select) {display:block;width:100%;min-width:0}

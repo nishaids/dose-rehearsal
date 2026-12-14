@@ -3266,7 +3266,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Require explicit timing policy
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
+- **Status** — IN_PROGRESS
 - **Implementation** — No implementation identified for this requirement.
 - **Modified files** — —
 - **Tests** — —
@@ -3469,27 +3469,27 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Never claim delivery offline
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Delayed intervention if safeguards fail.
+- **Status** — VERIFIED
+- **Implementation** — Staff follow-up now lists only enrolled signed device practice events that carry a help request or a recorded mismatch. A pharmacist with the review role records the disposition with the case version and the previous audit id, so a second staff member must refresh. Duplicate closure and premature closure are refused. Older-revision results are marked superseded and recomputed against the latest revision, so they leave the current totals without losing history. The response carries localOnly and the panel states that no phone is notified.
+- **Modified files** — server/app.py, server/operations.py, apps/workstation/src/Counter.tsx, apps/workstation/src/Intervention.tsx, server/test_intervention.py, apps/workstation/browser-test.mjs
+- **Tests** — AT-CRIT-021
+- **Evidence** — server/test_intervention.py, artifacts/counter-follow-up.png
+- **Residual risk** — A local record is not contact with the person. Urgent escalation still depends on staff reaching a verified telephone number, and no delivery is claimed offline. Nightly staffing and response times are untested.
 - **Blocker** — —
-- **Next action** — Never claim delivery offline
-- **Last updated** — 2026-12-14T22:06:25+05:30
-- **Responsible agent** — Codex
+- **Next action** — None for engineering. Staff response times and phone escalation remain clinical work.
+- **Last updated** — 2026-12-15T00:20:50+05:30
+- **Responsible agent** — Buffy
 - **Commit** — —
-- **Expected files** — server/app.py
+- **Expected files** — server/operations.py, server/app.py, apps/workstation/src/Counter.tsx, server/test_intervention.py
 - **Required test** — AT-CRIT-021
-- **Acceptance** — Simulate unsent request. Verify explicit delivery state and provide locally verified backup contact.
+- **Acceptance** — Only enrolled signed events can receive staff disposition. Require current role and optimistic event version, reject duplicate closure and preserve historical evidence. Never claim remote delivery.
 - **Human approval** — Clinical safety and security leads
 - **Cause** — Unsent request
 - **Harm** — Delayed intervention
 - **Detection** — Explicit delivery state
 - **Mitigation** — Provide locally verified backup contact
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-V8-1', 'T3-FOLLOWUP-1'], 'end_to_end': ['T3-WEB-2'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-022 · Lost or stolen shared devices.
 
