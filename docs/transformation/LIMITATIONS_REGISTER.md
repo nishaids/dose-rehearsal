@@ -1859,7 +1859,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Next action** — Plan a patient-contact escalation route for unreachable devices.
 - **Last updated** — 2026-12-14T22:26:27+05:30
 - **Responsible agent** — Buffy
-- **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
+- **Commit** — ba6d073
 - **Expected files** — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
 - **Required test** — AT-LIM-081
 - **Acceptance** — Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.
@@ -1905,7 +1905,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Next action** — Obtain independent review of the return envelope and the SQLite v3 migration.
 - **Last updated** — 2026-12-14T22:26:27+05:30
 - **Responsible agent** — Buffy
-- **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
+- **Commit** — ba6d073
 - **Expected files** — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
 - **Required test** — AT-LIM-083
 - **Acceptance** — Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.
@@ -1951,7 +1951,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Next action** — Replace the per-phone PIN with per-staff credentials under LIM-086 and LIM-113.
 - **Last updated** — 2026-12-14T22:26:27+05:30
 - **Responsible agent** — Buffy
-- **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
+- **Commit** — ba6d073
 - **Expected files** — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
 - **Required test** — AT-LIM-085
 - **Acceptance** — Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.

@@ -2539,7 +2539,7 @@
       "next_action": "Plan a patient-contact escalation route for unreachable devices.",
       "last_updated": "2026-12-14T22:26:27+05:30",
       "responsible_agent": "Buffy",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": "ba6d073",
       "expected_files": [
         "server/returns.py",
         "server/002.sql",
@@ -2613,7 +2613,7 @@
       "next_action": "Obtain independent review of the return envelope and the SQLite v3 migration.",
       "last_updated": "2026-12-14T22:26:27+05:30",
       "responsible_agent": "Buffy",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": "ba6d073",
       "expected_files": [
         "server/returns.py",
         "server/002.sql",
@@ -2684,7 +2684,7 @@
       "next_action": "Replace the per-phone PIN with per-staff credentials under LIM-086 and LIM-113.",
       "last_updated": "2026-12-14T22:26:27+05:30",
       "responsible_agent": "Buffy",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": "ba6d073",
       "expected_files": [
         "server/returns.py",
         "server/002.sql",
@@ -5301,7 +5301,7 @@
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-14T22:26:46+05:30",
+  "last_updated": "2026-12-14T22:27:05+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "8703ff8ded17fcbe7aa9f27a3f20f84f629199d3"
+  "latest_commit": "ba6d0730ecf6aa0c9386741e637411f732449bfa"
 }
