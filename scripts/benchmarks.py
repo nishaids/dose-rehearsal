@@ -62,6 +62,52 @@ def run_local():
                 quoted=covered, populated=present, latencyMs=stats(elapsed))
 
 
+def mixed_workload(app, primary, home):
+    from fastapi.testclient import TestClient
+    from scripts.walking import fixture_bundle, login_as
+    from server import store as s
+    from server.test_returns import sign, pub, sample
+    from cryptography.hazmat.primitives.asymmetric import ec
+    plan = fixture_bundle(Path(home) / "synthetic.dose")
+    case = "/api/cases/" + s.CASE
+    key = ec.generate_private_key(ec.SECP256R1())
+    receipt = sign(key,plan)
+    primary.post(case+"/device",json=dict(fingerprint=s.sha(pub(key)),proof=receipt)).raise_for_status()
+    other = login_as(TestClient(app, headers={"x-dose-action":"local"}), "checker")
+    version = primary.get(case).json()["version"]
+    tasks = []
+    for i in range(10):
+        tasks.extend([
+            (primary, "GET", case, None),
+            (other, "POST", case+"/signed-return", receipt),
+            (primary, "POST", case+"/signed-return", sign(key,plan,sample())),
+            (other, "POST", case+"/jobs", dict(kind="gemini",confirmedSynthetic=True,
+                version=version,image="after" if i%2 else "before")),
+        ])
+    def run(task):
+        session, method, path, payload = task
+        start = time.perf_counter()
+        session.request(method,path,json=payload).raise_for_status()
+        return (time.perf_counter()-start)*1000
+    try:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            result=stats(list(pool.map(run,tasks)))
+        until=time.monotonic()+10
+        while time.monotonic()<until:
+            with s.db() as db:
+                jobs=db.execute("SELECT status,result FROM jobs").fetchall()
+            if len(jobs)==2 and all(r["status"]=="finished" for r in jobs):
+                break
+            time.sleep(.1)
+        assert len(jobs)==2 and all(json.loads(r["result"])["state"]=="local fallback" for r in jobs)
+        with s.db() as db:
+            counts = dict(db.execute("SELECT kind,count(*) FROM device_returns GROUP BY kind"))
+        assert counts == {"practice":10,"receipt":1}
+        return dict(requestMs=result,distinctReturns=counts,fallbackJobs=len(jobs),staff=2,workers=4)
+    finally:
+        other.close()
+
+
 def bench(home):
     os.environ["DOSE_DATA"] = home
     for k in tuple(os.environ):
@@ -87,7 +133,7 @@ def bench(home):
         with s.db() as db:
             sql = "SELECT * FROM jobs WHERE clinic=? ORDER BY created DESC"
             query = [r[3] for r in db.execute("EXPLAIN QUERY PLAN "+sql, ("counter",))]
-        return dict(at=now(),local=run_local(),coldEvidenceMs=round(cold,3),
+        return dict(at=now(),mixed=mixed_workload(app, client, home),local=run_local(),coldEvidenceMs=round(cold,3),
                     apiMs=single,concurrentMs=parallel,jobsPlan=query)
 
 

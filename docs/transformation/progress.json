@@ -4846,7 +4846,7 @@
       "proposed_solution": "Bind formulation and images",
       "priority": "P0",
       "dependencies": [],
-      "status": "PARTIALLY_IMPLEMENTED",
+      "status": "IN_PROGRESS",
       "implementation": "domain.identity_check compares the eight product identity attributes of a dispensed product with the prescription. A correct ingredient with a different formulation, strength, unit or route is a mismatch, and any unread attribute is uncertain. The v2 comparison flags quarantine_product and wrong_formulation on the affected line and the counter shows the quarantine reason.",
       "modified_files": [
         "server/domain.py",
@@ -4862,16 +4862,19 @@
       ],
       "residual_risk": "The check compares recorded attributes only. There is no product registry or scanned-label reader, and v2 issuance does not exist, so quarantine is a review flag rather than a physical hold.",
       "blocker": null,
-      "next_action": "Exercise quarantine from the browser",
-      "last_updated": "2026-12-14T23:42:02+05:30",
+      "next_action": "Bind a checked synthetic counter product to review, issuance and frozen download. Exercise wrong strength, unknown code, replaced authority and withdrawal.",
+      "last_updated": "2026-12-14T23:51:25+05:30",
       "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
-        "server/domain.py",
-        "server/transitions.py"
+        "server/product.py",
+        "server/app.py",
+        "server/professionals.py",
+        "apps/workstation/src/Counter.tsx",
+        "server/test_product.py"
       ],
       "required_test": "AT-CRIT-003",
-      "acceptance": "Simulate look-alike product. Verify compare product attributes and quarantine uncertain product.",
+      "acceptance": "No review on uncertain product. Subsequent quarantine blocks older exports. Preserve signed withdrawal and test a corrected match.",
       "human_approval": "Clinical safety and security leads",
       "cause": "Look-alike product",
       "harm": "Unintended formulation",
@@ -7170,6 +7173,40 @@
       "passed": 184,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "T3-GUARDS-1",
+      "tests": [
+        "T3-GUARDS-1"
+      ],
+      "ids": [
+        "CRIT-007",
+        "CRIT-010",
+        "CRIT-012",
+        "LIM-038"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T23:51:25+05:30",
+      "passed": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T3-BENCH-1",
+      "tests": [
+        "T3-BENCH-1"
+      ],
+      "ids": [
+        "LIM-099",
+        "LIM-096",
+        "LIM-021",
+        "CRIT-008"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T23:51:25+05:30",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -7189,16 +7226,16 @@
     }
   },
   "current_task": {
-    "id": "CRIT-007",
+    "id": "CRIT-003",
     "status": "IN_PROGRESS",
-    "last_action": "Observed unsupported text outside recognized spans disappears when a clarification is added.",
-    "next_action": "Benchmark the local extractor, cover unsafe source phrases, negative wording, invalid decimals and ambiguity. Measure evidence route before and after.",
-    "command": "Get-Content server/domain.py",
-    "result": "Cross-check both sources independently of clarification."
+    "last_action": "Found transition comparison isolated from active plan signing.",
+    "next_action": "Bind a checked synthetic counter product to review, issuance and frozen download. Exercise wrong strength, unknown code, replaced authority and withdrawal.",
+    "command": "Get-Content server/bundle.py",
+    "result": "Existing comparison example alone cannot prevent a wrong product issue."
   },
-  "session": "v6 identity and supervised duplicate checks verified. Additional source and measurement changes in progress.",
+  "session": "T3-GUARDS-1 and T3-BENCH-1 recorded. Product gate underway. Repeat full regression after integration.",
   "caution": "Keep PID 9652, live dist, local credentials and revision 4 unchanged. Never use old code against upgraded data. Do not push.",
-  "working_tree": "Local implementation checkpoint. Benchmark, source and comparison work pending.",
+  "working_tree": "Source guards and benchmark changes. Competitor review staged separately.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
@@ -7214,9 +7251,9 @@
   "awaiting_external_validation": 4,
   "additional_counts": {
     "additional_critical_risks": {
-      "PARTIALLY_IMPLEMENTED": 5,
+      "PARTIALLY_IMPLEMENTED": 4,
       "VERIFIED": 4,
-      "IN_PROGRESS": 1,
+      "IN_PROGRESS": 2,
       "NOT_STARTED": 19
     },
     "gaps": {
@@ -7236,7 +7273,7 @@
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-14T23:49:58+05:30",
+  "last_updated": "2026-12-14T23:51:25+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "f5b14c26d7bf147d699409f08b437ca2d3f70c0c"
+  "latest_commit": "297f9d8627e74760865beb3ff2ef14fb09482087"
 }

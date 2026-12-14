@@ -164,3 +164,11 @@ DOSE_ISOLATED_BUILD=1 node apps/workstation/browser-test.mjs — 13 passed, 0 fa
 ## 2026-12-14T23:49:58+05:30 · Codex · T3-MERGE-1 · CRIT-001 CRIT-002 CRIT-004 CRIT-005 LIM-088 LIM-092 CRIT-025
 
 .venv/Scripts/python.exe -m pytest -q server — 184 passed, 0 failed, no skips. 159.26 s, one deprecation warning. Includes unrelated source, expiry, staff generation and case mutation. Does not include later source guard tests.
+
+## 2026-12-14T23:51:25+05:30 · Codex · T3-GUARDS-1 · CRIT-007 CRIT-010 CRIT-012 LIM-038
+
+python -m pytest -q server/test_source_guard.py — 31 passed, 0 failed, no skips. 0.36 s. Challenged hidden negative, unmapped, cross-author, invalid date, lossy quantity, format and incorrect unit handling.
+
+## 2026-12-14T23:51:25+05:30 · Codex · T3-BENCH-1 · LIM-099 LIM-096 LIM-021 CRIT-008
+
+python -m scripts.benchmarks after — 1 passed, 0 failed, no skips. 60 held-out synthetic examples, 320 quoted fields and 160 missing. Serial evidence p95 25.952 to 11.53 ms. Two staff mixed p95 85.776 ms including receipt and signed practice imports and local fallback. No hosted evaluation.

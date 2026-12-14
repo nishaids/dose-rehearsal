@@ -105,6 +105,22 @@ def extract(text):
         re.I,
     ):
         issues.append("Unsupported or ambiguous instruction")
+    # A numeric suffix in a decimal, range or fraction is not a supported tablet count.
+    quantities = re.sub(r"\b\d{4}-\d{2}-\d{2}\b", " ", text)
+    if re.search(r"(?:\d\s*[-–—/.,]\s*\d|[.,]\d+\s*tablets?|\d+\s*(?:mcg|µg|mg|ml|g|iu)\b)", quantities, re.I):
+        fields["amount"] = None
+        issues.append("Unsupported quantity or unit")
+    if re.search(r"\b(?:no|never|omit|hold|avoid|skip|except|without|stop (?:the )?(?:new pack|pack b)|do not|don['’]t|discontinue)\b", text, re.I):
+        issues.append("Unsupported negative statement")
+    for key in ("start", "end"):
+        if fields[key]:
+            try:
+                date.fromisoformat(fields[key])
+            except ValueError:
+                fields[key] = None
+                issues.append("Unsupported calendar date")
+    if fields["start"] and fields["end"] and fields["end"] < fields["start"]:
+        issues.append("Conflicting schedule dates")
     return {
         "fields": fields,
         "evidence": evidence,
@@ -215,6 +231,18 @@ def blocking(d, reconciliation=None):
     return issues, result
 
 
+def unmapped(text, result):
+    """Check all unconsumed characters, including original instructions before clarification."""
+    covered = list(text)
+    for spans in result["evidence"].values():
+        for span in spans:
+            covered[span["start"]:span["end"]] = " " * (span["end"] - span["start"])
+    remainder = re.sub(
+        r"\b(?:use|take|the|at|in|from|and|only|each|every|day|daily|of)\b",
+        " ", "".join(covered), flags=re.I)
+    return bool(re.search(r"[^\s.,;:]", remainder))
+
+
 def check(d):
     resolved = bool(d.clarification and d.clarified_by)
     text = d.clarification if resolved else d.doctor + "\n" + d.pharmacist
@@ -223,6 +251,10 @@ def check(d):
     if resolved:
         source = extract(d.doctor + "\n" + d.pharmacist)
         result["sourceEvidence"] = source["evidence"]
+        # Separate lines prevent the end of one author's instruction completing another's.
+        for role, original in (("prescriber", d.doctor), ("pharmacy", d.pharmacist)):
+            if original and unmapped(original, extract(original)):
+                result["issues"].append("Unmapped " + role + " source. Verify the original before review.")
         for item in result["sourceDiff"]:
             result["issues"].append(
                 RECONCILE
@@ -246,19 +278,7 @@ def check(d):
             result["issues"].append("Source does not support " + key)
     if d.pack != "new":
         result["issues"].append("Confirm replacement pack mapping")
-    # Approval supports only the fixed vocabulary verified against these two packs.
-    covered = list(text)
-    for spans in result["evidence"].values():
-        for span in spans:
-            covered[span["start"] : span["end"]] = " " * (span["end"] - span["start"])
-    remainder = "".join(covered)
-    remainder = re.sub(
-        r"\b(?:use|take|the|at|in|from|and|only|each|every|day|daily|of)\b",
-        " ",
-        remainder,
-        flags=re.I,
-    )
-    if re.search(r"[^\s.,;:]", remainder):
+    if unmapped(text, result):
         result["issues"].append(
             "Unmapped instruction. Record a complete fixed-schedule clarification."
         )
@@ -266,6 +286,7 @@ def check(d):
         result["issues"].append("Clock conflicts with the confirmed time of day")
     if bool(d.clarification) != bool(d.clarified_by):
         result["issues"].append("Identify the clarifying professional and instruction")
+    result["decision"] = "hold" if result["issues"] else "review"
     return result
 
 

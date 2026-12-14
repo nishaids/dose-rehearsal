@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T23:49:58+05:30 · Codex · development/dose-2-safety · Git checkpoint f5b14c26d7bf147d699409f08b437ca2d3f70c0c
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T23:51:25+05:30 · Codex · development/dose-2-safety · Git checkpoint 297f9d8627e74760865beb3ff2ef14fb09482087
 
 ## Mission
 
@@ -10,43 +10,43 @@ Continue MASTER_BUILD_DIRECTIVE_V3.md and MASTER_PROMPT.md from LIMITATIONS_REGI
 
 ## Completed during this session
 
-v6 identity and supervised duplicate checks verified. Additional source and measurement changes in progress.
+T3-GUARDS-1 and T3-BENCH-1 recorded. Product gate underway. Repeat full regression after integration.
 
 See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BLOCKERS.md for unresolved external gates.
 
 ## Current task
 
-CRIT-007 · IN_PROGRESS · Contradictory source documents.
+CRIT-003 · IN_PROGRESS · Correct drug but wrong formulation.
 
-Require attributed resolution
+Bind formulation and images
 
-Last action — Observed unsupported text outside recognized spans disappears when a clarification is added.
+Last action — Found transition comparison isolated from active plan signing.
 
-Next action — Benchmark the local extractor, cover unsafe source phrases, negative wording, invalid decimals and ambiguity. Measure evidence route before and after.
+Next action — Bind a checked synthetic counter product to review, issuance and frozen download. Exercise wrong strength, unknown code, replaced authority and withdrawal.
 
-Files — server/domain.py, scripts/benchmarks.py, server/test_source_guard.py
+Files — server/product.py, server/app.py, server/professionals.py, apps/workstation/src/Counter.tsx, server/test_product.py
 
 Dependencies — —
 
-Verification remaining — Unknown or negative wording cannot be cleared by clarification alone. Freeze baseline labels and measure abstention and source spans.
+Verification remaining — No review on uncertain product. Subsequent quarantine blocks older exports. Preserve signed withdrawal and test a corrected match.
 
 ## Current incomplete task
 
-CRIT-007 · No implementation identified for this requirement.
+CRIT-003 · domain.identity_check compares the eight product identity attributes of a dispensed product with the prescription. A correct ingredient with a different formulation, strength, unit or route is a mismatch, and any unread attribute is uncertain. The v2 comparison flags quarantine_product and wrong_formulation on the affected line and the counter shows the quarantine reason.
 
-Technical issue — Wrong schedule if safeguards fail.
+Technical issue — The check compares recorded attributes only. There is no product registry or scanned-label reader, and v2 issuance does not exist, so quarantine is a review flag rather than a physical hold.
 
-Last engineering command — Get-Content server/domain.py
+Last engineering command — Get-Content server/bundle.py
 
-Result — Cross-check both sources independently of clarification.
+Result — Existing comparison example alone cannot prevent a wrong product issue.
 
 ## Exact next action
 
-Benchmark the local extractor, cover unsafe source phrases, negative wording, invalid decimals and ambiguity. Measure evidence route before and after.
+Bind a checked synthetic counter product to review, issuance and frozen download. Exercise wrong strength, unknown code, replaced authority and withdrawal.
 
 ## Pending tasks
 
-CRIT-007, CRIT-001, CRIT-003, CRIT-008, CRIT-009, CRIT-010, CRIT-011, CRIT-012, CRIT-013, CRIT-014, CRIT-015, CRIT-016. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
+CRIT-003, CRIT-001, CRIT-007, CRIT-008, CRIT-009, CRIT-010, CRIT-011, CRIT-012, CRIT-013, CRIT-014, CRIT-015, CRIT-016. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
 
 ## Known errors and blockers
 
@@ -54,7 +54,7 @@ Open test failures — —. Keep PID 9652, live dist, local credentials and revi
 
 ## Uncommitted changes
 
-Local implementation checkpoint. Benchmark, source and comparison work pending.
+Source guards and benchmark changes. Competitor review staged separately.
 
 ## Important decisions
 
@@ -62,7 +62,7 @@ See ARCHITECTURE_DECISIONS.md. No real records or paid calls. The local keyword 
 
 ## Verification required
 
-Unknown or negative wording cannot be cleared by clarification alone. Freeze baseline labels and measure abstention and source spans. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
+No review on uncertain product. Subsequent quarantine blocks older exports. Preserve signed withdrawal and test a corrected match. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
 
 ## Instructions for the next agent
 

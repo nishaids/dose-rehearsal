@@ -2947,20 +2947,20 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Bind formulation and images
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — PARTIALLY_IMPLEMENTED
+- **Status** — IN_PROGRESS
 - **Implementation** — domain.identity_check compares the eight product identity attributes of a dispensed product with the prescription. A correct ingredient with a different formulation, strength, unit or route is a mismatch, and any unread attribute is uncertain. The v2 comparison flags quarantine_product and wrong_formulation on the affected line and the counter shows the quarantine reason.
 - **Modified files** — server/domain.py, server/transitions.py, apps/workstation/src/Counter.tsx
 - **Tests** — T-FORMULATION
 - **Evidence** — server/test_formulation.py, docs/transformation/TEST_RESULTS.md
 - **Residual risk** — The check compares recorded attributes only. There is no product registry or scanned-label reader, and v2 issuance does not exist, so quarantine is a review flag rather than a physical hold.
 - **Blocker** — —
-- **Next action** — Exercise quarantine from the browser
-- **Last updated** — 2026-12-14T23:42:02+05:30
+- **Next action** — Bind a checked synthetic counter product to review, issuance and frozen download. Exercise wrong strength, unknown code, replaced authority and withdrawal.
+- **Last updated** — 2026-12-14T23:51:25+05:30
 - **Responsible agent** — Buffy
 - **Commit** — —
-- **Expected files** — server/domain.py, server/transitions.py
+- **Expected files** — server/product.py, server/app.py, server/professionals.py, apps/workstation/src/Counter.tsx, server/test_product.py
 - **Required test** — AT-CRIT-003
-- **Acceptance** — Simulate look-alike product. Verify compare product attributes and quarantine uncertain product.
+- **Acceptance** — No review on uncertain product. Subsequent quarantine blocks older exports. Preserve signed withdrawal and test a corrected match.
 - **Human approval** — Clinical safety and security leads
 - **Cause** — Look-alike product
 - **Harm** — Unintended formulation

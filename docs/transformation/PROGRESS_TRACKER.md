@@ -1,6 +1,6 @@
 # Dose Rehearsal 3.0 Progress Tracker
 
-2026-12-14T23:49:58+05:30 · Codex · development/dose-2-safety · Git checkpoint f5b14c26d7bf147d699409f08b437ca2d3f70c0c
+2026-12-14T23:51:25+05:30 · Codex · development/dose-2-safety · Git checkpoint 297f9d8627e74760865beb3ff2ef14fb09482087
 
 ## Original 120 limitations
 
@@ -40,23 +40,23 @@ Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering coun
 
 ## Current task
 
-CRIT-007 · IN_PROGRESS · Contradictory source documents.
+CRIT-003 · IN_PROGRESS · Correct drug but wrong formulation.
 
-Require attributed resolution
+Bind formulation and images
 
-Last action — Observed unsupported text outside recognized spans disappears when a clarification is added.
+Last action — Found transition comparison isolated from active plan signing.
 
-Next action — Benchmark the local extractor, cover unsafe source phrases, negative wording, invalid decimals and ambiguity. Measure evidence route before and after.
+Next action — Bind a checked synthetic counter product to review, issuance and frozen download. Exercise wrong strength, unknown code, replaced authority and withdrawal.
 
-Files — server/domain.py, scripts/benchmarks.py, server/test_source_guard.py
+Files — server/product.py, server/app.py, server/professionals.py, apps/workstation/src/Counter.tsx, server/test_product.py
 
 Dependencies — —
 
-Verification remaining — Unknown or negative wording cannot be cleared by clarification alone. Freeze baseline labels and measure abstention and source spans.
+Verification remaining — No review on uncertain product. Subsequent quarantine blocks older exports. Preserve signed withdrawal and test a corrected match.
 
 ## Additional work outside the 120
 
-- additional_critical_risks — {'PARTIALLY_IMPLEMENTED': 5, 'VERIFIED': 4, 'IN_PROGRESS': 1, 'NOT_STARTED': 19}
+- additional_critical_risks — {'PARTIALLY_IMPLEMENTED': 4, 'VERIFIED': 4, 'IN_PROGRESS': 2, 'NOT_STARTED': 19}
 - gaps — {'VERIFIED': 1}
 - competitors — {'IN_PROGRESS': 8}
 - defects — {'VERIFIED': 4}

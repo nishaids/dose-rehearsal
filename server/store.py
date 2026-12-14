@@ -92,6 +92,7 @@ def setup():
 
         from .identity import migrate
         migrate(c, HOME)
+        c.execute("CREATE INDEX IF NOT EXISTS jobs_clinic_time ON jobs(clinic, created DESC)")
         # Only the known v2/v3 seeded fixture has a recoverable demo identity.
         if version in (2, 3) and c.execute(
             "SELECT 1 FROM cases WHERE id=? AND clinic='counter' AND patient_id IS NULL",

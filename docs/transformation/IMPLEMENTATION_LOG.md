@@ -106,3 +106,7 @@ T3-PROOF-1 passed after T3-AVD-2. Test the installed revision before regeneratin
 Database-only guesses now also need a separate secret. DPAPI for Windows, restricted file on other systems. Only a verified backup can restore a lost key. Session token and role checked under write lock. Review display recomputes its binding. Two-staff ten-minute merge confirmation replaces the unsafe label-only check.
 
 ## 2026-12-14T23:49:58+05:30 · Codex · T3-MERGE-1 passed. Merge advances draft version and clears review. Signed records require archive management outside this workflow. Session revocation is checked after acquiring a write transaction. Keep startup and recovery tests isolated.
+
+## 2026-12-14T23:51:25+05:30 · Codex · Source and benchmark
+
+Block unsupported residual text in each original instruction even after clarification. Reject decimal suffix guesses and calendar errors. Reuse public synthetic image computations by content and index clinic jobs. No patient or provider cache.

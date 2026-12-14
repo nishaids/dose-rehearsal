@@ -1,5 +1,6 @@
 import csv, io, json, os, threading, time, re
 from typing import Literal
+from functools import lru_cache
 from fastapi import Depends, HTTPException, Response
 from fastapi.responses import FileResponse
 from PIL import Image
@@ -7,6 +8,23 @@ from . import store as s, providers as sponsor
 from .domain import Strict, Draft
 from . import voice
 from .transitions import Comparison
+
+
+@lru_cache(maxsize=2)
+def staged_evidence(directory, version):
+    # Only public, synthetic fixture data. Never cache clinic data, credentials or live jobs.
+    return {
+        "transitionDemo": Comparison.model_validate_json(
+            (directory / "transitions.json").read_bytes()
+        ).review(),
+        "localPhoto": {n: sponsor.local_photo(n) for n in ("before", "after")},
+    }
+
+
+def fixture_evidence():
+    paths = ("transitions.json", "retake-before.jpg", "new.jpg")
+    version = tuple(s.sha((s.FIX / p).read_bytes()) for p in paths)
+    return staged_evidence(s.FIX, version)
 
 
 def install(app, staff, case):
@@ -214,10 +232,7 @@ def install(app, staff, case):
                         k: v for k, v in artifact.items() if not k.endswith("Outputs")
                     }
         return {
-            "transitionDemo": Comparison.model_validate_json(
-                (s.FIX / "transitions.json").read_bytes()
-            ).review(),
-            "localPhoto": {n: sponsor.local_photo(n) for n in ("before", "after")},
+            **fixture_evidence(),
             "adaptionArtifacts": artifacts,
             "credentials": {
                 k: bool(os.getenv(k.upper() + "_API_KEY"))

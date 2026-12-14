@@ -4,9 +4,9 @@ The task ID is the limitation ID. Read the dependency before starting a successo
 
 | Id | Original limitation | Priority | Dependencies | Expected files | Required test | Acceptance | Status |
 |---|---|---|---|---|---|---|---|
-| CRIT-007 | Contradictory source documents. | P0 | — | server/domain.py, scripts/benchmarks.py, server/test_source_guard.py | AT-CRIT-007 | Unknown or negative wording cannot be cleared by clarification alone. Freeze baseline labels and measure abstention and source spans. | IN_PROGRESS |
+| CRIT-003 | Correct drug but wrong formulation. | P0 | — | server/product.py, server/app.py, server/professionals.py, apps/workstation/src/Counter.tsx, server/test_product.py | AT-CRIT-003 | No review on uncertain product. Subsequent quarantine blocks older exports. Preserve signed withdrawal and test a corrected match. | IN_PROGRESS |
 | CRIT-001 | Wrong patient selected by staff. | P0 | — | server/app.py, server/patients.py, server/003.sql, apps/workstation/src/PatientRelease.tsx | AT-CRIT-001 | Simulate shared queue. Verify two identifiers before release and freeze handoff. | PARTIALLY_IMPLEMENTED |
-| CRIT-003 | Correct drug but wrong formulation. | P0 | — | server/domain.py, server/transitions.py | AT-CRIT-003 | Simulate look-alike product. Verify compare product attributes and quarantine uncertain product. | PARTIALLY_IMPLEMENTED |
+| CRIT-007 | Contradictory source documents. | P0 | — | server/domain.py, scripts/benchmarks.py, server/test_source_guard.py | AT-CRIT-007 | Unknown or negative wording cannot be cleared by clarification alone. Freeze baseline labels and measure abstention and source spans. | IN_PROGRESS |
 | CRIT-008 | AI hallucinations presented with high confidence. | P0 | — | server/domain.py | AT-CRIT-008 | Simulate untraceable model field. Verify check matching span and manual transcription. | NOT_STARTED |
 | CRIT-009 | Prescription clarification that accidentally overwrites other valid instructions. | P0 | — | server/domain.py | AT-CRIT-009 | Simulate replacement text loses facts. Verify compare unaffected fields and restore original evidence. | PARTIALLY_IMPLEMENTED |
 | CRIT-010 | Misinterpreted negative statements. | P0 | — | server/domain.py | AT-CRIT-010 | Simulate negation ignored. Verify negative phrase challenge and clarify intent. | NOT_STARTED |
