@@ -11,6 +11,7 @@ from . import store as s, voice, returns, patients
 from .domain import Draft, Strict, Attempt, blocking, check, score
 from .bundle import (
     issue,
+    pointer,
     export,
     media_for,
     binding,
@@ -496,6 +497,12 @@ def save_session(c, p, u):
     if not r:
         raise HTTPException(422, "Unknown revision")
     plan = json.loads(r[0])
+    if plan.get("caseId") != str(p.caseId):
+        raise HTTPException(422, "Revision belongs to another case")
+    try:
+        patients.check_package(c, str(p.caseId), plan)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
     day = p.practiceDate.isoformat()
     if (
         plan["status"] != "active"
@@ -505,6 +512,9 @@ def save_session(c, p, u):
         raise HTTPException(422, "Outside the approved schedule")
     out = p.model_dump(mode="json")
     out["scores"] = [score(plan, a.choice, a.amount, a.time) for a in p.attempts]
+    mark = pointer(c, str(p.caseId), p.revision)
+    out["superseded"] = mark["state"] != "current"
+    out["latestRevision"] = mark["latest"]
     data = s.canon(out).decode()
     old = c.execute("select data from results where id=?", (str(p.id),)).fetchone()
     if old and old[0] != data:
@@ -514,6 +524,39 @@ def save_session(c, p, u):
         (str(p.id), str(p.caseId), p.revision, data, time.time()),
     )
     return {"duplicate": bool(old), "scores": out["scores"]}
+
+
+@app.get("/api/cases/{cid}/alignment")
+def alignment(cid: str, u=Depends(staff)):
+    """Compare the latest signed revision with the receipts phones returned."""
+    with s.db() as c:
+        case(c, cid, u)
+        latest = c.execute(
+            "select rev,manifest from revisions where case_id=? order by rev desc limit 1",
+            (cid,),
+        ).fetchone()
+        seen = set()
+        receipts = []
+        for row in c.execute(
+            "select fingerprint,rev,received_at from device_returns where case_id=? and kind='receipt' order by received_at desc",
+            (cid,),
+        ):
+            if row["fingerprint"] in seen:
+                continue
+            seen.add(row["fingerprint"])
+            receipts.append(
+                {
+                    "revision": row["rev"],
+                    "receivedAt": row["received_at"],
+                    "stale": bool(latest and row["rev"] != latest["rev"]),
+                }
+            )
+    return {
+        "latest": latest["rev"] if latest else None,
+        "status": json.loads(latest["manifest"])["status"] if latest else None,
+        "receipts": receipts,
+        "staleReceipts": sum(x["stale"] for x in receipts),
+    }
 
 
 @app.get("/api/patients")

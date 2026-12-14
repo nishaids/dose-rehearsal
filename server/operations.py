@@ -263,15 +263,20 @@ def install(app, staff, case):
                 "select min(r.at)-c.created from cases c join revisions r on r.case_id=c.id where c.id=?",
                 (cid,),
             ).fetchone()[0]
-        patients = [r for r in sessions if r["role"] == "patient"]
+        # A session on a superseded revision is evidence, not current performance.
+        stale = [r for r in sessions if r.get("superseded")]
+        current = [r for r in sessions if not r.get("superseded")]
+        patients = [r for r in current if r["role"] == "patient"]
         tried = [r for r in patients if r["attempts"]]
         return dict(
             sessions=sessions,
             participants=int(bool(patients)),
             patientSessions=len(patients),
-            signedDeviceSessions=sum(r["deviceVerified"] for r in sessions),
-            caregiverSessions=len(sessions) - len(patients),
-            attempts=sum(len(r["attempts"]) for r in sessions),
+            signedDeviceSessions=sum(r["deviceVerified"] for r in current),
+            caregiverSessions=len(current) - len(patients),
+            supersededSessions=len(stale),
+            supersededRevisions=sorted({r["revision"] for r in stale}),
+            attempts=sum(len(r["attempts"]) for r in current),
             firstIndependent=[
                 sum(r["scores"][0] == [] and not r["help"] for r in tried),
                 len(tried),

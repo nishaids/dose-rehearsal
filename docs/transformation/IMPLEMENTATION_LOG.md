@@ -56,3 +56,12 @@ Created development/dose-2-safety from 0b04dcf. Preserved the 19 existing web ch
 - Incomplete — One case per clinic, so a real shared queue is not simulated. The gate relies on staff reading the label. No independent clinical, usability or security review.
 - Blocked — Android Keystore, PIN lockout across restarts and emulator journeys: no AVD is installed and adb lists no device (BLK-001).
 - Next — CRIT-002, reject a wrong revision pointer against the latest signed receipt.
+## 2026-12-15T00:45:00+05:30 · Buffy · CRIT-002
+
+- server/bundle.py — Added pointer(), which reports the latest signed revision and whether a requested revision is current, superseded or missing.
+- server/app.py — Stored sessions must name a revision of the same case, must carry the case patient and record whether the revision was superseded. Added /api/cases/{cid}/alignment, which keeps the latest receipt per phone and marks it stale when a newer revision exists.
+- server/operations.py — Superseded sessions are listed but excluded from patient, caregiver, attempt and device-verified counts, and the impact export reports them separately.
+- server/returns.py — The device view reports receiptRevision and staleReceipt.
+- apps/workstation/src/DeviceReturns.tsx — Warns when the phone last confirmed an older revision.
+- Not verified — The updated Follow-up panel was not reopened in the browser after this change. The phone still decides whether to replace an installed plan; no remote enforcement exists.
+- Next — CRIT-003, look-alike product attributes.

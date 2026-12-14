@@ -3791,19 +3791,31 @@
       "proposed_solution": "Check signed subject and issuer",
       "priority": "P0",
       "dependencies": [],
-      "status": "NOT_STARTED",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
-      "tests": [],
-      "evidence": [],
-      "residual_risk": "Wrong instructions if safeguards fail.",
+      "status": "VERIFIED",
+      "implementation": "bundle.pointer compares a requested revision with the latest signed revision for the case. A stored practice session or signed return must name a revision of the same case and its signed manifest, and a superseded session is stored with a superseded flag and latestRevision, then excluded from current-plan counts. The device view now reports the receipt revision and a stale receipt, and /alignment reconciles the latest receipt per phone with the latest signed revision.",
+      "modified_files": [
+        "server/bundle.py",
+        "server/app.py",
+        "server/operations.py",
+        "server/returns.py",
+        "apps/workstation/src/DeviceReturns.tsx"
+      ],
+      "tests": [
+        "T-ALIGN"
+      ],
+      "evidence": [
+        "server/test_alignment.py",
+        "docs/transformation/TEST_RESULTS.md"
+      ],
+      "residual_risk": "A superseded session is still accepted and kept as evidence. Staff must read the alignment panel before trusting any count, and the phone itself still decides whether to replace an installed plan.",
       "blocker": null,
-      "next_action": "Check signed subject and issuer",
-      "last_updated": "2026-12-14T22:06:25+05:30",
-      "responsible_agent": "Codex",
+      "next_action": "Require a signed receipt for the exact revision before it counts as installed.",
+      "last_updated": "2026-12-14T23:04:21+05:30",
+      "responsible_agent": "Buffy",
       "commit": null,
       "expected_files": [
-        "server/bundle.py"
+        "server/bundle.py",
+        "server/app.py"
       ],
       "required_test": "AT-CRIT-002",
       "acceptance": "Simulate wrong revision pointer. Verify case and revision mismatch and reconcile latest signed receipt.",
@@ -5343,6 +5355,35 @@
       "passed": 4,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "T-ALIGN",
+      "tests": [
+        "T-ALIGN"
+      ],
+      "ids": [
+        "CRIT-002"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T23:04:21+05:30",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T-FULL-ALIGN",
+      "tests": [
+        "T-PY-FULL"
+      ],
+      "ids": [
+        "CRIT-002",
+        "CRIT-001"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T23:04:21+05:30",
+      "passed": 137,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -5362,16 +5403,16 @@
     }
   },
   "current_task": {
-    "id": "CRIT-002",
+    "id": "CRIT-003",
     "status": "NOT_STARTED",
-    "last_action": "CRIT-001 verified with 9 automated checks and a browser release run; LIM-081 and LIM-091 reclassified to record their open verification gaps.",
-    "next_action": "Simulate a wrong revision pointer and reject case and revision mismatches against the latest signed receipt.",
+    "last_action": "CRIT-002 verified with 5 pointer, alignment and audit checks; superseded sessions no longer count as current performance.",
+    "next_action": "Compare look-alike product attributes in the signed plan and quarantine a product that does not match.",
     "command": "python -m pytest -q server",
-    "result": "132 passed"
+    "result": "137 passed"
   },
-  "session": "CRIT-001 implemented and verified: privacy-preserving patient identity, a two-identifier release gate, duplicate detection, patient-bound signed packages and devices, frozen handoffs and an audited release. The Plan release panel, the Voice reconciliation note and the Follow-up device handoff were opened and exercised in a browser against a disposable clinic. LIM-081 is now PARTIALLY_IMPLEMENTED because signed manual transfer does not withdraw guidance from an unreachable phone. LIM-091 is AWAITING_SECURITY_REVIEW because self-authored checks are not a penetration test.",
+  "session": "CRIT-001 and CRIT-002 implemented and verified. A release now needs two patient identifiers and the exact issued revision, and the workstation reconciles the latest signed receipt with the latest revision. LIM-081 is PARTIALLY_IMPLEMENTED and LIM-091 is AWAITING_SECURITY_REVIEW, so engineering completion is 2.5%. The Plan release panel, the Voice reconciliation note and the Follow-up device handoff were exercised in a local browser against a disposable clinic.",
   "caution": "The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. This build is not for clinical care. No Android emulator image or physical device was available on this computer during this session.",
-  "working_tree": "Clean at this checkpoint. Patient identity (schema v4), the release gate and the frozen handoff are committed. No emulator AVD and no adb device were available, so Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.",
+  "working_tree": "All change sets committed at the CRIT-002 checkpoint. Schema v4 adds patient identity. No emulator AVD and no adb device were available, so Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
@@ -5387,8 +5428,8 @@
   "awaiting_external_validation": 4,
   "additional_counts": {
     "additional_critical_risks": {
-      "VERIFIED": 1,
-      "NOT_STARTED": 25,
+      "VERIFIED": 2,
+      "NOT_STARTED": 24,
       "PARTIALLY_IMPLEMENTED": 3
     },
     "gaps": {
@@ -5408,7 +5449,7 @@
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-14T22:58:55+05:30",
+  "last_updated": "2026-12-14T23:04:21+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "c399c89a5f1d456b615b3148f97144d5cf210c2f"
+  "latest_commit": "c8ddaf3c901cd35998f2fcacb9e0b84049f5ea3d"
 }

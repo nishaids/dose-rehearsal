@@ -80,3 +80,10 @@ Local Chromium against a disposable clinic on 127.0.0.1:8799 with DOSE_DATA in t
 ## 2026-12-15T00:20:00+05:30 · Buffy · classification correction
 
 LIM-081 moved from VERIFIED to PARTIALLY_IMPLEMENTED: signed manual transfer proves a receipt but cannot withdraw guidance from an unreachable phone, so the hazard is not fully resolved. LIM-091 moved from VERIFIED to AWAITING_SECURITY_REVIEW: the 12 automated HTTP checks pass, but no independent penetration test has been done. Engineering completion dropped from 4.17% to 2.5% because the tracker now separates implementation, automated verification and outstanding external review.
+## 2026-12-15T00:45:00+05:30 · Buffy · T-ALIGN · CRIT-002
+
+.venv/Scripts/python.exe -m pytest -q server/test_alignment.py — 5 passed, 0 failed, no skips. 7.78 s. Covers a superseded session stored with its flag and excluded from current-patient counts, a revision whose signed manifest names another case (422), the pointer states current, superseded and missing, a receipt that goes stale after the next issue and clears on the new receipt, the alignment route reporting the latest receipt per phone, and old bundles remaining downloadable for audit with the path revision equal to the manifest revision.
+
+## 2026-12-15T00:45:00+05:30 · Buffy · T-FULL-ALIGN · CRIT-002 CRIT-001 regression
+
+.venv/Scripts/python.exe -m pytest -q server — 137 passed, 1 Starlette AnyIO deprecation warning, 0 failed, no skips. 84.17 s. npm.cmd run build --prefix apps/workstation — built in 5.97 s, exit 0, chunk-size warning only. The device handoff panel now shows a stale-receipt alert; the updated panel was not reopened in the browser after this change.

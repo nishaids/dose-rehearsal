@@ -1,6 +1,6 @@
 # Current state
 
-2026-12-14T22:58:55+05:30 · Buffy · development/dose-2-safety · Git checkpoint c399c89a5f1d456b615b3148f97144d5cf210c2f
+2026-12-14T23:04:21+05:30 · Buffy · development/dose-2-safety · Git checkpoint c8ddaf3c901cd35998f2fcacb9e0b84049f5ea3d
 
 ## Runtime and recovery
 
@@ -30,20 +30,20 @@ Production extractor remains deterministic local keywords. OCR is fixture-based 
 
 ## Current task
 
-CRIT-002 · NOT_STARTED · Incorrect medication-plan association.
+CRIT-003 · NOT_STARTED · Correct drug but wrong formulation.
 
-Check signed subject and issuer
+Bind formulation and images
 
-Last action — CRIT-001 verified with 9 automated checks and a browser release run; LIM-081 and LIM-091 reclassified to record their open verification gaps.
+Last action — CRIT-002 verified with 5 pointer, alignment and audit checks; superseded sessions no longer count as current performance.
 
-Next action — Simulate a wrong revision pointer and reject case and revision mismatches against the latest signed receipt.
+Next action — Compare look-alike product attributes in the signed plan and quarantine a product that does not match.
 
-Files — server/bundle.py
+Files — server/domain.py
 
 Dependencies — —
 
-Verification remaining — Simulate wrong revision pointer. Verify case and revision mismatch and reconcile latest signed receipt.
+Verification remaining — Simulate look-alike product. Verify compare product attributes and quarantine uncertain product.
 
 The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. This build is not for clinical care. No Android emulator image or physical device was available on this computer during this session.
 
-Clean at this checkpoint. Patient identity (schema v4), the release gate and the frozen handoff are committed. No emulator AVD and no adb device were available, so Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.
+All change sets committed at the CRIT-002 checkpoint. Schema v4 adds patient identity. No emulator AVD and no adb device were available, so Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.

@@ -45,6 +45,22 @@ def media_for(c, cid, d, *, seed=True):
     return files
 
 
+def pointer(c, cid, rev):
+    """Say whether a revision is the latest signed pointer for this case."""
+    row = c.execute(
+        "select rev,manifest from revisions where case_id=? order by rev desc limit 1",
+        (cid,),
+    ).fetchone()
+    if not row:
+        return {"latest": None, "rev": rev, "state": "missing"}
+    return {
+        "latest": row["rev"],
+        "rev": rev,
+        "state": "current" if row["rev"] == rev else "superseded",
+        "status": json.loads(row["manifest"])["status"],
+    }
+
+
 def verified_media(digest):
     if len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
         raise ValueError("Invalid media reference")

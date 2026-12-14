@@ -2797,18 +2797,18 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Check signed subject and issuer
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
-- **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Wrong instructions if safeguards fail.
+- **Status** — VERIFIED
+- **Implementation** — bundle.pointer compares a requested revision with the latest signed revision for the case. A stored practice session or signed return must name a revision of the same case and its signed manifest, and a superseded session is stored with a superseded flag and latestRevision, then excluded from current-plan counts. The device view now reports the receipt revision and a stale receipt, and /alignment reconciles the latest receipt per phone with the latest signed revision.
+- **Modified files** — server/bundle.py, server/app.py, server/operations.py, server/returns.py, apps/workstation/src/DeviceReturns.tsx
+- **Tests** — T-ALIGN
+- **Evidence** — server/test_alignment.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — A superseded session is still accepted and kept as evidence. Staff must read the alignment panel before trusting any count, and the phone itself still decides whether to replace an installed plan.
 - **Blocker** — —
-- **Next action** — Check signed subject and issuer
-- **Last updated** — 2026-12-14T22:06:25+05:30
-- **Responsible agent** — Codex
+- **Next action** — Require a signed receipt for the exact revision before it counts as installed.
+- **Last updated** — 2026-12-14T23:04:21+05:30
+- **Responsible agent** — Buffy
 - **Commit** — —
-- **Expected files** — server/bundle.py
+- **Expected files** — server/bundle.py, server/app.py
 - **Required test** — AT-CRIT-002
 - **Acceptance** — Simulate wrong revision pointer. Verify case and revision mismatch and reconcile latest signed receipt.
 - **Human approval** — Clinical safety and security leads

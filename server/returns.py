@@ -201,16 +201,19 @@ def status(c, cid):
     ).fetchone()
     receipt = (
         c.execute(
-            "SELECT received_at FROM device_returns WHERE case_id=? AND fingerprint=? AND rev=? AND kind='receipt'",
-            (cid, fingerprint, latest["rev"]),
+            "SELECT rev,received_at FROM device_returns WHERE case_id=? AND fingerprint=? AND kind='receipt' ORDER BY received_at DESC LIMIT 1",
+            (cid, fingerprint),
         ).fetchone()
-        if latest
+        if fingerprint
         else None
     )
+    current = bool(receipt and latest and receipt["rev"] == latest["rev"])
     return {
         "fingerprint": fingerprint,
         "revision": latest["rev"] if latest else None,
         "status": json.loads(latest["manifest"])["status"] if latest else None,
-        "acknowledged": bool(receipt),
-        "receivedAt": receipt[0] if receipt else None,
+        "acknowledged": current,
+        "receivedAt": receipt["received_at"] if receipt else None,
+        "receiptRevision": receipt["rev"] if receipt else None,
+        "staleReceipt": bool(receipt and latest and receipt["rev"] != latest["rev"]),
     }

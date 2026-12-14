@@ -6,6 +6,8 @@ type Receipt = {
   fingerprint: string | null;
   status: "withdrawn" | "active" | null;
   acknowledged: boolean;
+  receiptRevision: number | null;
+  staleReceipt: boolean;
 };
 
 export default function DeviceReturns({ url, refresh }: { url: string; refresh: () => Promise<void> }) {
@@ -55,6 +57,8 @@ export default function DeviceReturns({ url, refresh }: { url: string; refresh: 
       <p role="status">Revision {device.revision} · {device.status} · {device.acknowledged ?
         "Signed installation receipt received" :
         "No receipt. Contact the patient or responsible staff and confirm installation in person."}</p>
+      {device.staleReceipt &&
+        <p role="alert">The phone last confirmed revision {device.receiptRevision}, but this case now has revision {device.revision}. Check the installed plan on the phone in person. Do not assume the new guidance is installed.</p>}
       {!device.acknowledged && device.status === "withdrawn" &&
         <p role="alert">Urgent follow-up required. An offline phone may still show the earlier guide.</p>}
       <p>A receipt confirms a device report only. It cannot establish understanding or medicine use.</p>

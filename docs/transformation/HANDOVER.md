@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T22:58:55+05:30 · Buffy · development/dose-2-safety · Git checkpoint c399c89a5f1d456b615b3148f97144d5cf210c2f
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T23:04:21+05:30 · Buffy · development/dose-2-safety · Git checkpoint c8ddaf3c901cd35998f2fcacb9e0b84049f5ea3d
 
 ## Mission
 
@@ -10,43 +10,43 @@ Continue MASTER_PROMPT.md from LIMITATIONS_REGISTER.md. Keep the existing fictio
 
 ## Completed during this session
 
-CRIT-001 implemented and verified: privacy-preserving patient identity, a two-identifier release gate, duplicate detection, patient-bound signed packages and devices, frozen handoffs and an audited release. The Plan release panel, the Voice reconciliation note and the Follow-up device handoff were opened and exercised in a browser against a disposable clinic. LIM-081 is now PARTIALLY_IMPLEMENTED because signed manual transfer does not withdraw guidance from an unreachable phone. LIM-091 is AWAITING_SECURITY_REVIEW because self-authored checks are not a penetration test.
+CRIT-001 and CRIT-002 implemented and verified. A release now needs two patient identifiers and the exact issued revision, and the workstation reconciles the latest signed receipt with the latest revision. LIM-081 is PARTIALLY_IMPLEMENTED and LIM-091 is AWAITING_SECURITY_REVIEW, so engineering completion is 2.5%. The Plan release panel, the Voice reconciliation note and the Follow-up device handoff were exercised in a local browser against a disposable clinic.
 
 See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BLOCKERS.md for unresolved external gates.
 
 ## Current task
 
-CRIT-002 · NOT_STARTED · Incorrect medication-plan association.
+CRIT-003 · NOT_STARTED · Correct drug but wrong formulation.
 
-Check signed subject and issuer
+Bind formulation and images
 
-Last action — CRIT-001 verified with 9 automated checks and a browser release run; LIM-081 and LIM-091 reclassified to record their open verification gaps.
+Last action — CRIT-002 verified with 5 pointer, alignment and audit checks; superseded sessions no longer count as current performance.
 
-Next action — Simulate a wrong revision pointer and reject case and revision mismatches against the latest signed receipt.
+Next action — Compare look-alike product attributes in the signed plan and quarantine a product that does not match.
 
-Files — server/bundle.py
+Files — server/domain.py
 
 Dependencies — —
 
-Verification remaining — Simulate wrong revision pointer. Verify case and revision mismatch and reconcile latest signed receipt.
+Verification remaining — Simulate look-alike product. Verify compare product attributes and quarantine uncertain product.
 
 ## Current incomplete task
 
-CRIT-002 · No implementation identified for this requirement.
+CRIT-003 · No implementation identified for this requirement.
 
-Technical issue — Wrong instructions if safeguards fail.
+Technical issue — Unintended formulation if safeguards fail.
 
 Last engineering command — python -m pytest -q server
 
-Result — 132 passed
+Result — 137 passed
 
 ## Exact next action
 
-Simulate a wrong revision pointer and reject case and revision mismatches against the latest signed receipt.
+Compare look-alike product attributes in the signed plan and quarantine a product that does not match.
 
 ## Pending tasks
 
-CRIT-002, CRIT-003, CRIT-004, CRIT-005, CRIT-006, CRIT-007, CRIT-008, CRIT-009, CRIT-010, CRIT-011, CRIT-012, CRIT-013. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
+CRIT-003, CRIT-004, CRIT-005, CRIT-006, CRIT-007, CRIT-008, CRIT-009, CRIT-010, CRIT-011, CRIT-012, CRIT-013, CRIT-014. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
 
 ## Known errors and blockers
 
@@ -54,7 +54,7 @@ Open test failures — —. The active port 8766 runs the pre-2.0 Python process
 
 ## Uncommitted changes
 
-Clean at this checkpoint. Patient identity (schema v4), the release gate and the frozen handoff are committed. No emulator AVD and no adb device were available, so Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.
+All change sets committed at the CRIT-002 checkpoint. Schema v4 adds patient identity. No emulator AVD and no adb device were available, so Keystore, PIN lockout persistence and emulator journeys stay open under BLK-001.
 
 ## Important decisions
 
@@ -62,7 +62,7 @@ See ARCHITECTURE_DECISIONS.md. No real records or paid calls. The local keyword 
 
 ## Verification required
 
-Simulate wrong revision pointer. Verify case and revision mismatch and reconcile latest signed receipt. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
+Simulate look-alike product. Verify compare product attributes and quarantine uncertain product. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
 
 ## Instructions for the next agent
 
