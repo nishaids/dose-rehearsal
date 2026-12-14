@@ -2918,15 +2918,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Check signed subject and issuer
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — bundle.pointer compares a requested revision with the latest signed revision for the case. A stored practice session or signed return must name a revision of the same case and its signed manifest, and a superseded session is stored with a superseded flag and latestRevision, then excluded from current-plan counts. The device view now reports the receipt revision and a stale receipt, and /alignment reconciles the latest receipt per phone with the latest signed revision.
-- **Modified files** — server/bundle.py, server/app.py, server/operations.py, server/returns.py, apps/workstation/src/DeviceReturns.tsx
-- **Tests** — T-ALIGN
-- **Evidence** — server/test_alignment.py, docs/transformation/TEST_RESULTS.md
-- **Residual risk** — A superseded session is still accepted and kept as evidence. Staff must read the alignment panel before trusting any count, and the phone itself still decides whether to replace an installed plan.
+- **Status** — VERIFIED
+- **Implementation** — Reject mismatched return and revision binding. Verify receipt, alert on stale withdrawal and revoke devices.
+- **Modified files** — server/returns.py, server/test_alignment.py, scripts/avd_proof.py
+- **Tests** — T3-MERGE-1
+- **Evidence** — server/returns.py, server/test_alignment.py, scripts/avd_proof.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Manual transfer. No automatic delivery or physical acceptance.
 - **Blocker** — —
-- **Next action** — Verify native signed receipt against installed manifest
-- **Last updated** — 2026-12-14T23:42:02+05:30
+- **Next action** — Manual transfer. No automatic delivery or physical acceptance.
+- **Last updated** — 2026-12-14T23:49:58+05:30
 - **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — server/bundle.py, server/app.py
@@ -2938,7 +2938,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Case and revision mismatch
 - **Mitigation** — Reconcile latest signed receipt
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': ['T3-AUTH-1'], 'end_to_end': ['T3-STAFF-1', 'T3-PROOF-1'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-MERGE-1'], 'end_to_end': ['T3-STAFF-2', 'T3-PROOF-1'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-003 · Correct drug but wrong formulation.
 
@@ -2976,15 +2976,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Unique organization patient key
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — The release gate reports a shared name or reused identifier before handover. A supervised merge route needs the source label exactly as shown, both identifiers of the surviving record, an explicit confirmation and a written reason. It refuses a source with any signed revision, moves cases, devices and handoffs to one patient in the same clinic and writes a patient-merged audit record.
-- **Modified files** — server/app.py, server/patients.py
-- **Tests** — T-MERGE
-- **Evidence** — server/test_duplicate_merge.py, docs/transformation/TEST_RESULTS.md
-- **Residual risk** — No merge screen exists in the workstation, so staff must call the route through a local API console. The merge cannot re-sign existing packages; a source with any signed revision must be withdrawn and archived first.
+- **Status** — VERIFIED
+- **Implementation** — Both names and identical hospital number verified, separate membership and ten-minute bound request, invalidate stale cases.
+- **Modified files** — server/app.py, server/test_duplicate_merge.py, apps/workstation/src/Governance.tsx
+- **Tests** — T3-MERGE-1
+- **Evidence** — server/app.py, server/test_duplicate_merge.py, apps/workstation/src/Governance.tsx, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Fictional records only. Existing signed history cannot be merged. Verify identity governance externally.
 - **Blocker** — —
-- **Next action** — Require source and destination identifiers, shared hospital number and independent authorization in the counter and browser test.
-- **Last updated** — 2026-12-14T23:44:58+05:30
+- **Next action** — Fictional records only. Existing signed history cannot be merged. Verify identity governance externally.
+- **Last updated** — 2026-12-14T23:49:58+05:30
 - **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — server/app.py, apps/workstation/src/Governance.tsx, scripts/ui_fixture.py, server/test_duplicate_merge.py, apps/workstation/browser-test.mjs
@@ -2996,7 +2996,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Duplicate identity review
 - **Mitigation** — Supervised merge
 - **Owner** — Security owner
-- **Verification** — {'automated': ['T-MERGE'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-MERGE-1'], 'end_to_end': ['T3-STAFF-2'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-005 · Unauthorized medication changes.
 
@@ -3005,15 +3005,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Step-up verification for changes
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — Every write still needs the current draft version, so a stale stolen session gets 409 instead of overwriting. Role checks keep the presenter account out of every staff route. A staff member can revoke all sessions for one account in the clinic with a written reason and an audit record, and /api/security/events lists recent authorisation events with actor and time only.
-- **Modified files** — server/app.py
-- **Tests** — T-SESSIONS
-- **Evidence** — server/test_session_security.py, docs/transformation/TEST_RESULTS.md
-- **Residual risk** — Sessions are opaque cookies with an eight-hour fixed expiry and no per-device binding or re-authentication for a sensitive action. Revocation is manual and does not reach a stolen phone that still holds an installed plan.
+- **Status** — VERIFIED
+- **Implementation** — Reauthorize staff after acquiring the write lock. Validate expiry, role, session, clinic, version and display audit events.
+- **Modified files** — server/app.py, server/operations.py, server/test_identity.py
+- **Tests** — T3-MERGE-1
+- **Evidence** — server/app.py, server/operations.py, server/test_identity.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Independent access review and session hardening still required.
 - **Blocker** — —
-- **Next action** — Enforce session revocation at the write boundary
-- **Last updated** — 2026-12-14T23:42:02+05:30
+- **Next action** — Independent access review and session hardening still required.
+- **Last updated** — 2026-12-14T23:49:58+05:30
 - **Responsible agent** — Buffy
 - **Commit** — —
 - **Expected files** — server/app.py
@@ -3025,7 +3025,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Version and role check
 - **Mitigation** — Revoke and investigate
 - **Owner** — Security owner
-- **Verification** — {'automated': ['T3-AUTH-1'], 'end_to_end': ['T3-STAFF-1'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-MERGE-1'], 'end_to_end': ['T3-STAFF-2'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-006 · False professional attestations.
 
@@ -3063,20 +3063,20 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Require attributed resolution
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — NOT_STARTED
+- **Status** — IN_PROGRESS
 - **Implementation** — No implementation identified for this requirement.
 - **Modified files** — —
 - **Tests** — —
 - **Evidence** — —
 - **Residual risk** — Wrong schedule if safeguards fail.
 - **Blocker** — —
-- **Next action** — Require attributed resolution
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Next action** — Benchmark the local extractor, cover unsafe source phrases, negative wording, invalid decimals and ambiguity. Measure evidence route before and after.
+- **Last updated** — 2026-12-14T23:47:29+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
-- **Expected files** — server/domain.py
+- **Expected files** — server/domain.py, scripts/benchmarks.py, server/test_source_guard.py
 - **Required test** — AT-CRIT-007
-- **Acceptance** — Simulate discordant notes. Verify cross-source comparison and send to prescriber.
+- **Acceptance** — Unknown or negative wording cannot be cleared by clarification alone. Freeze baseline labels and measure abstention and source spans.
 - **Human approval** — Clinical safety and security leads
 - **Cause** — Discordant notes
 - **Harm** — Wrong schedule

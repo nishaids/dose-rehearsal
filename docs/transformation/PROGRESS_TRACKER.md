@@ -1,6 +1,6 @@
 # Dose Rehearsal 3.0 Progress Tracker
 
-2026-12-14T23:44:58+05:30 · Codex · development/dose-2-safety · Git checkpoint 31c48149aa0e31a93998562c70d036f20d9a0bb9
+2026-12-14T23:49:58+05:30 · Codex · development/dose-2-safety · Git checkpoint f5b14c26d7bf147d699409f08b437ca2d3f70c0c
 
 ## Original 120 limitations
 
@@ -40,23 +40,23 @@ Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering coun
 
 ## Current task
 
-CRIT-004 · IN_PROGRESS · Duplicate patient records.
+CRIT-007 · IN_PROGRESS · Contradictory source documents.
 
-Unique organization patient key
+Require attributed resolution
 
-Last action — Identified current merge accepts unrelated records via display label
+Last action — Observed unsupported text outside recognized spans disappears when a clarification is added.
 
-Next action — Require source and destination identifiers, shared hospital number and independent authorization in the counter and browser test.
+Next action — Benchmark the local extractor, cover unsafe source phrases, negative wording, invalid decimals and ambiguity. Measure evidence route before and after.
 
-Files — server/app.py, apps/workstation/src/Governance.tsx, scripts/ui_fixture.py, server/test_duplicate_merge.py, apps/workstation/browser-test.mjs
+Files — server/domain.py, scripts/benchmarks.py, server/test_source_guard.py
 
 Dependencies — —
 
-Verification remaining — Refuse unmatched pairs, same-actor confirmation, stale proposals and signed sources. Verify two staff via Edge.
+Verification remaining — Unknown or negative wording cannot be cleared by clarification alone. Freeze baseline labels and measure abstention and source spans.
 
 ## Additional work outside the 120
 
-- additional_critical_risks — {'PARTIALLY_IMPLEMENTED': 7, 'IN_PROGRESS': 1, 'VERIFIED': 1, 'NOT_STARTED': 20}
+- additional_critical_risks — {'PARTIALLY_IMPLEMENTED': 5, 'VERIFIED': 4, 'IN_PROGRESS': 1, 'NOT_STARTED': 19}
 - gaps — {'VERIFIED': 1}
 - competitors — {'IN_PROGRESS': 8}
 - defects — {'VERIFIED': 4}

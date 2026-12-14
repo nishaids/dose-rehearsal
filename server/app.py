@@ -1,5 +1,6 @@
 import io, json, os, secrets, time, uuid, wave
 from datetime import date
+from contextlib import contextmanager
 from typing import Literal
 from fastapi import FastAPI, Request, Response, Depends, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
@@ -67,12 +68,35 @@ class Login(Strict):
 def actor(request: Request):
     with s.db() as c:
         r = c.execute(
-            "select users.* from sessions join users on users.name=sessions.user where token=? and expires>?",
+            "select users.name,users.role,users.clinic,sessions.token from sessions join users on users.name=sessions.user where token=? and expires>?",
             (s.sha(request.cookies.get("dose", "").encode()), time.time()),
         ).fetchone()
     if not r:
         raise HTTPException(401, "Sign in at the counter")
     return dict(r)
+
+
+def active_member(c, user):
+    return not c.execute(
+        """SELECT 1 FROM professionals WHERE account=? AND
+        (state!='simulation' OR valid_until<=? OR clinic<>?)""",
+        (user["name"], time.time(), user["clinic"]),
+    ).fetchone()
+
+
+@contextmanager
+def authorized_write(user):
+    # Acquire SQLite's write lock before the final authorization decision.
+    with s.db(True) as c:
+        if not c.execute(
+            """SELECT 1 FROM sessions s JOIN users u ON u.name=s.user
+            WHERE s.token=? AND s.expires>? AND u.name=? AND u.role=? AND u.clinic=?""",
+            (user["token"], time.time(), user["name"], user["role"], user["clinic"]),
+        ).fetchone():
+            raise HTTPException(401, "Session ended. Sign in again.")
+        if not active_member(c, user):
+            raise HTTPException(403, "Staff membership unavailable")
+        yield c
 
 
 def staff(u=Depends(actor)):
@@ -95,6 +119,8 @@ def login(p: Login, response: Response):
             raise HTTPException(429, "Too many attempts. Wait before retrying.")
         candidate = s.passwd(p.password, u["salt"] if u else "00" * 16)
         valid = u and secrets.compare_digest(u["hash"], candidate)
+        if valid and not active_member(c, u):
+            raise HTTPException(403, "Staff membership unavailable")
         if valid:
             c.execute("DELETE FROM access_limits WHERE principal=?", (principal,))
             c.execute("DELETE FROM sessions WHERE expires<=?", (now,))
@@ -145,7 +171,7 @@ class Revoke(Strict):
 @app.post("/api/sessions/revoke")
 def revoke_sessions(p: Revoke, u=Depends(staff)):
     """Drop every session for one staff account and record why."""
-    with s.db(True) as c:
+    with authorized_write(u) as c:
         target = c.execute(
             "select name,clinic from users where name=?", (p.user,)
         ).fetchone()
@@ -179,6 +205,7 @@ SECURITY_EVENTS = (
     "device enrolled",
     "device revoked",
     "patient merged",
+    "merge requested",
     "sessions revoked",
     "roster decision",
     "source reconciliation",
@@ -207,7 +234,7 @@ def roster(u=Depends(actor)):
 
 @app.post("/api/roster/{account}")
 def membership(account: str, p: professionals.Decision, u=Depends(actor)):
-    with s.db(True) as c:
+    with authorized_write(u) as c:
         return professionals.decide(c, u, account, p)
 
 
@@ -235,6 +262,19 @@ def view(cid: str, u=Depends(staff)):
             for x in c.execute("select name,hash from prompts where case_id=?", (cid,))
         }
         matched = matches(c, cid, d)
+        reviewed = False
+        reviewer = None
+        if matched and r["review"]:
+            try:
+                record = json.loads(r["review"])
+                subject = professionals.seal_subject(c, r, record["by"])
+                note = (record.get("reconciliation") or {}).get("note", "")
+                seal = review_seal(cid, r["version"], d, media_for(c, cid, d, seed=False), note, subject)
+                reviewed = record.get("authorization") == subject and record.get("seal") == seal
+                if reviewed:
+                    reviewer = record["by"]
+            except (HTTPException, ValueError, KeyError, TypeError, OSError, AttributeError):
+                pass
         recorded["guide"] = d.audio if matched else None
         hist = [
             dict(x)
@@ -248,10 +288,8 @@ def view(cid: str, u=Depends(staff)):
         "id": cid,
         "version": r["version"],
         "draft": d,
-        "reviewed": bool(
-            r["review"] and json.loads(r["review"]).get("seal") and matched
-        ),
-        "reviewer": json.loads(r["review"])["by"] if r["review"] else None,
+        "reviewed": reviewed,
+        "reviewer": reviewer,
         "replaceGuide": not matched and not voice.legacy("guide", d.audio),
         "scripts": voice.lines(),
         "missingAudio": []
@@ -305,7 +343,7 @@ class Edit(Version):
 
 @app.put("/api/cases/{cid}")
 def edit(cid: str, p: Edit, u=Depends(staff)):
-    with s.db(True) as c:
+    with authorized_write(u) as c:
         r = case(c, cid, u, p.version)
         old = Draft.model_validate_json(r["draft"])
         if (
@@ -390,7 +428,7 @@ def audio_upload(
             422,
             "Import a complete 16-bit PCM WAV, up to 7 seconds for a reminder or two minutes for other cues",
         )
-    with s.db(True) as c:
+    with authorized_write(u) as c:
         r = case(c, cid, u, version)
         d = Draft.model_validate_json(r["draft"])
         clip = s.blob(b)
@@ -446,7 +484,7 @@ class Review(Version):
 
 @app.post("/api/cases/{cid}/review")
 def review(cid: str, p: Review, u=Depends(staff)):
-    with s.db(True) as c:
+    with authorized_write(u) as c:
         r = case(c, cid, u, p.version)
         d = Draft.model_validate_json(r["draft"])
         authorization = professionals.seal_subject(c, r, u["name"])
@@ -509,7 +547,7 @@ def review(cid: str, p: Review, u=Depends(staff)):
 
 
 def publish(cid, p, u, withdraw):
-    with s.db(True) as c:
+    with authorized_write(u) as c:
         r = case(c, cid, u, p.version)
         try:
             return issue(c, r, u["name"], withdraw)
@@ -585,7 +623,7 @@ class Summary(Strict):
 
 @app.post("/api/results")
 def receive(p: Summary, u=Depends(staff)):
-    with s.db(True) as c:
+    with authorized_write(u) as c:
         return {**save_session(c, p, u), "verified": False}
 
 
@@ -683,6 +721,8 @@ def patient_check(p: Identity, u=Depends(staff)):
 
 
 class Merge(Identity):
+    source_name: str = Field(min_length=1, max_length=120)
+    stage: Literal["request", "confirm"]
     into: uuid.UUID
     source_label: str = Field(min_length=1, max_length=80)
     reason: str = Field(min_length=20, max_length=2000)
@@ -692,7 +732,7 @@ class Merge(Identity):
 @app.post("/api/patients/{patient_id}/merge")
 def merge_patient(patient_id: str, p: Merge, u=Depends(staff)):
     """Merge one duplicate into another under supervision, with both identities checked."""
-    with s.db(True) as c:
+    with authorized_write(u) as c:
         source = c.execute(
             "select * from patients where id=? and clinic=?", (patient_id, u["clinic"])
         ).fetchone()
@@ -706,7 +746,7 @@ def merge_patient(patient_id: str, p: Merge, u=Depends(staff)):
             raise HTTPException(404, "Surviving patient unavailable")
         if target["id"] == source["id"]:
             raise HTTPException(422, "Choose two different patient records")
-        if not secrets.compare_digest(p.source_label.strip(), source["label"]):
+        if not secrets.compare_digest(p.source_label.strip().encode(), source["label"].encode()):
             raise HTTPException(
                 409, "The source label does not match. Check the record again."
             )
@@ -721,18 +761,48 @@ def merge_patient(patient_id: str, p: Merge, u=Depends(staff)):
             raise HTTPException(
                 409, "Withdraw and archive the source plan before merging records"
             )
+        if (source["second_kind"] != "hospital number"
+            or target["second_kind"] != source["second_kind"]
+            or not patients.matches(source, p.source_name, p.second)):
+            raise HTTPException(422, "Check both names and the shared hospital number")
+        linked = c.execute(
+            "SELECT id,clinic,version,patient_id FROM cases WHERE patient_id IN (?,?) ORDER BY id",
+            (source["id"], target["id"]),
+        ).fetchall()
+        if any(row["clinic"] != u["clinic"] for row in linked):
+            raise HTTPException(409, "Inconsistent clinic binding")
+        if any(c.execute("SELECT 1 FROM " + table + " WHERE patient_id=?", (source["id"],)).fetchone()
+               for table in ("devices", "handoffs")):
+            raise HTTPException(409, "Device or release exists. Keep the records separate.")
+        audit_target = next((x["id"] for x in linked if x["patient_id"] == target["id"]), None)
+        if audit_target is None:
+            raise HTTPException(409, "No surviving case to audit")
+        snapshot = s.sha(s.canon([dict(source), dict(target), [dict(x) for x in linked]]))
+        if p.stage == "request":
+            reviewer = professionals.authorize(c, u["name"], u["clinic"], "review")
+            s.audit(c, audit_target, u["name"], "merge requested",
+                    dict(sourceId=source["id"], intoId=target["id"], snapshot=snapshot,
+                         reviewer=reviewer, reason=p.reason))
+            return {"requested": True, "merged": False}
+        issuer = professionals.authorize(c, u["name"], u["clinic"], "issue")
+        proposal = c.execute(
+            """SELECT * FROM audit WHERE event='merge requested' AND case_id=?
+            AND json_extract(data,'$.sourceId')=? ORDER BY id DESC LIMIT 1""",
+            (audit_target, source["id"]),
+        ).fetchone()
+        if not proposal or not 0 <= time.time() - proposal["at"] <= 600:
+            raise HTTPException(409, "Request an independent check within ten minutes")
+        prior = json.loads(proposal["data"])
+        reviewer = professionals.authorize(c, proposal["actor"], u["clinic"], "review")
+        if reviewer["subject"] == issuer["subject"]:
+            raise HTTPException(403, "A different staff member must confirm")
+        if prior["snapshot"] != snapshot or prior["reviewer"] != reviewer:
+            raise HTTPException(409, "Records or staff changed. Request a new check.")
         cases = c.execute(
-            "update cases set patient_id=? where patient_id=?",
-            (target["id"], source["id"]),
+            "update cases set patient_id=?,version=version+1,review=NULL where patient_id=? AND clinic=?",
+            (target["id"], source["id"], u["clinic"]),
         ).rowcount
-        devices = c.execute(
-            "update devices set patient_id=? where patient_id=?",
-            (target["id"], source["id"]),
-        ).rowcount
-        handoffs = c.execute(
-            "update handoffs set patient_id=? where patient_id=?",
-            (target["id"], source["id"]),
-        ).rowcount
+        devices = handoffs = 0
         c.execute("delete from patients where id=?", (source["id"],))
         audit_case = c.execute(
             "select id from cases where patient_id=? order by created limit 1",
@@ -746,6 +816,8 @@ def merge_patient(patient_id: str, p: Merge, u=Depends(staff)):
             {
                 "source": source["label"],
                 "sourceId": source["id"],
+                "requestId": proposal["id"],
+                "reviewer": proposal["actor"],
                 "into": target["label"],
                 "intoId": target["id"],
                 "reason": p.reason.strip(),
@@ -772,7 +844,7 @@ class Release(Identity):
 @app.post("/api/cases/{cid}/release")
 def release(cid: str, p: Release, u=Depends(staff)):
     """Freeze the issued plan against two identifiers before staff hand it over."""
-    with s.db(True) as c:
+    with authorized_write(u) as c:
         r = case(c, cid, u, p.version)
         row = patients.for_case(c, cid)
         if not row:
@@ -874,21 +946,21 @@ def device(cid: str, u=Depends(staff)):
 
 @app.post("/api/cases/{cid}/device")
 def pair_device(cid: str, p: returns.Enrollment, u=Depends(staff)):
-    with s.db(True) as c:
+    with authorized_write(u) as c:
         case(c, cid, u)
         return returns.enroll(c, cid, u["name"], p)
 
 
 @app.delete("/api/cases/{cid}/device/{fingerprint}")
 def revoke_device(cid: str, fingerprint: str, u=Depends(staff)):
-    with s.db(True) as c:
+    with authorized_write(u) as c:
         case(c, cid, u)
         return returns.revoke(c, cid, u["name"], fingerprint)
 
 
 @app.post("/api/cases/{cid}/signed-return")
 def signed_return(cid: str, p: returns.Envelope, u=Depends(staff)):
-    with s.db(True) as c:
+    with authorized_write(u) as c:
         case(c, cid, u)
         return returns.accept(
             c,

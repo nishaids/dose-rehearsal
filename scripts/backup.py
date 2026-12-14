@@ -4,7 +4,7 @@ import argparse, getpass, io, json, os, tempfile, zipfile, sqlite3
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-from server import store as s
+from server import store as s, identity
 import hashlib
 
 
@@ -30,10 +30,15 @@ def backup(src, out, password):
         copy = Path(tmp) / "clinic.db"
         with sqlite3.connect(src / "clinic.db") as a, sqlite3.connect(copy) as b:
             a.backup(b)
+            version = b.execute("PRAGMA user_version").fetchone()[0]
+            if version == 6:
+                identity.migrate(b, src)
         a.close()
         b.close()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
             z.write(copy, "clinic.db")
+            if version == 6:
+                z.writestr("identity.portable", identity.load(src))
             for p in src.rglob("*"):
                 if (
                     p.is_file()
@@ -66,13 +71,19 @@ def restore(src, dest, password):
         work.mkdir()
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             for n in z.namelist():
+                if n == "identity.portable":
+                    identity.save(work, z.read(n))
+                    continue
                 path = (work / n).resolve()
                 if not path.is_relative_to(work):
                     raise ValueError("Invalid backup entry")
                 path.parent.mkdir(exist_ok=True)
                 path.write_bytes(z.read(n))
         with sqlite3.connect(work / "clinic.db") as c:
-            assert c.execute("pragma integrity_check").fetchone()[0] == "ok"
+            if c.execute("pragma integrity_check").fetchone()[0] != "ok" or c.execute("pragma foreign_key_check").fetchone():
+                raise ValueError("Corrupt backup")
+            if c.execute("pragma user_version").fetchone()[0] == 6:
+                identity.migrate(c, work)
             c.execute("delete from sessions")
         c.close()
         os.replace(work, dest)

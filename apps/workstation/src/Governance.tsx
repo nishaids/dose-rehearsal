@@ -42,7 +42,7 @@ export default function Governance({ registry=false, self, logout }: {registry?:
         setMessage("Sessions revoked · "+result.revoked);
       }else if(kind==="merge"){
         await api("/api/patients/"+encodeURIComponent(get("source"))+"/merge","POST",{
-          into:get("into"),source_label:get("source_label"),name:get("name"),second:get("second"),reason,confirmed:true
+          stage:get("stage"),source_name:get("source_name"),into:get("into"),source_label:get("source_label"),name:get("name"),second:get("second"),reason,confirmed:true
         });
         // Drop all cached patient state before staff can continue.
         await logout();
@@ -88,12 +88,18 @@ export default function Governance({ registry=false, self, logout }: {registry?:
           {["source","into"].map(k=><label key={k}>{k==="source"?"Record to remove":"Record to keep"}<select name={k} defaultValue="" required>
             <option value="">Select record</option>{people.map(p=><option key={p.id} value={p.id}>{p.label} · {p.id.slice(-8)}</option>)}
           </select></label>)}
+          <p>Two staff must independently check both names against one shared hospital number. The second check expires after ten minutes. Records with signed history stay separate.</p>
+          <label>Merge step<select name="stage" defaultValue="request">
+            <option value="request">Request independent check</option>
+            <option value="confirm">Confirm a colleague’s request</option>
+          </select></label>
+          <label>Full name on record to remove<input name="source_name" required autoComplete="off"/></label>
           <label>Retype label of record to remove<input name="source_label" required autoComplete="off"/></label>
           <label>Full name of patient to keep<input name="name" required autoComplete="off"/></label>
-          <label>Confirmed second identifier<input name="second" required autoComplete="off"/></label>
+          <label>Shared hospital number<input name="second" required autoComplete="off"/></label>
           {reason}
-          <label><input type="checkbox" required /> I checked both records in person. Merge and sign out.</label>
-          <button disabled={busy}>Merge duplicate</button>
+          <label><input type="checkbox" required /> I checked both records in person. Sign out after this step.</label>
+          <button disabled={busy}>Submit duplicate check</button>
         </form>}
       </details>
       <details><summary>Authorization history</summary>

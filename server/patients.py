@@ -16,11 +16,13 @@ def norm(value):
     return " ".join(str(value).casefold().split())
 
 
-def digest(value, salt):
+def digest(value, salt, field=b'name'):
+    from . import identity, store
     text = norm(value)
     if not text:
         raise ValueError("An identifier is empty")
-    return hashlib.scrypt(text.encode(), salt=bytes.fromhex(salt), n=16384, r=8, p=1).hex()
+    raw = hashlib.scrypt(text.encode(), salt=bytes.fromhex(salt), n=16384, r=8, p=1)
+    return identity.keyed(identity.load(store.HOME), raw.hex(), field)
 
 
 def make_label(name):
@@ -50,7 +52,7 @@ def add(c, clinic, name, second, kind="hospital number"):
         second_kind=norm(kind),
         salt=salt,
         name_hash=digest(name, salt),
-        second_hash=digest(second, salt),
+        second_hash=digest(second, salt, b"second"),
         created=time.time(),
     )
     c.execute(
@@ -65,7 +67,7 @@ def ensure(c, clinic, name, second, kind):
     for row in rows(c, clinic):
         try:
             same = secrets.compare_digest(
-                digest(second, row["salt"]), row["second_hash"]
+                digest(second, row["salt"], b"second"), row["second_hash"]
             ) and secrets.compare_digest(digest(name, row["salt"]), row["name_hash"])
         except ValueError:
             same = False
@@ -78,7 +80,7 @@ def matches(row, name, second):
     try:
         return secrets.compare_digest(
             digest(name, row["salt"]), row["name_hash"]
-        ) and secrets.compare_digest(digest(second, row["salt"]), row["second_hash"])
+        ) and secrets.compare_digest(digest(second, row["salt"], b"second"), row["second_hash"])
     except (ValueError, TypeError):
         return False
 
@@ -98,7 +100,7 @@ def duplicates(c, clinic, name, second, exclude=None):
                 digest(name, row["salt"]), row["name_hash"]
             )
             same_second = secrets.compare_digest(
-                digest(second, row["salt"]), row["second_hash"]
+                digest(second, row["salt"], b"second"), row["second_hash"]
             )
         except (ValueError, TypeError):
             continue
@@ -116,7 +118,7 @@ def duplicates(c, clinic, name, second, exclude=None):
 
 def for_case(c, cid):
     return c.execute(
-        "select patients.* from cases join patients on patients.id=cases.patient_id where cases.id=?",
+        "select patients.* from cases join patients on patients.id=cases.patient_id where cases.id=? and cases.clinic=patients.clinic",
         (cid,),
     ).fetchone()
 
@@ -125,7 +127,7 @@ def bind(c, cid, patient_id, clinic):
     row = c.execute("select clinic from patients where id=?", (patient_id,)).fetchone()
     if not row or row["clinic"] != clinic:
         raise ValueError("Patient is outside this clinic")
-    if not c.execute("update cases set patient_id=? where id=?", (patient_id, cid)).rowcount:
+    if not c.execute("update cases set patient_id=?,version=version+1,review=NULL where id=? and clinic=? and not exists(select 1 from revisions where case_id=?)", (patient_id, cid, clinic, cid)).rowcount:
         raise ValueError("Unknown case")
     return patient_id
 

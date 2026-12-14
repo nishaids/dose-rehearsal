@@ -40,6 +40,11 @@ with tempfile.TemporaryDirectory(prefix="dose-ui-") as temp:
             r = client.request(
                 req["method"], path, content=body, headers=req["headers"]
             )
+            if path.endswith("/withdraw") and r.status_code == 200:
+                # Introduce an unsigned duplicate only after the signed handoff.
+                from server import patients
+                with s.db(True) as db:
+                    patients.add(db, "counter", "Meenaa Ramesh", patients.DEMO[1])
             print(
                 json.dumps(
                     dict(

@@ -291,7 +291,35 @@ try {
   await page.getByText(/Urgent follow-up required/).waitFor();
   await snap("stale-receipt");
   ok("Signed test-device enrollment and stale withdrawal receipt escalation");
+  const duplicate = async (stage) => {
+    await button("Safety").click();
+    await page.getByText("Resolve duplicate patient records").click();
+    const form=page.locator("form").filter({has:button("Submit duplicate check")});
+    await form.locator('select[name="stage"]').selectOption(stage);
+    for(const [name,label] of [["source","Meenaa R."],["into","Meena R."]]){
+      const select=form.locator("select[name="+name+"]");
+      await select.selectOption(await select.locator("option").filter({hasText:label}).getAttribute("value"));
+    }
+    for(const [name,value] of Object.entries({source_name:"Meenaa Ramesh",source_label:"Meenaa R.",name:"Meena Ramesh",second:"VIT-2041-778",reason:"Checked fictional hospital number and both source records."})){
+      await form.locator("input[name="+name+"]").fill(value);
+    }
+    await form.getByRole("checkbox").check();
+    await button("Submit duplicate check").click();
+    await page.getByLabel("Staff account").waitFor();
+  };
+  await duplicate("request");
+  await page.getByLabel("Staff account").fill("pharmacist");
+  await page.getByLabel("Password").fill("fixture");
+  await page.getByRole("button",{name:/Sign in/}).click();
+  await duplicate("confirm");
+  await page.getByLabel("Staff account").fill("checker");
+  await page.getByLabel("Password").fill("fixture");
+  await page.getByRole("button",{name:/Sign in/}).click();
+  await button("Safety").click();
+  await page.getByText("Resolve duplicate patient records").click();
+  await page.getByText(/Only one patient record/).waitFor();
   await button("Sign out").click();
+  ok("Two different staff independently check duplicate records with sign-out between steps");
   await page.getByLabel("Staff account").fill("registrar");
   await page.getByLabel("Password").fill("fixture");
   await page.getByRole("button",{name:/Sign in/}).click();

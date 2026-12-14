@@ -1,49 +1,46 @@
 # Current state
 
-2026-12-14T23:44:58+05:30 · Codex · development/dose-2-safety · Git checkpoint 31c48149aa0e31a93998562c70d036f20d9a0bb9
+2026-12-14T23:49:58+05:30 · Codex · development/dose-2-safety · Git checkpoint f5b14c26d7bf147d699409f08b437ca2d3f70c0c
 
 ## Runtime and recovery
 
-Windows PowerShell 7, Python 3.10.6, Node 24.14, Edge 159, JDK 21, Android 36.1 SDK and Gradle 8.13. FastAPI and SQLite WAL (server/001.sql user_version 2), Vite React TypeScript and lazy Three.js. Native Kotlin Compose and Room. Signed manifest v1 and return summary v1. No pending destructive migration. Keep existing drafts and revision 4 intact.
+Windows PowerShell 7, Python 3.10.6, Node 24.14, Edge 159, JDK 21, Android SDK 36.1 and Gradle 8.13. Vite, React, Three.js, FastAPI, SQLite WAL, Compose and Room. Version 6 follows the device (3), patient (4) and simulated registry (5) migrations. Identity protection wraps legacy salted hashes with a separate HMAC key. Back up before upgrading. Never reopen an upgraded directory with old code.
 
-Run from the repository root in PowerShell. On a fresh Windows computer install the prerequisites in README.md and run .\scripts\setup.ps1 first. Never reset the live database to run tests.
+From the repository root, keep the existing 127.0.0.1:8766 process and dist unchanged. Run these isolated checks in a new PowerShell window.
 
 ```powershell
-npm.cmd run build --prefix apps/workstation
-# Only when the port is free
-.\scripts\start.ps1
-# Tests in a separate shell
 .\.venv\Scripts\python.exe -m scripts.tracking --check
-.\scripts\test.ps1
-node apps/workstation/active-test.mjs
-node apps/workstation/check-preview.mjs
+.\.venv\Scripts\python.exe -m pytest -q server
+npm.cmd run build --prefix apps/workstation -- --outDir ../../.cache/web3
+$env:DOSE_ISOLATED_BUILD='1'
+node apps/workstation/browser-test.mjs
 ```
 
-Use http://127.0.0.1:8766/. This workstation retains its original listener. Staff browser tests route requests through a separate disposable clinic. APK output is artifacts/Dose-Rehearsal.apk. Android import, local rehearsal, reminders, signed withdrawals and manual summary transfer are fictional. No production server or release signing service.
+The isolated staff browser suite uses a temporary ASGI clinic and intercepted build assets. It does not upgrade the listener. Local debug artifact artifacts/Dose-Rehearsal-3-debug.apk is tied to the locally provisioned issuer. Use a paired synthetic bundle. The demonstration does not validate the live revision 4 under new rules.
 
 ## Working boundaries
 
-Existing paths cover one fictional tablet replacement, source evidence, clarification, review, signed export, swapped retry and Tamil playback. The public guide is a preview. Historical airplane-mode evidence used a muted emulator. PIN, raw local issuer key, fixed patient, unsigned v1 returns, coarse clinical roles and lack of physical testing prevent deployment. The previous Android staff unlock needed an extra tap on one run. No established clinical outcomes.
+Only a fictional tablet replacement can be issued. Multi-product comparison is separate. Current release needs separate synthetic reviewer and issuer accounts and a frozen two-identifier handoff. Staff can manually transfer a signed receipt and practice result. Legacy summaries remain unverified. Local issuer is still an unencrypted key. No production use. No recovery or physical-device sign-off. Emulator used muted audio.
 
-Production extractor remains deterministic local keywords. OCR is fixture-based English. Saved staged Gemini checks and Sarah audio are available locally. The Adaption Qwen3.5-9B training result has no held-out hosted evaluation. Live entitlement has not been rechecked during this transformation. Keep external jobs off. See docs/providers.md and docs/verification.md for past runs only.
+The local deterministic extractor stays active. OCR is fixture-based English. Existing staged Gemini checks and Sarah audio do not establish identity or clinical suitability. Keep the Adaption checkpoint disabled pending hosted evaluation. Never echo credentials. No new paid jobs. See docs/providers.md and docs/verification.md for earlier runs.
 
 
 ## Current task
 
-CRIT-004 · IN_PROGRESS · Duplicate patient records.
+CRIT-007 · IN_PROGRESS · Contradictory source documents.
 
-Unique organization patient key
+Require attributed resolution
 
-Last action — Identified current merge accepts unrelated records via display label
+Last action — Observed unsupported text outside recognized spans disappears when a clarification is added.
 
-Next action — Require source and destination identifiers, shared hospital number and independent authorization in the counter and browser test.
+Next action — Benchmark the local extractor, cover unsafe source phrases, negative wording, invalid decimals and ambiguity. Measure evidence route before and after.
 
-Files — server/app.py, apps/workstation/src/Governance.tsx, scripts/ui_fixture.py, server/test_duplicate_merge.py, apps/workstation/browser-test.mjs
+Files — server/domain.py, scripts/benchmarks.py, server/test_source_guard.py
 
 Dependencies — —
 
-Verification remaining — Refuse unmatched pairs, same-actor confirmation, stale proposals and signed sources. Verify two staff via Edge.
+Verification remaining — Unknown or negative wording cannot be cleared by clarification alone. Freeze baseline labels and measure abstention and source spans.
 
 Keep PID 9652, live dist, local credentials and revision 4 unchanged. Never use old code against upgraded data. Do not push.
 
-Server identity / session changes under test, competitor evidence under review. Android harness committed separately.
+Local implementation checkpoint. Benchmark, source and comparison work pending.

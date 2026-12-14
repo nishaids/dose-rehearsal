@@ -77,7 +77,7 @@ def setup():
         )
     with db(True) as c:
         version = c.execute("PRAGMA user_version").fetchone()[0]
-        if version not in (0, 2, 3, 4, 5):
+        if version not in (0, 2, 3, 4, 5, 6):
             raise RuntimeError("Unsupported clinic version. Use a verified backup.")
         if version == 0:
             c.executescript((ROOT / "server/001.sql").read_text())
@@ -90,14 +90,15 @@ def setup():
         c.execute("BEGIN IMMEDIATE") if not c.in_transaction else None
         from .professionals import bootstrap
 
-        # Every existing case gets the fictional demo identity once per clinic.
-        for row in c.execute(
-            "select id,clinic from cases where patient_id is null"
-        ).fetchall():
-            c.execute(
-                "update cases set patient_id=? where id=?",
-                (patients.ensure(c, row["clinic"], *patients.DEMO), row["id"]),
-            )
+        from .identity import migrate
+        migrate(c, HOME)
+        # Only the known v2/v3 seeded fixture has a recoverable demo identity.
+        if version in (2, 3) and c.execute(
+            "SELECT 1 FROM cases WHERE id=? AND clinic='counter' AND patient_id IS NULL",
+            (CASE,),
+        ).fetchone():
+            c.execute("UPDATE cases SET patient_id=? WHERE id=?",
+                      (patients.ensure(c, "counter", *patients.DEMO), CASE))
         if c.execute("select count(*) from users").fetchone()[0]:
             bootstrap(c)
             return

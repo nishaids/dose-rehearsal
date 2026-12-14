@@ -161,7 +161,7 @@ def issue(c, row, user, withdraw=False):
                 "A different authorized staff member must issue this reviewed plan."
             )
     patient = c.execute(
-        "select patient_id from cases where id=?", (row["id"],)
+        "select patient_id from cases c join patients p on c.patient_id=p.id and p.clinic=c.clinic where c.id=?", (row["id"],)
     ).fetchone()
     if not patient or not patient["patient_id"]:
         raise ValueError("Bind the patient before issuing")

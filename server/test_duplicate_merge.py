@@ -3,14 +3,14 @@ import uuid
 
 import pytest
 
-from scripts.walking import fixture_bundle
+from scripts.walking import fixture_bundle, login_as
 from . import patients, store as s
 from .test_acceptance import env
 
 IDENTITY = dict(name=patients.DEMO[0], second=patients.DEMO[1])
 
 
-def duplicate(c, clinic="counter", name="Ravi Kumar", second="VIT-2041-999"):
+def duplicate(c, clinic="counter", name="Ravi Kumar", second=patients.DEMO[1]):
     with s.db(True) as db:
         return patients.add(db, clinic, name, second)
 
@@ -37,6 +37,8 @@ def body(source_id, **changes):
         ).fetchone()
     out = dict(
         **IDENTITY,
+        source_name="Ravi Kumar",
+        stage="request",
         into=demo["id"],
         source_label=source["label"],
         reason="Two records describe the same patient. The original was checked in person.",
@@ -51,12 +53,17 @@ def test_merge_moves_cases_and_audits(env):
     source = duplicate(c)
     cid = move_case(source)
     check = c.post(
-        "/api/patients/check", json={"name": "Ravi Kumar", "second": patients.DEMO[1]}
+        "/api/patients/check", json={"name": "Ravi Kumaran", "second": patients.DEMO[1]}
     ).json()
     assert {x["label"] for x in check["duplicates"]} == {"Ravi K.", "Meena R."}
 
     r = c.post("/api/patients/" + source + "/merge", json=body(source))
     assert r.status_code == 200, r.text
+    assert r.json()["requested"] and not r.json()["merged"]
+    url = "/api/patients/" + source + "/merge"
+    assert c.post(url, json=body(source, stage="confirm")).status_code == 403
+    login_as(c, "checker")
+    r = c.post(url, json=body(source, stage="confirm"))
     assert r.json()["cases"] == 1 and r.json()["into"] == "Meena R."
     listed = c.get("/api/patients").json()
     assert [x["label"] for x in listed] == ["Meena R."]
@@ -133,3 +140,24 @@ def test_merge_is_clinic_and_role_scoped(env):
     assert (
         c.post("/api/patients/" + source + "/merge", json=body(source)).status_code == 404
     )
+
+
+def test_unrelated_source_blocked(env):
+    c, _ = env
+    source = duplicate(c, second="VIT-2041-999")
+    assert c.post("/api/patients/" + source + "/merge", json=body(source)).status_code == 422
+
+
+@pytest.mark.parametrize("change", ["expired", "version", "membership"])
+def test_stale_merge_blocked(env, change):
+    c, _ = env
+    source = duplicate(c)
+    move_case(source)
+    url = "/api/patients/" + source + "/merge"
+    assert c.post(url, json=body(source)).json()["requested"]
+    with s.db(True) as db:
+        db.execute({"expired": "UPDATE audit SET at=0",
+                    "version": "UPDATE cases SET version=version+1",
+                    "membership": "UPDATE professionals SET generation=generation+1"}[change])
+    login_as(c, "checker")
+    assert c.post(url, json=body(source, stage="confirm")).status_code == 409

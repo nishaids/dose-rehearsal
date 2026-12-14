@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T23:44:58+05:30 · Codex · development/dose-2-safety · Git checkpoint 31c48149aa0e31a93998562c70d036f20d9a0bb9
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T23:49:58+05:30 · Codex · development/dose-2-safety · Git checkpoint f5b14c26d7bf147d699409f08b437ca2d3f70c0c
 
 ## Mission
 
@@ -10,43 +10,43 @@ Continue MASTER_BUILD_DIRECTIVE_V3.md and MASTER_PROMPT.md from LIMITATIONS_REGI
 
 ## Completed during this session
 
-Signed Android receipt and practice verified. v6 identity and access regressions running, merge hardening in progress.
+v6 identity and supervised duplicate checks verified. Additional source and measurement changes in progress.
 
 See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BLOCKERS.md for unresolved external gates.
 
 ## Current task
 
-CRIT-004 · IN_PROGRESS · Duplicate patient records.
+CRIT-007 · IN_PROGRESS · Contradictory source documents.
 
-Unique organization patient key
+Require attributed resolution
 
-Last action — Identified current merge accepts unrelated records via display label
+Last action — Observed unsupported text outside recognized spans disappears when a clarification is added.
 
-Next action — Require source and destination identifiers, shared hospital number and independent authorization in the counter and browser test.
+Next action — Benchmark the local extractor, cover unsafe source phrases, negative wording, invalid decimals and ambiguity. Measure evidence route before and after.
 
-Files — server/app.py, apps/workstation/src/Governance.tsx, scripts/ui_fixture.py, server/test_duplicate_merge.py, apps/workstation/browser-test.mjs
+Files — server/domain.py, scripts/benchmarks.py, server/test_source_guard.py
 
 Dependencies — —
 
-Verification remaining — Refuse unmatched pairs, same-actor confirmation, stale proposals and signed sources. Verify two staff via Edge.
+Verification remaining — Unknown or negative wording cannot be cleared by clarification alone. Freeze baseline labels and measure abstention and source spans.
 
 ## Current incomplete task
 
-CRIT-004 · The release gate reports a shared name or reused identifier before handover. A supervised merge route needs the source label exactly as shown, both identifiers of the surviving record, an explicit confirmation and a written reason. It refuses a source with any signed revision, moves cases, devices and handoffs to one patient in the same clinic and writes a patient-merged audit record.
+CRIT-007 · No implementation identified for this requirement.
 
-Technical issue — No merge screen exists in the workstation, so staff must call the route through a local API console. The merge cannot re-sign existing packages; a source with any signed revision must be withdrawn and archived first.
+Technical issue — Wrong schedule if safeguards fail.
 
-Last engineering command — Get-Content server/test_duplicate_merge.py
+Last engineering command — Get-Content server/domain.py
 
-Result — Current test allows unrelated source. Preserve guards and add regression.
+Result — Cross-check both sources independently of clarification.
 
 ## Exact next action
 
-Require source and destination identifiers, shared hospital number and independent authorization in the counter and browser test.
+Benchmark the local extractor, cover unsafe source phrases, negative wording, invalid decimals and ambiguity. Measure evidence route before and after.
 
 ## Pending tasks
 
-CRIT-004, CRIT-001, CRIT-002, CRIT-003, CRIT-005, CRIT-007, CRIT-008, CRIT-009, CRIT-010, CRIT-011, CRIT-012, CRIT-013. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
+CRIT-007, CRIT-001, CRIT-003, CRIT-008, CRIT-009, CRIT-010, CRIT-011, CRIT-012, CRIT-013, CRIT-014, CRIT-015, CRIT-016. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
 
 ## Known errors and blockers
 
@@ -54,7 +54,7 @@ Open test failures — —. Keep PID 9652, live dist, local credentials and revi
 
 ## Uncommitted changes
 
-Server identity / session changes under test, competitor evidence under review. Android harness committed separately.
+Local implementation checkpoint. Benchmark, source and comparison work pending.
 
 ## Important decisions
 
@@ -62,7 +62,7 @@ See ARCHITECTURE_DECISIONS.md. No real records or paid calls. The local keyword 
 
 ## Verification required
 
-Refuse unmatched pairs, same-actor confirmation, stale proposals and signed sources. Verify two staff via Edge. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
+Unknown or negative wording cannot be cleared by clarification alone. Freeze baseline labels and measure abstention and source spans. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
 
 ## Instructions for the next agent
 

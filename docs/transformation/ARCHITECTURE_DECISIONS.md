@@ -13,3 +13,7 @@ The currently installed Room importer understands only manifest v1. Extending th
 ## 2026-12-14T23:42:02+05:30 · Codex · Professional review
 
 Retain signed manifest v1 reading. New issues bind an authorization digest to separate reviewer and issuer snapshots. The demo registry cannot establish legal qualifications. Limit exports to latest signed withdrawal or current frozen active release. Never silently replace existing phone trust.
+
+## 2026-12-14T23:49:58+05:30 · Codex · Identity and merge scope
+
+HMAC wraps prior scrypt digests without collecting plaintext. Separate key is user-protected on Windows and portable only inside authenticated backup. On-disk labels and historical backups still require protection. Preserve original handoffs. Refuse merges with signed history or dependent devices.

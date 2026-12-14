@@ -1,0 +1,130 @@
+{
+  "at": "2026-12-14T23:48:07+05:30",
+  "local": {
+    "testSha256": "8f4633c9ea06980e69e1f1f662efe65eb3959fdad54f49d059908e56e85c75d5",
+    "rows": 60,
+    "overlapGroups": 0,
+    "exact": 480,
+    "total": 480,
+    "unsupported": 0,
+    "missing": 160,
+    "ambiguity": {
+      "tp": 40,
+      "fp": 0,
+      "tn": 20,
+      "fn": 0
+    },
+    "abstained": 40,
+    "fields": {
+      "amount": {
+        "exact": 60,
+        "tp": 40,
+        "fp": 0,
+        "fn": 0,
+        "unsupported": 0,
+        "f1": 1.0
+      },
+      "end": {
+        "exact": 60,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "unsupported": 0,
+        "f1": 1.0
+      },
+      "food": {
+        "exact": 60,
+        "tp": 50,
+        "fp": 0,
+        "fn": 0,
+        "unsupported": 0,
+        "f1": 1.0
+      },
+      "pack": {
+        "exact": 60,
+        "tp": 50,
+        "fp": 0,
+        "fn": 0,
+        "unsupported": 0,
+        "f1": 1.0
+      },
+      "start": {
+        "exact": 60,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "unsupported": 0,
+        "f1": 1.0
+      },
+      "stop": {
+        "exact": 60,
+        "tp": 60,
+        "fp": 0,
+        "fn": 0,
+        "unsupported": 0,
+        "f1": 1.0
+      },
+      "time": {
+        "exact": 60,
+        "tp": 50,
+        "fp": 0,
+        "fn": 0,
+        "unsupported": 0,
+        "f1": 1.0
+      },
+      "unit": {
+        "exact": 60,
+        "tp": 50,
+        "fp": 0,
+        "fn": 0,
+        "unsupported": 0,
+        "f1": 1.0
+      }
+    },
+    "quoted": 320,
+    "populated": 320,
+    "latencyMs": {
+      "n": 60,
+      "p50": 0.082,
+      "p95": 0.121,
+      "max": 0.141
+    }
+  },
+  "coldEvidenceMs": 43.436,
+  "apiMs": {
+    "/api/me": {
+      "n": 20,
+      "p50": 9.383,
+      "p95": 13.217,
+      "max": 46.537
+    },
+    "/api/cases/{id}": {
+      "n": 20,
+      "p50": 12.76,
+      "p95": 16.3,
+      "max": 16.858
+    },
+    "/api/evidence": {
+      "n": 20,
+      "p50": 22.546,
+      "p95": 25.952,
+      "max": 26.684
+    },
+    "/api/patients": {
+      "n": 20,
+      "p50": 10.202,
+      "p95": 11.917,
+      "max": 12.086
+    }
+  },
+  "concurrentMs": {
+    "n": 80,
+    "p50": 28.836,
+    "p95": 45.84,
+    "max": 54.536
+  },
+  "jobsPlan": [
+    "SCAN jobs",
+    "USE TEMP B-TREE FOR ORDER BY"
+  ]
+}

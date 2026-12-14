@@ -152,3 +152,15 @@ DOSE_TEST_AVD=DoseV3 python -m scripts.emulator_journey — 1 passed, 0 failed, 
 ## 2026-12-14T23:44:58+05:30 · Codex · T3-PROOF-1 · CRIT-002 LIM-081 LIM-085 CRIT-018
 
 DOSE_TEST_AVD=DoseV3 python -m scripts.avd_proof — 1 passed, 0 failed, no skips. Persistent unlock and real Android Keystore. Exported receipt and practice via Android picker. Checked against actual signed fixture in fresh TestClient database. Unpaired rejected, paired accepted, extra_old_pack then match, duplicate suppressed and revoked blocked. No real device, withdrawal or hardware attestation.
+
+## 2026-12-14T23:47:29+05:30 · Codex · T3-KEY-1 · CRIT-001 CRIT-005 CRIT-025 LIM-088 LIM-092
+
+.venv/Scripts/python.exe -m pytest -q server — 180 passed, 0 failed, no skips. 157.57 seconds. One Starlette deprecation. Includes encrypted restore, lost and swapped key checks, v2 preservation, v5 upgrade, seal display and revoked actor race. Pre-merge build.
+
+## 2026-12-14T23:47:29+05:30 · Codex · T3-STAFF-2 · CRIT-001 CRIT-002 CRIT-003 CRIT-004 CRIT-005 CRIT-006
+
+DOSE_ISOLATED_BUILD=1 node apps/workstation/browser-test.mjs — 13 passed, 0 failed, no skips. 6.47 s build. UI now checks both names and shared hospital number with two separately logged-in staff. Mobile suspension verified. Quarantine remains a transition example only.
+
+## 2026-12-14T23:49:58+05:30 · Codex · T3-MERGE-1 · CRIT-001 CRIT-002 CRIT-004 CRIT-005 LIM-088 LIM-092 CRIT-025
+
+.venv/Scripts/python.exe -m pytest -q server — 184 passed, 0 failed, no skips. 159.26 s, one deprecation warning. Includes unrelated source, expiry, staff generation and case mutation. Does not include later source guard tests.

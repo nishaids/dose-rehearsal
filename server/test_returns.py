@@ -188,7 +188,8 @@ def test_migrate_v2_without_rewriting(tmp_path, monkeypatch):
     s.setup()
     s.setup()
     with s.db() as db:
-        assert db.execute("pragma user_version").fetchone()[0] == 5
+        assert db.execute("pragma user_version").fetchone()[0] == 6
+        assert db.execute("select patient_id from cases").fetchone()[0] is None
         assert tuple(
             db.execute("select manifest,signature,snapshot from revisions").fetchone()
         ) == (b"unchanged", b"signature", "original")

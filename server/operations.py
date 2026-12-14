@@ -10,7 +10,7 @@ from .transitions import Comparison
 
 
 def install(app, staff, case):
-    from .app import Version
+    from .app import Version, authorized_write
 
     voice.routes(app)
 
@@ -92,7 +92,7 @@ def install(app, staff, case):
 
     @app.post("/api/cases/{cid}/jobs")
     def queue(cid: str, p: Job, u=Depends(staff)):
-        with s.db(True) as c:
+        with authorized_write(u) as c:
             r = case(c, cid, u, p.version)
             cfg = sponsor.config(p.kind)
             inp = {"image": p.image} if p.kind == "gemini" else {}
@@ -126,7 +126,7 @@ def install(app, staff, case):
 
     @app.post("/api/jobs/{j}/cancel")
     def cancel(j: str, u=Depends(staff)):
-        with s.db(True) as c:
+        with authorized_write(u) as c:
             row = c.execute(
                 "select * from jobs where id=? and clinic=?", (j, u["clinic"])
             ).fetchone()
@@ -150,7 +150,7 @@ def install(app, staff, case):
 
     @app.post("/api/cases/{cid}/bind/{j}")
     def bind(cid: str, j: str, p: Version, u=Depends(staff)):
-        with s.db(True) as c:
+        with authorized_write(u) as c:
             r = case(c, cid, u, p.version)
             d = Draft.model_validate_json(r["draft"])
             job = c.execute(

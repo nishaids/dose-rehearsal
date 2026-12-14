@@ -4,12 +4,9 @@ The task ID is the limitation ID. Read the dependency before starting a successo
 
 | Id | Original limitation | Priority | Dependencies | Expected files | Required test | Acceptance | Status |
 |---|---|---|---|---|---|---|---|
-| CRIT-004 | Duplicate patient records. | P0 | — | server/app.py, apps/workstation/src/Governance.tsx, scripts/ui_fixture.py, server/test_duplicate_merge.py, apps/workstation/browser-test.mjs | AT-CRIT-004 | Refuse unmatched pairs, same-actor confirmation, stale proposals and signed sources. Verify two staff via Edge. | IN_PROGRESS |
+| CRIT-007 | Contradictory source documents. | P0 | — | server/domain.py, scripts/benchmarks.py, server/test_source_guard.py | AT-CRIT-007 | Unknown or negative wording cannot be cleared by clarification alone. Freeze baseline labels and measure abstention and source spans. | IN_PROGRESS |
 | CRIT-001 | Wrong patient selected by staff. | P0 | — | server/app.py, server/patients.py, server/003.sql, apps/workstation/src/PatientRelease.tsx | AT-CRIT-001 | Simulate shared queue. Verify two identifiers before release and freeze handoff. | PARTIALLY_IMPLEMENTED |
-| CRIT-002 | Incorrect medication-plan association. | P0 | — | server/bundle.py, server/app.py | AT-CRIT-002 | Simulate wrong revision pointer. Verify case and revision mismatch and reconcile latest signed receipt. | PARTIALLY_IMPLEMENTED |
 | CRIT-003 | Correct drug but wrong formulation. | P0 | — | server/domain.py, server/transitions.py | AT-CRIT-003 | Simulate look-alike product. Verify compare product attributes and quarantine uncertain product. | PARTIALLY_IMPLEMENTED |
-| CRIT-005 | Unauthorized medication changes. | P0 | — | server/app.py | AT-CRIT-005 | Simulate stolen staff session. Verify version and role check and revoke and investigate. | PARTIALLY_IMPLEMENTED |
-| CRIT-007 | Contradictory source documents. | P0 | — | server/domain.py | AT-CRIT-007 | Simulate discordant notes. Verify cross-source comparison and send to prescriber. | NOT_STARTED |
 | CRIT-008 | AI hallucinations presented with high confidence. | P0 | — | server/domain.py | AT-CRIT-008 | Simulate untraceable model field. Verify check matching span and manual transcription. | NOT_STARTED |
 | CRIT-009 | Prescription clarification that accidentally overwrites other valid instructions. | P0 | — | server/domain.py | AT-CRIT-009 | Simulate replacement text loses facts. Verify compare unaffected fields and restore original evidence. | PARTIALLY_IMPLEMENTED |
 | CRIT-010 | Misinterpreted negative statements. | P0 | — | server/domain.py | AT-CRIT-010 | Simulate negation ignored. Verify negative phrase challenge and clarify intent. | NOT_STARTED |
