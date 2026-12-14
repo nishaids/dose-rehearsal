@@ -1,6 +1,6 @@
 """Isolated Dose AVD only. Inspect Room hashes for all clips and replay offline."""
 
-from scripts.emulator_journey import ROOT, run, tap, screenshot, nodes
+from scripts.emulator_journey import ROOT, run, tap, screenshot, nodes, unlock_staff
 from scripts.approved_demo import NAME, verify
 from server import store as s
 import sqlite3, time, tempfile, json, re, zipfile
@@ -59,19 +59,7 @@ def main():
         report.write_bytes(s.canon(evidence))
         run("push", file, "/sdcard/Download/Sarah-r4.dose")
         launch()
-        tap("பணியாளர்")
-        tap("android.widget.EditText")
-        time.sleep(2)
-        run(
-            "shell",
-            "input",
-            "text",
-            (ROOT / ".private/device-pin.txt").read_text().strip(),
-        )
-        time.sleep(1)
-        run("shell", "input", "keyevent", "4")
-        time.sleep(1)
-        tap("Unlock")
+        unlock_staff()
         tap("Import signed plan")
         tap("Sarah-r4.dose")
         time.sleep(3)

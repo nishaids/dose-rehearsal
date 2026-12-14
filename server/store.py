@@ -75,7 +75,13 @@ def setup():
             )
         )
     with db(True) as c:
-        c.executescript((ROOT / "server/001.sql").read_text())
+        version = c.execute("PRAGMA user_version").fetchone()[0]
+        if version not in (0, 2, 3):
+            raise RuntimeError("Unsupported clinic version. Use a verified backup.")
+        if version == 0:
+            c.executescript((ROOT / "server/001.sql").read_text())
+        if version < 3:
+            c.executescript((ROOT / "server/002.sql").read_text())
         if c.execute("select count(*) from users").fetchone()[0]:
             return
         credentials = {}

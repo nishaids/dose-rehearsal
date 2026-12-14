@@ -15,7 +15,7 @@ Set-Location -LiteralPath 'D:\Nishanth 2nd year projects\Vit Hack Med'
 
 Open [the walkthrough](http://127.0.0.1:8766/), [the direct rehearsal](http://127.0.0.1:8766/#rehearsal) or [the pharmacy counter](http://127.0.0.1:8766/#counter). Use a separate browser profile for presenting, or sign out before handing over. The presenter needs no login. A second clinic exists solely for access-isolation checks.
 
-For a fresh checkout, install the listed tools, then run the following. Setup requires package downloads. Runtime with existing dependencies and a built UI works offline. The app uses local fonts. Setup creates a unique issuer, random demo credentials and a device PIN under .private on first use. Provisioning writes only the issuer public key and a PIN digest into Android resources. A different issuer requires its own rebuilt APK.
+For a fresh checkout, install the listed tools, then run the following. Setup requires package downloads. Runtime with existing dependencies and a built UI works offline. The app uses local fonts. Setup creates a unique issuer and random demo credentials under .private on first use. Provisioning writes only the issuer public key into Android resources. The phone sets its own staff PIN at first handoff and keeps only a salted hash; no PIN or PIN digest is compiled into the APK. A different issuer requires its own rebuilt APK.
 
 The repository includes the fictional signed bundle used by the web preview. The original checkout also holds the matching APK, provider recordings and evidence under `artifacts/` and `.private/`. Links to those local files apply to that checkout. Fresh installations use their own issuer and require matching, reviewed audio before issuing plans.
 
@@ -26,7 +26,7 @@ Set-Location -LiteralPath 'D:\Nishanth 2nd year projects\Vit Hack Med'
 .\scripts\start.ps1
 ```
 
-Read these files privately, away from the projected display. Use the pharmacist account to sign in and the device PIN at the phone’s gear icon.
+Read these files privately, away from the projected display. Use the pharmacist account to sign in. At the phone’s gear icon the first staff visit sets that phone’s own PIN, which only the phone stores. .private/device-pin.txt is the disposable emulator PIN used by the automated journeys and is never sent to a device.
 
 ```powershell
 Get-Content -LiteralPath .\.private\demo-logins.json
@@ -143,7 +143,7 @@ Recruit 12–20 consenting adults, use matched fictional cases and counterbalanc
 
 ### Before any real deployment
 
-Restrict this build to fictional demonstrations. Obtain independent clinical and Tamil review, supervised accessibility testing, consent and retention governance, commercial rights and an appropriate security and regulatory assessment. Replace the demo PIN digest, plain local demo login file, debug signing and workstation key file with managed provisioning, rotation, revocation and protected storage. Add authenticated device returns, endpoint hardening, tenant-specific trust roots, operational monitoring, a broader clinically validated parser, incident response, tested disaster recovery and a reliable process for disconnected withdrawals. The current template vocabulary, rendered packs and one fixed schedule limit generalization.
+Restrict this build to fictional demonstrations. Obtain independent clinical and Tamil review, supervised accessibility testing, consent and retention governance, commercial rights and an appropriate security and regulatory assessment. Replace the shared per-phone PIN with per-staff identity, the plain local demo login file, debug signing and workstation key file with managed provisioning, rotation, revocation and protected storage. Add authenticated device returns, endpoint hardening, tenant-specific trust roots, operational monitoring, a broader clinically validated parser, incident response, tested disaster recovery and a reliable process for disconnected withdrawals. The current template vocabulary, rendered packs and one fixed schedule limit generalization.
 
 - [Provider checks, smoke tests, licensing and cost](docs/providers.md)
 - [Measured results, reference observations and remaining checks](docs/verification.md)

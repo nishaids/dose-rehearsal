@@ -1,6 +1,6 @@
 """In-person staff and alarm check following emulator_journey on the disposable Dose AVD."""
 
-from scripts.emulator_journey import ROOT, run, tap, nodes, screenshot
+from scripts.emulator_journey import ROOT, run, tap, nodes, screenshot, unlock_staff
 import time
 
 
@@ -16,13 +16,7 @@ if __name__ == "__main__":
     if run("emu", "avd", "name").splitlines()[0].strip() != "Dose":
         raise SystemExit("Only the disposable Dose emulator is supported")
     pkg = "org.techphantoms.dose"
-    tap("பணியாளர்")
-    tap("android.widget.EditText")
-    run(
-        "shell", "input", "text", (ROOT / ".private/device-pin.txt").read_text().strip()
-    )
-    run("shell", "input", "keyevent", "4")
-    tap("Unlock")
+    unlock_staff()
     first = visible()
     assert any("Installed revision 1" in x for x in first), first
     print("Revision 1 stored after force-stop and airplane mode", flush=True)

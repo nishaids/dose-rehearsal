@@ -61,6 +61,22 @@ def screenshot(name):
         run("exec-out", "screencap", "-p", raw=True)
     )
 
+def unlock_staff():
+    """Enter the disposable emulator PIN. A fresh install enrolls it on the phone."""
+    pin = (ROOT / ".private/device-pin.txt").read_text().strip()
+    tap("பணியாளர்")
+    labels = [n.get("text") for n in nodes() if n.get("text")]
+    tap("android.widget.EditText")
+    run("shell", "input", "text", pin)
+    if "Repeat device PIN" in labels:
+        run("shell", "input", "keyevent", "61")
+        run("shell", "input", "text", pin)
+        run("shell", "input", "keyevent", "4")
+        tap("Set PIN")
+    else:
+        run("shell", "input", "keyevent", "4")
+        tap("Unlock")
+
 
 def main():
     pkg = "org.techphantoms.dose"
@@ -72,13 +88,7 @@ def main():
         "/sdcard/Download/Meena.dose",
     )
     run("shell", "am", "start", "-n", pkg + "/.MainActivity")
-    tap("பணியாளர்")
-    tap("android.widget.EditText")
-    run(
-        "shell", "input", "text", (ROOT / ".private/device-pin.txt").read_text().strip()
-    )
-    run("shell", "input", "keyevent", "4")
-    tap("Unlock")
+    unlock_staff()
     tap("Import signed plan")
     try:
         tap("Meena.dose")

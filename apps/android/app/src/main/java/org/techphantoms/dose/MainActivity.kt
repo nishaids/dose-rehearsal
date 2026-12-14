@@ -50,6 +50,15 @@ class MainActivity : ComponentActivity() {
     private var dateOverride = false
     private var haptic by mutableStateOf(false)
 
+    private fun pinFailure() {
+        val n = prefs.getInt("failed", 0) + 1
+        prefs
+            .edit()
+            .putInt("failed", n)
+            .putLong("lockUntil", if (n % 5 == 0) System.currentTimeMillis() + 30000 else 0L)
+            .apply()
+    }
+
     private fun purgeQuestions() {
         val days = prefs.getInt("retention", 7)
         filesDir
@@ -187,6 +196,7 @@ class MainActivity : ComponentActivity() {
     private fun startSession() {
         session =
             JSONObject()
+                .put("_installed", vault.dao().active()!!.hash)
                 .put("id", UUID.randomUUID().toString())
                 .put("caseId", Importer.CASE)
                 .put("revision", plan!!.getInt("revision"))
@@ -337,6 +347,9 @@ class MainActivity : ComponentActivity() {
         val refreshKey = version
         val p = remember(refreshKey, plan) { plan }
         var pin by remember { mutableStateOf("") }
+        var confirmPin by remember { mutableStateOf("") }
+        var currentPin by remember { mutableStateOf("") }
+        var nextPin by remember { mutableStateOf("") }
         var dateText by remember { mutableStateOf(day.toString()) }
         val active = p != null && eligible(p, day)
         BackHandler(screen != "home") {
@@ -357,43 +370,73 @@ class MainActivity : ComponentActivity() {
         ) {
             if (screen == "unlock") {
                 Text("Pharmacist unlock", style = MaterialTheme.typography.h5)
-                OutlinedTextField(
-                    pin,
-                    { pin = it },
-                    label = { Text("Device PIN") },
-                    visualTransformation = PasswordVisualTransformation(),
-                )
-                Button(
-                    onClick = {
-                        if (System.currentTimeMillis() < prefs.getLong("lockUntil", 0)) {
-                            message = "Please wait before retrying"
-                        } else if (
-                            digest(pin.trim().toByteArray()) ==
-                                resources.openRawResource(R.raw.unlock).bufferedReader().use {
-                                    it.readText().trim()
-                                }
-                        ) {
-                            staffOpen = true
-                            screen = "staff"
-                            message = ""
-                            prefs.edit().remove("failed").apply()
-                        } else {
-                            message = "Check the PIN"
-                            val n = prefs.getInt("failed", 0) + 1
-                            prefs
-                                .edit()
-                                .putInt("failed", n)
-                                .putLong(
-                                    "lockUntil",
-                                    if (n % 5 == 0) System.currentTimeMillis() + 30000 else 0L,
-                                )
-                                .apply()
+                val stored = prefs.getString("pinHash", null)
+                val locked = System.currentTimeMillis() < prefs.getLong("lockUntil", 0)
+                if (stored == null) {
+                    Text("Set a PIN for this phone. It stays on the device.")
+                    OutlinedTextField(
+                        pin,
+                        { pin = it },
+                        label = { Text("New device PIN") },
+                        visualTransformation = PasswordVisualTransformation(),
+                    )
+                    OutlinedTextField(
+                        confirmPin,
+                        { confirmPin = it },
+                        label = { Text("Repeat device PIN") },
+                        visualTransformation = PasswordVisualTransformation(),
+                    )
+                    Button(
+                        enabled = !locked,
+                        onClick = {
+                            val rule = DevicePin.rules(pin.trim(), confirmPin.trim())
+                            if (rule != null) {
+                                message = rule
+                            } else {
+                                prefs
+                                    .edit()
+                                    .putString("pinHash", DevicePin.create(pin.trim()))
+                                    .remove("failed")
+                                    .remove("lockUntil")
+                                    .apply()
+                                staffOpen = true
+                                screen = "staff"
+                                message = "PIN set on this phone"
+                            }
+                            pin = ""
+                            confirmPin = ""
                         }
-                        pin = ""
+                    ) {
+                        Text("Set PIN")
                     }
-                ) {
-                    Text("Unlock")
+                } else {
+                    OutlinedTextField(
+                        pin,
+                        { pin = it },
+                        label = { Text("Device PIN") },
+                        visualTransformation = PasswordVisualTransformation(),
+                    )
+                    Button(
+                        enabled = !locked,
+                        onClick = {
+                            if (locked) {
+                                message = "Please wait before retrying"
+                            } else if (DevicePin.verify(pin.trim(), stored)) {
+                                staffOpen = true
+                                screen = "staff"
+                                message = ""
+                                prefs.edit().remove("failed").apply()
+                            } else {
+                                message = "Check the PIN"
+                                pinFailure()
+                            }
+                            pin = ""
+                        }
+                    ) {
+                        Text("Unlock")
+                    }
                 }
+                if (locked) Text("Too many attempts. Wait 30 seconds.")
                 Text(message)
                 return@Column
             }
@@ -407,6 +450,46 @@ class MainActivity : ComponentActivity() {
                 )
                 Button(onClick = { pick.launch(arrayOf("*/*")) }) { Text("Import signed plan") }
                 Text(message, color = ink)
+                Text("Device PIN", style = MaterialTheme.typography.h6)
+                OutlinedTextField(
+                    currentPin,
+                    { currentPin = it },
+                    label = { Text("Current PIN") },
+                    visualTransformation = PasswordVisualTransformation(),
+                )
+                OutlinedTextField(
+                    nextPin,
+                    { nextPin = it },
+                    label = { Text("New PIN") },
+                    visualTransformation = PasswordVisualTransformation(),
+                )
+                Button(
+                    onClick = {
+                        val stored = prefs.getString("pinHash", null)
+                        val rule = DevicePin.rules(nextPin.trim())
+                        when {
+                            stored == null -> message = "Set a PIN first"
+                            System.currentTimeMillis() < prefs.getLong("lockUntil", 0) ->
+                                message = "Please wait before retrying"
+                            rule != null -> message = rule
+                            !DevicePin.verify(currentPin.trim(), stored) -> {
+                                message = "Check the current PIN"
+                                pinFailure()
+                            }
+                            else -> {
+                                prefs
+                                    .edit()
+                                    .putString("pinHash", DevicePin.create(nextPin.trim()))
+                                    .apply()
+                                message = "Device PIN changed"
+                            }
+                        }
+                        currentPin = ""
+                        nextPin = ""
+                    }
+                ) {
+                    Text("Change PIN")
+                }
                 Button(onClick = { leaveStaff() }) { Text("Open patient view") }
                 if (p == null) return@Column
                 OutlinedTextField(
@@ -544,6 +627,7 @@ class MainActivity : ComponentActivity() {
                             Text("Delete question")
                         }
                     }
+                val installed = vault.dao().active()
                 Text("Local sessions · hand the phone to staff")
                 for (s in vault.dao().sessions()) {
                     val j = JSONObject(s.json)
@@ -576,12 +660,38 @@ class MainActivity : ComponentActivity() {
                     Text("Self-reported help: " + j.getJSONArray("help"))
                     TextButton(
                         onClick = {
-                            exportText = s.json
+                            exportText = JSONObject(s.json).apply { remove("_installed") }.toString()
                             send.launch("practice-" + s.id + ".json")
                         }
                     ) {
                         Text("Return this summary")
                     }
+                    if (installed != null && j.optString("_installed") == installed.hash) {
+                        TextButton(onClick = {
+                            runCatching {
+                                val copy = JSONObject(s.json).apply { remove("_installed") }
+                                exportText = DeviceProof.encode(installed, copy)
+                                send.launch("signed-practice-" + s.id + ".json")
+                            }.onFailure { message = "Unable to sign this summary" }
+                        }) { Text("Export signed practice") }
+                    }
+                }
+                if (installed != null) {
+                    Text("The original return is unsigned. Use a signed export for device verification.")
+                    var fingerprint by remember { mutableStateOf("") }
+                    TextButton(onClick = {
+                        fingerprint = runCatching {
+                            digest(DeviceProof.keys().public.encoded).chunked(4).joinToString(" ")
+                        }.getOrDefault("Device key unavailable")
+                    }) { Text("Show device fingerprint") }
+                    Text(fingerprint)
+                    Button(onClick = {
+                        runCatching {
+                            exportText = DeviceProof.encode(installed, null)
+                            send.launch("receipt-r" + p.optInt("revision") + ".json")
+                        }.onFailure { message = "Unable to sign the receipt" }
+                    }) { Text("Export signed installation receipt") }
+                    Text("Hand the file to the pharmacist. Nothing has been sent online.")
                 }
                 return@Column
             }

@@ -33,3 +33,23 @@ All times IST on 2026-12-14 unless a later entry says otherwise. See ENVIRONMENT
 ## 2026-12-14T22:14:28+05:30 · Codex · T-GRAPH-UI · LIM-001 LIM-019
 
 npm.cmd run build --prefix apps/workstation and ./scripts/test-web.ps1 — 8 passed, 0 failed, no skips. Build in 5.99 s, lazy scene chunk warning. Edge showed four synthetic transitions alongside the separate v1 path.
+
+## 2026-12-14T22:16:15+05:30 · Codex · T-DEVICE-JVM · LIM-083 LIM-081
+
+apps/android/gradlew.bat assembleDebug testDebugUnitTest --offline --console=plain — 15 passed, 0 failed, no skips. 1m 2s. 12 contract and 3 new proof unit tests. Android Keystore itself requires a device. Local artifacts/Dose-Rehearsal-2-debug.apk.
+
+## 2026-12-14T22:26:27+05:30 · Buffy · T-RETURNS · LIM-083 LIM-081 LIM-085
+
+.venv/Scripts/python.exe -m pytest -q server/test_returns.py — 6 passed, 0 failed, no skips. 5.97 s. Covers enrollment, unsigned return rejection, signed practice and receipt, duplicate replay, conflicting payload, stale withdrawal receipt, revocation, wrong clinic, untrusted keys, migration from v2 to v3, failed-login limit and credential redaction.
+
+## 2026-12-14T22:26:27+05:30 · Buffy · T-PIN · LIM-085
+
+apps/android/gradlew.bat testDebugUnitTest assembleDebug --offline --console=plain — BUILD SUCCESSFUL in 1m 5s. JVM reports ContractTest 12, PinTest 4 and ProofTest 3, so 19 passed, 0 failed, 0 skipped. PinTest checks the enrolled PIN, 20 uniquely salted enrollments, damaged records and the PIN rules. Android Keystore and the actual PIN screens require a device.
+
+## 2026-12-14T22:26:27+05:30 · Buffy · T-PY-FULL · regression
+
+.venv/Scripts/python.exe -m pytest -q server — 108 passed, 1 Starlette AnyIO deprecation warning, no failures or skips. 37.53 s.
+
+## 2026-12-14T22:26:27+05:30 · Buffy · T-DEVICE-BUILD · LIM-085
+
+npm.cmd run build --prefix apps/workstation — built in 5.75 s, exit 0. The device handoff panel compiles into the Follow-up tab. The panel was not opened in a browser during this session.

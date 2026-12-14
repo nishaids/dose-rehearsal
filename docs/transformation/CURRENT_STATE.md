@@ -1,6 +1,6 @@
 # Current state
 
-2026-12-14T22:14:29+05:30 · Codex · development/dose-2-safety · Git checkpoint c767e11f5806b9682246dfadfe965f41d2a56ccb
+2026-12-14T22:26:46+05:30 · Codex · development/dose-2-safety · Git checkpoint 8703ff8ded17fcbe7aa9f27a3f20f84f629199d3
 
 ## Runtime and recovery
 
@@ -30,20 +30,20 @@ Production extractor remains deterministic local keywords. OCR is fixture-based 
 
 ## Current task
 
-LIM-083 · IN_PROGRESS · Unsigned patient-session results
+BUG-003 · PARTIALLY_IMPLEMENTED · A clarification replaces the entire source during validation
 
-Implement device-authenticated and cryptographically signed result submissions.
+Detect silently removed or changed source facts. Require explicit reconciliation.
 
-Last action — Added Android DeviceProof and JVM tests. Graph staff tests passed.
+Last action — Verified signed device returns, withdrawal acknowledgement and per-phone PIN enrollment. 108 Python and 19 Android JVM tests passed.
 
-Next action — Connect the Keystore export to staff mode, then implement enrollment and signed receipt verification in FastAPI.
+Next action — Detect a clarification that silently removes or changes source facts and require explicit reconciliation.
 
-Files — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
+Files — server/domain.py, server/test_safety.py
 
 Dependencies — —
 
-Verification remaining — Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.
+Verification remaining — Detect silently removed or changed source facts. Require explicit reconciliation.
 
 The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. Never deploy this build for clinical care.
 
-Graph ready for commit. DeviceProof.kt and ProofTest.kt uncommitted Android work for LIM-083.
+Server returns, 002.sql migration, conftest, store, app and operations edits, plus Android proof, PIN enrollment and the workstation device panel, are in this checkpoint. SQLite v3 applies to new isolated or upgraded installations.

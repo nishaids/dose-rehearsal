@@ -253,9 +253,10 @@ def install(app, staff, case):
         with s.db() as c:
             case(c, cid, u)
             sessions = [
-                json.loads(r[0])
+                {**json.loads(r[0]), "deviceVerified": bool(r[1])}
                 for r in c.execute(
-                    "select data from results where case_id=? order by at", (cid,)
+                    "SELECT r.data,d.event_id FROM results r LEFT JOIN device_returns d ON d.event_id=r.id AND d.case_id=r.case_id AND d.rev=r.rev AND d.kind='practice' WHERE r.case_id=? ORDER BY r.at",
+                    (cid,),
                 )
             ]
             times = c.execute(
@@ -268,6 +269,7 @@ def install(app, staff, case):
             sessions=sessions,
             participants=int(bool(patients)),
             patientSessions=len(patients),
+            signedDeviceSessions=sum(r["deviceVerified"] for r in sessions),
             caregiverSessions=len(sessions) - len(patients),
             attempts=sum(len(r["attempts"]) for r in sessions),
             firstIndependent=[

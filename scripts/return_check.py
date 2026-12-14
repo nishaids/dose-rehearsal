@@ -120,16 +120,7 @@ def exercise(folder):
             run("shell", "am", "force-stop", pkg)
             run("shell", "am", "start", "-n", pkg + "/.MainActivity")
             time.sleep(3)
-            tap("பணியாளர்")
-            tap("android.widget.EditText")
-            run(
-                "shell",
-                "input",
-                "text",
-                (ROOT / ".private/device-pin.txt").read_text().strip(),
-            )
-            run("shell", "input", "keyevent", "4")
-            tap("Unlock")
+            unlock_staff()
             assert any("Installed revision 2" in n.get("text", "") for n in nodes())
             assert len(alarms()) == 1
             print(

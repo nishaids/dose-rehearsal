@@ -1,6 +1,6 @@
 # Dose Rehearsal 2.0 Progress Tracker
 
-2026-12-14T22:14:29+05:30 · Codex · development/dose-2-safety · Git checkpoint c767e11f5806b9682246dfadfe965f41d2a56ccb
+2026-12-14T22:26:46+05:30 · Codex · development/dose-2-safety · Git checkpoint 8703ff8ded17fcbe7aa9f27a3f20f84f629199d3
 
 ## Original 120 limitations
 
@@ -10,15 +10,15 @@
 - AWAITING_SECURITY_REVIEW — 0
 - BLOCKED — 2
 - IMPLEMENTED_UNVERIFIED — 0
-- IN_PROGRESS — 3
+- IN_PROGRESS — 0
 - NOT_APPLICABLE — 0
 - NOT_STARTED — 28
 - PARTIALLY_IMPLEMENTED — 83
-- VERIFIED — 1
+- VERIFIED — 4
 
 Awaiting external validation — 3
 
-implementation 0.83% · engineering verified 0.83% · clinical validation 0.0% · production readiness 0.0%
+implementation 3.33% · engineering verified 3.33% · clinical validation 0.0% · production readiness 0.0%
 
 Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering counts VERIFIED only. External percentages count signed-off gates listed in progress.json. Partial includes work underway and unverified implementations.
 
@@ -31,28 +31,28 @@ Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering coun
 | Medication identification | 10 | 0 | 8 | 2 |
 | Accessibility | 12 | 0 | 10 | 2 |
 | Patient comprehension | 10 | 0 | 7 | 3 |
-| Offline and mobile | 12 | 0 | 8 | 4 |
-| Security and privacy | 12 | 0 | 10 | 2 |
+| Offline and mobile | 12 | 1 | 7 | 4 |
+| Security and privacy | 12 | 2 | 8 | 2 |
 | Backend and scalability | 10 | 0 | 8 | 2 |
 | UI and performance | 8 | 0 | 7 | 1 |
 | Clinical and commercial readiness | 8 | 0 | 6 | 2 |
-| Total | 120 | 1 | 86 | 33 |
+| Total | 120 | 4 | 83 | 33 |
 
 ## Current task
 
-LIM-083 · IN_PROGRESS · Unsigned patient-session results
+BUG-003 · PARTIALLY_IMPLEMENTED · A clarification replaces the entire source during validation
 
-Implement device-authenticated and cryptographically signed result submissions.
+Detect silently removed or changed source facts. Require explicit reconciliation.
 
-Last action — Added Android DeviceProof and JVM tests. Graph staff tests passed.
+Last action — Verified signed device returns, withdrawal acknowledgement and per-phone PIN enrollment. 108 Python and 19 Android JVM tests passed.
 
-Next action — Connect the Keystore export to staff mode, then implement enrollment and signed receipt verification in FastAPI.
+Next action — Detect a clarification that silently removes or changes source facts and require explicit reconciliation.
 
-Files — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
+Files — server/domain.py, server/test_safety.py
 
 Dependencies — —
 
-Verification remaining — Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.
+Verification remaining — Detect silently removed or changed source facts. Require explicit reconciliation.
 
 ## Additional work outside the 120
 

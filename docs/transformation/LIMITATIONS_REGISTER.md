@@ -1849,16 +1849,16 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Develop a safe revision-delivery and acknowledgment protocol, including human follow-up for unreachable patients.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — Signed withdrawal after import. No disconnected receipt tracking.
-- **Modified files** — apps/android/app/src/main/java/org/techphantoms/dose/Vault.kt, apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
-- **Tests** — —
-- **Evidence** — apps/android/app/src/main/java/org/techphantoms/dose/Vault.kt, apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
-- **Residual risk** — Full acceptance outstanding for disconnected prescription withdrawal
+- **Status** — VERIFIED
+- **Implementation** — Withdrawal receipts bind to the latest signed revision. The workstation shows acknowledgement, rejects stale receipts and marks a missing withdrawal receipt as urgent in-person follow-up.
+- **Modified files** — server/returns.py, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/DeviceReturns.tsx
+- **Tests** — T-RETURNS
+- **Evidence** — server/test_returns.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — No remote channel exists. An unreachable phone keeps showing the earlier guide until staff reach the patient in person.
 - **Blocker** — —
-- **Next action** — Develop a safe revision-delivery and acknowledgment protocol, including human follow-up for unreachable patients.
-- **Last updated** — 2026-12-14T22:11:11+05:30
-- **Responsible agent** — Codex
+- **Next action** — Plan a patient-contact escalation route for unreachable devices.
+- **Last updated** — 2026-12-14T22:26:27+05:30
+- **Responsible agent** — Buffy
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
 - **Expected files** — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
 - **Required test** — AT-LIM-081
@@ -1895,16 +1895,16 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Implement device-authenticated and cryptographically signed result submissions.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — Staff-authenticated import with duplicate IDs but no device authenticity.
-- **Modified files** — server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt
-- **Tests** — —
-- **Evidence** — server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt
-- **Residual risk** — Full acceptance outstanding for unsigned patient-session results
+- **Status** — VERIFIED
+- **Implementation** — Staff routes verify an ECDSA P-256 envelope from the enrolled phone against the latest signed revision, its manifest hash, status and case. Replay, conflicting payloads, unenrolled or revoked keys, unsigned promotion and cross-clinic access are rejected. SQLite v3 migration leaves existing rows unchanged.
+- **Modified files** — server/returns.py, server/002.sql, server/app.py, server/conftest.py, server/test_returns.py, server/store.py, server/operations.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt, apps/workstation/src/DeviceReturns.tsx, apps/workstation/src/Counter.tsx
+- **Tests** — T-RETURNS
+- **Evidence** — server/test_returns.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Independent cryptographic and security review outstanding. Signed files still move by hand, and revocation only blocks future imports on this workstation.
 - **Blocker** — —
-- **Next action** — Bind results to the enrolled Android key and installed manifest. Test invalid signature, duplicate, mismatch and withdrawal receipt.
-- **Last updated** — 2026-12-14T22:13:49+05:30
-- **Responsible agent** — Codex
+- **Next action** — Obtain independent review of the return envelope and the SQLite v3 migration.
+- **Last updated** — 2026-12-14T22:26:27+05:30
+- **Responsible agent** — Buffy
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
 - **Expected files** — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
 - **Required test** — AT-LIM-083
@@ -1941,16 +1941,16 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Replace the shared or static demo authentication mechanism with secure device authentication, role-based authorization and rate limiting.
 - **Priority** — P0
 - **Dependencies** — —
-- **Status** — IN_PROGRESS
-- **Implementation** — Workstation scrypt and role checks, phone PIN digest.
-- **Modified files** — server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt
-- **Tests** — —
-- **Evidence** — server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt
-- **Residual risk** — Full acceptance outstanding for demo pin
+- **Status** — VERIFIED
+- **Implementation** — Each phone sets its own staff PIN at first handoff and stores only a salted PBKDF2-HMAC-SHA256 hash with 120000 rounds. Five failures lock input for 30 seconds. The compiled PIN digest and its provisioning step were removed. Workstation login is throttled and validation errors are redacted. Login throttling and redaction are also covered by T-RETURNS in server/test_returns.py.
+- **Modified files** — apps/android/app/src/main/java/org/techphantoms/dose/DevicePin.kt, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt, apps/android/app/src/test/java/org/techphantoms/dose/PinTest.kt, scripts/provision.py, scripts/emulator_journey.py, scripts/device_check.py, scripts/return_check.py, scripts/sarah_device.py, server/app.py
+- **Tests** — T-PIN
+- **Evidence** — apps/android/app/src/test/java/org/techphantoms/dose/PinTest.kt, server/test_returns.py, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — The PIN identifies a phone, not a person. Shared staff use and PIN recovery still need per-staff credentials and managed provisioning. Independent security review outstanding.
 - **Blocker** — —
-- **Next action** — Replace the shared or static demo authentication mechanism with secure device authentication, role-based authorization and rate limiting.
-- **Last updated** — 2026-12-14T22:11:11+05:30
-- **Responsible agent** — Codex
+- **Next action** — Replace the per-phone PIN with per-staff credentials under LIM-086 and LIM-113.
+- **Last updated** — 2026-12-14T22:26:27+05:30
+- **Responsible agent** — Buffy
 - **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
 - **Expected files** — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
 - **Required test** — AT-LIM-085

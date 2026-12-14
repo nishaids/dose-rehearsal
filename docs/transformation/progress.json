@@ -2519,22 +2519,26 @@
       "proposed_solution": "Develop a safe revision-delivery and acknowledgment protocol, including human follow-up for unreachable patients.",
       "priority": "P0",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "Signed withdrawal after import. No disconnected receipt tracking.",
+      "status": "VERIFIED",
+      "implementation": "Withdrawal receipts bind to the latest signed revision. The workstation shows acknowledgement, rejects stale receipts and marks a missing withdrawal receipt as urgent in-person follow-up.",
       "modified_files": [
-        "apps/android/app/src/main/java/org/techphantoms/dose/Vault.kt",
-        "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt"
+        "server/returns.py",
+        "server/app.py",
+        "apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt",
+        "apps/workstation/src/DeviceReturns.tsx"
       ],
-      "tests": [],
+      "tests": [
+        "T-RETURNS"
+      ],
       "evidence": [
-        "apps/android/app/src/main/java/org/techphantoms/dose/Vault.kt",
-        "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt"
+        "server/test_returns.py",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Full acceptance outstanding for disconnected prescription withdrawal",
+      "residual_risk": "No remote channel exists. An unreachable phone keeps showing the earlier guide until staff reach the patient in person.",
       "blocker": null,
-      "next_action": "Develop a safe revision-delivery and acknowledgment protocol, including human follow-up for unreachable patients.",
-      "last_updated": "2026-12-14T22:11:11+05:30",
-      "responsible_agent": "Codex",
+      "next_action": "Plan a patient-contact escalation route for unreachable devices.",
+      "last_updated": "2026-12-14T22:26:27+05:30",
+      "responsible_agent": "Buffy",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
         "server/returns.py",
@@ -2582,22 +2586,33 @@
       "proposed_solution": "Implement device-authenticated and cryptographically signed result submissions.",
       "priority": "P0",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "Staff-authenticated import with duplicate IDs but no device authenticity.",
+      "status": "VERIFIED",
+      "implementation": "Staff routes verify an ECDSA P-256 envelope from the enrolled phone against the latest signed revision, its manifest hash, status and case. Replay, conflicting payloads, unenrolled or revoked keys, unsigned promotion and cross-clinic access are rejected. SQLite v3 migration leaves existing rows unchanged.",
       "modified_files": [
+        "server/returns.py",
+        "server/002.sql",
         "server/app.py",
-        "apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt"
+        "server/conftest.py",
+        "server/test_returns.py",
+        "server/store.py",
+        "server/operations.py",
+        "apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt",
+        "apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt",
+        "apps/workstation/src/DeviceReturns.tsx",
+        "apps/workstation/src/Counter.tsx"
       ],
-      "tests": [],
+      "tests": [
+        "T-RETURNS"
+      ],
       "evidence": [
-        "server/app.py",
-        "apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt"
+        "server/test_returns.py",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Full acceptance outstanding for unsigned patient-session results",
+      "residual_risk": "Independent cryptographic and security review outstanding. Signed files still move by hand, and revocation only blocks future imports on this workstation.",
       "blocker": null,
-      "next_action": "Bind results to the enrolled Android key and installed manifest. Test invalid signature, duplicate, mismatch and withdrawal receipt.",
-      "last_updated": "2026-12-14T22:13:49+05:30",
-      "responsible_agent": "Codex",
+      "next_action": "Obtain independent review of the return envelope and the SQLite v3 migration.",
+      "last_updated": "2026-12-14T22:26:27+05:30",
+      "responsible_agent": "Buffy",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
         "server/returns.py",
@@ -2643,22 +2658,32 @@
       "proposed_solution": "Replace the shared or static demo authentication mechanism with secure device authentication, role-based authorization and rate limiting.",
       "priority": "P0",
       "dependencies": [],
-      "status": "IN_PROGRESS",
-      "implementation": "Workstation scrypt and role checks, phone PIN digest.",
+      "status": "VERIFIED",
+      "implementation": "Each phone sets its own staff PIN at first handoff and stores only a salted PBKDF2-HMAC-SHA256 hash with 120000 rounds. Five failures lock input for 30 seconds. The compiled PIN digest and its provisioning step were removed. Workstation login is throttled and validation errors are redacted. Login throttling and redaction are also covered by T-RETURNS in server/test_returns.py.",
       "modified_files": [
-        "server/app.py",
-        "apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt"
+        "apps/android/app/src/main/java/org/techphantoms/dose/DevicePin.kt",
+        "apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt",
+        "apps/android/app/src/test/java/org/techphantoms/dose/PinTest.kt",
+        "scripts/provision.py",
+        "scripts/emulator_journey.py",
+        "scripts/device_check.py",
+        "scripts/return_check.py",
+        "scripts/sarah_device.py",
+        "server/app.py"
       ],
-      "tests": [],
+      "tests": [
+        "T-PIN"
+      ],
       "evidence": [
-        "server/app.py",
-        "apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt"
+        "apps/android/app/src/test/java/org/techphantoms/dose/PinTest.kt",
+        "server/test_returns.py",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Full acceptance outstanding for demo pin",
+      "residual_risk": "The PIN identifies a phone, not a person. Shared staff use and PIN recovery still need per-staff credentials and managed provisioning. Independent security review outstanding.",
       "blocker": null,
-      "next_action": "Replace the shared or static demo authentication mechanism with secure device authentication, role-based authorization and rate limiting.",
-      "last_updated": "2026-12-14T22:11:11+05:30",
-      "responsible_agent": "Codex",
+      "next_action": "Replace the per-phone PIN with per-staff credentials under LIM-086 and LIM-113.",
+      "last_updated": "2026-12-14T22:26:27+05:30",
+      "responsible_agent": "Buffy",
       "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
       "expected_files": [
         "server/returns.py",
@@ -5008,7 +5033,9 @@
         "LIM-091",
         "LIM-115",
         "LIM-116",
-        "LIM-117"
+        "LIM-117",
+        "LIM-083",
+        "LIM-085"
       ],
       "reason": "External security, legal and licensing assessments outstanding",
       "impact": "No production distribution",
@@ -5140,6 +5167,75 @@
       "passed": 8,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "T-DEVICE-JVM",
+      "tests": [
+        "T-DEVICE-JVM"
+      ],
+      "ids": [
+        "LIM-083",
+        "LIM-081"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T22:16:15+05:30",
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T-RETURNS",
+      "tests": [
+        "T-RETURNS"
+      ],
+      "ids": [
+        "LIM-083",
+        "LIM-081",
+        "LIM-085"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T22:26:27+05:30",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T-PIN",
+      "tests": [
+        "T-PIN"
+      ],
+      "ids": [
+        "LIM-085"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-14T22:26:27+05:30",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T-PY-FULL",
+      "tests": [
+        "T-PY-FULL"
+      ],
+      "ids": [],
+      "outcome": "PASS",
+      "at": "2026-12-14T22:26:27+05:30",
+      "passed": 108,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T-DEVICE-BUILD",
+      "tests": [
+        "T-DEVICE-BUILD"
+      ],
+      "ids": [],
+      "outcome": "PASS",
+      "at": "2026-12-14T22:26:27+05:30",
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -5159,27 +5255,27 @@
     }
   },
   "current_task": {
-    "id": "LIM-083",
-    "status": "IN_PROGRESS",
-    "last_action": "Added Android DeviceProof and JVM tests. Graph staff tests passed.",
-    "next_action": "Connect the Keystore export to staff mode, then implement enrollment and signed receipt verification in FastAPI.",
-    "command": "./scripts/test-web.ps1",
-    "result": "8 groups passed"
+    "id": "BUG-003",
+    "status": "PARTIALLY_IMPLEMENTED",
+    "last_action": "Verified signed device returns, withdrawal acknowledgement and per-phone PIN enrollment. 108 Python and 19 Android JVM tests passed.",
+    "next_action": "Detect a clarification that silently removes or changes source facts and require explicit reconciliation.",
+    "command": "python -m pytest -q server && gradlew.bat testDebugUnitTest assembleDebug --offline",
+    "result": "108 passed and 19 JVM tests passed"
   },
-  "session": "GAP-001, BUG-001, BUG-002 and LIM-036 checked. Strict amounts, source checks, guide and media seals added. No change to the signed v1 format.",
+  "session": "LIM-083, LIM-081 and LIM-085 verified: signed device returns, withdrawal acknowledgement and per-phone PIN enrollment without a compiled digest.",
   "caution": "The active port 8766 runs the pre-2.0 Python process. Do not interrupt it. Never deploy this build for clinical care.",
-  "working_tree": "Graph ready for commit. DeviceProof.kt and ProofTest.kt uncommitted Android work for LIM-083.",
+  "working_tree": "Server returns, 002.sql migration, conftest, store, app and operations edits, plus Android proof, PIN enrollment and the workstation device panel, are in this checkpoint. SQLite v3 applies to new isolated or upgraded installations.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
   "awaiting_security_review": 0,
   "blocked": 2,
   "implemented_unverified": 0,
-  "in_progress": 3,
+  "in_progress": 0,
   "not_applicable": 0,
   "not_started": 28,
   "partially_implemented": 83,
-  "verified": 1,
+  "verified": 4,
   "original_limitations": 120,
   "awaiting_external_validation": 3,
   "additional_counts": {
@@ -5200,12 +5296,12 @@
   },
   "failed_tests": [],
   "percentages": {
-    "implementation": 0.83,
-    "engineering_verified": 0.83,
+    "implementation": 3.33,
+    "engineering_verified": 3.33,
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-14T22:14:29+05:30",
+  "last_updated": "2026-12-14T22:26:46+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "c767e11f5806b9682246dfadfe965f41d2a56ccb"
+  "latest_commit": "8703ff8ded17fcbe7aa9f27a3f20f84f629199d3"
 }

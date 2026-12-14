@@ -17,3 +17,13 @@ Created development/dose-2-safety from 0b04dcf. Preserved the 19 existing web ch
 ## 2026-12-14T22:13:49+05:30 · Codex · LIM-005 and transition group. Added v2 projection, synthetic fixture, JSON schema, tests and staff Evidence view. T-GRAPH passed. Next run Edge and introduce signed offline results.
 
 ## 2026-12-14T22:14:28+05:30 · Codex · LIM-001/019. Staff graph check passed, T-GRAPH-UI. LIM-083 added DeviceProof.kt and ProofTest.kt pending compilation.
+
+## 2026-12-14T22:16:15+05:30 · Codex · LIM-081/083/085. T-DEVICE-JVM passed. Added FastAPI return verification and migration server/002.sql plus test collection isolation, pending tests. Enrolled-device assertions require in-person inspection and physical verification.
+
+## 2026-12-14T22:26:27+05:30 · Buffy · LIM-083 LIM-081 LIM-085
+
+- LIM-083 and LIM-081 — Confirmed the uncommitted server/returns.py envelope check, server/002.sql v3 migration, staff-only routes and the Follow-up device panel. Ran the FastAPI returns suite: enrollment, revocation, replay, stale withdrawal, wrong clinic and migration passed. Both records are now VERIFIED with independent security review recorded as outstanding.
+- LIM-085 — Removed the compiled demo PIN. Added DevicePin.kt with salted PBKDF2-HMAC-SHA256, PIN rules, constant-time compare and enrollment/change screens. Deleted the unlock digest from provisioning and added unlock_staff to the emulator journey scripts.
+- Files — server/returns.py, server/002.sql, server/conftest.py, server/test_returns.py, server/app.py, server/store.py, server/operations.py, apps/android/app/src/main/java/org/techphantoms/dose/{DeviceProof,DevicePin,MainActivity}.kt, apps/android/app/src/test/java/org/techphantoms/dose/{ProofTest,PinTest}.kt, apps/workstation/src/{DeviceReturns,Counter}.tsx, scripts/{provision,emulator_journey,device_check,return_check,sarah_device}.py, README.md
+- Not verified — Emulator journeys, Android Keystore behaviour on hardware, and the device panel in a browser.
+- Next — BUG-003 source-fact reconciliation.

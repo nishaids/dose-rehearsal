@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T22:14:29+05:30 · Codex · development/dose-2-safety · Git checkpoint c767e11f5806b9682246dfadfe965f41d2a56ccb
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-14T22:26:46+05:30 · Codex · development/dose-2-safety · Git checkpoint 8703ff8ded17fcbe7aa9f27a3f20f84f629199d3
 
 ## Mission
 
@@ -10,43 +10,43 @@ Continue MASTER_PROMPT.md from LIMITATIONS_REGISTER.md. Keep the existing fictio
 
 ## Completed during this session
 
-GAP-001, BUG-001, BUG-002 and LIM-036 checked. Strict amounts, source checks, guide and media seals added. No change to the signed v1 format.
+LIM-083, LIM-081 and LIM-085 verified: signed device returns, withdrawal acknowledgement and per-phone PIN enrollment without a compiled digest.
 
 See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BLOCKERS.md for unresolved external gates.
 
 ## Current task
 
-LIM-083 · IN_PROGRESS · Unsigned patient-session results
+BUG-003 · PARTIALLY_IMPLEMENTED · A clarification replaces the entire source during validation
 
-Implement device-authenticated and cryptographically signed result submissions.
+Detect silently removed or changed source facts. Require explicit reconciliation.
 
-Last action — Added Android DeviceProof and JVM tests. Graph staff tests passed.
+Last action — Verified signed device returns, withdrawal acknowledgement and per-phone PIN enrollment. 108 Python and 19 Android JVM tests passed.
 
-Next action — Connect the Keystore export to staff mode, then implement enrollment and signed receipt verification in FastAPI.
+Next action — Detect a clarification that silently removes or changes source facts and require explicit reconciliation.
 
-Files — server/returns.py, server/002.sql, server/app.py, apps/android/app/src/main/java/org/techphantoms/dose/DeviceProof.kt, apps/workstation/src/Counter.tsx
+Files — server/domain.py, server/test_safety.py
 
 Dependencies — —
 
-Verification remaining — Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials.
+Verification remaining — Detect silently removed or changed source facts. Require explicit reconciliation.
 
 ## Current incomplete task
 
-LIM-083 · Staff-authenticated import with duplicate IDs but no device authenticity.
+BUG-003 · Original recognized facts and conflicts survive clarification checks.
 
-Technical issue — Full acceptance outstanding for unsigned patient-session results
+Technical issue — Unrecognized natural language and explicit conflict resolution need more controls.
 
-Last engineering command — ./scripts/test-web.ps1
+Last engineering command — python -m pytest -q server && gradlew.bat testDebugUnitTest assembleDebug --offline
 
-Result — 8 groups passed
+Result — 108 passed and 19 JVM tests passed
 
 ## Exact next action
 
-Connect the Keystore export to staff mode, then implement enrollment and signed receipt verification in FastAPI.
+Detect a clarification that silently removes or changes source facts and require explicit reconciliation.
 
 ## Pending tasks
 
-LIM-083, BUG-003, CRIT-001, CRIT-002, CRIT-003, CRIT-004, CRIT-005, CRIT-006, CRIT-007, CRIT-008, CRIT-009, CRIT-010. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
+BUG-003, CRIT-001, CRIT-002, CRIT-003, CRIT-004, CRIT-005, CRIT-006, CRIT-007, CRIT-008, CRIT-009, CRIT-010, CRIT-011. Full dependency order, tests and acceptance criteria in NEXT_TASKS.md.
 
 ## Known errors and blockers
 
@@ -54,7 +54,7 @@ Open test failures — —. The active port 8766 runs the pre-2.0 Python process
 
 ## Uncommitted changes
 
-Graph ready for commit. DeviceProof.kt and ProofTest.kt uncommitted Android work for LIM-083.
+Server returns, 002.sql migration, conftest, store, app and operations edits, plus Android proof, PIN enrollment and the workstation device panel, are in this checkpoint. SQLite v3 applies to new isolated or upgraded installations.
 
 ## Important decisions
 
@@ -62,7 +62,7 @@ See ARCHITECTURE_DECISIONS.md. No real records or paid calls. The local keyword 
 
 ## Verification required
 
-Verify signature, active case, trusted key, replay, wrong clinic, revocation, migration and failed-login limits with synthetic credentials. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
+Detect silently removed or changed source facts. Require explicit reconciliation. Run the tests in CURRENT_STATE.md. Update every affected record before claiming completion.
 
 ## Instructions for the next agent
 

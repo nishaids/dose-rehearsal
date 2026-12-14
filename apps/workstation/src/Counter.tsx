@@ -4,6 +4,7 @@ import Practice from "./Practice";
 import story from "./case.json";
 import { releaseAudio } from "./Voice";
 import Recording from "./Recording";
+import DeviceReturns from "./DeviceReturns";
 type Draft = {
   doctor: string;
   pharmacist: string;
@@ -1050,8 +1051,12 @@ export default function Counter() {
         {tab === "Follow-up" && (
           <article>
             <h2>Returned sessions</h2>
+              {ev?.transitionDemo && (
+                <DeviceReturns url={url} refresh={async () => impact(await api(url + "/impact"))} />
+              )}
+              <p>Totals include counter practice and unsigned files. Only signed device sessions have device verification.</p>
             <label>
-              Import a phone summary
+                Import a legacy summary · unverified
               <input
                 type="file"
                 accept=".json"
@@ -1059,6 +1064,7 @@ export default function Counter() {
                   const f = e.target.files?.[0];
                   if (f)
                     act(async () => {
+                      if (f.size > 65536) throw Error("Select a summary under 64 KB.");
                       const r = await api(
                         "/api/results",
                         "POST",
@@ -1084,7 +1090,7 @@ export default function Counter() {
                 </dl>
                 {metrics.sessions.map((r: any) => (
                   <p key={r.id}>
-                    {r.role} · revision {r.revision} ·{" "}
+                    {r.role} · revision {r.revision} · {r.deviceVerified ? "Signed device" : "Unverified source"} ·{" "}
                     {r.scores.map((v: string[], i: number) => (
                       <span key={i}>
                         {i ? " · After explanation — " : "First attempt — "}

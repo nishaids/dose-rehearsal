@@ -4,9 +4,10 @@ from typing import Literal
 from fastapi import FastAPI, Request, Response, Depends, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from fastapi.exceptions import RequestValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import Field
-from . import store as s, voice
+from . import store as s, voice, returns
 from .domain import Draft, Strict, Attempt, check, score
 from .bundle import (
     issue,
@@ -24,6 +25,14 @@ app = FastAPI(title="Dose Rehearsal · fictional counter", docs_url=None, redoc_
 app.add_middleware(
     TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"]
 )
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(_, exc):
+    # FastAPI defaults include rejected input, which can include passwords or documents.
+    return JSONResponse(
+        {"detail": "Invalid request. Check required fields and data types."}, 422
+    )
 
 
 @app.middleware("http")
@@ -68,17 +77,33 @@ def staff(u=Depends(actor)):
 
 @app.post("/api/login")
 def login(p: Login, response: Response):
+    now = time.time()
     with s.db(True) as c:
         u = c.execute("select * from users where name=?", (p.name,)).fetchone()
-        if not u or not secrets.compare_digest(
-            u["hash"], s.passwd(p.password, u["salt"])
-        ):
-            raise HTTPException(401, "Check the local credentials")
-        t = secrets.token_urlsafe(32)
-        c.execute(
-            "insert into sessions values(?,?,?)",
-            (s.sha(t.encode()), p.name, time.time() + 8 * 3600),
-        )
+        principal = u["name"] if u else "*"
+        c.execute("DELETE FROM access_limits WHERE expires<=?", (now,))
+        limit = c.execute(
+            "SELECT failures FROM access_limits WHERE principal=?", (principal,)
+        ).fetchone()
+        if limit and limit["failures"] >= 5:
+            raise HTTPException(429, "Too many attempts. Wait before retrying.")
+        candidate = s.passwd(p.password, u["salt"] if u else "00" * 16)
+        valid = u and secrets.compare_digest(u["hash"], candidate)
+        if valid:
+            c.execute("DELETE FROM access_limits WHERE principal=?", (principal,))
+            c.execute("DELETE FROM sessions WHERE expires<=?", (now,))
+            t = secrets.token_urlsafe(32)
+            c.execute(
+                "INSERT INTO sessions VALUES(?,?,?)",
+                (s.sha(t.encode()), p.name, now + 8 * 3600),
+            )
+        else:
+            c.execute(
+                "INSERT INTO access_limits VALUES(?,1,?) ON CONFLICT(principal) DO UPDATE SET failures=failures+1",
+                (principal, now + 300),
+            )
+    if not valid:
+        raise HTTPException(401, "Check the local credentials")
     response.set_cookie("dose", t, httponly=True, samesite="strict", max_age=28800)
     return {"role": u["role"]}
 
@@ -380,7 +405,7 @@ def bundle(cid: str, rev: int, u=Depends(staff)):
 class Summary(Strict):
     id: uuid.UUID
     caseId: uuid.UUID
-    revision: int
+    revision: int = Field(strict=True, ge=1, le=2147483647)
     role: Literal["patient", "caregiver"]
     consent: bool = False
     practiceDate: date
@@ -393,37 +418,74 @@ class Summary(Strict):
 
 @app.post("/api/results")
 def receive(p: Summary, u=Depends(staff)):
+    with s.db(True) as c:
+        return {**save_session(c, p, u), "verified": False}
+
+
+def save_session(c, p, u):
     if p.role == "caregiver" and not p.consent:
         raise HTTPException(422, "Caregiver consent required")
-    with s.db(True) as c:
-        case(c, str(p.caseId), u)
-        r = c.execute(
-            "select manifest from revisions where case_id=? and rev=?",
-            (str(p.caseId), p.revision),
-        ).fetchone()
-        if not r:
-            raise HTTPException(422, "Unknown revision")
-        plan = json.loads(r[0])
-        day = p.practiceDate.isoformat()
-        if (
-            plan["status"] != "active"
-            or (plan["start"] and day < plan["start"])
-            or (plan["end"] and day > plan["end"])
-        ):
-            raise HTTPException(422, "Outside the approved schedule")
-        out = p.model_dump(mode="json")
-        out["scores"] = [score(plan, a.choice, a.amount, a.time) for a in p.attempts]
-        data = s.canon(out).decode()
-        old = c.execute("select data from results where id=?", (str(p.id),)).fetchone()
-        if old and old[0] != data:
-            raise HTTPException(
-                409, "Session ID already returned with different answers"
-            )
-        c.execute(
-            "insert or ignore into results values(?,?,?,?,?)",
-            (str(p.id), str(p.caseId), p.revision, data, time.time()),
-        )
+    case(c, str(p.caseId), u)
+    r = c.execute(
+        "select manifest from revisions where case_id=? and rev=?",
+        (str(p.caseId), p.revision),
+    ).fetchone()
+    if not r:
+        raise HTTPException(422, "Unknown revision")
+    plan = json.loads(r[0])
+    day = p.practiceDate.isoformat()
+    if (
+        plan["status"] != "active"
+        or (plan["start"] and day < plan["start"])
+        or (plan["end"] and day > plan["end"])
+    ):
+        raise HTTPException(422, "Outside the approved schedule")
+    out = p.model_dump(mode="json")
+    out["scores"] = [score(plan, a.choice, a.amount, a.time) for a in p.attempts]
+    data = s.canon(out).decode()
+    old = c.execute("select data from results where id=?", (str(p.id),)).fetchone()
+    if old and old[0] != data:
+        raise HTTPException(409, "Session ID already returned with different answers")
+    c.execute(
+        "insert or ignore into results values(?,?,?,?,?)",
+        (str(p.id), str(p.caseId), p.revision, data, time.time()),
+    )
     return {"duplicate": bool(old), "scores": out["scores"]}
+
+
+@app.get("/api/cases/{cid}/device")
+def device(cid: str, u=Depends(staff)):
+    with s.db() as c:
+        case(c, cid, u)
+        return returns.status(c, cid)
+
+
+@app.post("/api/cases/{cid}/device")
+def pair_device(cid: str, p: returns.Enrollment, u=Depends(staff)):
+    with s.db(True) as c:
+        case(c, cid, u)
+        return returns.enroll(c, cid, u["name"], p)
+
+
+@app.delete("/api/cases/{cid}/device/{fingerprint}")
+def revoke_device(cid: str, fingerprint: str, u=Depends(staff)):
+    with s.db(True) as c:
+        case(c, cid, u)
+        return returns.revoke(c, cid, u["name"], fingerprint)
+
+
+@app.post("/api/cases/{cid}/signed-return")
+def signed_return(cid: str, p: returns.Envelope, u=Depends(staff)):
+    with s.db(True) as c:
+        case(c, cid, u)
+        return returns.accept(
+            c,
+            cid,
+            u["name"],
+            p,
+            lambda db, summary, _: save_session(db, summary, u),
+            Summary,
+        )
 
 
 @app.get("/api/cases/{cid}/revision-audio/{rev}")
