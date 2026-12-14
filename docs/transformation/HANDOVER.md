@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-15T02:13:49+05:30 · Buffy · development/dose-2-safety · Git checkpoint 866f69d06ab4cd79af900b120ee30e97d7acffb8
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-15T02:14:12+05:30 · Buffy · development/dose-2-safety · Git checkpoint 7ac32ea971c6da1cdb80f6924fb6c8869d20455f
 
 ## Mission
 
@@ -54,7 +54,7 @@ Open test failures — —. Keep PID 9652, live dist, local credentials and revi
 
 ## Uncommitted changes
 
-Checkpoint pending for the clock evidence and the span guard.
+Clean after the clock and span checkpoint.
 
 ## Important decisions
 

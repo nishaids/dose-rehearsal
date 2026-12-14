@@ -125,3 +125,13 @@ The audit snapshot above is frozen at the time it was taken. Two changes followe
 - CRIT-014 and CRIT-027 moved from NOT_STARTED and IN_PROGRESS to PARTIALLY_IMPLEMENTED after the clock and date guard passed 27 Android JVM tests.
 
 Additional records now stand at 9 verified and 10 partial, with 10 not started. The original 120 are unchanged: 1 verified, 82 partial, 3 in progress, 28 not started, 2 blocked, 3 awaiting a physical device and 1 awaiting independent security review. Engineering stays at 0.83%.
+
+## After the clock and span work
+
+- CRIT-014 and CRIT-027 are VERIFIED with emulator evidence: backward move, forward jump, process death, reboot, staff confirmation and a zone change, plus 30 JVM tests.
+- CRIT-008 stays PARTIALLY_IMPLEMENTED. The span guard exists and is tested, but no hosted model is wired to it.
+- Additional records: 11 verified, 8 partial, 10 not started.
+- Total records: 162. Verified: 17. Remaining: 145.
+- Remaining by priority: P0 47, P1 60, P2 31, P3 7.
+- Original 120: 1 verified, 82 partial, 3 in progress, 28 not started, 2 blocked, 3 awaiting a physical device, 1 awaiting independent security review.
+- Server tests: 240 passing. Android JVM tests: 30 passing. Engineering stays at 0.83%.
