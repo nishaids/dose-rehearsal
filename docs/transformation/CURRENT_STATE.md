@@ -1,6 +1,6 @@
 # Current state
 
-2026-12-15T00:26:03+05:30 · Buffy · development/dose-2-safety · Git checkpoint 2b26dd0511d1fee9aa0bdfe21f63a9eada7b70e7
+2026-12-15T00:26:25+05:30 · Buffy · development/dose-2-safety · Git checkpoint 40ce0292b97f2d4b590dd94ada5de0ae19c6c865
 
 ## Runtime and recovery
 
@@ -43,4 +43,4 @@ Verification remaining — Simulate manual clock change. Verify detect clock jum
 
 Keep PID 9652, live dist, local credentials and revision 4 unchanged. Never use old code against upgraded data. Do not push.
 
-Checkpoint pending for the clock guard.
+Clean after the CRIT-014 clock guard checkpoint.
