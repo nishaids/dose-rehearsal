@@ -29,10 +29,11 @@ for line in (root / "requirements.lock").read_text().splitlines():
         )
     )
     lines.append(f"| {name} | {ver} | {lic.splitlines()[0][:86]} |")
-lock = json.loads((root / "apps/workstation/package-lock.json").read_bytes())
-for name, meta in lock["packages"].items():
-    if name and (root / "apps/workstation" / name).exists():
-        lines.append(
-            f"| {name.replace('node_modules/', '')} | {meta['version']} | {meta.get('license', 'Check package')} |"
-        )
+for app in ("web", "android"):
+    lock = json.loads((root / f"frontend/{app}/package-lock.json").read_bytes())
+    for name, meta in lock["packages"].items():
+        if name and (root / f"frontend/{app}" / name).exists():
+            lines.append(
+                f"| {name.replace('node_modules/', '')} ({app}) | {meta['version']} | {meta.get('license', 'Check package')} |"
+            )
 (root / "docs/dependencies.md").write_text("\n".join(lines) + "\n", encoding="utf8")

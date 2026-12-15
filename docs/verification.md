@@ -1,12 +1,12 @@
 # Verification ledger · 14 December 2026
 
-Windows laptop, Python 3.10.6, Node 24.14, JDK 21.0.10 and local Edge headless 159.0.4402.55. The Android tests used the installed Android 37 x86_64 Google APIs 16 KB page image, two virtual cores, 2 GB guest RAM and a 720 × 1280 screen at 320 dpi. This was a headless, muted virtual device.
+The web and backend results below refer to the earlier build. The Android app was rewritten in React Native on 15 December 2026. Its TypeScript check and Gradle debug APK assembly pass; it has not yet been exercised on a device or emulator. The Kotlin Android results below describe the archived predecessor and do not verify the current app.
 
 | Area | Observed result | Evidence |
 |---|---|---|
 | Backend and contracts | 45 passed in the locked Python environment. One Starlette test-client warning about the AnyIO BlockingPortal alias. | [pytest output](../artifacts/backend-tests.txt) |
-| Android | 12 JVM tests passed. Shared Python/Kotlin scoring, Python-issued signature, manifest keys, corrupt and truncated files, unknown paths, size cap, wrong case, duplicate/same-revision conflict, older versions, bounded dates, fake clock, disabled permissions and stale events. | [JUnit XML](../artifacts/android-jvm.xml) |
-| APK | Debug APK assembled with Gradle 8.13 and verified with Android apksigner v2. SHA-256 42cc233f0602786689ce30e5676e0eca86322d7c505a830667b66ebe276aaad4. | [Signature check](../artifacts/apk-signature.txt) |
+| Android | React Native TypeScript check passed; Gradle debug APK assembly passed. Device workflows are not yet tested. The listed Kotlin tests apply only to the archived predecessor. | Current build: `frontend/android/android/app/build/outputs/apk/debug/app-debug.apk` |
+| APK | React Native debug APK assembled with Gradle 9.4.1 and Android SDK Platform 37. Not signed for distribution. | Local build output; generated files are ignored by Git. |
 | First journey | Installed the APK from scratch on the test emulator. Automated fictional review through FastAPI, signed file through the Android picker, both packs, retry, force-stop in airplane mode and Tamil replay control. Staff view verified the stored mismatches. | [Journey](../artifacts/emulator-test.txt) · [Results screen](../artifacts/android-results.png) · [Guide](../artifacts/android-offline-guide.png) |
 | Reminder and recovery | Notification permission granted. A real AlarmManager test posted a notification with the keyguard showing and the screen asleep. Android file return imported once and detected a duplicate. Revision 2 changed the one RTC alarm. Airplane-mode cold start and the replay control were exercised on both revisions. A staff unlock after replay needed a second tap. Signed withdrawal 3 left zero. | [Device log](../artifacts/device-check.txt) · [Return and revisions](../artifacts/return-check.txt) · [Withdrawal](../artifacts/android-revision-3.png) |
 | Browser | Edge on the live production build. Both attempts and playback passed in desktop WebGL, mobile WebGL, reduced motion and disabled WebGL. Eight staff checks used a disposable ASGI clinic with a real signer. | [Results](../artifacts/browser-test.json) · [Build](../artifacts/web-build.txt) · [Gallery](../artifacts/story-clarified.png) |
@@ -51,7 +51,7 @@ On a clean test install, import two successive human-reviewed revisions from the
 
 ## Dependencies and operational limits
 
-The [inventory](dependencies.md) lists installed npm and Python metadata. package-lock.json and requirements.lock pin the two environments. The Gradle wrapper pins the distribution and checksum. Android dependencies are pinned directly in app/build.gradle.kts. Resource figures below are planning estimates where no measurement is indicated.
+The [inventory](dependencies.md) lists installed npm and Python metadata. Each app has its own package lock, and requirements.lock pins Python dependencies. The React Native Gradle wrapper pins its distribution. Android dependencies are managed through React Native autolinking. Resource figures below are planning estimates where no measurement is indicated.
 
 | Group | Purpose, licence and cash boundary | Hardware and replacement |
 |---|---|---|
@@ -60,8 +60,8 @@ The [inventory](dependencies.md) lists installed npm and Python metadata. packag
 | Python, FastAPI, Starlette, Pydantic, HTTPX, Uvicorn, Multipart, SQLite and cryptography | API, validation, local DB, signing and encrypted backup. Python PSF, SQLite public domain, library licences in inventory. Local, ₹0. | One CPU worker. Allow a few hundred MB for typical demo use. Replacement requires a compatible local store and P-256 verifier. |
 | Tesseract 5.5.4, tessdata_fast English, tesserocr, Pillow | Local OCR and staged photo preparation. Tesseract and English data Apache-2.0, bindings and imaging licences in inventory. ₹0. | CPU, about 4 MB of language data. Manual transcription and visual inspection are available. [English data](https://github.com/tesseract-ocr/tessdata_fast) |
 | eSpeak NG and espeakng-loader | Local Tamil test WAV creation. eSpeak NG GPL-3.0-or-later. Check loader distribution rights before redistribution. No synthesizer is bundled in the APK. | CPU. Consented PCM recordings can replace the generated WAVs. |
-| Gradle, Android Gradle plugin 8.13.2, Kotlin 2.2.21, Compose Material 1.8.3, Activity 1.10.1 and Room 2.7.2 | Native build, UI and persistence. Apache-2.0 tooling and AndroidX. Installed SDK and emulator subject to Google SDK terms. JDK subject to distribution licence. ₹0 incremental demo build. | 2 GB Gradle heap and two workers. Use the provided APK to avoid a local rebuild. |
-| JUnit 4.13.2, org.json 20250517, Playwright, pytest, jsonschema | Test-only JVM and browser automation, schema and backend validation. JUnit EPL-1.0, org.json public-domain declaration, others in inventory. Installed Edge under Microsoft terms. | CPU. Manual device and browser verification supplements automation. |
+| React Native 0.89, Gradle 9.4.1, Notifee, Nitro Sound, AsyncStorage, document picker, and local filesystem modules | Android UI, reminders, recording, signed bundle import, and local storage. Individual licenses are listed in the npm lock. Android SDK terms apply. | Android SDK Platform 37, JDK 17, NDK 28.2.13676358. |
+| Playwright, pytest, jsonschema | Browser automation, schema and backend validation. Licenses are listed in dependency inventory. | CPU. Current RN app still needs device-level verification. |
 | Blender 5.3, FFmpeg, pypdf | Original prop renders, local film assembly and brief inspection. Blender GPL, FFmpeg build-dependent LGPL/GPL, pypdf BSD. No runtime dependency. | CPU rendering. Prebuilt JPG/WAV/MP4 assets are supplied. |
 | Adaption, Gemini and ElevenLabs | Optional network execution after explicit staff action. Terms, spend boundaries and replacements are in [provider notes](providers.md). | Hosted processing only. No local GPU requirement. |
 

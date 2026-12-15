@@ -25,7 +25,7 @@ The operator confirmed a zero-cash ceiling and disabled billing and top-ups for 
 Use the local prompt in a normal Windows PowerShell 5.1 or newer console. Enter skips a missing key. The prompt stores Windows user-bound DPAPI ciphertext in %LOCALAPPDATA%\DoseRehearsal. Existing process values take precedence. Pass -Replace GEMINI, -Replace ADAPTION or -Replace ELEVENLABS to replace one saved key. Avoid keys in source, screenshots, chat, logs and command history. The launcher sets variables only for its process tree. Leave off -ConfirmedZeroCash for offline use. The flag records an account decision and cannot impose a vendor-side cap.
 
 ```powershell
-Set-Location -LiteralPath 'D:\Nishanth 2nd year projects\Vit Hack Med'
+Set-Location -LiteralPath 'D:\FSD\dose-rehearsal'
 powershell.exe -NoProfile -File .\scripts\configure-providers.ps1
 powershell.exe -NoProfile -File .\scripts\start.ps1 -ConfirmedZeroCash
 ```
@@ -67,7 +67,7 @@ Import each reviewed PCM WAV through Voice, or record with speaker consent. Conf
 
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.tamil release
-node apps/workstation/active-test.mjs
+node frontend/web/active-test.mjs
 .\.venv\Scripts\python.exe -m scripts.film
 ```
 

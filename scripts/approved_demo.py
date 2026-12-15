@@ -5,8 +5,8 @@ No writes to staff case history, no pharmacist attestation or real patient plans
 import json, zipfile, subprocess, io, wave
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
-from server import store as s, voice
-from server.bundle import export
+from backend.api import store as s, voice
+from backend.api.bundle import export
 
 OUT = s.ROOT / "artifacts"
 NAME = "Dose-Rehearsal-Sarah-r4.dose"
@@ -116,7 +116,7 @@ def build():
         bundleSha256=s.sha(bundle.read_bytes()),
     )
     (OUT / "sarah-release.json").write_bytes(s.canon(release))
-    directory = s.ROOT / "apps/workstation/public"
+    directory = s.ROOT / "frontend/web/public"
     directory.mkdir(exist_ok=True)
     (directory / "sarah-release.json").write_bytes(s.canon(release))
     print(bundle, release["bundleSha256"])

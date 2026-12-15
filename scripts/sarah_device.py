@@ -2,7 +2,7 @@
 
 from scripts.emulator_journey import ROOT, run, tap, screenshot, nodes
 from scripts.approved_demo import NAME, verify
-from server import store as s
+from backend.api import store as s
 import sqlite3, time, tempfile, json, re, zipfile
 from pathlib import Path
 

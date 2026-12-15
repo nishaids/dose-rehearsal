@@ -2,7 +2,7 @@
 
 import ctypes as c, json, os, socket, struct, sys, time
 import uvicorn
-from server import store as s
+from backend.api import store as s
 
 
 def owner():
@@ -64,7 +64,7 @@ def main():
         path.write_bytes(s.canon({"pid": os.getpid(), "created": created(-1)}))
         uvicorn.Server(
             uvicorn.Config(
-                "server.app:app", host="127.0.0.1", port=8766, access_log=False
+                "backend.api.app:app", host="127.0.0.1", port=8766, access_log=False
             )
         ).run(sockets=[listener])
 

@@ -1,4 +1,5 @@
 .cache/
+.tools/
 .venv/
 __pycache__/
 .pytest_cache/
@@ -21,8 +22,8 @@ local.properties
 *.sqlite
 *.sqlite3
 *.db
-apps/android/app/src/main/res/raw/
-apps/workstation/dist/
+frontend/android/src/trust.generated.ts
+frontend/web/dist/
 
 # Local evidence and reference materials
 /artifacts/*
@@ -34,3 +35,4 @@ apps/workstation/dist/
 
 .private-*/
 .private*.enc
+/archive/react-native-scaffold-git/

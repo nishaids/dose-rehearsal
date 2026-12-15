@@ -4,7 +4,7 @@ import argparse, getpass, io, json, os, tempfile, zipfile, sqlite3
 from pathlib import Path
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-from server import store as s
+from backend.api import store as s
 import hashlib
 
 

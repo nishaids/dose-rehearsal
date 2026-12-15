@@ -4,9 +4,9 @@ import os, json, sys
 from typing import Literal
 from datetime import date
 from adaption import Adaption
-from server import store as s
-from server.providers import ready
-from server.domain import Strict, extract
+from backend.api import store as s
+from backend.api.providers import ready
+from backend.api.domain import Strict, extract
 from ml.dataset import evaluate, DEST
 
 

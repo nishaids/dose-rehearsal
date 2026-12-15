@@ -2,7 +2,7 @@
 
 from scripts.emulator_journey import ROOT, run, tap, nodes, screenshot
 from scripts.walking import fixture_bundle
-from server import store as s
+from backend.api import store as s
 from pathlib import Path
 import tempfile, shutil, json, re, time
 
@@ -26,7 +26,7 @@ def exercise(folder):
     shutil.copy(ROOT / ".private/issuer.pem", folder / "issuer.pem")
     s.setup()
     from fastapi.testclient import TestClient
-    from server.app import app
+    from backend.api.app import app
 
     fixture_bundle(folder / "one.dose")
     c = TestClient(app, headers={"x-dose-action": "local"})

@@ -1,7 +1,7 @@
 """Reset only the seeded draft, preserving the signing identity, issued plans and audit trail."""
 
-from server import store as s
-from server.domain import Draft
+from backend.api import store as s
+from backend.api.domain import Draft
 import json
 
 s.setup()

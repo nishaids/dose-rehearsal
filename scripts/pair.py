@@ -1,7 +1,7 @@
 """Reproduce the staff Gemini pair via the actual queue on localhost."""
 
 import json, time, sys, httpx
-from server import store as s, providers
+from backend.api import store as s, providers
 from scripts.access import probe
 
 

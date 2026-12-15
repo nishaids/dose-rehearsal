@@ -12,8 +12,8 @@ with tempfile.TemporaryDirectory(prefix="dose-ui-") as temp:
         if k.startswith("DOSE_") or any(x in k for x in ("GEMINI","ADAPTION","ELEVENLABS")):
             del os.environ[k]
     os.environ["DOSE_DATA"] = temp
-    from server.app import app
-    from server import store as s
+    from backend.api.app import app
+    from backend.api import store as s
 
     assert str(s.HOME) == temp
     with TestClient(app) as client:

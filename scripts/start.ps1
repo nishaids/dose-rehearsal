@@ -1,7 +1,7 @@
 param([switch]$Restart,[switch]$ConfirmedZeroCash)
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot)
-if (!(Test-Path 'apps/workstation/dist/index.html')) { throw 'Run scripts/setup.ps1 first.' }
+if (!(Test-Path 'frontend/web/dist/index.html')) { throw 'Run scripts/setup.ps1 first.' }
 . "$PSScriptRoot/provider-env.ps1"
 if ($ConfirmedZeroCash) {
     foreach ($name in $providerNames) {

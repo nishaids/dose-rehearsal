@@ -1,10 +1,10 @@
 """Export only verified fictional content for the offline public walkthrough."""
 import json,zipfile,shutil
-from server import store as s
+from backend.api import store as s
 from scripts.approved_demo import verify,NAME
-from server.domain import extract
+from backend.api.domain import extract
 out=s.ROOT/"artifacts"
-web=s.ROOT/"apps/workstation"
+web=s.ROOT/"frontend/web"
 def load(name):return json.loads((out/name).read_bytes())
 def publish():
     package=out/NAME

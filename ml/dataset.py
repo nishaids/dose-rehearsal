@@ -2,8 +2,8 @@
 
 from pathlib import Path
 import itertools, json, csv
-from server import store as s
-from server.domain import extract
+from backend.api import store as s
+from backend.api.domain import extract
 
 DEST = s.ROOT / "ml"
 templates = [

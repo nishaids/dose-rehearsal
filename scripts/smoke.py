@@ -2,7 +2,7 @@
 
 import sys
 import httpx
-from server.providers import ready
+from backend.api.providers import ready
 
 
 def main(kind):

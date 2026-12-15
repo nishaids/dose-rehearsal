@@ -2,7 +2,7 @@
 
 import json, os, sys, subprocess, shutil
 import httpx
-from server import providers as p, voice, store as s
+from backend.api import providers as p, voice, store as s
 from scripts.access import eleven
 
 folder = s.HOME / "voice-review"
@@ -136,7 +136,7 @@ def release():
         raise SystemExit(
             "The latest revision does not match the approved fictional script and plan"
         )
-    from server.bundle import export
+    from backend.api.bundle import export
 
     dest = s.ROOT / "artifacts" / ("reviewed-r" + str(row["rev"]) + ".dose")
     dest.write_bytes(export(row))

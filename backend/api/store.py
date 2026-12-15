@@ -1,0 +1,115 @@
+import hashlib, hmac, json, os, secrets, sqlite3, time, uuid
+from pathlib import Path
+from contextlib import contextmanager
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import ec
+from .domain import Draft
+
+ROOT = Path(__file__).resolve().parents[2]
+FIX = ROOT / "fixtures/synthetic"
+HOME = Path(os.getenv("DOSE_DATA", ROOT / ".private"))
+CASE = "f18457a2-89b9-48bf-b95b-af661b258810"
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def canon(o):
+    return json.dumps(
+        o, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode()
+
+
+def blob(b):
+    name = sha(b)
+    p = HOME / "media" / name
+    if not p.exists():
+        tmp = p.with_suffix("." + uuid.uuid4().hex)
+        tmp.write_bytes(b)
+        os.replace(tmp, p)
+    return name
+
+
+def key():
+    return serialization.load_pem_private_key((HOME / "issuer.pem").read_bytes(), None)
+
+
+def public():
+    return (
+        key()
+        .public_key()
+        .public_bytes(
+            serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo
+        )
+    )
+
+
+def passwd(p, s):
+    return hashlib.scrypt(p.encode(), salt=bytes.fromhex(s), n=16384, r=8, p=1).hex()
+
+
+@contextmanager
+def db(write=False):
+    c = sqlite3.connect(HOME / "clinic.db", timeout=10)
+    c.row_factory = sqlite3.Row
+    c.execute("PRAGMA foreign_keys=ON")
+    try:
+        if write:
+            c.execute("BEGIN IMMEDIATE")
+        yield c
+        c.commit()
+    finally:
+        c.close()
+
+
+def setup():
+    HOME.mkdir(parents=True, exist_ok=True)
+    (HOME / "media").mkdir(exist_ok=True)
+    if not (HOME / "issuer.pem").exists():
+        (HOME / "issuer.pem").write_bytes(
+            ec.generate_private_key(ec.SECP256R1()).private_bytes(
+                serialization.Encoding.PEM,
+                serialization.PrivateFormat.PKCS8,
+                serialization.NoEncryption(),
+            )
+        )
+    with db(True) as c:
+        c.executescript((ROOT / "backend/api/001.sql").read_text())
+        if c.execute("select count(*) from users").fetchone()[0]:
+            return
+        credentials = {}
+        for name, role, clinic in [
+            ("pharmacist", "staff", "counter"),
+            ("presenter", "presenter", "counter"),
+            ("second", "staff", "annex"),
+        ]:
+            password = secrets.token_urlsafe(12)
+            salt = secrets.token_hex(16)
+            c.execute(
+                "insert into users values(?,?,?,?,?)",
+                (name, role, clinic, salt, passwd(password, salt)),
+            )
+            credentials[name] = password
+        (HOME / "demo-logins.json").write_bytes(canon(credentials))
+        d = Draft(
+            doctor="Pack B, evening after food.",
+            pharmacist="Stop old pack. Use new pack.",
+            pack="new",
+            time="evening",
+            food="after",
+            script=json.loads((FIX / "scripts.json").read_bytes())["guide"],
+            audio=blob((FIX / "guide.wav").read_bytes()),
+        )
+        for cid, clinic in [(CASE, "counter"), (str(uuid.uuid4()), "annex")]:
+            c.execute(
+                "insert into cases values(?,?,1,?,NULL,?)",
+                (cid, clinic, d.model_dump_json(), time.time()),
+            )
+
+
+def audit(c, cid, actor, event, data):
+    c.execute(
+        "insert into audit(case_id,actor,event,data,at) values(?,?,?,?,?)",
+        (cid, actor, event, json.dumps(data), time.time()),
+    )

@@ -4,7 +4,7 @@ import json, os, shutil, tempfile
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-from server import store as s
+from backend.api import store as s
 
 
 def fixture_bundle(dest):
@@ -12,7 +12,7 @@ def fixture_bundle(dest):
         raise RuntimeError("Use a disposable directory for engineering fixtures")
     os.environ["DOSE_ENGINEERING"] = "1"
     from fastapi.testclient import TestClient
-    from server.app import app
+    from backend.api.app import app
 
     client = TestClient(app, headers={"x-dose-action": "local"})
 

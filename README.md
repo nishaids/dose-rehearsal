@@ -4,23 +4,40 @@ Tech Phantoms · Rajalakshmi Engineering College · Unscripted ’26 · Track 02
 
 A fictional discharge-counter exercise for an adult named Meena. One daily replacement pack, one to three whole tablets, morning or evening, optional food cue, explicit dates and an optional separately entered clock. The counter uses Three.js cartons with a ring and twin stripes. The signed guide keeps its original Blender pack images. [Design and reference frames](docs/visual-reference.md) · [Verification by feature](docs/verification.md). eSpeak NG is limited to isolated engineering tests. The fictional demo uses Sarah from ElevenLabs with wording approved by the user. The signed [revision 4](artifacts/Dose-Rehearsal-Sarah-r4.dose) is for a separate demo installation. [Latest live results](docs/providers.md) · [Playback test](artifacts/sarah-device.json). A qualified pharmacist and a fluent Tamil speaker must check all instructions, photos, voice clips and meanings before supervised use.
 
+## Project layout and stack
+
+```text
+frontend/
+  web/                 React + TypeScript + Vite workstation
+  android/             React Native app and Android host project
+backend/api/            FastAPI service, domain rules, storage, and API tests
+document_processing/    Local Tesseract OCR helper for printed fixtures
+ml/                     Extraction datasets, inference, and evaluation
+contracts/               Signed-plan and returned-summary schemas
+fixtures/                Synthetic OCR, image, and audio inputs
+scripts/                 Setup, launch, build, and demo workflows
+docs/                    Design, verification, and provider notes
+```
+
+The Android patient UI is React Native with native Android modules for document access, notifications, crypto, local files, and audio. OCR remains local through Tesseract, and the existing ML datasets and evaluation remain under `ml/`.
+
 ## Start on this Windows laptop
 
-Use PowerShell 7 from the project root. The installed environment already contains Python 3.10.6, Node 24.14, JDK 21.0.10, Android SDK platform 36.1, build tools 35 and 36 and Microsoft Edge. The backend binds to loopback only. Stop a foreground server with Ctrl+C. If the URL already opens, use that running instance.
+Use PowerShell 7 from the project root. The workstation uses Python 3.10+, Node 22.11+, and Microsoft Edge. Android builds require JDK 17, Android SDK Platform 37, Android build tools 37, and the NDK version pinned by the React Native Gradle template. The backend binds to loopback only. Stop a foreground server with Ctrl+C. If the URL already opens, use that running instance.
 
 ```powershell
-Set-Location -LiteralPath 'D:\Nishanth 2nd year projects\Vit Hack Med'
+Set-Location -LiteralPath 'D:\FSD\dose-rehearsal'
 .\scripts\start.ps1
 ```
 
 Open [the walkthrough](http://127.0.0.1:8766/), [the direct rehearsal](http://127.0.0.1:8766/#rehearsal) or [the pharmacy counter](http://127.0.0.1:8766/#counter). Use a separate browser profile for presenting, or sign out before handing over. The presenter needs no login. A second clinic exists solely for access-isolation checks.
 
-For a fresh checkout, install the listed tools, then run the following. Setup requires package downloads. Runtime with existing dependencies and a built UI works offline. The app uses local fonts. Setup creates a unique issuer, random demo credentials and a device PIN under .private on first use. Provisioning writes only the issuer public key and a PIN digest into Android resources. A different issuer requires its own rebuilt APK.
+For a fresh checkout, install the listed tools, then run the following. Setup requires package downloads. Runtime with existing dependencies and a built UI works offline. Setup creates a unique issuer, random demo credentials and a device PIN under .private on first use. Provisioning generates the Android app's issuer public key and PIN digest file. A different issuer requires its own rebuilt APK.
 
 The repository includes the fictional signed bundle used by the web preview. The original checkout also holds the matching APK, provider recordings and evidence under `artifacts/` and `.private/`. Links to those local files apply to that checkout. Fresh installations use their own issuer and require matching, reviewed audio before issuing plans.
 
 ```powershell
-Set-Location -LiteralPath 'D:\Nishanth 2nd year projects\Vit Hack Med'
+Set-Location -LiteralPath 'D:\FSD\dose-rehearsal'
 .\scripts\setup.ps1
 .\scripts\build-android.ps1
 .\scripts\start.ps1
@@ -42,7 +59,7 @@ powershell.exe -NoProfile -File .\scripts\configure-providers.ps1
 powershell.exe -NoProfile -File .\scripts\start.ps1
 ```
 
-Use the existing server on port 8766. Run `node apps/workstation/active-test.mjs` and `node apps/workstation/check-preview.mjs` for read-only journey and audio checks. Run `node apps/workstation/browser-test.mjs` for the staff path. It uses that same frontend, routes staff calls to a temporary FastAPI clinic over a pipe and deletes its test records on exit.
+Use the existing server on port 8766. Run `node frontend/web/active-test.mjs` and `node frontend/web/check-preview.mjs` for read-only journey and audio checks. Run `node frontend/web/browser-test.mjs` for the staff path. It uses that same frontend, routes staff calls to a temporary FastAPI clinic over a pipe and deletes its test records on exit.
 
 ## Issue and transfer a plan
 
@@ -58,15 +75,15 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 & $adb push "$env:USERPROFILE\Downloads\Meena-r1.dose" '/sdcard/Download/Meena-r1.dose'
 ```
 
-5. Open Dose Rehearsal → gear → device PIN → **Import signed plan** → Downloads → the .dose file. Check the revision and select **Open patient view**. On the word-free home screen choose the pointing hand for practice or play for the guide. Choose the two-square icon for both packs, one dot and the evening skyline. The circle and stripes swap positions after retry. Select the circle, one tablet and the moon. The guide shows the approved pack only. Try airplane mode, close and reopen the app and tap play. The turtle slows playback, the plus enlarges pictures and the raised hand opens silent assistance. The handshake asks for in-person handoff. Help is recorded locally.
+5. Open Dose Rehearsal → gear → device PIN → **Import signed plan** → Downloads → the .dose file. Check the revision and select **Open patient view**. On the word-free home screen choose the pointing hand for practice or play for the guide. Choose both packs, one tablet and the evening. Corrective feedback lets the patient retry. The guide shows the approved pack only. Try airplane mode, close and reopen the app and tap play. Slow playback, larger pictures and the raised hand for assistance are available. The staff handoff records practice and help locally.
 6. Unlock staff view to inspect the first attempt and retry, select a supported practice date, opt into a separate caregiver session, configure reminders or manage an explicitly consented question. Recorded questions stay in app-private storage addressed by circle pack and revision. Retention is 1, 7 or 30 days checked on resume. **Return this summary** uses the Android file picker. Copy the JSON by USB to the laptop, then choose **Follow-up → Import a phone summary**. The workstation scores against that revision, deduplicates the session UUID and exports synthetic metrics. Treat summaries as staff-carried demo input. They are validated and rescored but have no device signature.
 7. The automated [engineering bundle](artifacts/engineering-fixture.dose) is for an isolated disposable app installation. Its test database uses the same case identifier and starts at revision 1. An unrelated revision 1 issued by the counter will conflict. Use a fresh test installation for each independent series or issue successive revisions from the same counter. Never substitute an automated review for human review.
 
 ## Reminders and recovery
 
-The app has no Internet permission. It checks runtime notification permission and shows the OS ringer, notification volume, interruption filter, configured clock and next due epoch in milliseconds. A private channel posts a generic notification. Tap it to open the current guide. The separately opted-in generic spoken cue requires compatible sound settings. Test chime requests a one-off inexact alarm ten seconds ahead when enabled and the course is active. Android can defer or silence it. Regular scheduling resumes on delivery or the next reconciliation. The demo always uses inexact AlarmManager timing and requests no special exact-alarm access.
+The Android client uses a generic private notification on the device's inexact alarm scheduler. Notifications need runtime permission and can be delayed or silenced by Android. Reminders use the plan clock and are suspended outside Asia/Kolkata. The React Native rewrite schedules a daily reminder and refreshes it when staff changes the reminder setting or plan.
 
-Asia/Kolkata is fixed. A different zone with different rules suspends scheduling. Staff must check the plan and restore the supported zone before enabling reminders again. No automatic conversion occurs. Room stores the verified manifest and chunked media in a transaction. A failed import leaves the prior revision. Reconciliation reads persisted active state at install, launch, boot and clock or zone change. The receiver verifies case, revision, due time, validity and a 15-minute delivery window. A disconnected phone learns of revisions only on import. After Android force-stop, reopen the application to restore scheduling.
+Asia/Kolkata is fixed. A different device time zone suspends reminders; no automatic conversion occurs. The React Native app verifies the signature, case, revision, and media hashes before saving the plan and media in app-private storage. It switches the active plan only after saving the new media. A disconnected phone learns of revisions only on import. Android may defer reminders or stop background work; reopen the app to reconcile the next reminder.
 
 ## 90-second presentation
 
@@ -86,7 +103,7 @@ For the technical demonstration configure 18:30, issue and import, enable the pr
 .\.venv\Scripts\python.exe -m scripts.reset
 ```
 
-The suite runs pytest, a real Edge journey on port 8766 and Gradle assembly/JVM verification. The staff test uses an isolated database. After a frontend change, run `npm.cmd run build --prefix apps/workstation`. The existing launcher serves the new dist folder. The build command generates the signed isolated engineering fixture for Kotlin tests. For a clean disposable emulator named Dose with USB debugging, the scripts below continue sequentially from a fresh APK installation. They change airplane mode and set a test notification on that emulator. They assume the English Android system picker, 720 × 1280 and one AVD. The final check ends in the withdrawn state.
+The suite runs backend tests, a real Edge journey, and Android Gradle assembly. The staff test uses an isolated database. After a workstation change, run `npm.cmd run build --prefix frontend/web`. The Android build provisions the matching issuer key before packaging. The React Native Android rewrite has been assembled but still needs verification on a device or emulator.
 
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.emulator_journey

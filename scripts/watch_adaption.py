@@ -4,7 +4,7 @@ import time, json, os, hashlib
 from datetime import datetime, timezone
 from adaption import Adaption
 from scripts.adaption_run import main
-from server import store as s
+from backend.api import store as s
 
 report = s.ROOT / "artifacts/adaption-run.json"
 
