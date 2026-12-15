@@ -163,7 +163,7 @@ if ($adb -and (Test-Path $adb)) {
             $avds = @(& $emulator -list-avds | Where-Object { $_.Trim() })
             if ($avds.Count) {
                 Write-Host "Starting Android emulator '$($avds[0])'..."
-                Start-Process -FilePath $emulator -ArgumentList @('-avd', $avds[0], '-camera-back', 'webcam0', '-camera-front', 'webcam1') | Out-Null
+                Start-Process -FilePath $emulator -ArgumentList @('-avd', $avds[0], '-camera-back', 'webcam1', '-camera-front', 'webcam0') | Out-Null
                 for ($attempt = 0; $attempt -lt 90; $attempt++) {
                     Start-Sleep -Seconds 2
                     $connected = @(& $adb devices | Select-Object -Skip 1 | Where-Object { $_ -match '^\S+\s+device$' })
