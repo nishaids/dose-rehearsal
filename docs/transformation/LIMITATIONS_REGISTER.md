@@ -1882,21 +1882,21 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Priority** — P2
 - **Dependencies** — —
 - **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — Boot receiver exists without physical proof.
-- **Modified files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
+- **Implementation** — Boot receiver exists without physical proof. Made staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.
+- **Modified files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt, scripts/tracking.py, scripts/release_scope.py, scripts/clock_journey.py, scripts/clock_restart.py, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt
 - **Tests** — —
-- **Evidence** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
-- **Residual risk** — Full acceptance outstanding for reboot reliability
+- **Evidence** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Separate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.
 - **Blocker** — BLK-001
-- **Next action** — Implement automated reboot-recovery tests and physical-device verification requirements.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Next action** — Verify exact typed model evidence and synthetic document ingestion through a disposable clinic and Edge. Keep hosted evaluation disabled.
+- **Last updated** — 2026-12-15T07:21:55+05:30
 - **Responsible agent** — Codex
-- **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
+- **Commit** — —
 - **Expected files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
 - **Required test** — AT-LIM-079
 - **Acceptance** — Implement automated reboot-recovery tests and physical-device verification requirements.
 - **Human approval** — Device QA
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': [], 'end_to_end': ['V4-CLOCK-DEVICE'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-080 · Manual file transfer
 
@@ -3267,15 +3267,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Priority** — P0
 - **Dependencies** — —
 - **Status** — VERIFIED
-- **Implementation** — The device compares the wall clock with the monotonic clock on each reconcile. A backward move or a jump over ten minutes cancels the alarm, records a clock hold and shows the reason. A reboot freezes the trusted reference and keeps a hold that staff must clear. Staff can confirm the time from the reminder panel; this writes a new reference and re-arms one alarm. A change outside the approved zone cancels the reminder without claiming a clock fault. Unreadable start or end dates suspend scheduling instead of crashing.
-- **Modified files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt, scripts/clock_journey.py, scripts/clock_restart.py
-- **Tests** — AT-CRIT-014, AT-CRIT-027
-- **Evidence** — artifacts/v3-clock-backward.png, artifacts/v3-clock-forward.png, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt
-- **Residual risk** — Verified on the disposable DoseV3 emulator and in JVM tests only. No physical device, no independent security review, no measured patient outcome. A clock changed while the phone is off cannot be checked without a trusted network time source. Staff confirmation is a trust decision, not a cryptographic check.
+- **Implementation** — The device compares the wall clock with the monotonic clock on each reconcile. A backward move or a jump over ten minutes cancels the alarm, records a clock hold and shows the reason. A reboot freezes the trusted reference and keeps a hold that staff must clear. Staff can confirm the time from the reminder panel; this writes a new reference and re-arms one alarm. A change outside the approved zone cancels the reminder without claiming a clock fault. Unreadable start or end dates suspend scheduling instead of crashing. Made staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.
+- **Modified files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt, scripts/clock_journey.py, scripts/clock_restart.py, scripts/tracking.py, scripts/release_scope.py
+- **Tests** — V4-CLOCK-ZONE
+- **Evidence** — artifacts/v3-clock-backward.png, artifacts/v3-clock-forward.png, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Separate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.
 - **Blocker** — —
-- **Next action** — None for engineering. Physical device and independent review stay open.
-- **Last updated** — 2026-12-15T02:13:49+05:30
-- **Responsible agent** — Buffy
+- **Next action** — Retain regression coverage. Separate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.
+- **Last updated** — 2026-12-15T07:21:55+05:30
+- **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
 - **Required test** — AT-CRIT-014
@@ -3286,7 +3286,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Check clock and zone
 - **Mitigation** — Suspend scheduling for review
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': ['T3-CLOCK-1', 'T3-CLOCK-2'], 'end_to_end': ['T3-CLOCK-2'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-CLOCK-1', 'T3-CLOCK-2', 'V4-CLOCK-JVM'], 'end_to_end': ['T3-CLOCK-2', 'V4-CLOCK-DEVICE', 'V4-CLOCK-ZONE'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-015 · Patient changing their medication without professional approval.
 
@@ -3644,15 +3644,15 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Priority** — P0
 - **Dependencies** — —
 - **Status** — VERIFIED
-- **Implementation** — The device compares the wall clock with the monotonic clock on each reconcile. A backward move or a jump over ten minutes cancels the alarm, records a clock hold and shows the reason. A reboot freezes the trusted reference and keeps a hold that staff must clear. Staff can confirm the time from the reminder panel; this writes a new reference and re-arms one alarm. A change outside the approved zone cancels the reminder without claiming a clock fault. Unreadable start or end dates suspend scheduling instead of crashing.
-- **Modified files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt, scripts/clock_journey.py, scripts/clock_restart.py
-- **Tests** — AT-CRIT-014, AT-CRIT-027
-- **Evidence** — artifacts/v3-clock-backward.png, artifacts/v3-clock-forward.png, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt
-- **Residual risk** — Verified on the disposable DoseV3 emulator and in JVM tests only. No physical device, no independent security review, no measured patient outcome. A clock changed while the phone is off cannot be checked without a trusted network time source. Staff confirmation is a trust decision, not a cryptographic check.
+- **Implementation** — The device compares the wall clock with the monotonic clock on each reconcile. A backward move or a jump over ten minutes cancels the alarm, records a clock hold and shows the reason. A reboot freezes the trusted reference and keeps a hold that staff must clear. Staff can confirm the time from the reminder panel; this writes a new reference and re-arms one alarm. A change outside the approved zone cancels the reminder without claiming a clock fault. Unreadable start or end dates suspend scheduling instead of crashing. Made staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.
+- **Modified files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt, apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt, scripts/clock_journey.py, scripts/clock_restart.py, scripts/tracking.py, scripts/release_scope.py
+- **Tests** — V4-CLOCK-ZONE
+- **Evidence** — artifacts/v3-clock-backward.png, artifacts/v3-clock-forward.png, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Separate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.
 - **Blocker** — —
-- **Next action** — None for engineering. Physical device and independent review stay open.
-- **Last updated** — 2026-12-15T02:13:49+05:30
-- **Responsible agent** — Buffy
+- **Next action** — Retain regression coverage. Separate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.
+- **Last updated** — 2026-12-15T07:21:55+05:30
+- **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt
 - **Required test** — AT-CRIT-027
@@ -3663,7 +3663,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Detect clock jump
 - **Mitigation** — Obtain reviewed timing
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': ['T3-CLOCK-1', 'T3-CLOCK-2'], 'end_to_end': ['T3-CLOCK-2'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-CLOCK-1', 'T3-CLOCK-2', 'V4-CLOCK-JVM'], 'end_to_end': ['T3-CLOCK-2', 'V4-CLOCK-DEVICE', 'V4-CLOCK-ZONE'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-028 · Model degradation following a provider update.
 

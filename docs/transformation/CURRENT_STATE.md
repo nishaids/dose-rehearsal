@@ -1,6 +1,6 @@
 # Current state
 
-2026-12-15T02:21:30+05:30 · Buffy · development/dose-2-safety · Git checkpoint 15d2df5339d4b900af7d09b01a37019873640bb7
+2026-12-15T07:21:56+05:30 · Codex · development/dose-2-safety · Git checkpoint f4b50a6e61eb6c1d1b1bcb98719181e40a3e8696
 
 ## Runtime and recovery
 
@@ -27,20 +27,20 @@ The local deterministic extractor stays active. OCR is fixture-based English. Ex
 
 ## Current task
 
-CRIT-011 · PARTIALLY_IMPLEMENTED · Unresolved instructions hidden by a successful extraction score.
+CRIT-008 · PARTIALLY_IMPLEMENTED · AI hallucinations presented with high confidence.
 
-Block incomplete release
+Reject unsupported fields
 
-Last action — Added the per-field completeness gate and the one-action source restore.
+Last action — Made staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.
 
-Next action — View the completeness alert and the restore button in the isolated browser suite.
+Next action — Verify exact typed model evidence and synthetic document ingestion through a disposable clinic and Edge. Keep hosted evaluation disabled.
 
 Files — server/domain.py
 
 Dependencies — —
 
-Verification remaining — Simulate aggregate confidence. Verify per-field completeness and display unresolved fields.
+Verification remaining — Simulate untraceable model field. Verify check matching span and manual transcription.
 
-Keep PID 9652, live dist, local credentials and revision 4 unchanged. Never use old code against upgraded data. Do not push.
+Keep the existing loopback service on port 8766 running. Use disposable staff data, isolated builds and DoseV3 only. Never publish secrets, private files or clinical claims.
 
-Checkpoint pending for the completeness gate.
+Checkpoint on development/dose-2-safety against parent f4b50a6. Check git status --short and git log -2 before continuing.

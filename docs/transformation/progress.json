@@ -1,7 +1,7 @@
 {
   "project": "Dose Rehearsal",
   "version": "3.0",
-  "current_agent": "Buffy",
+  "current_agent": "Codex",
   "limitations": [
     {
       "id": "LIM-001",
@@ -3103,20 +3103,26 @@
       "priority": "P2",
       "dependencies": [],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Boot receiver exists without physical proof.",
+      "implementation": "Boot receiver exists without physical proof. Made staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.",
       "modified_files": [
-        "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt"
+        "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt",
+        "scripts/tracking.py",
+        "scripts/release_scope.py",
+        "scripts/clock_journey.py",
+        "scripts/clock_restart.py",
+        "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt"
       ],
       "tests": [],
       "evidence": [
-        "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt"
+        "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Full acceptance outstanding for reboot reliability",
+      "residual_risk": "Separate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.",
       "blocker": "BLK-001",
-      "next_action": "Implement automated reboot-recovery tests and physical-device verification requirements.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Verify exact typed model evidence and synthetic document ingestion through a disposable clinic and Edge. Keep hosted evaluation disabled.",
+      "last_updated": "2026-12-15T07:21:55+05:30",
       "responsible_agent": "Codex",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": null,
       "expected_files": [
         "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt"
       ],
@@ -3125,7 +3131,9 @@
       "human_approval": "Device QA",
       "verification": {
         "automated": [],
-        "end_to_end": [],
+        "end_to_end": [
+          "V4-CLOCK-DEVICE"
+        ],
         "physical_device": [],
         "independent_security": [],
         "clinical": [],
@@ -5439,28 +5447,30 @@
       "priority": "P0",
       "dependencies": [],
       "status": "VERIFIED",
-      "implementation": "The device compares the wall clock with the monotonic clock on each reconcile. A backward move or a jump over ten minutes cancels the alarm, records a clock hold and shows the reason. A reboot freezes the trusted reference and keeps a hold that staff must clear. Staff can confirm the time from the reminder panel; this writes a new reference and re-arms one alarm. A change outside the approved zone cancels the reminder without claiming a clock fault. Unreadable start or end dates suspend scheduling instead of crashing.",
+      "implementation": "The device compares the wall clock with the monotonic clock on each reconcile. A backward move or a jump over ten minutes cancels the alarm, records a clock hold and shows the reason. A reboot freezes the trusted reference and keeps a hold that staff must clear. Staff can confirm the time from the reminder panel; this writes a new reference and re-arms one alarm. A change outside the approved zone cancels the reminder without claiming a clock fault. Unreadable start or end dates suspend scheduling instead of crashing. Made staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.",
       "modified_files": [
         "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt",
         "apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt",
         "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt",
         "scripts/clock_journey.py",
-        "scripts/clock_restart.py"
+        "scripts/clock_restart.py",
+        "scripts/tracking.py",
+        "scripts/release_scope.py"
       ],
       "tests": [
-        "AT-CRIT-014",
-        "AT-CRIT-027"
+        "V4-CLOCK-ZONE"
       ],
       "evidence": [
         "artifacts/v3-clock-backward.png",
         "artifacts/v3-clock-forward.png",
-        "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt"
+        "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Verified on the disposable DoseV3 emulator and in JVM tests only. No physical device, no independent security review, no measured patient outcome. A clock changed while the phone is off cannot be checked without a trusted network time source. Staff confirmation is a trust decision, not a cryptographic check.",
+      "residual_risk": "Separate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.",
       "blocker": null,
-      "next_action": "None for engineering. Physical device and independent review stay open.",
-      "last_updated": "2026-12-15T02:13:49+05:30",
-      "responsible_agent": "Buffy",
+      "next_action": "Retain regression coverage. Separate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.",
+      "last_updated": "2026-12-15T07:21:55+05:30",
+      "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
         "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt"
@@ -5476,10 +5486,13 @@
       "verification": {
         "automated": [
           "T3-CLOCK-1",
-          "T3-CLOCK-2"
+          "T3-CLOCK-2",
+          "V4-CLOCK-JVM"
         ],
         "end_to_end": [
-          "T3-CLOCK-2"
+          "T3-CLOCK-2",
+          "V4-CLOCK-DEVICE",
+          "V4-CLOCK-ZONE"
         ],
         "physical_device": [],
         "independent_security": [],
@@ -5986,28 +5999,30 @@
       "priority": "P0",
       "dependencies": [],
       "status": "VERIFIED",
-      "implementation": "The device compares the wall clock with the monotonic clock on each reconcile. A backward move or a jump over ten minutes cancels the alarm, records a clock hold and shows the reason. A reboot freezes the trusted reference and keeps a hold that staff must clear. Staff can confirm the time from the reminder panel; this writes a new reference and re-arms one alarm. A change outside the approved zone cancels the reminder without claiming a clock fault. Unreadable start or end dates suspend scheduling instead of crashing.",
+      "implementation": "The device compares the wall clock with the monotonic clock on each reconcile. A backward move or a jump over ten minutes cancels the alarm, records a clock hold and shows the reason. A reboot freezes the trusted reference and keeps a hold that staff must clear. Staff can confirm the time from the reminder panel; this writes a new reference and re-arms one alarm. A change outside the approved zone cancels the reminder without claiming a clock fault. Unreadable start or end dates suspend scheduling instead of crashing. Made staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.",
       "modified_files": [
         "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt",
         "apps/android/app/src/main/java/org/techphantoms/dose/MainActivity.kt",
         "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt",
         "scripts/clock_journey.py",
-        "scripts/clock_restart.py"
+        "scripts/clock_restart.py",
+        "scripts/tracking.py",
+        "scripts/release_scope.py"
       ],
       "tests": [
-        "AT-CRIT-014",
-        "AT-CRIT-027"
+        "V4-CLOCK-ZONE"
       ],
       "evidence": [
         "artifacts/v3-clock-backward.png",
         "artifacts/v3-clock-forward.png",
-        "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt"
+        "apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Verified on the disposable DoseV3 emulator and in JVM tests only. No physical device, no independent security review, no measured patient outcome. A clock changed while the phone is off cannot be checked without a trusted network time source. Staff confirmation is a trust decision, not a cryptographic check.",
+      "residual_risk": "Separate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.",
       "blocker": null,
-      "next_action": "None for engineering. Physical device and independent review stay open.",
-      "last_updated": "2026-12-15T02:13:49+05:30",
-      "responsible_agent": "Buffy",
+      "next_action": "Retain regression coverage. Separate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.",
+      "last_updated": "2026-12-15T07:21:55+05:30",
+      "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
         "apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt"
@@ -6023,10 +6038,13 @@
       "verification": {
         "automated": [
           "T3-CLOCK-1",
-          "T3-CLOCK-2"
+          "T3-CLOCK-2",
+          "V4-CLOCK-JVM"
         ],
         "end_to_end": [
-          "T3-CLOCK-2"
+          "T3-CLOCK-2",
+          "V4-CLOCK-DEVICE",
+          "V4-CLOCK-ZONE"
         ],
         "physical_device": [],
         "independent_security": [],
@@ -7717,6 +7735,85 @@
       "passed": 244,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "T3-LOCAL-PUBLIC",
+      "tests": [
+        "T3-LOCAL-PUBLIC"
+      ],
+      "ids": [
+        "LIM-057",
+        "LIM-106",
+        "LIM-110"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T06:51:03+05:30",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "T3-LOCAL-STAFF",
+      "tests": [
+        "T3-LOCAL-STAFF"
+      ],
+      "ids": [
+        "CRIT-003",
+        "CRIT-004",
+        "CRIT-006",
+        "CRIT-021"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T06:51:03+05:30",
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "V4-CLOCK-JVM",
+      "tests": [
+        "V4-CLOCK-JVM"
+      ],
+      "ids": [
+        "CRIT-014",
+        "CRIT-027"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T07:21:55+05:30",
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "V4-CLOCK-DEVICE",
+      "tests": [
+        "V4-CLOCK-DEVICE"
+      ],
+      "ids": [
+        "CRIT-014",
+        "CRIT-027",
+        "LIM-079"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T07:21:55+05:30",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "V4-CLOCK-ZONE",
+      "tests": [
+        "V4-CLOCK-ZONE"
+      ],
+      "ids": [
+        "CRIT-014",
+        "CRIT-027"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T07:21:55+05:30",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -7736,16 +7833,16 @@
     }
   },
   "current_task": {
-    "id": "CRIT-011",
+    "id": "CRIT-008",
     "status": "PARTIALLY_IMPLEMENTED",
-    "last_action": "Added the per-field completeness gate and the one-action source restore.",
-    "next_action": "View the completeness alert and the restore button in the isolated browser suite.",
-    "command": "python -m pytest -q server",
-    "result": "244 passed; web build exit 0."
+    "last_action": "Made staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.",
+    "next_action": "Verify exact typed model evidence and synthetic document ingestion through a disposable clinic and Edge. Keep hosted evaluation disabled.",
+    "command": "python -m scripts.clock_journey",
+    "result": "Offline Gradle assembleDebug and testDebugUnitTest passed 30 JVM tests. On DoseV3 the first preflight rejected a 56-second baseline offset before mutation. The device-relative run passed backward change, process death, guide display during hold, same-boot correction, visible hold, authenticated recovery, forward jump, reboot and post-reboot correction. Both staff recoveries restored one alarm. Direct timezone property mutation failed to update Android's cached zone. Original epoch, timezone and automatic settings were restored. A separate run using cmd alarm set-timezone passed 5 checks including zero alarms abroad, one on return and no duplicate after repeated broadcasts."
   },
-  "session": "Added the CRIT-011 completeness gate and the CRIT-009 source restore with 4 tests.",
-  "caution": "Keep PID 9652, live dist, local credentials and revision 4 unchanged. Never use old code against upgraded data. Do not push.",
-  "working_tree": "Checkpoint pending for the completeness gate.",
+  "session": "Made staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.",
+  "caution": "Keep the existing loopback service on port 8766 running. Use disposable staff data, isolated builds and DoseV3 only. Never publish secrets, private files or clinical claims.",
+  "working_tree": "Checkpoint on development/dose-2-safety against parent f4b50a6. Check git status --short and git log -2 before continuing.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
@@ -7782,7 +7879,8 @@
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-15T02:21:30+05:30",
+  "last_updated": "2026-12-15T07:21:56+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "15d2df5339d4b900af7d09b01a37019873640bb7"
+  "latest_commit": "f4b50a6e61eb6c1d1b1bcb98719181e40a3e8696",
+  "release_notes": "\n\n### V4-CLOCK\n\nMade staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.\n\nOffline Gradle assembleDebug and testDebugUnitTest passed 30 JVM tests. On DoseV3 the first preflight rejected a 56-second baseline offset before mutation. The device-relative run passed backward change, process death, guide display during hold, same-boot correction, visible hold, authenticated recovery, forward jump, reboot and post-reboot correction. Both staff recoveries restored one alarm. Direct timezone property mutation failed to update Android's cached zone. Original epoch, timezone and automatic settings were restored. A separate run using cmd alarm set-timezone passed 5 checks including zero alarms abroad, one on return and no duplicate after repeated broadcasts.\n\nSeparate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted."
 }

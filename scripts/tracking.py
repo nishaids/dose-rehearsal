@@ -215,6 +215,7 @@ def table(rows, keys):
 
 
 def render(data):
+    from scripts.release_scope import release
     ordered = queue(data)
     details = records(data)
     task = data["current_task"]
@@ -237,7 +238,7 @@ Dependencies — {cell(active["dependencies"])}
 Verification remaining — {active["acceptance"]}
 """
     tracker = (
-        "# Dose Rehearsal 3.0 Progress Tracker\n\n"
+        "# Dose Rehearsal 4.0 Progress Tracker\n\n"
         + meta
         + "\n\n## Original 120 limitations\n\n"
     )
@@ -372,6 +373,7 @@ Read AGENTS.md and the linked records. Inspect git status and recent commits. Re
         + data["working_tree"]
     )
     return {
+        **release(details, data, table, read(DOC / "PROGRESS_AUDIT.md")),
         "PROGRESS_TRACKER.md": tracker,
         "LIMITATIONS_REGISTER.md": register,
         "CURRENT_STATE.md": state,

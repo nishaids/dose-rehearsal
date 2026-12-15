@@ -70,9 +70,13 @@ class ClockTest {
     }
 
     @Test
-    fun restoringTheClockClearsTheHold() {
+    fun onlyStaffResetCanResumeAfterCorrection() {
         val seen = Schedule.Seen(now, 5_000)
         assertEquals(Schedule.Verdict.JUMPED, Schedule.clock(now + 6 * hour, 6_000, seen))
+        assertEquals(Schedule.Verdict.HELD, Schedule.clock(now + 7_000, 12_000, seen, true))
+        assertEquals(Schedule.Verdict.HELD, Schedule.clock(now + 7_000, 10, seen, true))
+        assertEquals(Schedule.Verdict.HELD, Schedule.clock(now + hour, hour + 5_000, seen, true))
+        assertEquals(Schedule.Verdict.HELD, Schedule.clock(now, 10, null, true))
         assertEquals(Schedule.Verdict.OK, Schedule.clock(now + 7_000, 12_000, seen))
     }
 
@@ -103,6 +107,8 @@ class ClockTest {
                 .put("start", "14 December")
         val at = ZonedDateTime.of(2026, 12, 13, 17, 0, 0, 0, Schedule.zone)
         assertNull(Schedule.next(p, at, true, true, true, true))
+        val due = at.toInstant().toEpochMilli()
+        assertFalse(Schedule.accepts(p, at, "synthetic", 1, due, due, true))
         p.put("start", "2026-12-14")
         assertNotNull(Schedule.next(p, at, true, true, true, true))
         p.put("start", JSONObject.NULL).put("end", "tomorrow")

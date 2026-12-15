@@ -154,3 +154,17 @@ Added comparison, follow-up and measured evidence. Public results derive only fr
 - apps/workstation/src/Counter.tsx — the review tab shows the unresolved fields and a "Restore the original source text" action.
 - Not verified — Neither new panel was opened in a browser.
 - Next — browser view of the completeness alert and the restore action.
+
+## 2026-12-15T06:51:03+05:30 · Codex · Local launch
+
+Built Freebuff checkpoint f4b50a6 from the working checkout and started the verified Windows loopback launcher at port 8766. Reused the existing Tamil MP3s and signed revision 4 archive. No application code changes or new provider requests.
+
+## V4-CLOCK · 2026-12-15T07:21:55+05:30
+
+CRIT-014, CRIT-027, LIM-079
+
+Made staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.
+
+Files · scripts/tracking.py, scripts/release_scope.py, scripts/clock_journey.py, scripts/clock_restart.py, apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt
+
+Remaining risk · Separate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.

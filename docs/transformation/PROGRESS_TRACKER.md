@@ -1,6 +1,6 @@
-# Dose Rehearsal 3.0 Progress Tracker
+# Dose Rehearsal 4.0 Progress Tracker
 
-2026-12-15T02:21:30+05:30 · Buffy · development/dose-2-safety · Git checkpoint 15d2df5339d4b900af7d09b01a37019873640bb7
+2026-12-15T07:21:56+05:30 · Codex · development/dose-2-safety · Git checkpoint f4b50a6e61eb6c1d1b1bcb98719181e40a3e8696
 
 ## Original 120 limitations
 
@@ -40,19 +40,19 @@ Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering coun
 
 ## Current task
 
-CRIT-011 · PARTIALLY_IMPLEMENTED · Unresolved instructions hidden by a successful extraction score.
+CRIT-008 · PARTIALLY_IMPLEMENTED · AI hallucinations presented with high confidence.
 
-Block incomplete release
+Reject unsupported fields
 
-Last action — Added the per-field completeness gate and the one-action source restore.
+Last action — Made staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.
 
-Next action — View the completeness alert and the restore button in the isolated browser suite.
+Next action — Verify exact typed model evidence and synthetic document ingestion through a disposable clinic and Edge. Keep hosted evaluation disabled.
 
 Files — server/domain.py
 
 Dependencies — —
 
-Verification remaining — Simulate aggregate confidence. Verify per-field completeness and display unresolved fields.
+Verification remaining — Simulate untraceable model field. Verify check matching span and manual transcription.
 
 ## Additional work outside the 120
 

@@ -29,8 +29,9 @@ object Schedule {
     }
 
     /** Compare the wall clock against the monotonic clock. A mismatch suspends scheduling. */
-    fun clock(now: Long, boot: Long, prior: Seen?): Verdict =
+    fun clock(now: Long, boot: Long, prior: Seen?, held: Boolean = false): Verdict =
         when {
+            held -> Verdict.HELD
             prior == null -> Verdict.FIRST
             now < prior.wall - DRIFT_MS -> Verdict.ROLLBACK
             boot < prior.boot ->
@@ -105,10 +106,10 @@ object Schedule {
             due == expected &&
             expected > 0 &&
             clockOk &&
-            eligible(p, now.toLocalDate()) &&
+            runCatching { eligible(p, now.toLocalDate()) }.getOrDefault(false) &&
             zoneOk &&
             now.toInstant().toEpochMilli() - due in 0..900000 &&
-            !p.isNull("clock")
+            runCatching { LocalTime.parse(p.getString("clock")) }.isSuccess
 }
 
 class Reminder : BroadcastReceiver() {
@@ -131,7 +132,7 @@ class Reminder : BroadcastReceiver() {
         val am = c.getSystemService(AudioManager::class.java)
         if (
             prefs.getBoolean("remind", false) &&
-                nm.areNotificationsEnabled() &&
+                permitted(nm) &&
                 Schedule.accepts(
                     p,
                     ZonedDateTime.now(zone),
@@ -140,7 +141,9 @@ class Reminder : BroadcastReceiver() {
                     due,
                     expected,
                     currentZone(),
-                    prefs.getString("clockHold", null) == null,
+                    Schedule.reliable(
+                        assess(prefs, System.currentTimeMillis(), android.os.SystemClock.elapsedRealtime())
+                    ),
                 )
         ) {
             val target =
@@ -212,6 +215,18 @@ class Reminder : BroadcastReceiver() {
 
         fun currentZone() = ZoneId.systemDefault().rules == zone.rules
 
+        private fun permitted(nm: NotificationManager) =
+            nm.areNotificationsEnabled() &&
+                nm.getNotificationChannel("private")?.importance != NotificationManager.IMPORTANCE_NONE
+
+        private fun assess(prefs: SharedPreferences, wall: Long, boot: Long): Schedule.Verdict {
+            val prior =
+                prefs.getLong("seenWall", 0).takeIf { it > 0 }?.let {
+                    Schedule.Seen(it, prefs.getLong("seenBoot", 0))
+                }
+            return Schedule.clock(wall, boot, prior, prefs.getBoolean("clockHeld", false) || prefs.contains("clockHold"))
+        }
+
         /** Staff checked the phone clock and accept it as the new reference. */
         fun confirm(c: Context) {
             c.getSharedPreferences("device", 0)
@@ -241,14 +256,7 @@ class Reminder : BroadcastReceiver() {
             val now = ZonedDateTime.now(zone)
             val boot = android.os.SystemClock.elapsedRealtime()
             val wall = now.toInstant().toEpochMilli()
-            val prior =
-                prefs.getLong("seenWall", 0).takeIf { it > 0 }?.let {
-                    Schedule.Seen(it, prefs.getLong("seenBoot", 0))
-                }
-            val verdict =
-                if (prefs.getBoolean("clockHeld", false) && prior != null && boot < prior.boot)
-                    Schedule.Verdict.HELD
-                else Schedule.clock(wall, boot, prior)
+            val verdict = assess(prefs, wall, boot)
             val clockOk = Schedule.reliable(verdict)
             prefs.edit().apply {
                 if (Schedule.hold(verdict)?.let { putString("clockHold", it) } == null)
@@ -262,15 +270,14 @@ class Reminder : BroadcastReceiver() {
                         it,
                         now,
                         prefs.getBoolean("remind", false),
-                        nm.areNotificationsEnabled(),
+                        permitted(nm),
                         currentZone(),
                         clockOk,
                         test,
                     )
                 }
-            if (test && due == null) return
             alarm.cancel(PendingIntent.getBroadcast(c, 1, i, flags))
-            if (!keepAlert) nm.cancel(1)
+            if (!keepAlert || !clockOk || !currentZone()) nm.cancel(1)
             prefs.edit().remove("due").commit()
             if (p == null || due == null) return
             i.putExtra("due", due)

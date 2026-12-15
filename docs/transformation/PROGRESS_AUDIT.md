@@ -1,3 +1,25 @@
+## Current release audit
+
+2026-12-15T07:21:56+05:30 · development/dose-2-safety · parent f4b50a6e61eb6c1d1b1bcb98719181e40a3e8696
+
+- Original · 1/120 verified, 119 remaining
+- Additional · 16/42 verified, 26 remaining
+- Critical release · 17/140 verified, 123 remaining
+- Deferred · 0/22 verified, 22 remaining
+- P0 · 17/64 verified, 47 remaining
+- P1 · 0/60 verified, 60 remaining
+
+Coverage counts include partial work. They do not certify an entire requirement.
+
+- automated · 47/140 with at least one linked pass
+- end to end · 11/140 with at least one linked pass
+- physical device · 0/140 with at least one linked pass
+- independent security · 0/140 with at least one linked pass
+- clinical · 0/140 with at least one linked pass
+- regulatory · 0/140 with at least one linked pass
+
+<!-- historical audit -->
+
 # Progress audit
 
 Read-only audit of `development/dose-2-safety` at `fbf2f7e` plus the uncommitted Codex work, taken on 14 December 2026. Every number below comes from `progress.json` (162 records), `git log`, and the commands in section 15. No status changed to make a number look better.

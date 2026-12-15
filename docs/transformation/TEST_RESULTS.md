@@ -244,3 +244,15 @@ python -m pytest -q server/test_completeness.py — 4 passed, 0 failed. Fixture 
 ## 2026-12-15T02:40:00+05:30 · Buffy · T3-V10-1
 
 python -m pytest -q server — 244 passed, 0 failed, 178.52 s. One Starlette deprecation. Grown from 240 by server/test_completeness.py. npm run build --prefix apps/workstation — exit 0, 6.23 s.
+
+## 2026-12-15T06:51:03+05:30 · Codex · Local launch
+
+T3-LOCAL-PUBLIC passed seven Edge groups against the running build. T3-LOCAL-STAFF passed sixteen Edge groups against disposable staff data. HTTP checks verified the live index matches dist, ten listening controls render, all eight saved clip hashes match and the revision 4 download matches its recorded hash. The focused Voice completeness and source restore browser assertions remain pending.
+
+## V4-CLOCK · 2026-12-15T07:21:55+05:30
+
+CRIT-014, CRIT-027, LIM-079
+
+Offline Gradle assembleDebug and testDebugUnitTest passed 30 JVM tests. On DoseV3 the first preflight rejected a 56-second baseline offset before mutation. The device-relative run passed backward change, process death, guide display during hold, same-boot correction, visible hold, authenticated recovery, forward jump, reboot and post-reboot correction. Both staff recoveries restored one alarm. Direct timezone property mutation failed to update Android's cached zone. Original epoch, timezone and automatic settings were restored. A separate run using cmd alarm set-timezone passed 5 checks including zero alarms abroad, one on return and no duplicate after repeated broadcasts.
+
+Remaining risk · Separate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.
