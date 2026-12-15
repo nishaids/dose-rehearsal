@@ -461,6 +461,9 @@ def revision_audio(cid: str, rev: int, prompt: str = "guide", u=Depends(staff)):
 from .operations import install
 
 install(app, staff, case)
+from .prescription_routes import install as install_prescriptions
+
+install_prescriptions(app, staff)
 web = s.ROOT / "frontend/web/dist"
 if web.exists():
     app.mount("/", StaticFiles(directory=web, html=True), name="workstation")

@@ -21,6 +21,18 @@ docs/                    Design, verification, and provider notes
 
 The Android patient app uses Expo SDK 58 with a React Native development build. Its document picker, Google sign-in, notifications, local files, and audio use native modules, so run it with the Expo development client rather than Expo Go. OCR remains local through Tesseract, and the existing ML datasets and evaluation remain under `ml/`.
 
+## Fictional prescription workspace
+
+Open `/#prescriptions` on the running web workstation and create a fictional patient account. Upload a JPG, PNG or PDF, or use the supplied text sample. Open `/#prescription-review` in the same workstation or another browser and sign in with the existing administrator credentials. Compare the draft with the original, resolve the flagged fields and confirm the time zone and times before approving a plan. The patient workspace shows the reviewed plan after refresh.
+
+When a dose is in its session window, open its camera or choose a package photo. A matching package unlocks a separate quantity confirmation during the dose window. Scan results, quantities and adherence are persisted under the scheduled plan version. A one-hour, single-use invitation grants a separate account read-only caregiver access. The patient can revoke it at any time.
+
+The new browser workflow uses the existing FastAPI service and SQLite store, with MongoDB for staff identity. The existing Expo app continues to support the signed offline rehearsal. Local transcription reads text PDFs and narrow fictional fixtures. A text fixture uses `name | strength | form | quantity unit | instructions`, one medicine per line. A fictional packaging fixture uses separate `BRAND:`, `STRENGTH:`, and `FORM:` lines. Other material can go to manual review. Browser reminders work while the page is open. Background Web Push additionally requires a secure browser origin, notification permission, egress to the browser's push service, and a `DOSE_WEB_PUSH_SUBJECT` mailto contact. Choose **Enable background reminders** in the workspace.
+
+Use only fictional data. Originals are encrypted in the workstation store and expire after 30 days. Raw scan images are discarded after extraction. Gemini requires a backend `GEMINI_API_KEY` and verified zero-cash entitlement, expressed through `DOSE_GEMINI_ZERO_CASH=confirmed`. Set `DOSE_PRESCRIPTION_GEMINI_MODEL` only to a model supported by the configured project. Gemini outputs feed draft review and backend package matching. Requests without API access fall back to local OCR or transcription.
+
+From the project root, run `.venv/bin/python -m pytest -q backend/api/test_prescriptions.py` on Linux and `npm run build --prefix frontend/web`. The Chromium runner is `frontend/web/prescription-test.mjs`. Run it against a disposable local Uvicorn and MongoDB database with `DOSE_TEST_URL`, `DOSE_TEST_CHROMIUM`, temporary administrator credentials and a fictional `DOSE_SMOKE_PACKAGE` image. The separate [provider runbook](docs/providers.md) covers Adaption credit, model, and checkpoint verification. Its training dataset targets the original fictional pack extractor.
+
 ## Run the web and Android apps on Windows
 
 ### Authentication and MongoDB

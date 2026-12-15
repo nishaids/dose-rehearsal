@@ -6,6 +6,7 @@ import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import Counter from "./Counter";
 import Story from "./Story";
+import Prescription, { PrescriptionReview } from "./Prescription";
 import "./style.css";
 import "./story.css";
 import "./staff.css";
@@ -38,7 +39,8 @@ function App() {
     [active, activate] = useState("home"),
     [scrolled, shade] = useState(false),
     [menu, show] = useState(false);
-  const staff = page === "#counter";
+  const workspace = page === "#prescriptions" || page === "#prescription-review";
+  const staff = page === "#counter" || workspace;
   useEffect(() => {
     const navigate = () => {
       show(false);
@@ -73,7 +75,7 @@ function App() {
   }, [page, staff]);
   return (
     <div
-      className={staff ? "staffApp" : "storyApp"}
+      className={workspace ? "prescriptionApp" : staff ? "staffApp" : "storyApp"}
       onKeyDown={(e) => {
         if (e.key === "Escape") show(false);
       }}
@@ -100,6 +102,7 @@ function App() {
                   {title}
                 </a>
               ))}
+              <a href="#prescriptions" onClick={() => show(false)}>Prescriptions</a>
             </div>
             <a className="utility" href="#counter">
               Pharmacist workspace <ArrowUpRight />
@@ -115,7 +118,7 @@ function App() {
           </>
         )}
       </nav>
-      <main>{staff ? <Counter /> : <Story />}</main>
+      <main>{page === "#prescriptions" ? <Prescription /> : page === "#prescription-review" ? <PrescriptionReview /> : staff ? <Counter /> : <Story />}</main>
       <footer>
         <b>Tech Phantoms</b>
         <span>Fictional training case · No clinical use</span>

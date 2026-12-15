@@ -72,6 +72,7 @@ def setup():
         )
     with db(True) as c:
         c.executescript((ROOT / "backend/api/001.sql").read_text())
+        c.executescript((ROOT / "backend/api/002-prescriptions.sql").read_text())
         if c.execute("select count(*) from cases").fetchone()[0]:
             return
         d = Draft(
