@@ -452,3 +452,9 @@
 .scanEvidence dt {text-transform:capitalize;font-weight:600}
 .scanEvidence dd {margin:0}
 .scanEvidence small {display:block;color:#45645d}
+
+.packViews img {width:100%;max-height:14rem;object-fit:contain}
+.packViews form {display:grid;gap:.65rem;min-width:0}
+.packViews input {max-width:100%}
+.packViews input[type=checkbox] {width:1rem;height:1rem}
+.packViews summary {cursor:pointer;font-weight:600;margin:.8rem 0}

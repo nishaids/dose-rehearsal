@@ -1,6 +1,6 @@
 # Current state
 
-2026-12-15T07:24:58+05:30 · Codex · development/dose-2-safety · Git checkpoint 1af1a00f1e0f2d34a25aa2997f0beba91364fdd5
+2026-12-15T07:28:17+05:30 · Codex · development/dose-2-safety · Git checkpoint 7bb9196ad12b22caed99b134d7549d5c3244047c
 
 ## Runtime and recovery
 
@@ -27,20 +27,20 @@ The local deterministic extractor stays active. OCR is fixture-based English. Ex
 
 ## Current task
 
-CRIT-019 · PARTIALLY_IMPLEMENTED · Physical packaging and virtual image mismatch.
+LIM-019 · PARTIALLY_IMPLEMENTED · Multiple medication changes
 
-Verify current pack revision
+Represent started, continued, modified, suspended, replaced and discontinued medicines within the same treatment plan.
 
-Last action — Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.
+Last action — Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.
 
-Next action — Bind paired fictional package photographs and expiry to the signed media and prevent stale browser replay. Verify tampering, wrong code and quarantine in a disposable clinic.
+Next action — Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.
 
-Files — server/app.py
+Files — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 
-Dependencies — —
+Dependencies — LIM-001
 
-Verification remaining — Simulate repackaging. Verify compare photos at handoff and reconcile with dispenser.
+Verification remaining — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 
 Keep the existing loopback service on port 8766 running. Use disposable staff data, isolated builds and DoseV3 only. Never publish secrets, private files or clinical claims.
 
-Checkpoint on development/dose-2-safety against parent 1af1a00. Check git status --short and git log -2 before continuing.
+Checkpoint on development/dose-2-safety against parent 7bb9196. Check git status --short and git log -2 before continuing.

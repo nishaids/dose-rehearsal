@@ -1,3 +1,4 @@
+import PackViews from "./PackViews";
 import DocumentReview, {SourceDocument} from "./DocumentReview";
 import Intervention from "./Intervention";
 import { useEffect, useState } from "react";
@@ -32,7 +33,10 @@ type State = {
   version: number;
   draft: Draft;
   packHold?: boolean;
+  captureRequired?:boolean;
   product?: {
+    actor?:string; at?:number;
+    views?:{label:{batch:string;expires:string};reference:string};
     code:string|null;
     comparison:{quarantine:boolean;reason:string;differing:string[]};
     observed?:{name:string;strength:string;unit:string;formulation:string;route:string}|null
@@ -647,20 +651,22 @@ export default function Counter() {
           <article>
             {cs.product !== undefined && <section className="packCheck" aria-label="Counter pack verification">
               <h2>Check the replacement pack</h2>
-              <p>Fictional order · Practice B, 1 mg tablet, oral. Compare the ring pack at the counter.</p>
+              <p>Fictional order · Practice B · Fictional B · Synthetic alpha · 1 mg tablet · oral. Compare the ring pack at the counter.</p>
               <details>
                 <summary>Fictional labels for this rehearsal</summary>
                 <p>SIM-A · old striped pack<br/>SIM-B-2 · similar pack, 2 mg<br/>SIM-B-XR · extended release<br/>SIM-B · ring pack, 1 mg</p>
                 <p>Training codes only. This check cannot identify real medicine.</p>
               </details>
-              <form onSubmit={e=>{e.preventDefault(); void act(async()=>{
+              <PackViews key={cs.version} url={url} version={cs.version} disabled={busy||dirty}
+                act={act} refresh={refresh} saved={cs.product}/>
+              {!cs.captureRequired && <form onSubmit={e=>{e.preventDefault(); void act(async()=>{
                 await api(url+"/product","POST",{...ver,code:packCode.trim()});
                 setPackCode("");
                 await refresh();
               })}}>
                 <label>Fictional pack code<input autoComplete="off" value={packCode} onChange={e=>setPackCode(e.target.value)} maxLength={48} required/></label>
                 <button disabled={dirty||busy||!packCode.trim()}>Check pack</button>
-              </form>
+              </form>}
               {cs.product?.observed && <p>Observed · {cs.product.observed.name}, {cs.product.observed.strength} {cs.product.observed.unit} {cs.product.observed.formulation}, {cs.product.observed.route}</p>}
               {cs.product?.comparison.quarantine ?
                 <p role="alert">Quarantine this pack. {cs.product.comparison.reason}. {cs.product.comparison.differing.join(", ")}. Set it aside and check a replacement. Review and download are blocked.</p>
@@ -1133,7 +1139,7 @@ export default function Counter() {
           </article>
         )}
         {tab === "Practice" &&
-          (published && revised ? (
+          (cs.packHold ? <p role="alert">Rehearsal paused. Check both packs with the pharmacist.</p> : published && revised ? (
             <article>
               <h2>Counter rehearsal</h2>
               <label>
@@ -1169,6 +1175,7 @@ export default function Counter() {
                     time: published.time!,
                     food: published.food,
                   }}
+                  packUrl={url + "/revision-pack/" + revised.rev + "/"}
                   audio={url + "/revision-audio/" + revised.rev}
                   onDone={(a: Answer[], help) =>
                     act(

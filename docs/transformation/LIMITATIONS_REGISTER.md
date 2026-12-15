@@ -417,22 +417,22 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Proposed solution** — Support verified expiry information, batch details, damaged-pack reporting and approved storage instructions.
 - **Priority** — P2
 - **Dependencies** — —
-- **Status** — NOT_STARTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
+- **Status** — PARTIALLY_IMPLEMENTED
+- **Implementation** — No implementation identified for this requirement. Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.
+- **Modified files** — server/app.py, server/product.py, server/bundle.py, server/pack_capture.py, server/test_pack_views.py, apps/workstation/src/PackViews.tsx, apps/workstation/src/Counter.tsx, apps/workstation/src/Practice.tsx, apps/workstation/src/staff.css, apps/workstation/browser-test.mjs
 - **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Full acceptance outstanding for expiration and storage verification
+- **Evidence** — docs/transformation/TEST_RESULTS.md
+- **Residual risk** — No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.
 - **Blocker** — —
-- **Next action** — Support verified expiry information, batch details, damaged-pack reporting and approved storage instructions.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Next action** — Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.
+- **Last updated** — 2026-12-15T07:28:15+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/domain.py
 - **Required test** — AT-LIM-018
 - **Acceptance** — Support verified expiry information, batch details, damaged-pack reporting and approved storage instructions.
 - **Human approval** — Clinical lead
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['V4-PACK-INTEGRITY'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-019 · Multiple medication changes
 
@@ -922,21 +922,21 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Priority** — P0
 - **Dependencies** — —
 - **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — Synthetic renders and staged images only.
-- **Modified files** — server/bundle.py, apps/workstation/src/Counter.tsx
+- **Implementation** — Synthetic renders and staged images only. Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.
+- **Modified files** — server/bundle.py, apps/workstation/src/Counter.tsx, server/app.py, server/product.py, server/pack_capture.py, server/test_pack_views.py, apps/workstation/src/PackViews.tsx, apps/workstation/src/Practice.tsx, apps/workstation/src/staff.css, apps/workstation/browser-test.mjs
 - **Tests** — —
-- **Evidence** — server/bundle.py, apps/workstation/src/Counter.tsx
-- **Residual risk** — Full acceptance outstanding for fixed synthetic medication images
+- **Evidence** — server/bundle.py, apps/workstation/src/Counter.tsx, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.
 - **Blocker** — BLK-003
-- **Next action** — Implement actual medication-pack photography and verified product-image management.
-- **Last updated** — 2026-12-14T22:06:25+05:30
+- **Next action** — Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.
+- **Last updated** — 2026-12-15T07:28:15+05:30
 - **Responsible agent** — Codex
-- **Commit** — c219fa7c305a339140980dd0060a43ee2b2d85a0
+- **Commit** — —
 - **Expected files** — server/bundle.py, apps/workstation/src/Counter.tsx
 - **Required test** — AT-LIM-039
 - **Acceptance** — Implement actual medication-pack photography and verified product-image management.
 - **Human approval** — Dispensing pharmacist
-- **Verification** — {'automated': [], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['V4-PACK-INTEGRITY'], 'end_to_end': ['V4-EDGE-PACK'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-040 · Physical-to-digital identity gap
 
@@ -946,21 +946,21 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Priority** — P0
 - **Dependencies** — LIM-005, LIM-039
 - **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.
-- **Modified files** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx
+- **Implementation** — Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release. Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.
+- **Modified files** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx, server/app.py, server/product.py, server/bundle.py, server/pack_capture.py, server/test_pack_views.py, apps/workstation/src/PackViews.tsx, apps/workstation/src/Practice.tsx, apps/workstation/src/staff.css, apps/workstation/browser-test.mjs
 - **Tests** — T-GRAPH
-- **Evidence** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx
-- **Residual risk** — Verify product evidence, authorized review, device parity and unresolved risks before any release.
+- **Evidence** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.
 - **Blocker** — BLK-003
-- **Next action** — Verify product evidence, authorized review, device parity and unresolved risks before any release.
-- **Last updated** — 2026-12-14T22:13:49+05:30
+- **Next action** — Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.
+- **Last updated** — 2026-12-15T07:28:15+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 - **Required test** — AT-LIM-040
 - **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Dispensing pharmacist
-- **Verification** — {'automated': ['T-GRAPH'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T-GRAPH', 'V4-PACK-INTEGRITY'], 'end_to_end': ['V4-EDGE-PACK'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-041 · Missing barcode support
 
@@ -994,21 +994,21 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Priority** — P0
 - **Dependencies** — LIM-040
 - **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.
-- **Modified files** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx
+- **Implementation** — Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release. Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.
+- **Modified files** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx, server/app.py, server/product.py, server/bundle.py, server/pack_capture.py, server/test_pack_views.py, apps/workstation/src/PackViews.tsx, apps/workstation/src/Practice.tsx, apps/workstation/src/staff.css, apps/workstation/browser-test.mjs
 - **Tests** — T-GRAPH
-- **Evidence** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx
-- **Residual risk** — Verify product evidence, authorized review, device parity and unresolved risks before any release.
+- **Evidence** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.
 - **Blocker** — —
-- **Next action** — Verify product evidence, authorized review, device parity and unresolved risks before any release.
-- **Last updated** — 2026-12-14T23:56:31+05:30
+- **Next action** — Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.
+- **Last updated** — 2026-12-15T07:28:15+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 - **Required test** — AT-LIM-042
 - **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Dispensing pharmacist
-- **Verification** — {'automated': ['T3-PRODUCT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-PRODUCT-1', 'V4-PACK-INTEGRITY'], 'end_to_end': ['V4-EDGE-PACK'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-043 · Brand and packaging changes
 
@@ -1114,21 +1114,21 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Priority** — P0
 - **Dependencies** — LIM-040
 - **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.
-- **Modified files** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx
+- **Implementation** — Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release. Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.
+- **Modified files** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx, server/app.py, server/product.py, server/bundle.py, server/pack_capture.py, server/test_pack_views.py, apps/workstation/src/PackViews.tsx, apps/workstation/src/Practice.tsx, apps/workstation/src/staff.css, apps/workstation/browser-test.mjs
 - **Tests** — T-GRAPH
-- **Evidence** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx
-- **Residual risk** — Verify product evidence, authorized review, device parity and unresolved risks before any release.
+- **Evidence** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.
 - **Blocker** — BLK-003
-- **Next action** — Verify product evidence, authorized review, device parity and unresolved risks before any release.
-- **Last updated** — 2026-12-14T23:56:31+05:30
+- **Next action** — Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.
+- **Last updated** — 2026-12-15T07:28:15+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 - **Required test** — AT-LIM-047
 - **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Dispensing pharmacist
-- **Verification** — {'automated': ['T3-PRODUCT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-PRODUCT-1', 'V4-PACK-INTEGRITY'], 'end_to_end': ['V4-EDGE-PACK'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-048 · Virtual-versus-physical comprehension
 
@@ -3412,14 +3412,14 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Priority** — P0
 - **Dependencies** — —
 - **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — No implementation identified for this requirement.
-- **Modified files** — —
+- **Implementation** — No implementation identified for this requirement. Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.
+- **Modified files** — server/app.py, server/product.py, server/bundle.py, server/pack_capture.py, server/test_pack_views.py, apps/workstation/src/PackViews.tsx, apps/workstation/src/Counter.tsx, apps/workstation/src/Practice.tsx, apps/workstation/src/staff.css, apps/workstation/browser-test.mjs
 - **Tests** — —
-- **Evidence** — —
-- **Residual risk** — Wrong product selection if safeguards fail.
+- **Evidence** — docs/transformation/TEST_RESULTS.md
+- **Residual risk** — No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.
 - **Blocker** — —
-- **Next action** — Verify current pack revision
-- **Last updated** — 2026-12-14T23:56:31+05:30
+- **Next action** — Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.
+- **Last updated** — 2026-12-15T07:28:15+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/app.py
@@ -3431,7 +3431,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Compare photos at handoff
 - **Mitigation** — Reconcile with dispenser
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': ['T3-PRODUCT-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T3-PRODUCT-1', 'V4-PACK-INTEGRITY'], 'end_to_end': ['V4-EDGE-PACK'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-020 · Caregiver impersonation.
 

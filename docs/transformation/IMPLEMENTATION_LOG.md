@@ -178,3 +178,13 @@ Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evid
 Files · scripts/tracking.py, scripts/release_scope.py, server/app.py, server/domain.py, server/professionals.py, server/documents.py, server/scan_worker.py, server/test_prediction_guard.py, server/test_completeness.py, server/test_documents.py, ml/inference.py, requirements.lock, apps/workstation/browser-test.mjs, apps/workstation/src/Counter.tsx, apps/workstation/src/DocumentReview.tsx, apps/workstation/src/staff.css
 
 Remaining risk · Fictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced.
+
+## V4-PACK · 2026-12-15T07:28:15+05:30
+
+CRIT-019, LIM-039, LIM-040, LIM-042, LIM-047, LIM-018
+
+Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.
+
+Files · server/app.py, server/product.py, server/bundle.py, server/pack_capture.py, server/test_pack_views.py, apps/workstation/src/PackViews.tsx, apps/workstation/src/Counter.tsx, apps/workstation/src/Practice.tsx, apps/workstation/src/staff.css, apps/workstation/browser-test.mjs
+
+Remaining risk · No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.

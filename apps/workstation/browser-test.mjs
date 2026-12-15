@@ -192,6 +192,24 @@ try {
       } else await page.getByText(/Fictional product matched/).waitFor();
     }
     ok("Look-alike wrong strength quarantined, corrected fictional pack verified");
+    const mock=await browser.newPage({viewport:{width:540,height:300}});
+    await mock.setContent('<main style="font:26px sans-serif;border:4px solid teal;padding:24px">FICTIONAL B · SIM-B<br>Practice B · Synthetic alpha<br>1 mg · oral tablet<br>Batch TEST-1 · Exp 2099-12-31<br>For rehearsal only</main>');
+    const back=await mock.screenshot({type:"jpeg"});
+    await mock.close();
+    const capture=page.locator(".packViews");
+    await capture.locator("summary").click();
+    for(const [side,buffer] of [["front",fs.readFileSync("fixtures/synthetic/new.jpg")],["back",back]]){
+      await capture.locator('input[name="'+side+'"]').setInputFiles({name:side+".jpg",mimeType:"image/jpeg",buffer});
+    }
+    await capture.getByLabel("Code on photographed pack").fill("SIM-B");
+    await capture.getByLabel("Batch").fill("TEST-1");
+    await capture.getByLabel("Expiry date").fill("2099-12-31");
+    await capture.locator("select").selectOption("yes");
+    await capture.getByRole("checkbox").check();
+    await button("Record both views").click();
+    await page.getByText(/Pack check recorded/).waitFor();
+    assert((await read()).product.views.front);
+    ok("Paired fictional package photographs bound to review");
   }
   await snap("voice");
   await page.locator("article>audio").evaluate(async (a) => {
@@ -226,8 +244,11 @@ try {
   const z = unzipSync(fs.readFileSync(await d.path()));
   assert(z["signature.der"].length > 60);
   const manifest = JSON.parse(new TextDecoder().decode(z["manifest.json"]));
-  assert.deepEqual(manifest.media, plan.media);
-  for (const [name, digest] of Object.entries(plan.media))
+  const expectedMedia={...plan.media};
+  if(process.env.DOSE_ISOLATED_BUILD==="1")
+    expectedMedia["new.jpg"]=(await read()).product.views.front;
+  assert.deepEqual(manifest.media, expectedMedia);
+  for (const [name, digest] of Object.entries(expectedMedia))
     assert.equal(createHash("sha256").update(z[name]).digest("hex"), digest);
   ok(
     "Isolated automated review, approval and signed download with ten matching media hashes",

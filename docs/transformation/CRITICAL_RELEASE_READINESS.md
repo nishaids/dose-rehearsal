@@ -4,7 +4,7 @@
 
 ## Current release audit
 
-2026-12-15T07:24:58+05:30 · development/dose-2-safety · parent 1af1a00f1e0f2d34a25aa2997f0beba91364fdd5
+2026-12-15T07:28:17+05:30 · development/dose-2-safety · parent 7bb9196ad12b22caed99b134d7549d5c3244047c
 
 - Original · 1/120 verified, 119 remaining
 - Additional · 18/42 verified, 24 remaining
@@ -15,8 +15,8 @@
 
 Coverage counts include partial work. They do not certify an entire requirement.
 
-- automated · 51/140 with at least one linked pass
-- end to end · 14/140 with at least one linked pass
+- automated · 54/140 with at least one linked pass
+- end to end · 19/140 with at least one linked pass
 - physical device · 0/140 with at least one linked pass
 - independent security · 0/140 with at least one linked pass
 - clinical · 0/140 with at least one linked pass
@@ -58,6 +58,14 @@ Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evid
 
 Fictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced.
 
+### V4-PACK
+
+Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.
+
+The first source checkpoint backend run passed 259 tests and failed the stale HANDOVER check after the renderer changed during execution. All 11 tracker tests passed separately. Paired capture through a second signed bundle, damaged back view, withdrawal and blocked replay passed. Vite built successfully and 19 isolated Edge groups passed including two synthetic views and ten signed media digests.
+
+No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.
+
 ## Next action
 
-Bind paired fictional package photographs and expiry to the signed media and prevent stale browser replay. Verify tampering, wrong code and quarantine in a disposable clinic.
+Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.

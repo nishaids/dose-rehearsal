@@ -1,6 +1,6 @@
 # Dose Rehearsal 4.0 Progress Tracker
 
-2026-12-15T07:24:58+05:30 · Codex · development/dose-2-safety · Git checkpoint 1af1a00f1e0f2d34a25aa2997f0beba91364fdd5
+2026-12-15T07:28:17+05:30 · Codex · development/dose-2-safety · Git checkpoint 7bb9196ad12b22caed99b134d7549d5c3244047c
 
 ## Original 120 limitations
 
@@ -12,8 +12,8 @@
 - IMPLEMENTED_UNVERIFIED — 0
 - IN_PROGRESS — 3
 - NOT_APPLICABLE — 0
-- NOT_STARTED — 28
-- PARTIALLY_IMPLEMENTED — 82
+- NOT_STARTED — 27
+- PARTIALLY_IMPLEMENTED — 83
 - VERIFIED — 1
 
 Awaiting external validation — 4
@@ -26,7 +26,7 @@ Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering coun
 
 | Category | Total | Verified | Partial | Pending |
 |---|---|---|---|---|
-| Clinical safety | 20 | 0 | 7 | 13 |
+| Clinical safety | 20 | 0 | 8 | 12 |
 | AI and OCR | 18 | 1 | 15 | 2 |
 | Medication identification | 10 | 0 | 8 | 2 |
 | Accessibility | 12 | 0 | 10 | 2 |
@@ -36,23 +36,23 @@ Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering coun
 | Backend and scalability | 10 | 0 | 8 | 2 |
 | UI and performance | 8 | 0 | 7 | 1 |
 | Clinical and commercial readiness | 8 | 0 | 6 | 2 |
-| Total | 120 | 1 | 85 | 34 |
+| Total | 120 | 1 | 86 | 33 |
 
 ## Current task
 
-CRIT-019 · PARTIALLY_IMPLEMENTED · Physical packaging and virtual image mismatch.
+LIM-019 · PARTIALLY_IMPLEMENTED · Multiple medication changes
 
-Verify current pack revision
+Represent started, continued, modified, suspended, replaced and discontinued medicines within the same treatment plan.
 
-Last action — Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.
+Last action — Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.
 
-Next action — Bind paired fictional package photographs and expiry to the signed media and prevent stale browser replay. Verify tampering, wrong code and quarantine in a disposable clinic.
+Next action — Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.
 
-Files — server/app.py
+Files — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 
-Dependencies — —
+Dependencies — LIM-001
 
-Verification remaining — Simulate repackaging. Verify compare photos at handoff and reconcile with dispenser.
+Verification remaining — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 
 ## Additional work outside the 120
 

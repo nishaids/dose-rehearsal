@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.exceptions import RequestValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import Field
-from . import store as s, voice, returns, patients, professionals, product, documents
+from . import store as s, voice, returns, patients, professionals, product, documents, pack_capture
 from .domain import Draft, Strict, Attempt, blocking, check, score
 from .bundle import (
     issue,
@@ -51,7 +51,7 @@ async def guard(request, call_next):
         ):
             return JSONResponse({"detail": "Open the local workstation"}, 403)
         size = request.headers.get("content-length", "")
-        if "/documents" in request.url.path and (not size.isdigit() or request.headers.get("transfer-encoding")):
+        if any(x in request.url.path for x in ("/documents","/pack-views")) and (not size.isdigit() or request.headers.get("transfer-encoding")):
             return JSONResponse({"detail": "Document length required"}, 411)
         if size and (not size.isdigit() or len(size) > 9 or int(size) > 9_000_000):
             return JSONResponse({"detail": "File too large"}, 413)
@@ -302,6 +302,7 @@ def view(cid: str, u=Depends(staff)):
         summary = patient_summary(c, cid, u["clinic"])
         source_document = documents.current(c, cid)
         observed = product.current(c, r)
+        capture_required = pack_capture.required(c,cid)
         pack_hold = False
         if hist and hist[0]["status"] == "active":
             latest = c.execute("SELECT manifest FROM revisions WHERE case_id=? AND rev=?", (cid, hist[0]["rev"])).fetchone()
@@ -315,6 +316,7 @@ def view(cid: str, u=Depends(staff)):
         "draft": d,
         "reviewed": reviewed,
         "product": observed,
+        "captureRequired": capture_required,
         "packHold": pack_hold,
         "reviewer": reviewer,
         "replaceGuide": not matched and not voice.legacy("guide", d.audio),
@@ -547,11 +549,46 @@ def cue(cid: str, prompt: str, u=Depends(staff)):
     )
 
 
+@app.post("/api/cases/{cid}/pack-views")
+def capture_pack(cid: str, version: int, front: UploadFile, back: UploadFile,
+                 label: UploadFile, fictional: Literal["true"], u=Depends(staff)):
+    with authorized_write(u) as c:
+        case(c,cid,u,version)
+        professionals.authorize(c,u["name"],u["clinic"],"review")
+    try:
+        details = pack_capture.Label.model_validate_json(label.file.read(2049),strict=True)
+    except ValueError:
+        raise HTTPException(422,"Check the code, batch, expiry and confirmation")
+    pair = (pack_capture.photo(front), pack_capture.photo(back))
+    with authorized_write(u) as c:
+        row = case(c,cid,u,version)
+        professionals.authorize(c,u["name"],u["clinic"],"review")
+        views = pack_capture.store_views(*pair,details)
+        observed = product.compare(row,details.code)
+        end = Draft.model_validate_json(row["draft"]).end
+        pack_capture.assess(observed, views, end)
+        s.audit(c,cid,u["name"],"pack capture required",{"version":version})
+        s.audit(c,cid,u["name"],"product checked",observed)
+        c.execute("UPDATE cases SET review=NULL,version=version+1 WHERE id=?", (cid,))
+        return observed["comparison"]
+
+
+@app.get("/api/cases/{cid}/pack-views/{side}")
+def pack_view(cid: str, side: Literal["front","back"], version:int, u=Depends(staff)):
+    with s.db() as c:
+        obs=product.current(c,case(c,cid,u,version))
+        if not obs or "views" not in obs:
+            raise HTTPException(404,"Retake both pack photos")
+        return Response(verified_media(obs["views"][side]),media_type="image/jpeg")
+
+
 @app.post("/api/cases/{cid}/product")
 def inspect_pack(cid: str, p: product.Observation, u=Depends(staff)):
     with authorized_write(u) as c:
         row = case(c, cid, u, p.version)
         professionals.authorize(c, u["name"], u["clinic"], "review")
+        if pack_capture.required(c,cid):
+            raise HTTPException(409,"This case requires both pack views. Retake the photos.")
         observation = product.compare(row, p.code)
         s.audit(c, cid, u["name"], "product checked", observation)
         c.execute("UPDATE cases SET review=NULL,version=version+1 WHERE id=?", (cid,))
@@ -1102,20 +1139,38 @@ def intervene(cid: str, event_id: uuid.UUID, p: Intervention, u=Depends(staff)):
         return dict(action=p.action, localOnly=True)
 
 
+def active_revision(c,cid,rev,u):
+    row = case(c,cid,u)
+    r = c.execute("SELECT manifest, rev FROM revisions WHERE case_id=? ORDER BY rev DESC LIMIT 1",(cid,)).fetchone()
+    if not r:
+        raise HTTPException(404,"Revision unavailable")
+    plan = json.loads(r["manifest"])
+    if plan["status"] != "active" or r["rev"] != rev:
+        raise HTTPException(410,"Revision withdrawn or superseded")
+    try:
+        patients.check_package(c,cid,plan)
+    except ValueError:
+        raise HTTPException(409,"Verify the patient again") from None
+    product.require_release(c,row,plan)
+    return plan
+
+
+@app.get("/api/cases/{cid}/revision-pack/{rev}/{side}")
+def revision_pack(cid: str, rev: int, side: Literal["old","new"], u=Depends(staff)):
+    with s.db() as c:
+        plan = active_revision(c,cid,rev,u)
+        try:
+            return Response(verified_media(plan["media"][side+".jpg"]),media_type="image/jpeg")
+        except ValueError as exc:
+            raise HTTPException(422,str(exc))
+
+
 @app.get("/api/cases/{cid}/revision-audio/{rev}")
 def revision_audio(cid: str, rev: int, prompt: str = "guide", u=Depends(staff)):
     if prompt not in PROMPTS and prompt != "guide":
         raise HTTPException(404)
     with s.db() as c:
-        case(c, cid, u)
-        r = c.execute(
-            "select manifest from revisions where case_id=? and rev=?", (cid, rev)
-        ).fetchone()
-        if not r:
-            raise HTTPException(404, "Revision unavailable")
-        plan = json.loads(r[0])
-        if plan["status"] != "active":
-            raise HTTPException(410, "Withdrawn")
+        plan = active_revision(c,cid,rev,u)
         return play_verified(
             plan["audioSha256"] if prompt == "guide" else plan["media"][prompt + ".wav"]
         )

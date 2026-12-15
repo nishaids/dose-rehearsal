@@ -49,11 +49,11 @@ export function compare(a: Answer, p: Plan) {
   if (a.time !== p.time) result.push("wrong_time");
   return result;
 }
-function Pack({ old = false }: { old?: boolean }) {
+function Pack({ old = false, base }: { old?: boolean; base?:string }) {
   return (
     <img
       className="carton"
-      src={old ? "/world/old.webp" : "/world/new.webp"}
+      src={base ? base+(old?"old":"new") : old ? "/world/old.webp" : "/world/new.webp"}
       alt=""
       draggable={false}
     />
@@ -76,12 +76,14 @@ export default function Practice({
   onDone,
   onPractice,
   audio,
+  packUrl,
   revision = story.plan.revision,
 }: {
   plan?: Plan;
   onDone?: (a: Answer[], help: string[]) => void;
   onPractice?: (results:string[])=>void;
   audio?: string;
+  packUrl?: string;
   revision?: number;
 }) {
   const voice = useVoice(),
@@ -373,11 +375,11 @@ export default function Practice({
                 >
                   {id === "both" ? (
                     <>
-                      <Pack old={order[0] === "old"} />
-                      <Pack old={order[1] === "old"} />
+                      <Pack base={packUrl} old={order[0] === "old"} />
+                      <Pack base={packUrl} old={order[1] === "old"} />
                     </>
                   ) : (
-                    <Pack old={id === "old"} />
+                    <Pack base={packUrl} old={id === "old"} />
                   )}
                 </button>
               ))
@@ -418,7 +420,7 @@ export default function Practice({
                   <Hand />
                 ) : (
                   <>
-                    <Pack />
+                    <Pack base={packUrl} />
                     <div className="symbols">
                       {plan.time === "morning" ? <Sun /> : <MoonStar />}
                       {pills(plan.amount)}

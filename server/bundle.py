@@ -16,13 +16,20 @@ def media_for(c, cid, d, *, seed=True):
     }
     for h in prompts.values():
         verified_media(h)
+    from . import pack_capture, product
+    captured = {}
+    if pack_capture.required(c,cid):
+        row = c.execute("SELECT * FROM cases WHERE id=?",(cid,)).fetchone()
+        observation = product.checked(c,row)
+        captured["new.jpg"] = observation["views"]["front"]
     cache = s.blob if seed else s.sha
     files = {
         name: cache((s.FIX / name).read_bytes())
         for name in ["old.jpg", "new.jpg"] + [name + ".wav" for name in PROMPTS]
-        if name.removesuffix(".wav") not in prompts
+        if name.removesuffix(".wav") not in prompts and name not in captured
     }
     files.update({name + ".wav": digest for name, digest in prompts.items()})
+    files.update(captured)
     files["guide.audio"] = d.audio
     from . import voice
 

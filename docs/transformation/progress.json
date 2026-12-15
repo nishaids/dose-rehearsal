@@ -700,15 +700,28 @@
       "proposed_solution": "Support verified expiry information, batch details, damaged-pack reporting and approved storage instructions.",
       "priority": "P2",
       "dependencies": [],
-      "status": "NOT_STARTED",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
+      "status": "PARTIALLY_IMPLEMENTED",
+      "implementation": "No implementation identified for this requirement. Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.",
+      "modified_files": [
+        "server/app.py",
+        "server/product.py",
+        "server/bundle.py",
+        "server/pack_capture.py",
+        "server/test_pack_views.py",
+        "apps/workstation/src/PackViews.tsx",
+        "apps/workstation/src/Counter.tsx",
+        "apps/workstation/src/Practice.tsx",
+        "apps/workstation/src/staff.css",
+        "apps/workstation/browser-test.mjs"
+      ],
       "tests": [],
-      "evidence": [],
-      "residual_risk": "Full acceptance outstanding for expiration and storage verification",
+      "evidence": [
+        "docs/transformation/TEST_RESULTS.md"
+      ],
+      "residual_risk": "No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.",
       "blocker": null,
-      "next_action": "Support verified expiry information, batch details, damaged-pack reporting and approved storage instructions.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.",
+      "last_updated": "2026-12-15T07:28:15+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -718,7 +731,9 @@
       "acceptance": "Support verified expiry information, batch details, damaged-pack reporting and approved storage instructions.",
       "human_approval": "Clinical lead",
       "verification": {
-        "automated": [],
+        "automated": [
+          "V4-PACK-INTEGRITY"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -1607,22 +1622,31 @@
       "priority": "P0",
       "dependencies": [],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Synthetic renders and staged images only.",
+      "implementation": "Synthetic renders and staged images only. Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.",
       "modified_files": [
         "server/bundle.py",
-        "apps/workstation/src/Counter.tsx"
+        "apps/workstation/src/Counter.tsx",
+        "server/app.py",
+        "server/product.py",
+        "server/pack_capture.py",
+        "server/test_pack_views.py",
+        "apps/workstation/src/PackViews.tsx",
+        "apps/workstation/src/Practice.tsx",
+        "apps/workstation/src/staff.css",
+        "apps/workstation/browser-test.mjs"
       ],
       "tests": [],
       "evidence": [
         "server/bundle.py",
-        "apps/workstation/src/Counter.tsx"
+        "apps/workstation/src/Counter.tsx",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Full acceptance outstanding for fixed synthetic medication images",
+      "residual_risk": "No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.",
       "blocker": "BLK-003",
-      "next_action": "Implement actual medication-pack photography and verified product-image management.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.",
+      "last_updated": "2026-12-15T07:28:15+05:30",
       "responsible_agent": "Codex",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": null,
       "expected_files": [
         "server/bundle.py",
         "apps/workstation/src/Counter.tsx"
@@ -1631,8 +1655,12 @@
       "acceptance": "Implement actual medication-pack photography and verified product-image management.",
       "human_approval": "Dispensing pharmacist",
       "verification": {
-        "automated": [],
-        "end_to_end": [],
+        "automated": [
+          "V4-PACK-INTEGRITY"
+        ],
+        "end_to_end": [
+          "V4-EDGE-PACK"
+        ],
         "physical_device": [],
         "independent_security": [],
         "clinical": [],
@@ -1650,14 +1678,23 @@
         "LIM-039"
       ],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.",
+      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release. Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.",
       "modified_files": [
         "server/transitions.py",
         "contracts/transition-v2.schema.json",
         "server/test_transitions.py",
         "fixtures/synthetic/transitions.json",
         "server/operations.py",
-        "apps/workstation/src/Counter.tsx"
+        "apps/workstation/src/Counter.tsx",
+        "server/app.py",
+        "server/product.py",
+        "server/bundle.py",
+        "server/pack_capture.py",
+        "server/test_pack_views.py",
+        "apps/workstation/src/PackViews.tsx",
+        "apps/workstation/src/Practice.tsx",
+        "apps/workstation/src/staff.css",
+        "apps/workstation/browser-test.mjs"
       ],
       "tests": [
         "T-GRAPH"
@@ -1668,12 +1705,13 @@
         "server/test_transitions.py",
         "fixtures/synthetic/transitions.json",
         "server/operations.py",
-        "apps/workstation/src/Counter.tsx"
+        "apps/workstation/src/Counter.tsx",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
+      "residual_risk": "No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.",
       "blocker": "BLK-003",
-      "next_action": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
-      "last_updated": "2026-12-14T22:13:49+05:30",
+      "next_action": "Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.",
+      "last_updated": "2026-12-15T07:28:15+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -1686,9 +1724,12 @@
       "human_approval": "Dispensing pharmacist",
       "verification": {
         "automated": [
-          "T-GRAPH"
+          "T-GRAPH",
+          "V4-PACK-INTEGRITY"
         ],
-        "end_to_end": [],
+        "end_to_end": [
+          "V4-EDGE-PACK"
+        ],
         "physical_device": [],
         "independent_security": [],
         "clinical": [],
@@ -1741,14 +1782,23 @@
         "LIM-040"
       ],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.",
+      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release. Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.",
       "modified_files": [
         "server/transitions.py",
         "contracts/transition-v2.schema.json",
         "server/test_transitions.py",
         "fixtures/synthetic/transitions.json",
         "server/operations.py",
-        "apps/workstation/src/Counter.tsx"
+        "apps/workstation/src/Counter.tsx",
+        "server/app.py",
+        "server/product.py",
+        "server/bundle.py",
+        "server/pack_capture.py",
+        "server/test_pack_views.py",
+        "apps/workstation/src/PackViews.tsx",
+        "apps/workstation/src/Practice.tsx",
+        "apps/workstation/src/staff.css",
+        "apps/workstation/browser-test.mjs"
       ],
       "tests": [
         "T-GRAPH"
@@ -1759,12 +1809,13 @@
         "server/test_transitions.py",
         "fixtures/synthetic/transitions.json",
         "server/operations.py",
-        "apps/workstation/src/Counter.tsx"
+        "apps/workstation/src/Counter.tsx",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
+      "residual_risk": "No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.",
       "blocker": null,
-      "next_action": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
-      "last_updated": "2026-12-14T23:56:31+05:30",
+      "next_action": "Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.",
+      "last_updated": "2026-12-15T07:28:15+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -1777,9 +1828,12 @@
       "human_approval": "Dispensing pharmacist",
       "verification": {
         "automated": [
-          "T3-PRODUCT-1"
+          "T3-PRODUCT-1",
+          "V4-PACK-INTEGRITY"
         ],
-        "end_to_end": [],
+        "end_to_end": [
+          "V4-EDGE-PACK"
+        ],
         "physical_device": [],
         "independent_security": [],
         "clinical": [],
@@ -1943,14 +1997,23 @@
         "LIM-040"
       ],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.",
+      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release. Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.",
       "modified_files": [
         "server/transitions.py",
         "contracts/transition-v2.schema.json",
         "server/test_transitions.py",
         "fixtures/synthetic/transitions.json",
         "server/operations.py",
-        "apps/workstation/src/Counter.tsx"
+        "apps/workstation/src/Counter.tsx",
+        "server/app.py",
+        "server/product.py",
+        "server/bundle.py",
+        "server/pack_capture.py",
+        "server/test_pack_views.py",
+        "apps/workstation/src/PackViews.tsx",
+        "apps/workstation/src/Practice.tsx",
+        "apps/workstation/src/staff.css",
+        "apps/workstation/browser-test.mjs"
       ],
       "tests": [
         "T-GRAPH"
@@ -1961,12 +2024,13 @@
         "server/test_transitions.py",
         "fixtures/synthetic/transitions.json",
         "server/operations.py",
-        "apps/workstation/src/Counter.tsx"
+        "apps/workstation/src/Counter.tsx",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
+      "residual_risk": "No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.",
       "blocker": "BLK-003",
-      "next_action": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
-      "last_updated": "2026-12-14T23:56:31+05:30",
+      "next_action": "Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.",
+      "last_updated": "2026-12-15T07:28:15+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -1979,9 +2043,12 @@
       "human_approval": "Dispensing pharmacist",
       "verification": {
         "automated": [
-          "T3-PRODUCT-1"
+          "T3-PRODUCT-1",
+          "V4-PACK-INTEGRITY"
         ],
-        "end_to_end": [],
+        "end_to_end": [
+          "V4-EDGE-PACK"
+        ],
         "physical_device": [],
         "independent_security": [],
         "clinical": [],
@@ -5788,14 +5855,27 @@
       "priority": "P0",
       "dependencies": [],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "No implementation identified for this requirement.",
-      "modified_files": [],
+      "implementation": "No implementation identified for this requirement. Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.",
+      "modified_files": [
+        "server/app.py",
+        "server/product.py",
+        "server/bundle.py",
+        "server/pack_capture.py",
+        "server/test_pack_views.py",
+        "apps/workstation/src/PackViews.tsx",
+        "apps/workstation/src/Counter.tsx",
+        "apps/workstation/src/Practice.tsx",
+        "apps/workstation/src/staff.css",
+        "apps/workstation/browser-test.mjs"
+      ],
       "tests": [],
-      "evidence": [],
-      "residual_risk": "Wrong product selection if safeguards fail.",
+      "evidence": [
+        "docs/transformation/TEST_RESULTS.md"
+      ],
+      "residual_risk": "No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.",
       "blocker": null,
-      "next_action": "Verify current pack revision",
-      "last_updated": "2026-12-14T23:56:31+05:30",
+      "next_action": "Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.",
+      "last_updated": "2026-12-15T07:28:15+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -5811,9 +5891,12 @@
       "owner": "Clinical safety lead",
       "verification": {
         "automated": [
-          "T3-PRODUCT-1"
+          "T3-PRODUCT-1",
+          "V4-PACK-INTEGRITY"
         ],
-        "end_to_end": [],
+        "end_to_end": [
+          "V4-EDGE-PACK"
+        ],
         "physical_device": [],
         "independent_security": [],
         "clinical": [],
@@ -7991,6 +8074,43 @@
       "passed": 18,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "V4-PACK-INTEGRITY",
+      "tests": [
+        "V4-PACK-INTEGRITY"
+      ],
+      "ids": [
+        "CRIT-019",
+        "LIM-039",
+        "LIM-040",
+        "LIM-042",
+        "LIM-047",
+        "LIM-018"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T07:28:15+05:30",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "V4-EDGE-PACK",
+      "tests": [
+        "V4-EDGE-PACK"
+      ],
+      "ids": [
+        "CRIT-019",
+        "LIM-039",
+        "LIM-040",
+        "LIM-042",
+        "LIM-047"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T07:28:15+05:30",
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -8010,16 +8130,16 @@
     }
   },
   "current_task": {
-    "id": "CRIT-019",
+    "id": "LIM-019",
     "status": "PARTIALLY_IMPLEMENTED",
-    "last_action": "Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.",
-    "next_action": "Bind paired fictional package photographs and expiry to the signed media and prevent stale browser replay. Verify tampering, wrong code and quarantine in a disposable clinic.",
-    "command": "python -m pytest -q server/test_prediction_guard.py server/test_completeness.py server/test_truth.py server/test_documents.py",
-    "result": "25 targeted prediction, source and completeness tests passed. Three document tests passed including real PNG and two-line PDF OCR, altered preview, stale version, wrong patient and role rejection. The isolated Vite build passed. Edge passed 18 groups including restoration, file upload, new review, signing, media verification and corrective rehearsal after fixing file transfer and select locators in the test harness."
+    "last_action": "Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.",
+    "next_action": "Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.",
+    "command": "python -m pytest -q server/test_pack_views.py",
+    "result": "The first source checkpoint backend run passed 259 tests and failed the stale HANDOVER check after the renderer changed during execution. All 11 tracker tests passed separately. Paired capture through a second signed bundle, damaged back view, withdrawal and blocked replay passed. Vite built successfully and 19 isolated Edge groups passed including two synthetic views and ten signed media digests."
   },
-  "session": "Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.",
+  "session": "Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.",
   "caution": "Keep the existing loopback service on port 8766 running. Use disposable staff data, isolated builds and DoseV3 only. Never publish secrets, private files or clinical claims.",
-  "working_tree": "Checkpoint on development/dose-2-safety against parent 1af1a00. Check git status --short and git log -2 before continuing.",
+  "working_tree": "Checkpoint on development/dose-2-safety against parent 7bb9196. Check git status --short and git log -2 before continuing.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
@@ -8028,8 +8148,8 @@
   "implemented_unverified": 0,
   "in_progress": 3,
   "not_applicable": 0,
-  "not_started": 28,
-  "partially_implemented": 82,
+  "not_started": 27,
+  "partially_implemented": 83,
   "verified": 1,
   "original_limitations": 120,
   "awaiting_external_validation": 4,
@@ -8056,8 +8176,8 @@
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-15T07:24:58+05:30",
+  "last_updated": "2026-12-15T07:28:17+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "1af1a00f1e0f2d34a25aa2997f0beba91364fdd5",
-  "release_notes": "\n\n### V4-CLOCK\n\nMade staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.\n\nOffline Gradle assembleDebug and testDebugUnitTest passed 30 JVM tests. On DoseV3 the first preflight rejected a 56-second baseline offset before mutation. The device-relative run passed backward change, process death, guide display during hold, same-boot correction, visible hold, authenticated recovery, forward jump, reboot and post-reboot correction. Both staff recoveries restored one alarm. Direct timezone property mutation failed to update Android's cached zone. Original epoch, timezone and automatic settings were restored. A separate run using cmd alarm set-timezone passed 5 checks including zero alarms abroad, one on return and no duplicate after repeated broadcasts.\n\nSeparate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.\n\n### V4-SOURCE\n\nAdded local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.\n\n25 targeted prediction, source and completeness tests passed. Three document tests passed including real PNG and two-line PDF OCR, altered preview, stale version, wrong patient and role rejection. The isolated Vite build passed. Edge passed 18 groups including restoration, file upload, new review, signing, media verification and corrective rehearsal after fixing file transfer and select locators in the test harness.\n\nFictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced."
+  "latest_commit": "7bb9196ad12b22caed99b134d7549d5c3244047c",
+  "release_notes": "\n\n### V4-CLOCK\n\nMade staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.\n\nOffline Gradle assembleDebug and testDebugUnitTest passed 30 JVM tests. On DoseV3 the first preflight rejected a 56-second baseline offset before mutation. The device-relative run passed backward change, process death, guide display during hold, same-boot correction, visible hold, authenticated recovery, forward jump, reboot and post-reboot correction. Both staff recoveries restored one alarm. Direct timezone property mutation failed to update Android's cached zone. Original epoch, timezone and automatic settings were restored. A separate run using cmd alarm set-timezone passed 5 checks including zero alarms abroad, one on return and no duplicate after repeated broadcasts.\n\nSeparate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.\n\n### V4-SOURCE\n\nAdded local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.\n\n25 targeted prediction, source and completeness tests passed. Three document tests passed including real PNG and two-line PDF OCR, altered preview, stale version, wrong patient and role rejection. The isolated Vite build passed. Edge passed 18 groups including restoration, file upload, new review, signing, media verification and corrective rehearsal after fixing file transfer and select locators in the test harness.\n\nFictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced.\n\n### V4-PACK\n\nAdded two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.\n\nThe first source checkpoint backend run passed 259 tests and failed the stale HANDOVER check after the renderer changed during execution. All 11 tracker tests passed separately. Paired capture through a second signed bundle, damaged back view, withdrawal and blocked replay passed. Vite built successfully and 19 isolated Edge groups passed including two synthetic views and ten signed media digests.\n\nNo real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views."
 }

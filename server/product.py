@@ -1,8 +1,9 @@
 """Closed synthetic product catalogue. No real barcode lookup or visual identification."""
+
 import json
 from fastapi import HTTPException
 from pydantic import Field
-from . import store as s
+from . import store as s, pack_capture
 from .domain import Draft, Strict, identity_check
 
 
@@ -13,14 +14,23 @@ class Observation(Strict):
 
 def catalogue():
     data = json.loads((s.FIX / "transitions.json").read_bytes())
-    expected, = [x["product"] for x in data["current"]["medications"]
-                 if x["product"]["identifier"] == "SIM-B"]
-    old, = [x["product"] for x in data["previous"]["medications"]
-            if x["product"]["identifier"] == "SIM-A"]
+    (expected,) = [
+        x["product"]
+        for x in data["current"]["medications"]
+        if x["product"]["identifier"] == "SIM-B"
+    ]
+    (old,) = [
+        x["product"]
+        for x in data["previous"]["medications"]
+        if x["product"]["identifier"] == "SIM-A"
+    ]
     return expected, {
-        "SIM-A": old, "SIM-B": expected,
+        "SIM-A": old,
+        "SIM-B": expected,
         "SIM-B-2": dict(expected, strength="2", identifier="SIM-B-2"),
-        "SIM-B-XR": dict(expected, formulation="extended release tablet", identifier="SIM-B-XR"),
+        "SIM-B-XR": dict(
+            expected, formulation="extended release tablet", identifier="SIM-B-XR"
+        ),
     }
 
 
@@ -29,11 +39,29 @@ def compare(row, code):
     d = Draft.model_validate_json(row["draft"])
     result = identity_check(expected, products.get(code))
     if d.pack != "new" or not row["patient_id"]:
-        result.update(quarantine=True, reason="Check the patient and replacement mapping")
-    return dict(code=code if code in products else None, expected=expected,
-                observed=products.get(code), comparison=result,
-                context=s.sha(s.canon([row["id"], row["patient_id"], row["clinic"],
-                                       d.pack, d.doctor, d.pharmacist, d.clarification, d.clarified_by])))
+        result.update(
+            quarantine=True, reason="Check the patient and replacement mapping"
+        )
+    return dict(
+        code=code if code in products else None,
+        expected=expected,
+        observed=products.get(code),
+        comparison=result,
+        context=s.sha(
+            s.canon(
+                [
+                    row["id"],
+                    row["patient_id"],
+                    row["clinic"],
+                    d.pack,
+                    d.doctor,
+                    d.pharmacist,
+                    d.clarification,
+                    d.clarified_by,
+                ]
+            )
+        ),
+    )
 
 
 def current(c, row):
@@ -45,7 +73,13 @@ def current(c, row):
         return None
     try:
         stored = json.loads(event["data"])
-        if stored != compare(row, stored["code"]):
+        expected = compare(row, stored["code"])
+        if "views" in stored:
+            end = Draft.model_validate_json(row["draft"]).end
+            expected = pack_capture.assess(expected, stored["views"], end)
+        elif pack_capture.required(c, row["id"]):
+            return None
+        if stored != expected:
             return None
     except (KeyError, TypeError, ValueError):
         return None
@@ -55,7 +89,9 @@ def current(c, row):
 def checked(c, row):
     result = current(c, row)
     if not result or result["comparison"]["quarantine"]:
-        raise HTTPException(422, "Check the fictional pack. Quarantined or missing product.")
+        raise HTTPException(
+            422, "Check the fictional pack. Quarantined or missing product."
+        )
     return result
 
 
@@ -68,10 +104,11 @@ def require_release(c, row, plan):
     try:
         data = json.loads(approval["data"])
         digest = s.sha(s.canon([data["issuerAuthorization"], data["review"]]))
-        if (digest == plan.get("authorizationSha256")
-                and data["review"]["authorization"]["product"] == product):
+        if (
+            digest == plan.get("authorizationSha256")
+            and data["review"]["authorization"]["product"] == product
+        ):
             return
     except (KeyError, TypeError, ValueError):
         pass
     raise HTTPException(409, "Pack check changed. Review and issue a new revision.")
-
