@@ -45,6 +45,8 @@ def now():
 
 
 def originals():
+    v4=(DOC/"CRITICAL_BUILD_DIRECTIVE_V4.md").read_bytes().replace(b"\r\n",b"\n")
+    require(hashlib.sha256(v4).hexdigest()=="588b7a8c55b2ed11c48d23906aba76b72b11f37a7a50b5e8c9aa527398c1d90f","v4 directive changed")
     v3=(DOC/"MASTER_BUILD_DIRECTIVE_V3.md").read_bytes().replace(b"\r\n",b"\n")
     require(hashlib.sha256(v3).hexdigest()=="8e78df1a12db6ea7a818373c45f0505a1c9bc938532043fc63dac91d6b0f83c1","v3 directive changed")
     raw = (DOC / "MASTER_PROMPT.md").read_bytes()
@@ -313,7 +315,7 @@ Dose Rehearsal · nishaids/dose-rehearsal · {meta}
 
 ## Mission
 
-Continue MASTER_BUILD_DIRECTIVE_V3.md and MASTER_PROMPT.md from LIMITATIONS_REGISTER.md. Keep the existing fictional journey available.
+Continue CRITICAL_BUILD_DIRECTIVE_V4.md, MASTER_BUILD_DIRECTIVE_V3.md and MASTER_PROMPT.md from LIMITATIONS_REGISTER.md. Keep the existing fictional journey available.
 
 ## Completed during this session
 

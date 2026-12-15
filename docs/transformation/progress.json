@@ -822,22 +822,38 @@
       "priority": "P1",
       "dependencies": [],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Keyword spans and separate fixture OCR.",
+      "implementation": "Keyword spans and separate fixture OCR. Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.",
       "modified_files": [
         "server/domain.py",
-        "ml/dataset.py"
+        "ml/dataset.py",
+        "scripts/tracking.py",
+        "scripts/release_scope.py",
+        "server/app.py",
+        "server/professionals.py",
+        "server/documents.py",
+        "server/scan_worker.py",
+        "server/test_prediction_guard.py",
+        "server/test_completeness.py",
+        "server/test_documents.py",
+        "ml/inference.py",
+        "requirements.lock",
+        "apps/workstation/browser-test.mjs",
+        "apps/workstation/src/Counter.tsx",
+        "apps/workstation/src/DocumentReview.tsx",
+        "apps/workstation/src/staff.css"
       ],
       "tests": [],
       "evidence": [
         "server/domain.py",
-        "ml/dataset.py"
+        "ml/dataset.py",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Full acceptance outstanding for keyword-based extraction",
+      "residual_risk": "Fictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced.",
       "blocker": null,
-      "next_action": "Retain the deterministic baseline and build a hybrid extraction pipeline combining OCR, structured parsing, semantic extraction and deterministic validation.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Bind paired fictional package photographs and expiry to the signed media and prevent stale browser replay. Verify tampering, wrong code and quarantine in a disposable clinic.",
+      "last_updated": "2026-12-15T07:24:56+05:30",
       "responsible_agent": "Codex",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": null,
       "expected_files": [
         "server/domain.py",
         "ml/dataset.py"
@@ -846,8 +862,12 @@
       "acceptance": "Retain the deterministic baseline and build a hybrid extraction pipeline combining OCR, structured parsing, semantic extraction and deterministic validation.",
       "human_approval": "Clinical data reviewer",
       "verification": {
-        "automated": [],
-        "end_to_end": [],
+        "automated": [
+          "V4-ALIGN"
+        ],
+        "end_to_end": [
+          "V4-EDGE-DOCUMENT"
+        ],
         "physical_device": [],
         "independent_security": [],
         "clinical": [],
@@ -1015,20 +1035,36 @@
         "LIM-025"
       ],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Opt-in hosted inference adapter, checkpoint not evaluated.",
+      "implementation": "Opt-in hosted inference adapter, checkpoint not evaluated. Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.",
       "modified_files": [
-        "ml/inference.py"
+        "ml/inference.py",
+        "scripts/tracking.py",
+        "scripts/release_scope.py",
+        "server/app.py",
+        "server/domain.py",
+        "server/professionals.py",
+        "server/documents.py",
+        "server/scan_worker.py",
+        "server/test_prediction_guard.py",
+        "server/test_completeness.py",
+        "server/test_documents.py",
+        "requirements.lock",
+        "apps/workstation/browser-test.mjs",
+        "apps/workstation/src/Counter.tsx",
+        "apps/workstation/src/DocumentReview.tsx",
+        "apps/workstation/src/staff.css"
       ],
       "tests": [],
       "evidence": [
-        "ml/inference.py"
+        "ml/inference.py",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Full acceptance outstanding for inactive adapted model",
+      "residual_risk": "Fictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced.",
       "blocker": "BLK-004",
-      "next_action": "Implement a controlled inference adapter for an authorized and available fine-tuned checkpoint. Do not activate it as the primary extractor until it passes release criteria.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Bind paired fictional package photographs and expiry to the signed media and prevent stale browser replay. Verify tampering, wrong code and quarantine in a disposable clinic.",
+      "last_updated": "2026-12-15T07:24:56+05:30",
       "responsible_agent": "Codex",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": null,
       "expected_files": [
         "ml/inference.py"
       ],
@@ -1036,7 +1072,9 @@
       "acceptance": "Implement a controlled inference adapter for an authorized and available fine-tuned checkpoint. Do not activate it as the primary extractor until it passes release criteria.",
       "human_approval": "Clinical data reviewer",
       "verification": {
-        "automated": [],
+        "automated": [
+          "V4-ALIGN"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -1055,22 +1093,38 @@
         "LIM-034"
       ],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Frozen baseline and comparison code, no hosted scores.",
+      "implementation": "Frozen baseline and comparison code, no hosted scores. Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.",
       "modified_files": [
         "ml/inference.py",
-        "ml/evaluation.json"
+        "ml/evaluation.json",
+        "scripts/tracking.py",
+        "scripts/release_scope.py",
+        "server/app.py",
+        "server/domain.py",
+        "server/professionals.py",
+        "server/documents.py",
+        "server/scan_worker.py",
+        "server/test_prediction_guard.py",
+        "server/test_completeness.py",
+        "server/test_documents.py",
+        "requirements.lock",
+        "apps/workstation/browser-test.mjs",
+        "apps/workstation/src/Counter.tsx",
+        "apps/workstation/src/DocumentReview.tsx",
+        "apps/workstation/src/staff.css"
       ],
       "tests": [],
       "evidence": [
         "ml/inference.py",
-        "ml/evaluation.json"
+        "ml/evaluation.json",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Full acceptance outstanding for missing model comparison",
+      "residual_risk": "Fictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced.",
       "blocker": "BLK-004",
-      "next_action": "Evaluate the deterministic baseline, base model, adapted model and hybrid approach on the same frozen independent test set.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Bind paired fictional package photographs and expiry to the signed media and prevent stale browser replay. Verify tampering, wrong code and quarantine in a disposable clinic.",
+      "last_updated": "2026-12-15T07:24:56+05:30",
       "responsible_agent": "Codex",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": null,
       "expected_files": [
         "ml/inference.py",
         "ml/evaluation.json"
@@ -1166,20 +1220,37 @@
       "priority": "P1",
       "dependencies": [],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Only whitelisted fixture names reach OCR.",
+      "implementation": "Only whitelisted fixture names reach OCR. Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.",
       "modified_files": [
-        "server/operations.py"
+        "server/operations.py",
+        "scripts/tracking.py",
+        "scripts/release_scope.py",
+        "server/app.py",
+        "server/domain.py",
+        "server/professionals.py",
+        "server/documents.py",
+        "server/scan_worker.py",
+        "server/test_prediction_guard.py",
+        "server/test_completeness.py",
+        "server/test_documents.py",
+        "ml/inference.py",
+        "requirements.lock",
+        "apps/workstation/browser-test.mjs",
+        "apps/workstation/src/Counter.tsx",
+        "apps/workstation/src/DocumentReview.tsx",
+        "apps/workstation/src/staff.css"
       ],
       "tests": [],
       "evidence": [
-        "server/operations.py"
+        "server/operations.py",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Full acceptance outstanding for fixture-only ocr",
+      "residual_risk": "Fictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced.",
       "blocker": null,
-      "next_action": "Implement a secure prescription upload pipeline for supported image formats and PDFs.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Bind paired fictional package photographs and expiry to the signed media and prevent stale browser replay. Verify tampering, wrong code and quarantine in a disposable clinic.",
+      "last_updated": "2026-12-15T07:24:56+05:30",
       "responsible_agent": "Codex",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": null,
       "expected_files": [
         "server/operations.py"
       ],
@@ -1187,8 +1258,12 @@
       "acceptance": "Implement a secure prescription upload pipeline for supported image formats and PDFs.",
       "human_approval": "Clinical data reviewer",
       "verification": {
-        "automated": [],
-        "end_to_end": [],
+        "automated": [
+          "V4-OCR"
+        ],
+        "end_to_end": [
+          "V4-EDGE-DOCUMENT"
+        ],
         "physical_device": [],
         "independent_security": [],
         "clinical": [],
@@ -1203,20 +1278,37 @@
       "priority": "P1",
       "dependencies": [],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Single-line English Tesseract.",
+      "implementation": "Single-line English Tesseract. Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.",
       "modified_files": [
-        "server/operations.py"
+        "server/operations.py",
+        "scripts/tracking.py",
+        "scripts/release_scope.py",
+        "server/app.py",
+        "server/domain.py",
+        "server/professionals.py",
+        "server/documents.py",
+        "server/scan_worker.py",
+        "server/test_prediction_guard.py",
+        "server/test_completeness.py",
+        "server/test_documents.py",
+        "ml/inference.py",
+        "requirements.lock",
+        "apps/workstation/browser-test.mjs",
+        "apps/workstation/src/Counter.tsx",
+        "apps/workstation/src/DocumentReview.tsx",
+        "apps/workstation/src/staff.css"
       ],
       "tests": [],
       "evidence": [
-        "server/operations.py"
+        "server/operations.py",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Full acceptance outstanding for single-line english ocr",
+      "residual_risk": "Fictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced.",
       "blocker": null,
-      "next_action": "Support document-layout analysis, multi-line extraction and verified language packs.",
-      "last_updated": "2026-12-14T22:06:25+05:30",
+      "next_action": "Bind paired fictional package photographs and expiry to the signed media and prevent stale browser replay. Verify tampering, wrong code and quarantine in a disposable clinic.",
+      "last_updated": "2026-12-15T07:24:56+05:30",
       "responsible_agent": "Codex",
-      "commit": "c219fa7c305a339140980dd0060a43ee2b2d85a0",
+      "commit": null,
       "expected_files": [
         "server/operations.py"
       ],
@@ -1224,7 +1316,9 @@
       "acceptance": "Support document-layout analysis, multi-line extraction and verified language packs.",
       "human_approval": "Clinical data reviewer",
       "verification": {
-        "automated": [],
+        "automated": [
+          "V4-OCR"
+        ],
         "end_to_end": [],
         "physical_device": [],
         "independent_security": [],
@@ -5148,23 +5242,39 @@
       "proposed_solution": "Reject unsupported fields",
       "priority": "P0",
       "dependencies": [],
-      "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Every extracted field must point at a matching source span. A proposed model value is kept only when a span supports it; otherwise it is refused with an untraceable issue that asks for manual transcription. A reconciliation note cannot clear an unsupported value. The guard is tested directly but is not yet wired to a hosted model, because no hosted model is enabled.",
+      "status": "VERIFIED",
+      "implementation": "Every extracted field must point at a matching source span. A proposed model value is kept only when a span supports it; otherwise it is refused with an untraceable issue that asks for manual transcription. A reconciliation note cannot clear an unsupported value. The guard is tested directly but is not yet wired to a hosted model, because no hosted model is enabled. Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.",
       "modified_files": [
         "server/domain.py",
-        "server/test_truth.py"
+        "server/test_truth.py",
+        "scripts/tracking.py",
+        "scripts/release_scope.py",
+        "server/app.py",
+        "server/professionals.py",
+        "server/documents.py",
+        "server/scan_worker.py",
+        "server/test_prediction_guard.py",
+        "server/test_completeness.py",
+        "server/test_documents.py",
+        "ml/inference.py",
+        "requirements.lock",
+        "apps/workstation/browser-test.mjs",
+        "apps/workstation/src/Counter.tsx",
+        "apps/workstation/src/DocumentReview.tsx",
+        "apps/workstation/src/staff.css"
       ],
       "tests": [
-        "AT-CRIT-008"
+        "V4-ALIGN"
       ],
       "evidence": [
-        "server/test_truth.py"
+        "server/test_truth.py",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "The local keyword extractor is still the only active engine, so the model path is unexercised in production use. Span matching is exact substring comparison, not semantic entailment.",
+      "residual_risk": "Fictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced.",
       "blocker": null,
-      "next_action": "Wire the span check into the disabled hosted provider path before enabling it.",
-      "last_updated": "2026-12-15T02:13:49+05:30",
-      "responsible_agent": "Buffy",
+      "next_action": "Retain regression coverage. Fictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced.",
+      "last_updated": "2026-12-15T07:24:56+05:30",
+      "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
         "server/domain.py"
@@ -5180,7 +5290,8 @@
       "verification": {
         "automated": [
           "T3-TRUTH-1",
-          "T3-V9-1"
+          "T3-V9-1",
+          "V4-ALIGN"
         ],
         "end_to_end": [],
         "physical_device": [],
@@ -5298,25 +5409,38 @@
       "proposed_solution": "Block incomplete release",
       "priority": "P0",
       "dependencies": [],
-      "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Every case view now carries a per-field completeness report for pack, amount, time, food, start and end, with a count and an average. Release is blocked by any unresolved required field, and the review tab names each one. The average score is shown beside the list so it cannot hide a single missing field.",
+      "status": "VERIFIED",
+      "implementation": "Every case view now carries a per-field completeness report for pack, amount, time, food, start and end, with a count and an average. Release is blocked by any unresolved required field, and the review tab names each one. The average score is shown beside the list so it cannot hide a single missing field. Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.",
       "modified_files": [
         "server/domain.py",
         "server/app.py",
         "apps/workstation/src/Counter.tsx",
-        "server/test_completeness.py"
+        "server/test_completeness.py",
+        "scripts/tracking.py",
+        "scripts/release_scope.py",
+        "server/professionals.py",
+        "server/documents.py",
+        "server/scan_worker.py",
+        "server/test_prediction_guard.py",
+        "server/test_documents.py",
+        "ml/inference.py",
+        "requirements.lock",
+        "apps/workstation/browser-test.mjs",
+        "apps/workstation/src/DocumentReview.tsx",
+        "apps/workstation/src/staff.css"
       ],
       "tests": [
-        "AT-CRIT-011"
+        "V4-EDGE-DOCUMENT"
       ],
       "evidence": [
-        "server/test_completeness.py"
+        "server/test_completeness.py",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "The alert and the restore button compile and are type-checked, but no browser run has viewed them. Completeness counts spans, not clinical meaning.",
+      "residual_risk": "Fictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced.",
       "blocker": null,
-      "next_action": "View the completeness alert and the restore button in the isolated browser suite.",
-      "last_updated": "2026-12-15T02:21:30+05:30",
-      "responsible_agent": "Buffy",
+      "next_action": "Retain regression coverage. Fictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced.",
+      "last_updated": "2026-12-15T07:24:56+05:30",
+      "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
         "server/domain.py"
@@ -5332,9 +5456,13 @@
       "verification": {
         "automated": [
           "T3-COMP-1",
-          "T3-V10-1"
+          "T3-V10-1",
+          "V4-ALIGN",
+          "V4-OCR"
         ],
-        "end_to_end": [],
+        "end_to_end": [
+          "V4-EDGE-DOCUMENT"
+        ],
         "physical_device": [],
         "independent_security": [],
         "clinical": [],
@@ -7814,6 +7942,55 @@
       "passed": 5,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "V4-ALIGN",
+      "tests": [
+        "V4-ALIGN"
+      ],
+      "ids": [
+        "CRIT-008",
+        "CRIT-011",
+        "LIM-021",
+        "LIM-026"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T07:24:56+05:30",
+      "passed": 25,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "V4-OCR",
+      "tests": [
+        "V4-OCR"
+      ],
+      "ids": [
+        "LIM-030",
+        "LIM-031",
+        "CRIT-011"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T07:24:56+05:30",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "V4-EDGE-DOCUMENT",
+      "tests": [
+        "V4-EDGE-DOCUMENT"
+      ],
+      "ids": [
+        "CRIT-011",
+        "LIM-030",
+        "LIM-021"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T07:24:56+05:30",
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -7833,16 +8010,16 @@
     }
   },
   "current_task": {
-    "id": "CRIT-008",
+    "id": "CRIT-019",
     "status": "PARTIALLY_IMPLEMENTED",
-    "last_action": "Made staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.",
-    "next_action": "Verify exact typed model evidence and synthetic document ingestion through a disposable clinic and Edge. Keep hosted evaluation disabled.",
-    "command": "python -m scripts.clock_journey",
-    "result": "Offline Gradle assembleDebug and testDebugUnitTest passed 30 JVM tests. On DoseV3 the first preflight rejected a 56-second baseline offset before mutation. The device-relative run passed backward change, process death, guide display during hold, same-boot correction, visible hold, authenticated recovery, forward jump, reboot and post-reboot correction. Both staff recoveries restored one alarm. Direct timezone property mutation failed to update Android's cached zone. Original epoch, timezone and automatic settings were restored. A separate run using cmd alarm set-timezone passed 5 checks including zero alarms abroad, one on return and no duplicate after repeated broadcasts."
+    "last_action": "Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.",
+    "next_action": "Bind paired fictional package photographs and expiry to the signed media and prevent stale browser replay. Verify tampering, wrong code and quarantine in a disposable clinic.",
+    "command": "python -m pytest -q server/test_prediction_guard.py server/test_completeness.py server/test_truth.py server/test_documents.py",
+    "result": "25 targeted prediction, source and completeness tests passed. Three document tests passed including real PNG and two-line PDF OCR, altered preview, stale version, wrong patient and role rejection. The isolated Vite build passed. Edge passed 18 groups including restoration, file upload, new review, signing, media verification and corrective rehearsal after fixing file transfer and select locators in the test harness."
   },
-  "session": "Made staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.",
+  "session": "Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.",
   "caution": "Keep the existing loopback service on port 8766 running. Use disposable staff data, isolated builds and DoseV3 only. Never publish secrets, private files or clinical claims.",
-  "working_tree": "Checkpoint on development/dose-2-safety against parent f4b50a6. Check git status --short and git log -2 before continuing.",
+  "working_tree": "Checkpoint on development/dose-2-safety against parent 1af1a00. Check git status --short and git log -2 before continuing.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
@@ -7858,8 +8035,8 @@
   "awaiting_external_validation": 4,
   "additional_counts": {
     "additional_critical_risks": {
-      "PARTIALLY_IMPLEMENTED": 8,
-      "VERIFIED": 11,
+      "PARTIALLY_IMPLEMENTED": 6,
+      "VERIFIED": 13,
       "NOT_STARTED": 10
     },
     "gaps": {
@@ -7879,8 +8056,8 @@
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-15T07:21:56+05:30",
+  "last_updated": "2026-12-15T07:24:58+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "f4b50a6e61eb6c1d1b1bcb98719181e40a3e8696",
-  "release_notes": "\n\n### V4-CLOCK\n\nMade staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.\n\nOffline Gradle assembleDebug and testDebugUnitTest passed 30 JVM tests. On DoseV3 the first preflight rejected a 56-second baseline offset before mutation. The device-relative run passed backward change, process death, guide display during hold, same-boot correction, visible hold, authenticated recovery, forward jump, reboot and post-reboot correction. Both staff recoveries restored one alarm. Direct timezone property mutation failed to update Android's cached zone. Original epoch, timezone and automatic settings were restored. A separate run using cmd alarm set-timezone passed 5 checks including zero alarms abroad, one on return and no duplicate after repeated broadcasts.\n\nSeparate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted."
+  "latest_commit": "1af1a00f1e0f2d34a25aa2997f0beba91364fdd5",
+  "release_notes": "\n\n### V4-CLOCK\n\nMade staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.\n\nOffline Gradle assembleDebug and testDebugUnitTest passed 30 JVM tests. On DoseV3 the first preflight rejected a 56-second baseline offset before mutation. The device-relative run passed backward change, process death, guide display during hold, same-boot correction, visible hold, authenticated recovery, forward jump, reboot and post-reboot correction. Both staff recoveries restored one alarm. Direct timezone property mutation failed to update Android's cached zone. Original epoch, timezone and automatic settings were restored. A separate run using cmd alarm set-timezone passed 5 checks including zero alarms abroad, one on return and no duplicate after repeated broadcasts.\n\nSeparate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.\n\n### V4-SOURCE\n\nAdded local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.\n\n25 targeted prediction, source and completeness tests passed. Three document tests passed including real PNG and two-line PDF OCR, altered preview, stale version, wrong patient and role rejection. The isolated Vite build passed. Edge passed 18 groups including restoration, file upload, new review, signing, media verification and corrective rehearsal after fixing file transfer and select locators in the test harness.\n\nFictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced."
 }

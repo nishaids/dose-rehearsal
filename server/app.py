@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.exceptions import RequestValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import Field
-from . import store as s, voice, returns, patients, professionals, product
+from . import store as s, voice, returns, patients, professionals, product, documents
 from .domain import Draft, Strict, Attempt, blocking, check, score
 from .bundle import (
     issue,
@@ -50,7 +50,10 @@ async def guard(request, call_next):
             origin and origin != str(request.base_url).rstrip("/")
         ):
             return JSONResponse({"detail": "Open the local workstation"}, 403)
-        if int(request.headers.get("content-length", "0")) > 9_000_000:
+        size = request.headers.get("content-length", "")
+        if "/documents" in request.url.path and (not size.isdigit() or request.headers.get("transfer-encoding")):
+            return JSONResponse({"detail": "Document length required"}, 411)
+        if size and (not size.isdigit() or len(size) > 9 or int(size) > 9_000_000):
             return JSONResponse({"detail": "File too large"}, 413)
     r = await call_next(request)
     r.headers["X-Content-Type-Options"] = "nosniff"
@@ -211,6 +214,8 @@ SECURITY_EVENTS = (
     "sessions revoked",
     "roster decision",
     "source reconciliation",
+    "document verified",
+    "source restored",
     "signed practice",
     "signed receipt",
 )
@@ -295,6 +300,7 @@ def view(cid: str, u=Depends(staff)):
             )
         ]
         summary = patient_summary(c, cid, u["clinic"])
+        source_document = documents.current(c, cid)
         observed = product.current(c, r)
         pack_hold = False
         if hist and hist[0]["status"] == "active":
@@ -321,6 +327,7 @@ def view(cid: str, u=Depends(staff)):
             if not recorded.get(k) or voice.legacy(k, recorded[k])
         ],
         "checks": check(d),
+        "document": source_document,
         "history": hist,
         "patient": summary,
     }
@@ -367,6 +374,8 @@ def edit(cid: str, p: Edit, u=Depends(staff)):
     with authorized_write(u) as c:
         r = case(c, cid, u, p.version)
         old = Draft.model_validate_json(r["draft"])
+        if old.doctor != p.draft.doctor and documents.current(c,cid):
+            raise HTTPException(409, "Preserve the verified transcription. Replace the document or record a clarification.")
         if (
             (old.doctor, old.pharmacist) != (p.draft.doctor, p.draft.pharmacist)
             and old.clarification
@@ -391,6 +400,29 @@ def edit(cid: str, p: Edit, u=Depends(staff)):
             },
         )
     return {"ok": True}
+
+
+@app.post("/api/cases/{cid}/documents")
+def document_preview(cid: str, version: int, fictional: Literal["true"], file: UploadFile, u=Depends(staff)):
+    with authorized_write(u) as c:
+        r = case(c, cid, u, version)
+        professionals.authorize(c, u["name"], u["clinic"], "review")
+        if not patients.for_case(c,cid):
+            raise HTTPException(409,"Identify this patient before scanning")
+    scan = documents.decode(file)
+    with authorized_write(u) as c:
+        r = case(c, cid, u, version)
+        professionals.authorize(c, u["name"], u["clinic"], "review")
+        scan["expires"] = int(time.time()) + 600
+        return {"scan": scan, "signature": documents.signature(scan, r, u)}
+
+
+@app.post("/api/cases/{cid}/documents/confirm")
+def document_confirm(cid: str, p: documents.Confirmation, u=Depends(staff)):
+    with authorized_write(u) as c:
+        r = case(c, cid, u, p.version)
+        professionals.authorize(c, u["name"], u["clinic"], "review")
+        return documents.apply(c,r,u,p)
 
 
 @app.post("/api/cases/{cid}/restore-source")

@@ -63,7 +63,14 @@ def authorize(c, account, clinic, action):
 
 def seal_subject(c, case, account):
     from .product import checked
+    from .documents import current
+    from .store import canon, sha
+    document = current(c,case["id"])
+    if document and (document["patient"] != case["patient_id"] or
+                     document["scan"]["text"] != json.loads(case["draft"])["doctor"]):
+        raise HTTPException(409,"Verify the source document for this patient again")
     return {
+        **({"document":sha(canon(document))} if document else {}),
         "product": checked(c, case),
         "reviewer": authorize(c, account, case["clinic"], "review"),
         "patient": case["patient_id"],

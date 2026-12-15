@@ -67,6 +67,10 @@ patterns = {
 }
 
 
+def matches_value(expected, observed):
+    return expected is not None and type(expected) is type(observed) and expected == observed
+
+
 def extract(text, proposed=None):
     """Local spans first. A proposed model value is kept only when a span supports it."""
     fields = {}
@@ -93,7 +97,7 @@ def extract(text, proposed=None):
         hits = list(re.finditer(pat, text, re.I))
         fields[key] = hits[0][1] if len(hits) == 1 else None
         evidence[key] = [
-            {"quote": m[0], "start": m.start(), "end": m.end()} for m in hits
+            {"value": m[1], "quote": m[0], "start": m.start(), "end": m.end()} for m in hits
         ]
         if len(hits) > 1:
             issues.append("Conflicting " + key)
@@ -122,22 +126,17 @@ def extract(text, proposed=None):
                 issues.append("Unsupported calendar date")
     if fields["start"] and fields["end"] and fields["end"] < fields["start"]:
         issues.append("Conflicting schedule dates")
-    if proposed:
-        for key, value in proposed.items():
-            if key not in fields or value is None:
-                continue
-            spans = evidence.get(key, [])
-            if any(
-                str(value) in str(span.get("value") or span.get("quote", ""))
-                for span in spans
-            ):
-                fields[key] = value
-            else:
-                issues.append(
-                    "Untraceable "
-                    + key
-                    + ". Transcribe the instruction before review."
-                )
+    # Model output is a claim, never an override. Preserve conflicts and abstentions.
+    if proposed is not None:
+        if not isinstance(proposed, dict) or proposed.keys() - fields.keys():
+            issues.append("Unsupported prediction structure. Transcribe before review.")
+        else:
+            for key, value in proposed.items():
+                if value is None:
+                    continue
+                if not (matches_value(fields[key], value)
+                        and any(matches_value(span.get("value"), value) for span in evidence[key])):
+                    issues.append("Untraceable " + key + ". Transcribe the instruction before review.")
     return {
         "fields": fields,
         "evidence": evidence,
@@ -264,11 +263,11 @@ def untraceable(result):
     """Fields whose value has no matching source span. A value without a quote is a guess."""
     missing = []
     for key, value in result["fields"].items():
-        if not value:
+        if value is None:
             continue
         spans = result["evidence"].get(key, [])
         if not any(
-            str(value) in str(span.get("value") or span.get("quote", ""))
+            matches_value(span.get("value"), value)
             for span in spans
         ):
             missing.append(key)
@@ -288,7 +287,7 @@ def completeness(result):
             span
             for span in result["evidence"].get(key, [])
             if value is not None
-            and str(value) in str(span.get("value") or span.get("quote", ""))
+            and matches_value(span.get("value"), value)
         ]
         fields[key] = {
             "value": value,

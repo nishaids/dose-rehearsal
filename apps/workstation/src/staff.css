@@ -443,3 +443,12 @@
 .returnedSession {border-top:1px solid #bccdc7;padding-block:.6rem;overflow-wrap:anywhere}
 .returnedSession form {display:grid;gap:1rem;max-width:42rem}
 .returnedSession :is(input,select) {display:block;width:100%;min-width:0}
+
+.scanPanel {padding:1rem 0;border-block:1px solid #cbd9d4;margin-block:1rem}
+.scanPanel summary {cursor:pointer;color:#075d53;font-weight:700}
+.scanPanel input[type=checkbox] {width:1.2rem;height:1.2rem;vertical-align:middle}
+.scanPanel form,.scanEvidence {overflow-wrap:anywhere;min-width:0}
+.scanEvidence dl>div {display:grid;grid-template-columns:5rem 1fr;padding:.45rem 0;border-top:1px solid #d8e1dd}
+.scanEvidence dt {text-transform:capitalize;font-weight:600}
+.scanEvidence dd {margin:0}
+.scanEvidence small {display:block;color:#45645d}

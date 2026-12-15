@@ -6,7 +6,7 @@ from datetime import date
 from adaption import Adaption
 from server import store as s
 from server.providers import ready
-from server.domain import Strict, extract
+from server.domain import Strict, extract, matches_value, unmapped
 from ml.dataset import evaluate, DEST
 
 
@@ -28,29 +28,35 @@ def infer(client, model, text):
         temperature=0,
         max_tokens=384,
     )
-    output = Prediction.model_validate_json(
-        response.choices[0].message.content
-    ).model_dump(mode="json")
-    baseline = extract(text)
-    evidence = {
-        k: [
-            m
-            for m in baseline["evidence"][k]
-            if m.get("value") == v or (isinstance(v, str) and v in m["quote"])
-        ]
-        for k, v in output.items()
-    }
-    issues = [
-        "Missing " + k
-        for k in ("pack", "amount", "unit", "time", "stop")
-        if output[k] is None
-    ]
-    issues += [
-        "No supporting span for " + k
-        for k, v in output.items()
-        if v is not None and not evidence[k]
-    ]
-    return {"fields": output, "evidence": evidence, "issues": issues}
+    return align(text, response.choices[0].message.content)
+
+
+def align(text, content):
+    """Report raw guesses separately. Only exact, unambiguous local evidence survives."""
+
+    def unique(pairs):
+        if len(dict(pairs)) != len(pairs):
+            raise ValueError("Duplicate prediction field")
+        return dict(pairs)
+
+    raw = json.loads(content, object_pairs_hook=unique)
+    output = Prediction.model_validate_json(content, strict=True).model_dump(
+        mode="json"
+    )
+    if any(type(raw[k]) is not type(v) or raw[k] != v for k, v in output.items()):
+        raise ValueError("Coerced prediction field")
+    result = extract(text, output)
+    result["rawFields"] = output
+    if unmapped(text, result):
+        result["issues"].append("Unmapped instruction")
+    for key, observed in result["fields"].items():
+        if not matches_value(observed, output[key]):
+            if observed is not None:
+                result["issues"].append("Model omitted or contradicted " + key)
+            result["fields"][key] = None
+    result["engine"] = "Evaluation only · local evidence intersection v4"
+    result["decision"] = "hold" if result["issues"] else "review"
+    return result
 
 
 def run(mode):
@@ -95,7 +101,21 @@ def run(mode):
                 preds = {}
                 for r in rows:
                     preds[r["text"]] = infer(api, artifact[engine], r["text"])
-                artifact["metrics"][engine] = evaluate(rows, preds.__getitem__)
+                artifact["metrics"][engine] = evaluate(
+                    rows,
+                    lambda text: {
+                        "fields": preds[text]["rawFields"],
+                        "issues": ["missing"]
+                        if any(
+                            preds[text]["rawFields"][k] is None
+                            for k in ("pack", "amount", "time", "unit", "stop")
+                        )
+                        else [],
+                    },
+                )
+                artifact["metrics"][engine + "WithEvidence"] = evaluate(
+                    rows, preds.__getitem__
+                )
                 artifact[engine + "Outputs"] = [
                     {"id": r["id"], "prediction": preds[r["text"]]} for r in rows
                 ]

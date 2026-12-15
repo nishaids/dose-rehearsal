@@ -1,6 +1,6 @@
 # Dose Rehearsal 4.0 Progress Tracker
 
-2026-12-15T07:21:56+05:30 · Codex · development/dose-2-safety · Git checkpoint f4b50a6e61eb6c1d1b1bcb98719181e40a3e8696
+2026-12-15T07:24:58+05:30 · Codex · development/dose-2-safety · Git checkpoint 1af1a00f1e0f2d34a25aa2997f0beba91364fdd5
 
 ## Original 120 limitations
 
@@ -40,23 +40,23 @@ Implementation counts only VERIFIED and IMPLEMENTED_UNVERIFIED. Engineering coun
 
 ## Current task
 
-CRIT-008 · PARTIALLY_IMPLEMENTED · AI hallucinations presented with high confidence.
+CRIT-019 · PARTIALLY_IMPLEMENTED · Physical packaging and virtual image mismatch.
 
-Reject unsupported fields
+Verify current pack revision
 
-Last action — Made staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.
+Last action — Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.
 
-Next action — Verify exact typed model evidence and synthetic document ingestion through a disposable clinic and Edge. Keep hosted evaluation disabled.
+Next action — Bind paired fictional package photographs and expiry to the signed media and prevent stale browser replay. Verify tampering, wrong code and quarantine in a disposable clinic.
 
-Files — server/domain.py
+Files — server/app.py
 
 Dependencies — —
 
-Verification remaining — Simulate untraceable model field. Verify check matching span and manual transcription.
+Verification remaining — Simulate repackaging. Verify compare photos at handoff and reconcile with dispenser.
 
 ## Additional work outside the 120
 
-- additional_critical_risks — {'PARTIALLY_IMPLEMENTED': 8, 'VERIFIED': 11, 'NOT_STARTED': 10}
+- additional_critical_risks — {'PARTIALLY_IMPLEMENTED': 6, 'VERIFIED': 13, 'NOT_STARTED': 10}
 - gaps — {'VERIFIED': 1}
 - competitors — {'PARTIALLY_IMPLEMENTED': 8}
 - defects — {'VERIFIED': 4}

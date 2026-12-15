@@ -27,7 +27,7 @@ def test_one_missing_field_blocks_release(env, tmp_path):
     report = r["checks"]["completeness"]
     assert report["missing"] == ["time"]
     assert report["confidence"] == 0.5
-    assert "time" in report["optionalMissing"] or True
+    assert "time" in report["required"] and "time" not in report["optionalMissing"]
     assert "Unresolved time. Record a confirmed value before release." in r["checks"]["issues"]
     assert r["checks"]["decision"] == "hold"
     assert c.post(u + "/approve", json={"version": r["version"]}).status_code == 422

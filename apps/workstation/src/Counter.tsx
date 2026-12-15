@@ -1,3 +1,4 @@
+import DocumentReview, {SourceDocument} from "./DocumentReview";
 import Intervention from "./Intervention";
 import { useEffect, useState } from "react";
 import { api, img, err, Answer } from "./api";
@@ -26,6 +27,7 @@ type Draft = {
   audio: string;
 };
 type State = {
+  document?:SourceDocument|null;
   id: string;
   version: number;
   draft: Draft;
@@ -487,12 +489,16 @@ export default function Counter() {
             <article>
               <div className="kicker">Source evidence</div>
               <h2>Discharge notes</h2>
+              <DocumentReview key={cs.id+":"+cs.version} url={url} version={cs.version}
+                disabled={busy||dirty} saved={cs.document} act={act} refresh={refresh}/>
+              {cs.document && <p>Verified source. Record corrections in the clarification or replace the scan.</p>}
               {(["doctor", "pharmacist"] as const).map((k) => (
                 <label key={k}>
                   {k === "doctor"
                     ? "Doctor’s instruction"
                     : "Pharmacist’s note"}
                   <textarea
+                    readOnly={k==="doctor" && !!cs.document}
                     value={draft[k]}
                     onChange={(e) => field(k, e.target.value)}
                   />
@@ -542,7 +548,7 @@ export default function Counter() {
                 >
                   Run local OCR
                 </button>
-                {ocr && (
+                {ocr && !cs.document && (
                   <p>
                     {ocr}{" "}
                     <button onClick={() => field("doctor", ocr)}>

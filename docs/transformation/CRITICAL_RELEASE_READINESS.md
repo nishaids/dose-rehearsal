@@ -4,19 +4,19 @@
 
 ## Current release audit
 
-2026-12-15T07:21:56+05:30 · development/dose-2-safety · parent f4b50a6e61eb6c1d1b1bcb98719181e40a3e8696
+2026-12-15T07:24:58+05:30 · development/dose-2-safety · parent 1af1a00f1e0f2d34a25aa2997f0beba91364fdd5
 
 - Original · 1/120 verified, 119 remaining
-- Additional · 16/42 verified, 26 remaining
-- Critical release · 17/140 verified, 123 remaining
+- Additional · 18/42 verified, 24 remaining
+- Critical release · 19/140 verified, 121 remaining
 - Deferred · 0/22 verified, 22 remaining
-- P0 · 17/64 verified, 47 remaining
+- P0 · 19/64 verified, 45 remaining
 - P1 · 0/60 verified, 60 remaining
 
 Coverage counts include partial work. They do not certify an entire requirement.
 
-- automated · 47/140 with at least one linked pass
-- end to end · 11/140 with at least one linked pass
+- automated · 51/140 with at least one linked pass
+- end to end · 14/140 with at least one linked pass
 - physical device · 0/140 with at least one linked pass
 - independent security · 0/140 with at least one linked pass
 - clinical · 0/140 with at least one linked pass
@@ -26,7 +26,7 @@ Coverage counts include partial work. They do not certify an entire requirement.
 
 See CRITICAL_RELEASE_SCOPE.md for open IDs and dependencies, TEST_RESULTS.md for
 observations, RISK_REGISTER.md for harms and BLOCKERS.md for gates. Historical
-measurements in ../performance-after.json and ../COMPETITOR_BENCHMARK.md are
+measurements in performance-after.json and ../COMPETITOR_BENCHMARK.md are
 not a current release benchmark or evidence of superiority.
 
 Professional authority, clinical and language validation, real device testing,
@@ -50,6 +50,14 @@ Offline Gradle assembleDebug and testDebugUnitTest passed 30 JVM tests. On DoseV
 
 Separate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.
 
+### V4-SOURCE
+
+Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.
+
+25 targeted prediction, source and completeness tests passed. Three document tests passed including real PNG and two-line PDF OCR, altered preview, stale version, wrong patient and role rejection. The isolated Vite build passed. Edge passed 18 groups including restoration, file upload, new review, signing, media verification and corrective rehearsal after fixing file transfer and select locators in the test harness.
+
+Fictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced.
+
 ## Next action
 
-Verify exact typed model evidence and synthetic document ingestion through a disposable clinic and Edge. Keep hosted evaluation disabled.
+Bind paired fictional package photographs and expiry to the signed media and prevent stale browser replay. Verify tampering, wrong code and quarantine in a disposable clinic.

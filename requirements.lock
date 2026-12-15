@@ -26,6 +26,7 @@ pydantic==2.14.4
 pydantic_core==2.50.5
 Pygments==2.21.0
 pypdf==5.9.0
+pypdfium2==5.15.2
 pytest==8.4.1
 python-multipart==0.0.20
 referencing==0.37.0

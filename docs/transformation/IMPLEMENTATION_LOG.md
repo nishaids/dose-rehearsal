@@ -168,3 +168,13 @@ Made staff confirmation mandatory after clock jumps, checked clock reliability a
 Files · scripts/tracking.py, scripts/release_scope.py, scripts/clock_journey.py, scripts/clock_restart.py, apps/android/app/src/main/java/org/techphantoms/dose/Reminder.kt, apps/android/app/src/test/java/org/techphantoms/dose/ClockTest.kt
 
 Remaining risk · Separate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.
+
+## V4-SOURCE · 2026-12-15T07:24:56+05:30
+
+CRIT-008, CRIT-011, LIM-021, LIM-026, LIM-027, LIM-030, LIM-031
+
+Added local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.
+
+Files · scripts/tracking.py, scripts/release_scope.py, server/app.py, server/domain.py, server/professionals.py, server/documents.py, server/scan_worker.py, server/test_prediction_guard.py, server/test_completeness.py, server/test_documents.py, ml/inference.py, requirements.lock, apps/workstation/browser-test.mjs, apps/workstation/src/Counter.tsx, apps/workstation/src/DocumentReview.tsx, apps/workstation/src/staff.css
+
+Remaining risk · Fictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced.
