@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05 Profile (Desktop) — Dose Rehearsal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-studio': '#89948B',
+        'lime': '#89CF13',
+        'on-lime': '#202923',
+        'pale-lime': '#EAF7D3',
+        'on-pale-lime': '#203600',
+        'charcoal': '#303A34',
+        'on-charcoal': '#FFFFFF',
+        'violet': '#8956F4',
+        'on-violet': '#070707',
+        'violet-container': '#F6EDFF',
+        'on-violet-container': '#24005B',
+        'alert-red': '#EF4766',
+        'on-alert-red': '#1F1F1F',
+        'alert-container': '#FFEDEA',
+        'on-alert-container': '#690005',
+        'primary': '#89CF13',
+        'on-primary': '#202923',
+        'primary-container': '#EAF7D3',
+        'on-primary-container': '#203600',
+        'secondary': '#303A34',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E8F4EB',
+        'on-secondary-container': '#141E18',
+        'tertiary': '#6F38D9',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#F6EDFF',
+        'on-tertiary-container': '#24005B',
+        'surface': '#F3F4F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FBFCFB',
+        'surface-container': '#F0F1F0',
+        'surface-container-high': '#E1E3E2',
+        'on-surface': '#202923',
+        'on-surface-variant': '#657168',
+        'outline': '#88938C',
+        'outline-variant': '#DAE5DC',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="w-full max-w-7xl mx-auto px-2xl py-lg flex items-center justify-between">
+      <a href="../04-accessibility-desktop/AccessibilityDesktop.html" class="inline-flex items-center gap-xs font-label text-label-lg text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+        <span>Back</span>
+      </a>
+      <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dose Rehearsal</span>
+    </header>
+
+    <main class="flex-1 w-full max-w-6xl mx-auto px-2xl py-xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+      <!-- Left Personal Identity Card -->
+      <section class="lg:col-span-5 bg-charcoal text-on-charcoal rounded-2xl p-2xl flex flex-col gap-xl">
+        <div class="w-20 h-20 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-headline-lg font-extrabold">M</div>
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-charcoal">Your profile</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-outline-variant mt-xs">A few details to personalize your plan.</p>
+        </div>
+        <div class="pt-lg border-t border-surface-container-lowest/10 flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wider">SAMPLE PATIENT</span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-on-charcoal">Meena · Tamil · Support connected</p>
+        </div>
+      </section>
+
+      <!-- Right Form Panel -->
+      <section class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-2xl p-2xl flex flex-col gap-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">YOUR NAME</span>
+            <input type="text" value="Meena" class="w-full min-h-[48px] px-lg py-md rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-lg">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">DATE OF BIRTH</span>
+            <input type="text" value="12 August 1985" class="w-full min-h-[48px] px-lg py-md rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-lg tabular-nums">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">PREFERRED LANGUAGE</span>
+            <select class="w-full min-h-[48px] px-lg py-md rounded-lg bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-lg">
+              <option selected>Tamil</option>
+              <option>English</option>
+              <option>Hindi</option>
+            </select>
+          </label>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">SUPPORT CONTACT</span>
+            <button type="button" class="w-full min-h-[48px] px-lg py-md rounded-lg bg-primary-container text-on-primary-container font-label text-label-lg flex items-center justify-between">
+              <span>Add a family member</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
+            </button>
+          </div>
+        </div>
+
+        <a href="../06-home-desktop/HomeDesktop.html" class="w-full inline-flex items-center justify-center min-h-[52px] px-xl py-md rounded-lg bg-primary text-on-primary font-label text-label-lg font-semibold mt-sm">
+          <span>Create my account</span>
+        </a>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

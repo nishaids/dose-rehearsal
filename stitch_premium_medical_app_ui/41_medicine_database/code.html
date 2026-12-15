@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>41 Medicine database — Dose Rehearsal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-studio': '#89948B',
+        'lime': '#89CF13',
+        'on-lime': '#202923',
+        'pale-lime': '#EAF7D3',
+        'on-pale-lime': '#203600',
+        'charcoal': '#303A34',
+        'on-charcoal': '#FFFFFF',
+        'violet': '#8956F4',
+        'on-violet': '#070707',
+        'violet-container': '#F6EDFF',
+        'on-violet-container': '#24005B',
+        'alert-red': '#EF4766',
+        'on-alert-red': '#1F1F1F',
+        'alert-container': '#FFEDEA',
+        'on-alert-container': '#690005',
+        'primary': '#89CF13',
+        'on-primary': '#202923',
+        'primary-container': '#EAF7D3',
+        'on-primary-container': '#203600',
+        'secondary': '#303A34',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E8F4EB',
+        'on-secondary-container': '#141E18',
+        'tertiary': '#6F38D9',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#F6EDFF',
+        'on-tertiary-container': '#24005B',
+        'surface': '#F3F4F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FBFCFB',
+        'surface-container': '#F0F1F0',
+        'surface-container-high': '#E1E3E2',
+        'on-surface': '#202923',
+        'on-surface-variant': '#657168',
+        'outline': '#88938C',
+        'outline-variant': '#DAE5DC',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-full lg:w-64 bg-charcoal text-on-charcoal p-xl flex flex-col justify-between gap-xl shrink-0">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center gap-md">
+          <div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center font-headline font-extrabold">DR</div>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg tracking-wide uppercase">DOSE REHEARSAL</span>
+        </div>
+        <nav aria-label="Pharmacist navigation" class="flex flex-col gap-xs">
+          <a href="../38-dashboard/Dashboard.html" class="flex items-center gap-md px-lg py-md rounded-lg text-outline-variant hover:bg-surface-container-lowest/10">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="../43-patient-safety-profile/PatientSafetyProfile.html" class="flex items-center gap-md px-lg py-md rounded-lg text-outline-variant hover:bg-surface-container-lowest/10">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Patients</span>
+          </a>
+          <a href="../39-prescription-queue/PrescriptionQueue.html" class="flex items-center gap-md px-lg py-md rounded-lg text-outline-variant hover:bg-surface-container-lowest/10">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">prescriptions</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Prescriptions</span>
+          </a>
+          <a href="../41-medicine-database/MedicineDatabase.html" class="flex items-center gap-md px-lg py-md rounded-lg bg-primary text-on-primary font-label font-semibold">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">medication</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Medicines</span>
+          </a>
+          <a href="../42-plan-approval/PlanApproval.html" class="flex items-center gap-md px-lg py-md rounded-lg text-outline-variant hover:bg-surface-container-lowest/10">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Safety review</span>
+          </a>
+          <a href="../44-reports-and-audit/ReportsAndAudit.html" class="flex items-center gap-md px-lg py-md rounded-lg text-outline-variant hover:bg-surface-container-lowest/10">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">assessment</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reports</span>
+          </a>
+        </nav>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline-variant">app.doserehearsal.health</span>
+    </aside>
+
+    <div class="flex-1 flex flex-col">
+      <header class="bg-surface-container-lowest border-b border-outline-variant px-2xl py-lg flex items-center justify-between">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">PHARMACIST WORKSPACE</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Medicine database</h1>
+        </div>
+        <div class="w-10 h-10 rounded-full bg-charcoal text-on-charcoal flex items-center justify-center font-title font-bold">P</div>
+      </header>
+
+      <main class="flex-1 p-2xl flex flex-col gap-xl max-w-6xl">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-md">
+          <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined absolute left-lg top-1/2 -translate-y-1/2 text-on-surface-variant" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search medicine, brand or strength" class="w-full min-h-[48px] pl-3xl pr-lg rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md">
+          </div>
+          <button type="button" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-xl rounded-lg bg-primary text-on-primary font-label text-label-sm font-bold">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            ADD NEW
+          </button>
+        </div>
+
+        <div class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant rounded-2xl">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low">
+                <th scope="col" class="px-xl py-md font-label text-label-sm text-on-surface-variant uppercase">MEDICINE</th>
+                <th scope="col" class="px-xl py-md font-label text-label-sm text-on-surface-variant uppercase">STRENGTH</th>
+                <th scope="col" class="px-xl py-md font-label text-label-sm text-on-surface-variant uppercase">FORM</th>
+                <th scope="col" class="px-xl py-md font-label text-label-sm text-on-surface-variant uppercase">IDENTIFIER</th>
+                <th scope="col" class="px-xl py-md font-label text-label-sm text-on-surface-variant uppercase">STATUS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-xl py-lg font-title text-title-md text-on-surface">Amoxicillin</td>
+                <td class="px-xl py-lg font-body text-body-md text-on-surface-variant tabular-nums">500 mg</td>
+                <td class="px-xl py-lg font-body text-body-md text-on-surface-variant">Capsule</td>
+                <td class="px-xl py-lg font-mono text-mono-md text-on-surface">QR · A01</td>
+                <td class="px-xl py-lg"><span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm font-bold">VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="px-xl py-lg font-title text-title-md text-on-surface">Paracetamol</td>
+                <td class="px-xl py-lg font-body text-body-md text-on-surface-variant tabular-nums">500 mg</td>
+                <td class="px-xl py-lg font-body text-body-md text-on-surface-variant">Tablet</td>
+                <td class="px-xl py-lg font-mono text-mono-md text-on-surface">QR · P12</td>
+                <td class="px-xl py-lg"><span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm font-bold">VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="px-xl py-lg font-title text-title-md text-on-surface">Cetirizine</td>
+                <td class="px-xl py-lg font-body text-body-md text-on-surface-variant tabular-nums">10 mg</td>
+                <td class="px-xl py-lg font-body text-body-md text-on-surface-variant">Tablet</td>
+                <td class="px-xl py-lg font-mono text-mono-md text-on-surface">Barcode</td>
+                <td class="px-xl py-lg"><span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm font-bold">VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td class="px-xl py-lg font-title text-title-md text-on-surface">Pantoprazole</td>
+                <td class="px-xl py-lg font-body text-body-md text-on-surface-variant tabular-nums">40 mg</td>
+                <td class="px-xl py-lg font-body text-body-md text-on-surface-variant">Tablet</td>
+                <td class="px-xl py-lg font-mono text-mono-md text-on-surface">QR · PT4</td>
+                <td class="px-xl py-lg"><span class="px-md py-xs rounded-full bg-violet-container text-on-violet-container font-label text-label-sm font-bold">REVIEW</span></td>
+              </tr>
+              <tr>
+                <td class="px-xl py-lg font-title text-title-md text-on-surface">Vitamin C</td>
+                <td class="px-xl py-lg font-body text-body-md text-on-surface-variant tabular-nums">500 mg</td>
+                <td class="px-xl py-lg font-body text-body-md text-on-surface-variant">Tablet</td>
+                <td class="px-xl py-lg font-mono text-mono-md text-on-surface">Barcode</td>
+                <td class="px-xl py-lg"><span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm font-bold">VERIFIED</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

@@ -145,6 +145,8 @@ def preview(row):
         "source_type": row["source_type"], "source_available": row["source"] is not None,
         "draft": json.loads(row["extraction"]) if row["extraction"] else None,
         "engine": row["engine"], "provider_message": row["provider_message"],
+        "patient": row["patient"],
+        "approved": bool(row["approved"]) if "approved" in row.keys() else False,
     }
 
 
@@ -493,10 +495,120 @@ def install(app, staff):
         with store.db(True) as c:
             db.purge_sources(c, time.time())
             rows = c.execute(
-                """SELECT * FROM rx_prescriptions WHERE clinic=? AND extraction IS NOT NULL
+                """SELECT *, (SELECT COUNT(*) FROM rx_plans p WHERE p.prescription=rx_prescriptions.id) AS approved
+                FROM rx_prescriptions WHERE clinic=? AND extraction IS NOT NULL
                 ORDER BY created DESC LIMIT 50""", (actor["clinic"],)
             )
             return [preview(row) for row in rows]
+
+    @router.get("/prescription-review/stats")
+    def clinic_stats(actor=Depends(staff)):
+        """Read-only safety overview for the pharmacist workspace."""
+        rate("review:" + str(actor["_id"]), 120)
+        clinic = actor["clinic"]
+        now = time.time()
+        since = now - 30 * 86400
+        with store.db() as c:
+            db.purge_sources(c, now)
+            joined = "JOIN rx_occurrences o ON o.id=i.occurrence JOIN rx_plans p ON p.id=o.plan JOIN rx_prescriptions r ON r.id=p.prescription"
+            prescriptions = c.execute("SELECT COUNT(*) FROM rx_prescriptions WHERE clinic=? AND extraction IS NOT NULL", (clinic,)).fetchone()[0]
+            awaiting = c.execute(
+                """SELECT COUNT(*) FROM rx_prescriptions WHERE clinic=? AND extraction IS NOT NULL
+                AND NOT EXISTS (SELECT 1 FROM rx_plans p WHERE p.prescription=rx_prescriptions.id)""", (clinic,)
+            ).fetchone()[0]
+            plans = c.execute(
+                "SELECT COUNT(*) FROM rx_plans p JOIN rx_prescriptions r ON r.id=p.prescription WHERE r.clinic=?", (clinic,)
+            ).fetchone()[0]
+            patients = c.execute(
+                "SELECT COUNT(DISTINCT r.patient) FROM rx_plans p JOIN rx_prescriptions r ON r.id=p.prescription WHERE r.clinic=?", (clinic,)
+            ).fetchone()[0]
+            reported = c.execute(
+                """SELECT COUNT(*) FROM rx_audit a JOIN rx_occurrences o ON o.id=a.entity
+                JOIN rx_plans p ON p.id=o.plan JOIN rx_prescriptions r ON r.id=p.prescription
+                WHERE a.event='scan reported for review' AND r.clinic=?""", (clinic,)
+            ).fetchone()[0]
+            outcomes = {row["status"]: row["n"] for row in c.execute(
+                "SELECT i.status, COUNT(*) AS n FROM rx_intake i " + joined + " WHERE r.clinic=? GROUP BY i.status", (clinic,)
+            )}
+            activity = {}
+            for key, sql in (
+                ("received", "SELECT date(created,'unixepoch') AS d, COUNT(*) AS n FROM rx_prescriptions WHERE clinic=? AND created>? GROUP BY d"),
+                ("confirmed", "SELECT date(i.confirmed,'unixepoch') AS d, COUNT(*) AS n FROM rx_intake i " + joined + " WHERE r.clinic=? AND i.confirmed>? GROUP BY d"),
+                ("scans", "SELECT date(s.created,'unixepoch') AS d, COUNT(*) AS n FROM rx_scans s JOIN rx_occurrences o ON o.id=s.occurrence JOIN rx_plans p ON p.id=o.plan JOIN rx_prescriptions r ON r.id=p.prescription WHERE r.clinic=? AND s.created>? GROUP BY d"),
+            ):
+                for row in c.execute(sql, (clinic, since)):
+                    activity.setdefault(row["d"], {"received": 0, "confirmed": 0, "scans": 0})[key] = row["n"]
+            audit = [
+                {**dict(row), "data": json.loads(row["data"])}
+                for row in c.execute(
+                    """SELECT a.id, a.patient, a.entity, a.event, a.data, a.created FROM rx_audit a
+                    WHERE a.patient IN (SELECT patient FROM rx_prescriptions WHERE clinic=?) ORDER BY a.id DESC LIMIT 60""",
+                    (clinic,),
+                )
+            ]
+        return {
+            "prescriptions": prescriptions, "awaiting_review": awaiting, "approved_plans": plans,
+            "patients": patients, "reported_scans": reported, "outcomes": outcomes,
+            "activity": dict(sorted(activity.items())), "audit": audit,
+        }
+
+    @router.get("/prescription-review/catalogue")
+    def medicine_catalogue(actor=Depends(staff)):
+        """Distinct medicines seen in reviewed or extracted prescriptions of this clinic."""
+        rate("review:" + str(actor["_id"]), 120)
+        entries = {}
+
+        def add(med, source):
+            name = (med.get("medicine_name_as_written") or med.get("generic_name") or "").strip()
+            if not name:
+                return
+            key = name.casefold()
+            row = entries.setdefault(key, {
+                "name": name, "generic_name": med.get("generic_name"), "brand_name": med.get("brand_name"),
+                "strength": med.get("strength"), "dosage_form": med.get("dosage_form"),
+                "prescriptions": 0, "plans": 0,
+            })
+            row[source] += 1
+            for field in ("generic_name", "brand_name", "strength", "dosage_form"):
+                if med.get(field) and not row[field]:
+                    row[field] = med.get(field)
+
+        with store.db() as c:
+            for row in c.execute(
+                "SELECT extraction FROM rx_prescriptions WHERE clinic=? AND extraction IS NOT NULL", (actor["clinic"],)
+            ):
+                for med in (json.loads(row["extraction"]).get("medications") or []):
+                    add(med, "prescriptions")
+            for row in c.execute(
+                "SELECT p.medications FROM rx_plans p JOIN rx_prescriptions r ON r.id=p.prescription WHERE r.clinic=?",
+                (actor["clinic"],),
+            ):
+                for med in json.loads(row["medications"]):
+                    add(med, "plans")
+        return sorted(entries.values(), key=lambda item: item["name"].casefold())
+
+    @router.get("/prescription-review/{ident}/patient")
+    def patient_safety(ident: str, actor=Depends(staff)):
+        """Read-only patient safety dossier for one prescription of this clinic."""
+        rate("review:" + str(actor["_id"]), 120)
+        now = time.time()
+        with store.db(True) as c:
+            db.purge_sources(c, now)
+            row = prescription(c, ident, clinic=actor["clinic"])
+            owner = row["patient"]
+            plan = db.active(c, owner)
+            day = db.zone_today(c, owner, now)
+            history = [preview(item) for item in c.execute(
+                "SELECT * FROM rx_prescriptions WHERE patient=? AND clinic=? ORDER BY created DESC LIMIT 20",
+                (owner, actor["clinic"]),
+            )]
+            doses = db.list_doses(c, owner, day, day, now) if plan else []
+            adherence = progress(c, owner, now, 30) if plan else None
+        return {
+            "patient_id": owner, "prescription_id": ident, "approved": bool(plan),
+            "plan": db.plan_view(plan), "adherence": adherence,
+            "today": {"day": day.isoformat(), "doses": doses}, "prescriptions": history,
+        }
 
     @router.get("/prescription-review/{ident}/source")
     def original(ident: str, actor=Depends(staff)):

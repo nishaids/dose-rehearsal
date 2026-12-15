@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>44 Reports &amp; audit (Mobile) — Dose Rehearsal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-studio': '#89948B',
+        'lime': '#89CF13',
+        'on-lime': '#202923',
+        'pale-lime': '#EAF7D3',
+        'on-pale-lime': '#203600',
+        'charcoal': '#303A34',
+        'on-charcoal': '#FFFFFF',
+        'violet': '#8956F4',
+        'on-violet': '#070707',
+        'violet-container': '#F6EDFF',
+        'on-violet-container': '#24005B',
+        'alert-red': '#EF4766',
+        'on-alert-red': '#1F1F1F',
+        'alert-container': '#FFEDEA',
+        'on-alert-container': '#690005',
+        'primary': '#89CF13',
+        'on-primary': '#202923',
+        'primary-container': '#EAF7D3',
+        'on-primary-container': '#203600',
+        'secondary': '#303A34',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E8F4EB',
+        'on-secondary-container': '#141E18',
+        'tertiary': '#6F38D9',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#F6EDFF',
+        'on-tertiary-container': '#24005B',
+        'surface': '#F3F4F3',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FBFCFB',
+        'surface-container': '#F0F1F0',
+        'surface-container-high': '#E1E3E2',
+        'on-surface': '#202923',
+        'on-surface-variant': '#657168',
+        'outline': '#88938C',
+        'outline-variant': '#DAE5DC',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="bg-charcoal text-on-charcoal px-xl pt-md pb-md flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-charcoal tabular-nums">9:41</span>
+        <div class="flex items-center gap-xs text-on-charcoal" aria-hidden="true">
+          <span class="material-symbols-outlined text-body-md">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-body-md">wifi</span>
+          <span class="material-symbols-outlined text-body-md">battery_full</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-sm">
+          <div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center font-headline font-extrabold">DR</div>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg tracking-wide uppercase">DOSE REHEARSAL</span>
+        </div>
+        <div class="w-9 h-9 rounded-full bg-surface-container-lowest/15 text-on-charcoal flex items-center justify-center font-title font-bold">P</div>
+      </div>
+      <nav aria-label="Pharmacist navigation" class="flex gap-xs overflow-x-auto pb-xs">
+        <a href="../38-dashboard-mobile/DashboardMobile.html" class="px-md py-xs rounded-full bg-surface-container-lowest/10 text-outline-variant font-label text-label-sm shrink-0">Overview</a>
+        <a href="../43-patient-safety-profile-mobile/PatientSafetyProfileMobile.html" class="px-md py-xs rounded-full bg-surface-container-lowest/10 text-outline-variant font-label text-label-sm shrink-0">Patients</a>
+        <a href="../39-prescription-queue-mobile/PrescriptionQueueMobile.html" class="px-md py-xs rounded-full bg-surface-container-lowest/10 text-outline-variant font-label text-label-sm shrink-0">Prescriptions</a>
+        <a href="../41-medicine-database-mobile/MedicineDatabaseMobile.html" class="px-md py-xs rounded-full bg-surface-container-lowest/10 text-outline-variant font-label text-label-sm shrink-0">Medicines</a>
+        <a href="../42-plan-approval-mobile/PlanApprovalMobile.html" class="px-md py-xs rounded-full bg-surface-container-lowest/10 text-outline-variant font-label text-label-sm shrink-0">Safety review</a>
+        <a href="../44-reports-and-audit-mobile/ReportsAndAuditMobile.html" class="px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm font-semibold shrink-0">Reports</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 px-xl pt-lg pb-2xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">PHARMACIST WORKSPACE</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Reports &amp; audit</h1>
+        </div>
+        <span data-design-text-token="label-sm" class="px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Sample data</span>
+      </div>
+
+      <section class="grid grid-cols-3 gap-sm">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Reviewed</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums mt-xs">124</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Issues</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-alert-container tabular-nums mt-xs">08</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Pending</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-tertiary tabular-nums mt-xs">12</p>
+        </div>
+      </section>
+
+      <section class="bg-charcoal text-on-charcoal rounded-2xl p-lg flex items-center justify-between">
+        <div>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-charcoal">Review outcomes</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-outline-variant">approved without changes</p>
+        </div>
+        <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-primary tabular-nums">92%</p>
+      </section>
+
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-lg flex flex-col gap-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Weekly plan activity</h2>
+        <div class="grid grid-cols-7 gap-xs items-end h-28">
+          <div class="flex flex-col items-center gap-xs h-full justify-end"><div class="w-full h-14 rounded-md bg-primary"></div><span class="font-label text-label-sm text-on-surface-variant">M</span></div>
+          <div class="flex flex-col items-center gap-xs h-full justify-end"><div class="w-full h-20 rounded-md bg-primary"></div><span class="font-label text-label-sm text-on-surface-variant">T</span></div>
+          <div class="flex flex-col items-center gap-xs h-full justify-end"><div class="w-full h-16 rounded-md bg-primary"></div><span class="font-label text-label-sm text-on-surface-variant">W</span></div>
+          <div class="flex flex-col items-center gap-xs h-full justify-end"><div class="w-full h-20 rounded-md bg-primary"></div><span class="font-label text-label-sm text-on-surface-variant">T</span></div>
+          <div class="flex flex-col items-center gap-xs h-full justify-end"><div class="w-full h-16 rounded-md bg-primary"></div><span class="font-label text-label-sm text-on-surface-variant">F</span></div>
+          <div class="flex flex-col items-center gap-xs h-full justify-end"><div class="w-full h-10 rounded-md bg-violet-container"></div><span class="font-label text-label-sm text-on-surface-variant">S</span></div>
+          <div class="flex flex-col items-center gap-xs h-full justify-end"><div class="w-full h-12 rounded-md bg-primary-container"></div><span class="font-label text-label-sm text-on-surface-variant">S</span></div>
+        </div>
+      </section>
+
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-lg flex flex-col gap-md">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">AUDIT LOG</span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface mt-xs">Export verified plan changes and approval history</p>
+        </div>
+        <button type="button" class="w-full inline-flex items-center justify-center min-h-[48px] px-xl rounded-lg bg-primary text-on-primary font-label text-label-lg font-bold">
+          EXPORT
+        </button>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

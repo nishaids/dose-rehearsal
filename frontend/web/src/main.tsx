@@ -4,9 +4,9 @@ import { ArrowUpRight, ArrowLeft, Menu, X } from "lucide-react";
 import "@fontsource-variable/dm-sans/wght.css";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
-import Counter from "./Counter";
+import Pharmacy from "./Pharmacy";
 import Story from "./Story";
-import Prescription, { PrescriptionReview } from "./Prescription";
+import Prescription from "./Prescription";
 import "./style.css";
 import "./story.css";
 import "./staff.css";
@@ -39,8 +39,9 @@ function App() {
     [active, activate] = useState("home"),
     [scrolled, shade] = useState(false),
     [menu, show] = useState(false);
-  const workspace = page === "#prescriptions" || page === "#prescription-review";
-  const staff = page === "#counter" || workspace;
+  const workspace = page === "#prescriptions";
+  const pharmacy = page === "#counter" || page === "#prescription-review";
+  const staff = pharmacy || workspace;
   useEffect(() => {
     const navigate = () => {
       show(false);
@@ -118,7 +119,7 @@ function App() {
           </>
         )}
       </nav>
-      <main>{page === "#prescriptions" ? <Prescription /> : page === "#prescription-review" ? <PrescriptionReview /> : staff ? <Counter /> : <Story />}</main>
+      <main>{page === "#prescriptions" ? <Prescription /> : pharmacy ? <Pharmacy initial={page === "#prescription-review" ? "review" : "dashboard"} /> : <Story />}</main>
       <footer>
         <b>Tech Phantoms</b>
         <span>Fictional training case · No clinical use</span>
