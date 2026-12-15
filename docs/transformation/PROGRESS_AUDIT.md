@@ -1,6 +1,6 @@
 ## Current release audit
 
-2026-12-15T07:28:17+05:30 · development/dose-2-safety · parent 7bb9196ad12b22caed99b134d7549d5c3244047c
+2026-12-15T08:36:38+05:30 · development/dose-2-safety · parent 44680db501d34bc19d675fb7d09ca2bed17cfdc7
 
 - Original · 1/120 verified, 119 remaining
 - Additional · 18/42 verified, 24 remaining
@@ -12,7 +12,7 @@
 Coverage counts include partial work. They do not certify an entire requirement.
 
 - automated · 54/140 with at least one linked pass
-- end to end · 19/140 with at least one linked pass
+- end to end · 23/140 with at least one linked pass
 - physical device · 0/140 with at least one linked pass
 - independent security · 0/140 with at least one linked pass
 - clinical · 0/140 with at least one linked pass

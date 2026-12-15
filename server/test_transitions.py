@@ -102,3 +102,53 @@ def test_review_only_boundary(env, example):
     assert c.get(u).json() == draft
     c.post("/api/logout")
     assert c.get("/api/evidence").status_code == 401
+
+
+def test_windows_recurrence_and_exercises(env, example):
+    from datetime import date
+
+    c, u = env
+    before = c.get(u).json()
+    current = example["current"]["medications"][0]
+    current.update(
+        start="2026-12-14",
+        end="2026-12-21",
+        weekdays=[1, 3],
+        times=["07:00", "19:00"],
+        food="after",
+    )
+    m = Comparison.model_validate(example).current.medications[0]
+    assert m.events(date(2026, 12, 14)) == ["07:00", "19:00"]
+    assert not m.events(date(2026, 12, 15))
+    assert not m.events(date(2026, 12, 28))
+    assert m.events(date(2026, 12, 21)) == m.times
+    response = (
+        c.post("/api/training/transitions", json=example).raise_for_status().json()
+    )
+    assert not response["issuable"]
+    assert {"duration", "recurrence", "timing"} <= set(
+        response["transitions"][0]["changes"]
+    )
+    assert {
+        "duration",
+        "recurrence",
+        "timing",
+        "strength",
+        "food",
+        "replacement",
+        "discontinued",
+    } <= {x["concept"] for x in response["exercises"]}
+    assert all(x["status"] == "review_required" for x in response["exercises"])
+    assert c.get(u).json() == before
+    for changes in [
+        dict(start="2027-01-01"),
+        dict(weekdays=[0]),
+        dict(weekdays=[1, 1]),
+        dict(weekdays=[True]),
+    ]:
+        prior = current.copy()
+        current.update(changes)
+        assert c.post("/api/training/transitions", json=example).status_code == 422
+        current.update(prior)
+    c.post("/api/logout")
+    assert c.post("/api/training/transitions", json=example).status_code == 401

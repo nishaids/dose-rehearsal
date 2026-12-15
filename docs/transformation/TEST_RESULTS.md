@@ -272,3 +272,11 @@ CRIT-019, LIM-039, LIM-040, LIM-042, LIM-047, LIM-018
 The first source checkpoint backend run passed 259 tests and failed the stale HANDOVER check after the renderer changed during execution. All 11 tracker tests passed separately. Paired capture through a second signed bundle, damaged back view, withdrawal and blocked replay passed. Vite built successfully and 19 isolated Edge groups passed including two synthetic views and ten signed media digests.
 
 Remaining risk · No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.
+
+## V4-TRANSITIONS-AND-INTEGRITY · 2026-12-15T08:36:36+05:30
+
+LIM-001, LIM-019, CRIT-013, CRIT-023
+
+The isolated Vite build and 20 Edge groups passed. The interrupted full backend run reported 261 passes and two failures in fixtures that used unsigned revisions to exercise downstream identity checks. The fixtures now contain signed synthetic mismatches. The targeted follow-up also identified an import-order-dependent enum order in the transition schema. The shared order now matches the Draft model. The combined focused suite passed all 38 cases after both fixes.
+
+Remaining risk · Multi-medication comparison and exercises remain read-only staff tools. Android issuance still supports one active medication. Independent clinical and cryptographic reviews and physical-device testing remain pending.

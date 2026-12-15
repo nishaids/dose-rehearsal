@@ -10,21 +10,21 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Priority** — P0
 - **Dependencies** — LIM-005
 - **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.
-- **Modified files** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx
+- **Implementation** — Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release. Added duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.
+- **Modified files** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx, server/app.py, server/bundle.py, server/returns.py, server/test_alignment.py, server/test_pack_views.py, server/test_patient.py, apps/workstation/src/TransitionReview.tsx, apps/workstation/src/staff.css, apps/workstation/browser-test.mjs
 - **Tests** — T-GRAPH
-- **Evidence** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx
-- **Residual risk** — Verify product evidence, authorized review, device parity and unresolved risks before any release.
+- **Evidence** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Multi-medication comparison and exercises remain read-only staff tools. Android issuance still supports one active medication. Independent clinical and cryptographic reviews and physical-device testing remain pending.
 - **Blocker** — —
-- **Next action** — Verify product evidence, authorized review, device parity and unresolved risks before any release.
-- **Last updated** — 2026-12-14T22:13:49+05:30
+- **Next action** — Extend the transition model to a separately versioned, professionally reviewed multi-medication release contract and verify Android import without weakening v1 compatibility. Keep the training comparison non-issuable until the signed contract and consumer checks pass.
+- **Last updated** — 2026-12-15T08:36:36+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 - **Required test** — AT-LIM-001
 - **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Clinical lead
-- **Verification** — {'automated': ['T-GRAPH'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T-GRAPH', 'V4-TRANSITION-INTEGRITY'], 'end_to_end': ['V4-TRANSITION-EDGE'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-002 · Polypharmacy support
 
@@ -442,21 +442,21 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Priority** — P0
 - **Dependencies** — LIM-001
 - **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.
-- **Modified files** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx
+- **Implementation** — Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release. Added duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.
+- **Modified files** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx, server/app.py, server/bundle.py, server/returns.py, server/test_alignment.py, server/test_pack_views.py, server/test_patient.py, apps/workstation/src/TransitionReview.tsx, apps/workstation/src/staff.css, apps/workstation/browser-test.mjs
 - **Tests** — T-GRAPH
-- **Evidence** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx
-- **Residual risk** — Verify product evidence, authorized review, device parity and unresolved risks before any release.
+- **Evidence** — server/transitions.py, contracts/transition-v2.schema.json, server/test_transitions.py, fixtures/synthetic/transitions.json, server/operations.py, apps/workstation/src/Counter.tsx, docs/transformation/TEST_RESULTS.md
+- **Residual risk** — Multi-medication comparison and exercises remain read-only staff tools. Android issuance still supports one active medication. Independent clinical and cryptographic reviews and physical-device testing remain pending.
 - **Blocker** — —
-- **Next action** — Verify product evidence, authorized review, device parity and unresolved risks before any release.
-- **Last updated** — 2026-12-14T22:13:49+05:30
+- **Next action** — Extend the transition model to a separately versioned, professionally reviewed multi-medication release contract and verify Android import without weakening v1 compatibility. Keep the training comparison non-issuable until the signed contract and consumer checks pass.
+- **Last updated** — 2026-12-15T08:36:36+05:30
 - **Responsible agent** — Codex
 - **Commit** — —
 - **Expected files** — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 - **Required test** — AT-LIM-019
 - **Acceptance** — Check identity, changed fields, stale pack mapping, invalid amounts, duplicate ingredients, subject and revision continuity. No v2 issuance.
 - **Human approval** — Clinical lead
-- **Verification** — {'automated': ['T-GRAPH'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T-GRAPH', 'V4-TRANSITION-INTEGRITY'], 'end_to_end': ['V4-TRANSITION-EDGE'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## LIM-020 · Specialized populations
 
@@ -3238,16 +3238,16 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Priority** — P0
 - **Dependencies** — —
 - **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — Sealed media, cue scripts, case and saved draft checked during approval.
-- **Modified files** — server/app.py, server/bundle.py, server/test_safety.py
+- **Implementation** — Sealed media, cue scripts, case and saved draft checked during approval. Added duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.
+- **Modified files** — server/app.py, server/bundle.py, server/test_safety.py, server/operations.py, server/returns.py, server/transitions.py, server/test_alignment.py, server/test_pack_views.py, server/test_patient.py, server/test_transitions.py, contracts/transition-v2.schema.json, apps/workstation/src/Counter.tsx, apps/workstation/src/TransitionReview.tsx, apps/workstation/src/staff.css, apps/workstation/browser-test.mjs
 - **Tests** — T-SAFE-1
 - **Evidence** — server/test_safety.py, docs/transformation/TEST_RESULTS.md
-- **Residual risk** — Manual rebinding requires real listening review.
+- **Residual risk** — Multi-medication comparison and exercises remain read-only staff tools. Android issuance still supports one active medication. Independent clinical and cryptographic reviews and physical-device testing remain pending.
 - **Blocker** — —
-- **Next action** — Manual rebinding requires real listening review.
-- **Last updated** — 2026-12-14T22:12:52+05:30
+- **Next action** — Extend the transition model to a separately versioned, professionally reviewed multi-medication release contract and verify Android import without weakening v1 compatibility. Keep the training comparison non-issuable until the signed contract and consumer checks pass.
+- **Last updated** — 2026-12-15T08:36:36+05:30
 - **Responsible agent** — Codex
-- **Commit** — c767e11f5806b9682246dfadfe965f41d2a56ccb
+- **Commit** — —
 - **Expected files** — server/bundle.py
 - **Required test** — AT-CRIT-013
 - **Acceptance** — Simulate incomplete context hash. Verify recompute binding on review and issue and require fresh review.
@@ -3257,7 +3257,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Recompute binding on review and issue
 - **Mitigation** — Require fresh review
 - **Owner** — Clinical safety lead
-- **Verification** — {'automated': ['T-SAFE-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T-SAFE-1', 'V4-TRANSITION-INTEGRITY'], 'end_to_end': ['V4-TRANSITION-EDGE'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-014 · Incorrect date or clock interpretation.
 
@@ -3528,16 +3528,16 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Priority** — P0
 - **Dependencies** — —
 - **Status** — PARTIALLY_IMPLEMENTED
-- **Implementation** — Verified content on playback, issue and export. No missing media regeneration at issue.
-- **Modified files** — server/bundle.py, server/app.py, server/test_safety.py
+- **Implementation** — Verified content on playback, issue and export. No missing media regeneration at issue. Added duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.
+- **Modified files** — server/bundle.py, server/app.py, server/test_safety.py, server/operations.py, server/returns.py, server/transitions.py, server/test_alignment.py, server/test_pack_views.py, server/test_patient.py, server/test_transitions.py, contracts/transition-v2.schema.json, apps/workstation/src/Counter.tsx, apps/workstation/src/TransitionReview.tsx, apps/workstation/src/staff.css, apps/workstation/browser-test.mjs
 - **Tests** — T-SAFE-1
 - **Evidence** — server/test_safety.py, docs/transformation/TEST_RESULTS.md
-- **Residual risk** — Codec compatibility and on-device post-install corruption remain open.
+- **Residual risk** — Multi-medication comparison and exercises remain read-only staff tools. Android issuance still supports one active medication. Independent clinical and cryptographic reviews and physical-device testing remain pending.
 - **Blocker** — —
-- **Next action** — Codec compatibility and on-device post-install corruption remain open.
-- **Last updated** — 2026-12-14T22:12:52+05:30
+- **Next action** — Extend the transition model to a separately versioned, professionally reviewed multi-medication release contract and verify Android import without weakening v1 compatibility. Keep the training comparison non-issuable until the signed contract and consumer checks pass.
+- **Last updated** — 2026-12-15T08:36:36+05:30
 - **Responsible agent** — Codex
-- **Commit** — c767e11f5806b9682246dfadfe965f41d2a56ccb
+- **Commit** — —
 - **Expected files** — server/bundle.py
 - **Required test** — AT-CRIT-023
 - **Acceptance** — Simulate partial file or corruption. Verify check digests and decode and keep last valid revision.
@@ -3547,7 +3547,7 @@ Generated from progress.json. File lists identify supporting code or documents. 
 - **Detection** — Check digests and decode
 - **Mitigation** — Keep last valid revision
 - **Owner** — Security owner
-- **Verification** — {'automated': ['T-SAFE-1'], 'end_to_end': [], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
+- **Verification** — {'automated': ['T-SAFE-1', 'V4-TRANSITION-INTEGRITY'], 'end_to_end': ['V4-TRANSITION-EDGE'], 'physical_device': [], 'independent_security': [], 'clinical': [], 'regulatory': []}
 
 ## CRIT-024 · Out-of-order synchronization.
 

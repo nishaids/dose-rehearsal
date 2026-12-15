@@ -166,29 +166,16 @@ def test_wrong_patient_package_is_rejected(env, tmp_path):
             "insert into cases(id,clinic,version,draft,review,created,patient_id) values(?,?,1,?,NULL,?,?)",
             (other_case, "counter", draft, 1, pid),
         )
-        forged = {
-            "schema": 1,
-            "issuer": "tech-phantoms-demo",
-            "caseId": other_case,
-            "patient": state["patient"]["id"],
-            "revision": 1,
-            "status": "active",
-            "zone": "Asia/Kolkata",
-            "clock": None,
-            "pack": "new",
-            "amount": 1,
-            "time": "evening",
-            "food": "after",
-            "start": None,
-            "end": None,
-            "media": {},
-            "packs": {"old": "stopped", "new": "current"},
-            "audioSha256": None,
-        }
-        manifest = s.canon(forged)
+        source = db.execute(
+            "select manifest,snapshot from revisions where case_id=? and rev=1",
+            (s.CASE,),
+        ).fetchone()
+        wrong_patient = dict(json.loads(source["manifest"]), caseId=other_case)
+        manifest = s.canon(wrong_patient)
+        signature = s.key().sign(manifest, ec.ECDSA(hashes.SHA256()))
         db.execute(
             "insert into revisions values(?,?,?,?,?,?,?)",
-            (other_case, 1, manifest, b"forged", draft, "fixture", 1),
+            (other_case, 1, manifest, signature, source["snapshot"], "fixture", 1),
         )
     event = dict(
         format="dose-return-v1",

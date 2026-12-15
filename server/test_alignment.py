@@ -2,6 +2,7 @@ import json
 import uuid
 from datetime import date
 
+from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 
 from scripts.walking import fixture_bundle
@@ -60,12 +61,15 @@ def test_revision_must_belong_to_the_case(env, tmp_path):
             ).fetchone()[0]
         )
         plan["caseId"] = other
+        plan["revision"] = 2
+        manifest = s.canon(plan)
+        signature = s.key().sign(manifest, ec.ECDSA(hashes.SHA256()))
         db.execute(
             "insert into revisions values(?,?,?,?,?,?,?)",
-            (s.CASE, 2, s.canon(plan), b"pointer", draft, "fixture", 1),
+            (s.CASE, 2, manifest, signature, draft, "fixture", 1),
         )
     r = c.post("/api/results", json=session(2))
-    assert r.status_code == 422 and "another case" in r.text
+    assert r.status_code == 409 and "integrity" in r.text
     with s.db() as db:
         assert pointer(db, s.CASE, 1)["state"] == "superseded"
         assert pointer(db, s.CASE, 2)["state"] == "current"

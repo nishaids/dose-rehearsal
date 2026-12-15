@@ -188,3 +188,13 @@ Added two-sided replacement capture with image bounds, metadata stripping, ficti
 Files · server/app.py, server/product.py, server/bundle.py, server/pack_capture.py, server/test_pack_views.py, apps/workstation/src/PackViews.tsx, apps/workstation/src/Counter.tsx, apps/workstation/src/Practice.tsx, apps/workstation/src/staff.css, apps/workstation/browser-test.mjs
 
 Remaining risk · No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.
+
+## V4-TRANSITIONS-AND-INTEGRITY · 2026-12-15T08:36:36+05:30
+
+LIM-001, LIM-019, CRIT-013, CRIT-023
+
+Added duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.
+
+Files · server/app.py, server/bundle.py, server/operations.py, server/returns.py, server/transitions.py, server/test_alignment.py, server/test_pack_views.py, server/test_patient.py, server/test_transitions.py, contracts/transition-v2.schema.json, apps/workstation/src/Counter.tsx, apps/workstation/src/TransitionReview.tsx, apps/workstation/src/staff.css, apps/workstation/browser-test.mjs
+
+Remaining risk · Multi-medication comparison and exercises remain read-only staff tools. Android issuance still supports one active medication. Independent clinical and cryptographic reviews and physical-device testing remain pending.

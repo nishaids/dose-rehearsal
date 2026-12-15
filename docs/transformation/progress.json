@@ -13,14 +13,23 @@
         "LIM-005"
       ],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.",
+      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release. Added duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.",
       "modified_files": [
         "server/transitions.py",
         "contracts/transition-v2.schema.json",
         "server/test_transitions.py",
         "fixtures/synthetic/transitions.json",
         "server/operations.py",
-        "apps/workstation/src/Counter.tsx"
+        "apps/workstation/src/Counter.tsx",
+        "server/app.py",
+        "server/bundle.py",
+        "server/returns.py",
+        "server/test_alignment.py",
+        "server/test_pack_views.py",
+        "server/test_patient.py",
+        "apps/workstation/src/TransitionReview.tsx",
+        "apps/workstation/src/staff.css",
+        "apps/workstation/browser-test.mjs"
       ],
       "tests": [
         "T-GRAPH"
@@ -31,12 +40,13 @@
         "server/test_transitions.py",
         "fixtures/synthetic/transitions.json",
         "server/operations.py",
-        "apps/workstation/src/Counter.tsx"
+        "apps/workstation/src/Counter.tsx",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
+      "residual_risk": "Multi-medication comparison and exercises remain read-only staff tools. Android issuance still supports one active medication. Independent clinical and cryptographic reviews and physical-device testing remain pending.",
       "blocker": null,
-      "next_action": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
-      "last_updated": "2026-12-14T22:13:49+05:30",
+      "next_action": "Extend the transition model to a separately versioned, professionally reviewed multi-medication release contract and verify Android import without weakening v1 compatibility. Keep the training comparison non-issuable until the signed contract and consumer checks pass.",
+      "last_updated": "2026-12-15T08:36:36+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -49,9 +59,12 @@
       "human_approval": "Clinical lead",
       "verification": {
         "automated": [
-          "T-GRAPH"
+          "T-GRAPH",
+          "V4-TRANSITION-INTEGRITY"
         ],
-        "end_to_end": [],
+        "end_to_end": [
+          "V4-TRANSITION-EDGE"
+        ],
         "physical_device": [],
         "independent_security": [],
         "clinical": [],
@@ -751,14 +764,23 @@
         "LIM-001"
       ],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.",
+      "implementation": "Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release. Added duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.",
       "modified_files": [
         "server/transitions.py",
         "contracts/transition-v2.schema.json",
         "server/test_transitions.py",
         "fixtures/synthetic/transitions.json",
         "server/operations.py",
-        "apps/workstation/src/Counter.tsx"
+        "apps/workstation/src/Counter.tsx",
+        "server/app.py",
+        "server/bundle.py",
+        "server/returns.py",
+        "server/test_alignment.py",
+        "server/test_pack_views.py",
+        "server/test_patient.py",
+        "apps/workstation/src/TransitionReview.tsx",
+        "apps/workstation/src/staff.css",
+        "apps/workstation/browser-test.mjs"
       ],
       "tests": [
         "T-GRAPH"
@@ -769,12 +791,13 @@
         "server/test_transitions.py",
         "fixtures/synthetic/transitions.json",
         "server/operations.py",
-        "apps/workstation/src/Counter.tsx"
+        "apps/workstation/src/Counter.tsx",
+        "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
+      "residual_risk": "Multi-medication comparison and exercises remain read-only staff tools. Android issuance still supports one active medication. Independent clinical and cryptographic reviews and physical-device testing remain pending.",
       "blocker": null,
-      "next_action": "Verify product evidence, authorized review, device parity and unresolved risks before any release.",
-      "last_updated": "2026-12-14T22:13:49+05:30",
+      "next_action": "Extend the transition model to a separately versioned, professionally reviewed multi-medication release contract and verify Android import without weakening v1 compatibility. Keep the training comparison non-issuable until the signed contract and consumer checks pass.",
+      "last_updated": "2026-12-15T08:36:36+05:30",
       "responsible_agent": "Codex",
       "commit": null,
       "expected_files": [
@@ -787,9 +810,12 @@
       "human_approval": "Clinical lead",
       "verification": {
         "automated": [
-          "T-GRAPH"
+          "T-GRAPH",
+          "V4-TRANSITION-INTEGRITY"
         ],
-        "end_to_end": [],
+        "end_to_end": [
+          "V4-TRANSITION-EDGE"
+        ],
         "physical_device": [],
         "independent_security": [],
         "clinical": [],
@@ -5593,11 +5619,23 @@
       "priority": "P0",
       "dependencies": [],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Sealed media, cue scripts, case and saved draft checked during approval.",
+      "implementation": "Sealed media, cue scripts, case and saved draft checked during approval. Added duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.",
       "modified_files": [
         "server/app.py",
         "server/bundle.py",
-        "server/test_safety.py"
+        "server/test_safety.py",
+        "server/operations.py",
+        "server/returns.py",
+        "server/transitions.py",
+        "server/test_alignment.py",
+        "server/test_pack_views.py",
+        "server/test_patient.py",
+        "server/test_transitions.py",
+        "contracts/transition-v2.schema.json",
+        "apps/workstation/src/Counter.tsx",
+        "apps/workstation/src/TransitionReview.tsx",
+        "apps/workstation/src/staff.css",
+        "apps/workstation/browser-test.mjs"
       ],
       "tests": [
         "T-SAFE-1"
@@ -5606,12 +5644,12 @@
         "server/test_safety.py",
         "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Manual rebinding requires real listening review.",
+      "residual_risk": "Multi-medication comparison and exercises remain read-only staff tools. Android issuance still supports one active medication. Independent clinical and cryptographic reviews and physical-device testing remain pending.",
       "blocker": null,
-      "next_action": "Manual rebinding requires real listening review.",
-      "last_updated": "2026-12-14T22:12:52+05:30",
+      "next_action": "Extend the transition model to a separately versioned, professionally reviewed multi-medication release contract and verify Android import without weakening v1 compatibility. Keep the training comparison non-issuable until the signed contract and consumer checks pass.",
+      "last_updated": "2026-12-15T08:36:36+05:30",
       "responsible_agent": "Codex",
-      "commit": "c767e11f5806b9682246dfadfe965f41d2a56ccb",
+      "commit": null,
       "expected_files": [
         "server/bundle.py"
       ],
@@ -5625,9 +5663,12 @@
       "owner": "Clinical safety lead",
       "verification": {
         "automated": [
-          "T-SAFE-1"
+          "T-SAFE-1",
+          "V4-TRANSITION-INTEGRITY"
         ],
-        "end_to_end": [],
+        "end_to_end": [
+          "V4-TRANSITION-EDGE"
+        ],
         "physical_device": [],
         "independent_security": [],
         "clinical": [],
@@ -6045,11 +6086,23 @@
       "priority": "P0",
       "dependencies": [],
       "status": "PARTIALLY_IMPLEMENTED",
-      "implementation": "Verified content on playback, issue and export. No missing media regeneration at issue.",
+      "implementation": "Verified content on playback, issue and export. No missing media regeneration at issue. Added duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.",
       "modified_files": [
         "server/bundle.py",
         "server/app.py",
-        "server/test_safety.py"
+        "server/test_safety.py",
+        "server/operations.py",
+        "server/returns.py",
+        "server/transitions.py",
+        "server/test_alignment.py",
+        "server/test_pack_views.py",
+        "server/test_patient.py",
+        "server/test_transitions.py",
+        "contracts/transition-v2.schema.json",
+        "apps/workstation/src/Counter.tsx",
+        "apps/workstation/src/TransitionReview.tsx",
+        "apps/workstation/src/staff.css",
+        "apps/workstation/browser-test.mjs"
       ],
       "tests": [
         "T-SAFE-1"
@@ -6058,12 +6111,12 @@
         "server/test_safety.py",
         "docs/transformation/TEST_RESULTS.md"
       ],
-      "residual_risk": "Codec compatibility and on-device post-install corruption remain open.",
+      "residual_risk": "Multi-medication comparison and exercises remain read-only staff tools. Android issuance still supports one active medication. Independent clinical and cryptographic reviews and physical-device testing remain pending.",
       "blocker": null,
-      "next_action": "Codec compatibility and on-device post-install corruption remain open.",
-      "last_updated": "2026-12-14T22:12:52+05:30",
+      "next_action": "Extend the transition model to a separately versioned, professionally reviewed multi-medication release contract and verify Android import without weakening v1 compatibility. Keep the training comparison non-issuable until the signed contract and consumer checks pass.",
+      "last_updated": "2026-12-15T08:36:36+05:30",
       "responsible_agent": "Codex",
-      "commit": "c767e11f5806b9682246dfadfe965f41d2a56ccb",
+      "commit": null,
       "expected_files": [
         "server/bundle.py"
       ],
@@ -6077,9 +6130,12 @@
       "owner": "Security owner",
       "verification": {
         "automated": [
-          "T-SAFE-1"
+          "T-SAFE-1",
+          "V4-TRANSITION-INTEGRITY"
         ],
-        "end_to_end": [],
+        "end_to_end": [
+          "V4-TRANSITION-EDGE"
+        ],
         "physical_device": [],
         "independent_security": [],
         "clinical": [],
@@ -8111,6 +8167,40 @@
       "passed": 19,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "name": "V4-TRANSITION-INTEGRITY",
+      "tests": [
+        "V4-TRANSITION-INTEGRITY"
+      ],
+      "ids": [
+        "LIM-001",
+        "LIM-019",
+        "CRIT-013",
+        "CRIT-023"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T08:36:36+05:30",
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "V4-TRANSITION-EDGE",
+      "tests": [
+        "V4-TRANSITION-EDGE"
+      ],
+      "ids": [
+        "LIM-001",
+        "LIM-019",
+        "CRIT-013",
+        "CRIT-023"
+      ],
+      "outcome": "PASS",
+      "at": "2026-12-15T08:36:36+05:30",
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "gates": {
@@ -8132,14 +8222,14 @@
   "current_task": {
     "id": "LIM-019",
     "status": "PARTIALLY_IMPLEMENTED",
-    "last_action": "Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.",
-    "next_action": "Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.",
-    "command": "python -m pytest -q server/test_pack_views.py",
-    "result": "The first source checkpoint backend run passed 259 tests and failed the stale HANDOVER check after the renderer changed during execution. All 11 tracker tests passed separately. Paired capture through a second signed bundle, damaged back view, withdrawal and blocked replay passed. Vite built successfully and 19 isolated Edge groups passed including two synthetic views and ten signed media digests."
+    "last_action": "Added duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.",
+    "next_action": "Extend the transition model to a separately versioned, professionally reviewed multi-medication release contract and verify Android import without weakening v1 compatibility. Keep the training comparison non-issuable until the signed contract and consumer checks pass.",
+    "command": "python -m pytest -q server/test_alignment.py server/test_patient.py server/test_pack_views.py server/test_transitions.py",
+    "result": "The isolated Vite build and 20 Edge groups passed. The interrupted full backend run reported 261 passes and two failures in fixtures that used unsigned revisions to exercise downstream identity checks. The fixtures now contain signed synthetic mismatches. The targeted follow-up also identified an import-order-dependent enum order in the transition schema. The shared order now matches the Draft model. The combined focused suite passed all 38 cases after both fixes."
   },
-  "session": "Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.",
+  "session": "Added duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.",
   "caution": "Keep the existing loopback service on port 8766 running. Use disposable staff data, isolated builds and DoseV3 only. Never publish secrets, private files or clinical claims.",
-  "working_tree": "Checkpoint on development/dose-2-safety against parent 7bb9196. Check git status --short and git log -2 before continuing.",
+  "working_tree": "Checkpoint on development/dose-2-safety against parent 44680db. Check git status --short and git log -2 before continuing.",
   "awaiting_clinical_validation": 0,
   "awaiting_physical_device_test": 3,
   "awaiting_regulatory_review": 0,
@@ -8176,8 +8266,8 @@
     "clinical_validation": 0.0,
     "production_readiness": 0.0
   },
-  "last_updated": "2026-12-15T07:28:17+05:30",
+  "last_updated": "2026-12-15T08:36:38+05:30",
   "git_branch": "development/dose-2-safety",
-  "latest_commit": "7bb9196ad12b22caed99b134d7549d5c3244047c",
-  "release_notes": "\n\n### V4-CLOCK\n\nMade staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.\n\nOffline Gradle assembleDebug and testDebugUnitTest passed 30 JVM tests. On DoseV3 the first preflight rejected a 56-second baseline offset before mutation. The device-relative run passed backward change, process death, guide display during hold, same-boot correction, visible hold, authenticated recovery, forward jump, reboot and post-reboot correction. Both staff recoveries restored one alarm. Direct timezone property mutation failed to update Android's cached zone. Original epoch, timezone and automatic settings were restored. A separate run using cmd alarm set-timezone passed 5 checks including zero alarms abroad, one on return and no duplicate after repeated broadcasts.\n\nSeparate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.\n\n### V4-SOURCE\n\nAdded local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.\n\n25 targeted prediction, source and completeness tests passed. Three document tests passed including real PNG and two-line PDF OCR, altered preview, stale version, wrong patient and role rejection. The isolated Vite build passed. Edge passed 18 groups including restoration, file upload, new review, signing, media verification and corrective rehearsal after fixing file transfer and select locators in the test harness.\n\nFictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced.\n\n### V4-PACK\n\nAdded two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.\n\nThe first source checkpoint backend run passed 259 tests and failed the stale HANDOVER check after the renderer changed during execution. All 11 tracker tests passed separately. Paired capture through a second signed bundle, damaged back view, withdrawal and blocked replay passed. Vite built successfully and 19 isolated Edge groups passed including two synthetic views and ten signed media digests.\n\nNo real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views."
+  "latest_commit": "44680db501d34bc19d675fb7d09ca2bed17cfdc7",
+  "release_notes": "\n\n### V4-CLOCK\n\nMade staff confirmation mandatory after clock jumps, checked clock reliability again at alarm delivery, guarded invalid dates and disabled notification channels. Consolidated guarded DoseV3 journeys with allowlisted preferences and restoration checks. Added the V4 scope and readiness renderer.\n\nOffline Gradle assembleDebug and testDebugUnitTest passed 30 JVM tests. On DoseV3 the first preflight rejected a 56-second baseline offset before mutation. The device-relative run passed backward change, process death, guide display during hold, same-boot correction, visible hold, authenticated recovery, forward jump, reboot and post-reboot correction. Both staff recoveries restored one alarm. Direct timezone property mutation failed to update Android's cached zone. Original epoch, timezone and automatic settings were restored. A separate run using cmd alarm set-timezone passed 5 checks including zero alarms abroad, one on return and no duplicate after repeated broadcasts.\n\nSeparate clock and timezone runs. No physical-device, vendor power-management or delivery guarantee. The clock is device-relative, not independently trusted.\n\n### V4-SOURCE\n\nAdded local raster OCR for JPEG, PNG and PDF with line regions, exact typed evidence and explicit uncertainty. The evaluation adapter separates raw predictions from supported values. Only a roster-authorized reviewer can store a short-lived, session-bound preview after a two-identifier check. The draft clears prior fields and review. Verified text and trace are bound into authorization.\n\n25 targeted prediction, source and completeness tests passed. Three document tests passed including real PNG and two-line PDF OCR, altered preview, stale version, wrong patient and role rejection. The isolated Vite build passed. Edge passed 18 groups including restoration, file upload, new review, signing, media verification and corrective rehearsal after fixing file transfer and select locators in the test harness.\n\nFictional English text only. The OCR subprocess has byte, pixel, page, concurrency and time limits but no OS sandbox. Humans must inspect all source lines. No hosted model or independent clinical accuracy result. Existing service on port 8766 was not replaced.\n\n### V4-PACK\n\nAdded two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.\n\nThe first source checkpoint backend run passed 259 tests and failed the stale HANDOVER check after the renderer changed during execution. All 11 tracker tests passed separately. Paired capture through a second signed bundle, damaged back view, withdrawal and blocked replay passed. Vite built successfully and 19 isolated Edge groups passed including two synthetic views and ten signed media digests.\n\nNo real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.\n\n### V4-TRANSITIONS-AND-INTEGRITY\n\nAdded duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.\n\nThe isolated Vite build and 20 Edge groups passed. The interrupted full backend run reported 261 passes and two failures in fixtures that used unsigned revisions to exercise downstream identity checks. The fixtures now contain signed synthetic mismatches. The targeted follow-up also identified an import-order-dependent enum order in the transition schema. The shared order now matches the Draft model. The combined focused suite passed all 38 cases after both fixes.\n\nMulti-medication comparison and exercises remain read-only staff tools. Android issuance still supports one active medication. Independent clinical and cryptographic reviews and physical-device testing remain pending."
 }

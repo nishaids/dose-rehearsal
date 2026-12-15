@@ -4,7 +4,7 @@
 
 ## Current release audit
 
-2026-12-15T07:28:17+05:30 · development/dose-2-safety · parent 7bb9196ad12b22caed99b134d7549d5c3244047c
+2026-12-15T08:36:38+05:30 · development/dose-2-safety · parent 44680db501d34bc19d675fb7d09ca2bed17cfdc7
 
 - Original · 1/120 verified, 119 remaining
 - Additional · 18/42 verified, 24 remaining
@@ -16,7 +16,7 @@
 Coverage counts include partial work. They do not certify an entire requirement.
 
 - automated · 54/140 with at least one linked pass
-- end to end · 19/140 with at least one linked pass
+- end to end · 23/140 with at least one linked pass
 - physical device · 0/140 with at least one linked pass
 - independent security · 0/140 with at least one linked pass
 - clinical · 0/140 with at least one linked pass
@@ -66,6 +66,14 @@ The first source checkpoint backend run passed 259 tests and failed the stale HA
 
 No real formulary, physical identification or expiry validation. Test pictures exercise transport only. Only the replacement front is on the phone. A v1 offline bundle cannot recheck expiry or receive a disconnected withdrawal. A human must verify both views.
 
+### V4-TRANSITIONS-AND-INTEGRITY
+
+Added duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.
+
+The isolated Vite build and 20 Edge groups passed. The interrupted full backend run reported 261 passes and two failures in fixtures that used unsigned revisions to exercise downstream identity checks. The fixtures now contain signed synthetic mismatches. The targeted follow-up also identified an import-order-dependent enum order in the transition schema. The shared order now matches the Draft model. The combined focused suite passed all 38 cases after both fixes.
+
+Multi-medication comparison and exercises remain read-only staff tools. Android issuance still supports one active medication. Independent clinical and cryptographic reviews and physical-device testing remain pending.
+
 ## Next action
 
-Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.
+Extend the transition model to a separately versioned, professionally reviewed multi-medication release contract and verify Android import without weakening v1 compatibility. Keep the training comparison non-issuable until the signed contract and consumer checks pass.

@@ -347,9 +347,21 @@ try {
   const demo = page.getByText("Compare four fictional medicines");
   await demo.click();
   for (const state of ["replacement", "continued", "discontinued", "started"]) {
-    await page.getByText(new RegExp("^" + state + " · ")).waitFor();
+    await (process.env.DOSE_ISOLATED_BUILD==="1"
+      ? page.locator(".transitionReview").getByRole("heading",{name:new RegExp("^"+state+" · ")})
+      : page.getByText(new RegExp("^"+state+" · "))).waitFor();
   }
   await page.getByText(/Quarantine/).first().waitFor();
+  if(process.env.DOSE_ISOLATED_BUILD==="1"){
+    const courses=JSON.parse(fs.readFileSync("fixtures/synthetic/transitions.json"));
+    Object.assign(courses.current.medications[0],{weekdays:[1,3],times:["07:00","19:00"],end:"2099-01-01"});
+    await page.locator(".transitionReview input").setInputFiles({name:"courses.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(courses))});
+    await page.getByText("Uploaded training comparison").waitFor();
+    await page.getByText(/Mon, Wed.*2099/).waitFor();
+    await page.getByText("Exercise drafts for staff").first().click();
+    await page.getByText("recurrence · 1 / 3").waitFor();
+    ok("Custom transition comparison generates recurrence and duration exercises");
+  }
   await demo.click();
   ok("Four synthetic transitions shown separately from the signable plan");
   await snap("evidence");

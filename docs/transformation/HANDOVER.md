@@ -2,7 +2,7 @@
 
 ## Session information
 
-Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-15T07:28:17+05:30 · Codex · development/dose-2-safety · Git checkpoint 7bb9196ad12b22caed99b134d7549d5c3244047c
+Dose Rehearsal · nishaids/dose-rehearsal · 2026-12-15T08:36:38+05:30 · Codex · development/dose-2-safety · Git checkpoint 44680db501d34bc19d675fb7d09ca2bed17cfdc7
 
 ## Mission
 
@@ -10,7 +10,7 @@ Continue CRITICAL_BUILD_DIRECTIVE_V4.md, MASTER_BUILD_DIRECTIVE_V3.md and MASTER
 
 ## Completed during this session
 
-Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.
+Added duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.
 
 See IMPLEMENTATION_LOG.md for paths, TEST_RESULTS.md for measured results and BLOCKERS.md for unresolved external gates.
 
@@ -20,9 +20,9 @@ LIM-019 · PARTIALLY_IMPLEMENTED · Multiple medication changes
 
 Represent started, continued, modified, suspended, replaced and discontinued medicines within the same treatment plan.
 
-Last action — Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.
+Last action — Added duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.
 
-Next action — Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.
+Next action — Extend the transition model to a separately versioned, professionally reviewed multi-medication release contract and verify Android import without weakening v1 compatibility. Keep the training comparison non-issuable until the signed contract and consumer checks pass.
 
 Files — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 
@@ -32,17 +32,17 @@ Verification remaining — Check identity, changed fields, stale pack mapping, i
 
 ## Current incomplete task
 
-LIM-019 · Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release.
+LIM-019 · Typed review-only transition comparison with explicit source hashes, product identity, schedules, pack revision checks and possible duplicate flags. No clinical release. Added duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.
 
-Technical issue — Verify product evidence, authorized review, device parity and unresolved risks before any release.
+Technical issue — Multi-medication comparison and exercises remain read-only staff tools. Android issuance still supports one active medication. Independent clinical and cryptographic reviews and physical-device testing remain pending.
 
-Last engineering command — python -m pytest -q server/test_pack_views.py
+Last engineering command — python -m pytest -q server/test_alignment.py server/test_patient.py server/test_pack_views.py server/test_transitions.py
 
-Result — The first source checkpoint backend run passed 259 tests and failed the stale HANDOVER check after the renderer changed during execution. All 11 tracker tests passed separately. Paired capture through a second signed bundle, damaged back view, withdrawal and blocked replay passed. Vite built successfully and 19 isolated Edge groups passed including two synthetic views and ten signed media digests.
+Result — The isolated Vite build and 20 Edge groups passed. The interrupted full backend run reported 261 passes and two failures in fixtures that used unsigned revisions to exercise downstream identity checks. The fixtures now contain signed synthetic mismatches. The targeted follow-up also identified an import-order-dependent enum order in the transition schema. The shared order now matches the Draft model. The combined focused suite passed all 38 cases after both fixes.
 
 ## Exact next action
 
-Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.
+Extend the transition model to a separately versioned, professionally reviewed multi-medication release contract and verify Android import without weakening v1 compatibility. Keep the training comparison non-issuable until the signed contract and consumer checks pass.
 
 ## Pending tasks
 
@@ -54,7 +54,7 @@ Open test failures — —. Keep the existing loopback service on port 8766 runn
 
 ## Uncommitted changes
 
-Checkpoint on development/dose-2-safety against parent 7bb9196. Check git status --short and git log -2 before continuing.
+Checkpoint on development/dose-2-safety against parent 44680db. Check git status --short and git log -2 before continuing.
 
 ## Important decisions
 

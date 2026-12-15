@@ -17,10 +17,11 @@ def media_for(c, cid, d, *, seed=True):
     for h in prompts.values():
         verified_media(h)
     from . import pack_capture, product
+
     captured = {}
-    if pack_capture.required(c,cid):
-        row = c.execute("SELECT * FROM cases WHERE id=?",(cid,)).fetchone()
-        observation = product.checked(c,row)
+    if pack_capture.required(c, cid):
+        row = c.execute("SELECT * FROM cases WHERE id=?", (cid,)).fetchone()
+        observation = product.checked(c, row)
         captured["new.jpg"] = observation["views"]["front"]
     cache = s.blob if seed else s.sha
     files = {
@@ -168,7 +169,8 @@ def issue(c, row, user, withdraw=False):
                 "A different authorized staff member must issue this reviewed plan."
             )
     patient = c.execute(
-        "select patient_id from cases c join patients p on c.patient_id=p.id and p.clinic=c.clinic where c.id=?", (row["id"],)
+        "select patient_id from cases c join patients p on c.patient_id=p.id and p.clinic=c.clinic where c.id=?",
+        (row["id"],),
     ).fetchone()
     if not patient or not patient["patient_id"]:
         raise ValueError("Bind the patient before issuing")
@@ -225,3 +227,43 @@ def export(row):
             b = verified_media(h)
             z.writestr(name, b)
     return out.getvalue()
+
+
+def verified_plan(c, row):
+    """Check stored signed bytes and their projection before any patient-facing use."""
+    from cryptography.exceptions import InvalidSignature, UnsupportedAlgorithm
+    from cryptography.hazmat.primitives.serialization import load_der_public_key
+    from fastapi import HTTPException
+
+    try:
+        issuer = c.execute("SELECT public FROM issuer_binding WHERE id=1").fetchone()
+        key = load_der_public_key(issuer[0])
+        if not isinstance(key, ec.EllipticCurvePublicKey) or not isinstance(
+            key.curve, ec.SECP256R1
+        ):
+            raise ValueError()
+        key.verify(row["signature"], row["manifest"], ec.ECDSA(hashes.SHA256()))
+        plan = json.loads(row["manifest"])
+        if plan["caseId"] != row["case_id"] or plan["revision"] != row["rev"]:
+            raise ValueError()
+        if plan["status"] == "active":
+            draft = Draft.model_validate_json(row["snapshot"]).model_dump(mode="json")
+            if any(
+                draft[k] != plan[k]
+                for k in ["pack", "amount", "time", "food", "clock", "start", "end"]
+            ):
+                raise ValueError()
+            if draft["audio"] != plan["audioSha256"]:
+                raise ValueError()
+        return plan
+    except (
+        ValueError,
+        TypeError,
+        KeyError,
+        IndexError,
+        InvalidSignature,
+        UnsupportedAlgorithm,
+    ):
+        raise HTTPException(
+            409, "Signed revision integrity check failed. Request staff review."
+        ) from None

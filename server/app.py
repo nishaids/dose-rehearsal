@@ -20,6 +20,7 @@ from .bundle import (
     matches,
     review_seal,
     verified_media,
+    verified_plan,
 )
 
 s.setup()
@@ -305,9 +306,9 @@ def view(cid: str, u=Depends(staff)):
         capture_required = pack_capture.required(c,cid)
         pack_hold = False
         if hist and hist[0]["status"] == "active":
-            latest = c.execute("SELECT manifest FROM revisions WHERE case_id=? AND rev=?", (cid, hist[0]["rev"])).fetchone()
+            latest = c.execute("SELECT * FROM revisions WHERE case_id=? AND rev=?", (cid, hist[0]["rev"])).fetchone()
             try:
-                product.require_release(c, r, json.loads(latest[0]))
+                product.require_release(c, r, verified_plan(c,latest))
             except HTTPException:
                 pack_hold = True
     return {
@@ -703,7 +704,7 @@ def bundle(cid: str, rev: int, u=Depends(staff)):
             raise HTTPException(
                 409, "Superseded version. Use read-only history for audit."
             )
-        plan = json.loads(r["manifest"])
+        plan = verified_plan(c,r)
         if plan["status"] == "active":
             product.require_release(c, source, plan)
             if not c.execute(
@@ -754,14 +755,12 @@ def save_session(c, p, u):
         raise HTTPException(422, "Caregiver consent required")
     case(c, str(p.caseId), u)
     r = c.execute(
-        "select manifest from revisions where case_id=? and rev=?",
+        "select * from revisions where case_id=? and rev=?",
         (str(p.caseId), p.revision),
     ).fetchone()
     if not r:
         raise HTTPException(422, "Unknown revision")
-    plan = json.loads(r[0])
-    if plan.get("caseId") != str(p.caseId):
-        raise HTTPException(422, "Revision belongs to another case")
+    plan = verified_plan(c, r)
     try:
         patients.check_package(c, str(p.caseId), plan)
     except ValueError as exc:
@@ -987,10 +986,10 @@ def release(cid: str, p: Release, u=Depends(staff)):
                 422, "Both patient identifiers must match before release"
             )
         latest = c.execute(
-            "select rev,manifest from revisions where case_id=? order by rev desc limit 1",
+            "select rev,manifest,signature,case_id,snapshot from revisions where case_id=? order by rev desc limit 1",
             (cid,),
         ).fetchone()
-        if not latest or json.loads(latest["manifest"])["status"] != "active":
+        if not latest or verified_plan(c,latest)["status"] != "active":
             raise HTTPException(422, "Issue a reviewed active plan before release")
         professionals.authorize(c, u["name"], u["clinic"], "issue")
         if json.loads(latest["manifest"]).get("patient") != row["id"]:
@@ -1129,8 +1128,8 @@ def intervene(cid: str, event_id: uuid.UUID, p: Intervention, u=Depends(staff)):
             raise HTTPException(422, "Record the intervention before marking the review complete")
         state = pointer(c, cid, event["rev"])["state"]
         if p.action == "rehearse_again" and state == "current":
-            author = c.execute("SELECT manifest FROM revisions WHERE case_id=? AND rev=?", (cid,event["rev"])).fetchone()
-            product.require_release(c,r,json.loads(author[0]))
+            author = c.execute("SELECT * FROM revisions WHERE case_id=? AND rev=?", (cid,event["rev"])).fetchone()
+            product.require_release(c,r,verified_plan(c,author))
         if p.action == "rehearse_again" and state != "current":
             raise HTTPException(409, "Previous plan. Escalate for a current plan check.")
         s.audit(c, cid, u["name"], "staff intervention",
@@ -1141,10 +1140,10 @@ def intervene(cid: str, event_id: uuid.UUID, p: Intervention, u=Depends(staff)):
 
 def active_revision(c,cid,rev,u):
     row = case(c,cid,u)
-    r = c.execute("SELECT manifest, rev FROM revisions WHERE case_id=? ORDER BY rev DESC LIMIT 1",(cid,)).fetchone()
+    r = c.execute("SELECT * FROM revisions WHERE case_id=? ORDER BY rev DESC LIMIT 1",(cid,)).fetchone()
     if not r:
         raise HTTPException(404,"Revision unavailable")
-    plan = json.loads(r["manifest"])
+    plan = verified_plan(c,r)
     if plan["status"] != "active" or r["rev"] != rev:
         raise HTTPException(410,"Revision withdrawn or superseded")
     try:

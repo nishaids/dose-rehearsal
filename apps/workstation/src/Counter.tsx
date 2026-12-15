@@ -1,3 +1,4 @@
+import TransitionReview from "./TransitionReview";
 import PackViews from "./PackViews";
 import DocumentReview, {SourceDocument} from "./DocumentReview";
 import Intervention from "./Intervention";
@@ -932,26 +933,7 @@ export default function Counter() {
           <article>
             <h2>Provider evidence</h2>
             {me.roster && <Engineering available={ev?.available} />}
-            {ev?.transitionDemo && (
-              <details>
-                <summary>Compare four fictional medicines</summary>
-                <p>Training example only. Product verification is pending, interaction checks are unavailable and this comparison cannot be signed.</p>
-                <dl>
-                  {ev.transitionDemo.transitions.map((edge: any) => (
-                    <div key={edge.line}>
-                      <dt>{edge.previous?.product?.name ?? "New"} → {edge.current.product?.name ?? "Unknown product"}</dt>
-                      <dd>
-                        {edge.changes.join(", ")} · {edge.current.state}
-                        {edge.flags?.includes("quarantine_product") &&
-                          " · Quarantine: " +
-                            (edge.identity?.reason ||
-                              "product identity uncertain")}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </details>
-            )}
+            {ev?.transitionDemo && <TransitionReview demo={ev.transitionDemo}/>}
             <div className="row photos">
               {["retake-before.jpg", "new.jpg"].map((p, i) => (
                 <figure key={p}>

@@ -79,3 +79,22 @@ def test_capture_integrity(env, tmp_path):
     c.post(u + "/withdraw", json={"version": v}).raise_for_status()
     assert c.get(u + "/revision-pack/2/new").status_code == 410
     assert c.get(u + "/revision-audio/2").status_code == 410
+
+
+def test_stored_signature_and_snapshot(env, tmp_path):
+    import pytest
+    from fastapi import HTTPException
+    from .bundle import verified_plan
+
+    fixture_bundle(tmp_path / "one.dose")
+    with s.db() as db:
+        row = dict(db.execute("SELECT * FROM revisions WHERE rev=1").fetchone())
+        assert verified_plan(db, row)["amount"] == 1
+        for bad in [
+            dict(signature=b"invalid"),
+            dict(snapshot=json.dumps(dict(json.loads(row["snapshot"]), amount=3))),
+            dict(rev=2),
+        ]:
+            with pytest.raises(HTTPException) as error:
+                verified_plan(db, dict(row, **bad))
+            assert error.value.status_code == 409

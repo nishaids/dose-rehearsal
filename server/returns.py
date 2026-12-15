@@ -12,6 +12,7 @@ from fastapi import HTTPException
 from pydantic import Field, ValidationError
 from .domain import Strict
 from . import patients
+from .bundle import verified_plan
 from . import store as s
 
 
@@ -73,14 +74,14 @@ def verify(c, cid, proof):
     ):
         raise HTTPException(422, "Unexpected case or return type")
     row = c.execute(
-        "SELECT manifest,rev FROM revisions WHERE case_id=? ORDER BY rev DESC LIMIT 1",
+        "SELECT * FROM revisions WHERE case_id=? ORDER BY rev DESC LIMIT 1",
         (cid,),
     ).fetchone()
     if (
         not row
         or row["rev"] != event.revision
         or s.sha(row["manifest"]) != event.manifest
-        or json.loads(row["manifest"])["status"] != event.status
+        or verified_plan(c,row)["status"] != event.status
     ):
         raise HTTPException(
             409,

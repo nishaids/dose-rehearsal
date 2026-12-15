@@ -1,6 +1,6 @@
 # Current state
 
-2026-12-15T07:28:17+05:30 · Codex · development/dose-2-safety · Git checkpoint 7bb9196ad12b22caed99b134d7549d5c3244047c
+2026-12-15T08:36:38+05:30 · Codex · development/dose-2-safety · Git checkpoint 44680db501d34bc19d675fb7d09ca2bed17cfdc7
 
 ## Runtime and recovery
 
@@ -31,9 +31,9 @@ LIM-019 · PARTIALLY_IMPLEMENTED · Multiple medication changes
 
 Represent started, continued, modified, suspended, replaced and discontinued medicines within the same treatment plan.
 
-Last action — Added two-sided replacement capture with image bounds, metadata stripping, fictional identifier check, batch and expiry, label review, quarantine, and an enforced paired-view requirement after capture. Rechecked both digests before issuance and handoff. Browser rehearsal uses revision images and blocks withdrawn, superseded and unverified media.
+Last action — Added duration, weekdays and multiple daily times to the fictional transition comparison. The staff interface compares previous and current lines and displays exercise drafts. Authenticated patient-facing paths validate the stored revision signature and its clinical fields before returning media, handing off a plan or accepting a return.
 
-Next action — Extend the review graph with typed course windows and recurrence, deterministic exercises and a staff comparison workflow. Keep unsupported lines outside the single-line Android signer.
+Next action — Extend the transition model to a separately versioned, professionally reviewed multi-medication release contract and verify Android import without weakening v1 compatibility. Keep the training comparison non-issuable until the signed contract and consumer checks pass.
 
 Files — server/transitions.py, server/test_transitions.py, contracts/transition-v2.schema.json
 
@@ -43,4 +43,4 @@ Verification remaining — Check identity, changed fields, stale pack mapping, i
 
 Keep the existing loopback service on port 8766 running. Use disposable staff data, isolated builds and DoseV3 only. Never publish secrets, private files or clinical claims.
 
-Checkpoint on development/dose-2-safety against parent 7bb9196. Check git status --short and git log -2 before continuing.
+Checkpoint on development/dose-2-safety against parent 44680db. Check git status --short and git log -2 before continuing.

@@ -1,6 +1,7 @@
 """A review-only v2 projection. There is deliberately no bridge to the v1 signer."""
 
 from collections import defaultdict
+from datetime import date
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -53,11 +54,30 @@ class Medicine(Strict):
     amount: DecimalText
     unit: Literal["tablet", "mL", "drop", "puff"]
     times: list[Clock] = Field(min_length=1, max_length=24)
-    food: Literal["before", "after"] | None = None
+    food: Literal["after", "before"] | None = None
     source: Digest
+    start: date | None = None
+    end: date | None = None
+    weekdays: list[Annotated[int, Field(strict=True, ge=1, le=7)]] = Field(
+        default_factory=lambda: list(range(1, 8)), min_length=1, max_length=7
+    )
+
+    def events(self, day):
+        if (
+            self.state != "active"
+            or day.isoweekday() not in self.weekdays
+            or (self.start and day < self.start)
+            or (self.end and day > self.end)
+        ):
+            return []
+        return list(self.times)
 
     @model_validator(mode="after")
     def validate_line(self):
+        if self.start and self.end and self.end < self.start:
+            raise ValueError("End precedes start")
+        if sorted(set(self.weekdays)) != self.weekdays:
+            raise ValueError("Select each weekday once, Monday to Sunday")
         if sorted(set(self.times)) != self.times:
             raise ValueError("Explicit unique events in local time order required")
         if self.package and (
@@ -132,6 +152,10 @@ class Comparison(Strict):
                     changes.append("dosage")
                 if m.times != old.times:
                     changes.append("timing")
+                if (m.start, m.end) != (old.start, old.end):
+                    changes.append("duration")
+                if m.weekdays != old.weekdays:
+                    changes.append("recurrence")
                 if m.food != old.food:
                     changes.append("food")
                 if p and old.product:
@@ -182,10 +206,60 @@ class Comparison(Strict):
                     current=m.model_dump(mode="json"),
                 )
             )
+        duplicates = [ids for ids in ingredients.values() if len(ids) > 1]
+        duplicate_ids = {key for group in duplicates for key in group}
+        for edge in edges:
+            if edge["line"] in duplicate_ids:
+                edge["flags"].append("possible_duplicate_ingredient")
         return dict(
+            exercises=exercise_drafts(edges),
             issuable=False,
             interaction_check="unavailable",
             verification="professional review pending",
-            potential_duplicates=[ids for ids in ingredients.values() if len(ids) > 1],
+            potential_duplicates=duplicates,
             transitions=edges,
         )
+
+
+def exercise_drafts(edges):
+    """Draft only. No line may become patient-facing solely because it was parsed."""
+    drafts = []
+    for edge in edges:
+        new = edge["current"]
+        previous = edge["previous"]
+        if not new["product"] or new["state"] == "suspended":
+            continue
+
+        def add(concept, target, prior=None):
+            drafts.append(
+                dict(
+                    line=edge["line"],
+                    concept=concept,
+                    target=target,
+                    previous=prior,
+                    source=new["source"],
+                    status="review_required",
+                )
+            )
+
+        if new["state"] == "discontinued":
+            add("discontinued", new["product"]["identifier"])
+            continue
+        if "unsupported_instruction" in edge["flags"]:
+            continue
+        old = (previous or {}).get("product") or {}
+        add(
+            "replacement" if "replacement" in edge["changes"] else "selection",
+            new["product"]["identifier"],
+            old.get("identifier"),
+        )
+        add("strength", [new["product"]["strength"], new["product"]["unit"]])
+        add("amount", [new["amount"], new["unit"]])
+        add("timing", new["times"], (previous or {}).get("times"))
+        if new["food"]:
+            add("food", new["food"])
+        if new["start"] or new["end"]:
+            add("duration", [new["start"], new["end"]])
+        if len(new["weekdays"]) != 7:
+            add("recurrence", new["weekdays"])
+    return drafts

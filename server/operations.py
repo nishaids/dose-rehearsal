@@ -245,6 +245,14 @@ def install(app, staff, case):
             },
         }
 
+    @app.post("/api/training/transitions")
+    def transitions(p: Comparison, u=Depends(staff)):
+        from .professionals import authorize
+        with authorized_write(u) as c:
+            authorize(c,u["name"],u["clinic"],"review")
+        # Separate from patient records. This never edits a case, approves a line or issues media.
+        return p.review()
+
     @app.post("/api/ocr/{sample}")
     def ocr(sample: Literal["printed", "blurred", "handwriting"], u=Depends(staff)):
         if sample == "handwriting":
