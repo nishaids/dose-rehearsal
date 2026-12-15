@@ -87,6 +87,20 @@ Set-Location -LiteralPath 'D:\FSD\dose-rehearsal'
 
 The launcher selects JDK 17 and a complete Android SDK, starts the backend/web server and Expo development server, builds the Android development APK, and installs/opens it when an emulator or USB device is connected. If Android prompts for SDK license acceptance, review and accept the terms in the launcher window. It prints the service ports and URLs. The web UI and backend use port **8766**; Expo Metro uses **8081**; Android Debug Bridge uses **5037**. Open `http://127.0.0.1:8766/#counter` for the admin dashboard and `http://127.0.0.1:8766/` for the walkthrough. Logs are written to `.private/logs`. If no Android device or configured AVD is found, it still builds the APK and prints instructions to create or connect a device before rerunning.
 
+### Emulator camera and voice commands
+
+On Windows, connect Iriun Webcam before starting `run-app.cmd` if you want to use the phone as a webcam. The launcher lists the host cameras available to Android Emulator and maps Iriun to the rear camera when it is listed. Otherwise it prefers the built-in laptop camera. The capture screens use the rear camera for prescriptions and package checks.
+
+If the emulator is already running, apply the camera mapping with a cold restart:
+
+```powershell
+.\run-app.cmd -RestartEmulator
+```
+
+The launcher prints the selected camera. For a manual selection, pass `-CameraOverride webcamN` with the ID from the Android Emulator `-webcam-list` output. If the preview cannot start, the app offers a retry and a file picker. Run `powershell -NoProfile -File scripts/test-emulator-camera.ps1` to check camera selection against sample device lists.
+
+Rebuild the Android development client to install the speech recognition module. In **Voice companion**, use **Read next dose** or choose **Listen for a command**. The screen lists commands for the selected language. Voice commands use on-device recognition on Android 13 or newer with a supported recognition service and installed language. The emulator also needs microphone access through its extended controls if you want to speak through the laptop microphone. Buttons provide the same navigation when voice input is unavailable.
+
 ### Voice and account setup
 
 The [Tamil review page](http://127.0.0.1:8766/tamil-preview) displays the script even without samples. [Provider instructions](docs/providers.md) cover the masked credential prompt, smoke checks and listening workflow. Use Windows PowerShell 5.1 or newer. A restart uses the local process record and the Windows listener table. It refuses to stop a different process or interrupt pending provider jobs.

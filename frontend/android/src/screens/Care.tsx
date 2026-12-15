@@ -448,35 +448,6 @@ export function StockScreen({ ctx }: { ctx: Ctx }) {
   );
 }
 
-const TAMIL_GUIDE = 'வட்டம் உள்ள புதிய பையைப் பாருங்கள். மாலையில் உணவுக்குப் பிறகு ஒரு மாத்திரை. கோடுகள் உள்ள பழைய பையைப் பயன்படுத்த வேண்டாம்.';
-
-export function VoiceScreen({ ctx }: { ctx: Ctx }) {
-  return (
-    <View style={{ flex: 1, backgroundColor: C.dark }}>
-      <Screen kicker="24 / 44 · MEDICATION ROUTINE · VOICE COMPANION" title="Voice companion" onBack={ctx.back} dark
-        subtitle="Dim screen, sound on. Listen to your approved guide as often as you need.">
-        <View style={{ alignItems: 'center', paddingVertical: 18 }}>
-          {[230, 180, 130, 82].map((size, index) => (
-            <View key={size} style={[sx.wave, { width: size, height: size, borderRadius: size / 2, opacity: 0.16 + index * 0.14, position: index === 0 ? 'relative' : 'absolute', top: index === 0 ? 0 : (230 - size) / 2 + 0 }]} />
-          ))}
-          <Text style={{ color: C.lime, fontSize: 30, position: 'absolute', top: 100 }}>◉</Text>
-        </View>
-        <Text style={{ color: C.paper, fontFamily: serif, fontSize: 21, lineHeight: 32, textAlign: 'center', paddingHorizontal: 6 }}>{TAMIL_GUIDE}</Text>
-        <Text style={{ color: '#8fa39a', fontSize: 12, textAlign: 'center' }}>Tamil guide text · Fictional case</Text>
-        <View style={{ marginTop: 8, gap: 10 }}>
-          <Btn label="▶ Speak guide" variant="primary" onPress={() => ctx.cue('guide.audio')} />
-          <Row>
-            <Btn label={ctx.slow ? 'Slow: on' : 'Slow: off'} style={{ flex: 1 }} onPress={() => ctx.setSlow(!ctx.slow)} />
-            <Btn label="Rehearse first" style={{ flex: 1 }} onPress={() => ctx.go('rehearsal')} />
-          </Row>
-          {!ctx.installed ? <Note text="Play the recorded voice by importing a signed care plan in Settings." /> : null}
-          <Btn label={ctx.installed ? 'Replay reminder sound' : 'Import signed care plan'} variant="ghost" onPress={() => { if (ctx.installed) ctx.cue('reminder.wav'); else void ctx.importPlan(); }} />
-        </View>
-      </Screen>
-    </View>
-  );
-}
-
 export function HistoryScreen({ ctx }: { ctx: Ctx }) {
   const history = ctx.history;
   const daily = Object.entries(history?.daily ?? {}).sort(([a], [b]) => a.localeCompare(b)).slice(-7);
@@ -737,6 +708,5 @@ const sx = StyleSheet.create({
   heatCell: { width: '100%', aspectRatio: 1, borderRadius: 10 },
   legendDot: { width: 10, height: 10, borderRadius: 3 },
   stockInput: { flex: 1, borderWidth: 1, borderColor: C.line, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 8, backgroundColor: C.white, color: C.ink, fontSize: 15 },
-  wave: { backgroundColor: '#3E4B43', borderWidth: 1, borderColor: '#55645B' },
   divider: { height: 1, backgroundColor: C.line, marginVertical: 8 },
 });

@@ -1,6 +1,12 @@
+param(
+    [switch]$RestartEmulator,
+    [ValidatePattern('^webcam[0-9]+$')][string]$CameraOverride
+)
+
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location -LiteralPath $root
+. (Join-Path $PSScriptRoot "emulator-camera.ps1")
 
 function Test-Port([int]$Port) {
     $client = New-Object System.Net.Sockets.TcpClient
@@ -51,7 +57,11 @@ Write-Host '-----------------------'
 $python = Join-Path $root '.venv/Scripts/python.exe'
 $webIndex = Join-Path $root 'frontend/web/dist/index.html'
 $expoCli = Join-Path $root 'frontend/android/node_modules/expo/bin/cli'
-if (!(Test-Path $python) -or !(Test-Path $webIndex) -or !(Test-Path $expoCli)) {
+$cameraModule = Join-Path $root 'frontend/android/node_modules/expo-camera/package.json'
+$voiceModule = Join-Path $root 'frontend/android/node_modules/expo-speech-recognition/package.json'
+$missingFiles = @($python, $webIndex, $expoCli, $cameraModule, $voiceModule) |
+    Where-Object { !(Test-Path -LiteralPath $_) }
+if ($missingFiles) {
     Write-Host 'Project dependencies or the web build are missing. Running one-time setup...' -ForegroundColor Yellow
     & (Join-Path $root 'scripts/setup.ps1')
     $setupSucceeded = $?
@@ -99,7 +109,7 @@ if (Test-Port 8081) {
     Write-Host 'Metro is already running on port 8081.' -ForegroundColor Green
 } else {
     Write-Host 'Starting Expo development server...'
-    $metroProcess = Start-LoggedProcess -FilePath $node -Arguments @(('"' + $expoCli + '"'), 'start', '--dev-client', '--host', '0.0.0.0') `
+    $metroProcess = Start-LoggedProcess -FilePath $node -Arguments @(('"' + $expoCli + '"'), 'start', '--dev-client', '--host', 'lan') `
         -WorkingDirectory (Join-Path $root 'frontend/android') -OutLog $metroLog -ErrLog $metroErr
     if (Wait-Port 8081) {
         Write-Host "Metro started (PID $($metroProcess.Id))." -ForegroundColor Green
@@ -157,20 +167,68 @@ if ($sdk -and $env:JAVA_HOME) {
 if ($adb -and (Test-Path $adb)) {
     & $adb start-server | Out-Null
     $connected = @(& $adb devices | Select-Object -Skip 1 | Where-Object { $_ -match '^\S+\s+device$' })
-    if (!$connected.Count) {
-        $emulator = Join-Path $sdk 'emulator/emulator.exe'
-        if (Test-Path $emulator) {
-            $avds = @(& $emulator -list-avds | Where-Object { $_.Trim() })
-            if ($avds.Count) {
-                Write-Host "Starting Android emulator '$($avds[0])'..."
-                Start-Process -FilePath $emulator -ArgumentList @('-avd', $avds[0], '-camera-back', 'webcam0', '-camera-front', 'webcam1') | Out-Null
-                for ($attempt = 0; $attempt -lt 90; $attempt++) {
-                    Start-Sleep -Seconds 2
-                    $connected = @(& $adb devices | Select-Object -Skip 1 | Where-Object { $_ -match '^\S+\s+device$' })
-                    if ($connected.Count) { break }
+    $emulator = Join-Path $sdk 'emulator/emulator.exe'
+    $avd = $null
+    $runningEmulators = @($connected | Where-Object { $_ -match '^emulator-\d+\s' })
+    if ($RestartEmulator -and $runningEmulators.Count -gt 1) {
+        throw 'Close the extra emulators before using -RestartEmulator.'
+    }
+    if ($RestartEmulator -and $runningEmulators.Count -eq 1 -and !(Test-Path $emulator)) {
+        throw 'Install Android Emulator in Android Studio before restarting the running emulator.'
+    }
+    if ($RestartEmulator -and $runningEmulators.Count -eq 1) {
+        $serial = ($runningEmulators[0] -split '\s+')[0]
+        $avd = & $adb -s $serial emu avd name | Where-Object { $_.Trim() -and $_.Trim() -ne 'OK' } | Select-Object -First 1
+        if ($LASTEXITCODE -ne 0 -or !$avd) { throw 'Could not identify the running emulator AVD.' }
+        $avd = $avd.Trim()
+        & $adb -s $serial emu kill | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw 'Could not shut down the emulator.' }
+        for ($attempt = 0; $attempt -lt 30; $attempt++) {
+            if (!(& $adb devices | Where-Object { $_ -match "^$serial\s" })) { break }
+            Start-Sleep -Seconds 1
+        }
+        if (& $adb devices | Where-Object { $_ -match "^$serial\s" }) { throw 'The emulator did not shut down.' }
+    }
+    if (($avd -or !$connected.Count) -and (Test-Path $emulator)) {
+        if (!$avd) { $avd = & $emulator -list-avds | Where-Object { $_.Trim() } | Select-Object -First 1 }
+        if ($avd) {
+            $previousErrorAction = $ErrorActionPreference
+            try {
+                $ErrorActionPreference = 'Continue'
+                $cameraLines = @(& $emulator -avd $avd -webcam-list 2>&1 | ForEach-Object { [string]$_ })
+            } finally {
+                $ErrorActionPreference = $previousErrorAction
+            }
+            $windowsCameras = @()
+            if (Get-Command Get-PnpDevice -ErrorAction SilentlyContinue) {
+                $windowsCameras = @(Get-PnpDevice -PresentOnly -ErrorAction SilentlyContinue | Where-Object {
+                    $_.Class -in @('Camera', 'Image') -or $_.FriendlyName -match 'iriun'
+                })
+            }
+            $camera = Select-EmulatorCamera -Listing $cameraLines -WindowsCameras $windowsCameras -Override $CameraOverride
+            $arguments = @('-avd', ('"' + $avd + '"'), '-no-snapshot-load')
+            if ($camera) {
+                Write-Host "Rear camera: $($camera.Id) ($($camera.Description))" -ForegroundColor Green
+                $arguments += @('-camera-back', $camera.Id, '-camera-front', 'none')
+            } else {
+                Write-Host 'No usable host webcam was reported. Check Windows camera access, then rerun with -RestartEmulator. You can choose an image in the app.' -ForegroundColor Yellow
+                $arguments += @('-camera-back', 'none', '-camera-front', 'none')
+            }
+            Write-Host "Starting Android emulator '$avd'..."
+            $emulatorProcess = Start-Process -FilePath $emulator -ArgumentList $arguments -PassThru
+            $connected = @()
+            for ($attempt = 0; $attempt -lt 90; $attempt++) {
+                if ($emulatorProcess.HasExited) { break }
+                $connected = @(& $adb devices | Select-Object -Skip 1 | Where-Object { $_ -match '^emulator-\d+\s+device$' })
+                if ($connected.Count) {
+                    $serial = ($connected[0] -split '\s+')[0]
+                    if ((& $adb -s $serial shell getprop sys.boot_completed) -eq '1') { break }
                 }
+                Start-Sleep -Seconds 2
             }
         }
+    } elseif ($runningEmulators.Count) {
+        Write-Host 'Reusing the running emulator. Run run-app.cmd -RestartEmulator to apply webcam selection.' -ForegroundColor Yellow
     }
     if ($connected.Count) { $deviceSerial = ($connected[0] -split '\s+')[0] }
 }

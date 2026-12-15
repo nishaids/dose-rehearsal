@@ -2,13 +2,17 @@ import * as Speech from 'expo-speech';
 import type { Lang } from './i18n';
 import { doseLabel, type Med } from './api';
 
-const locales: Record<Lang, string> = { en: 'en-IN', ta: 'ta-IN', hi: 'hi-IN' };
+export const locales: Record<Lang, string> = { en: 'en-IN', ta: 'ta-IN', hi: 'hi-IN' };
 
-export function speak(text: string, lang: Lang) {
-  try {
-    Speech.stop();
-    Speech.speak(text, { language: locales[lang], rate: 0.85 });
-  } catch { /* device speech is optional */ }
+export async function stopSpeaking() {
+  try { await Speech.stop(); } catch { /* device speech is optional */ }
+}
+
+export function speak(text: string, lang: Lang, rate = 0.85) {
+  void stopSpeaking().then(() => {
+    try { Speech.speak(text, { language: locales[lang], rate }); }
+    catch { /* device speech is optional */ }
+  });
 }
 
 export const scanSpeech: Record<Lang, { green: string; red: string; amber: string }> = {

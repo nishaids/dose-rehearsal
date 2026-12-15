@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Image, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
-import { CameraView, useCameraPermissions } from 'expo-camera';
+import { CameraView } from 'expo-camera';
+import { usePhotoCamera } from '../photoCamera';
 import { keepLocalCopy, pick } from '@react-native-documents/picker';
 import { C, serif } from '../theme';
 import { Btn, Card, Empty, Field, Note, Pill, Row, Screen, Section, Text } from '../ui';
@@ -78,7 +79,7 @@ export function AddRxScreen({ ctx }: { ctx: Ctx }) {
         <Text style={sx.rowTitle}>How would you like to add it?</Text>
         <Row>
           <Btn label="Upload a file" icon="▣" variant="primary" style={{ flex: 1 }} disabled={busy || !confirmed} onPress={() => { void chooseFile(); }} />
-          <Btn label="Capture prescription" icon="◎" style={{ flex: 1 }} onPress={() => ctx.go('capture')} />
+          <Btn label="Capture prescription" icon="◎" style={{ flex: 1 }} disabled={busy || !confirmed} onPress={() => ctx.go('capture')} />
         </Row>
       </Card>
       <Card>
@@ -114,21 +115,18 @@ export function AddRxScreen({ ctx }: { ctx: Ctx }) {
 }
 
 export function CaptureScreen({ ctx }: { ctx: Ctx }) {
-  const [permission, requestPermission] = useCameraPermissions();
-  const cameraRef = useRef<CameraView>(null);
+  const camera = usePhotoCamera(true);
+  const { permission, granted, ready, error: cameraError, allow } = camera;
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
-  const [ready, setReady] = useState(false);
-  const [mountError, setMountError] = useState('');
   const asked = useRef(false);
-  const granted = !!permission?.granted;
 
   useEffect(() => {
     if (permission && !permission.granted && permission.canAskAgain && !asked.current) {
       asked.current = true;
-      void requestPermission();
+      void allow();
     }
-  }, [permission, requestPermission]);
+  }, [permission, allow]);
 
   const send = async (file: LocalFile) => {
     setBusy(true); setProblem('');
@@ -137,20 +135,18 @@ export function CaptureScreen({ ctx }: { ctx: Ctx }) {
     finally { setBusy(false); }
   };
   const shoot = async () => {
-    if (!cameraRef.current || !ready) { setProblem('The camera is still starting. Wait a moment and try again.'); return; }
     try {
       setProblem('');
-      const photo = await cameraRef.current.takePictureAsync({ quality: 0.85 });
-      if (!photo?.uri) { setProblem('The camera did not return a photo. Check that the emulator uses a host webcam and try again.'); return; }
-      await send({ uri: photo.uri, name: 'prescription.jpg', type: 'image/jpeg' });
+      const uri = await camera.takePhoto(0.85);
+      if (uri) await send({ uri, name: 'prescription.jpg', type: 'image/jpeg' });
     } catch (error: any) { setProblem(error?.message ?? 'Could not take the photo'); }
   };
   const fromFiles = async () => {
     try { const file = await pickLocal(); if (file) await send(file); }
     catch (error: any) { setProblem(error?.message ?? 'Could not open the file'); }
   };
-  const canShoot = granted && ready && !busy;
-  const error = problem || mountError;
+  const canShoot = granted && ready && !busy && !camera.capturing;
+  const error = problem || cameraError;
 
   return (
     <View style={{ flex: 1, backgroundColor: C.dark }}>
@@ -167,11 +163,12 @@ export function CaptureScreen({ ctx }: { ctx: Ctx }) {
       <View style={cs.viewfinder}>
         {granted ? (
           <CameraView
-            ref={cameraRef}
+            key={camera.attempt}
+            ref={camera.ref}
             style={StyleSheet.absoluteFill}
             facing="back"
-            onCameraReady={() => { setMountError(''); setReady(true); }}
-            onMountError={(event: any) => { setReady(false); setMountError(event?.message ?? 'The camera could not start. Check the emulator camera source.'); }}
+            onCameraReady={camera.onReady}
+            onMountError={camera.onError}
           />
         ) : (
           <View style={cs.permissionBox}>
@@ -187,7 +184,7 @@ export function CaptureScreen({ ctx }: { ctx: Ctx }) {
               </View>
             </View>
             <Text style={cs.permissionTxt}>The camera needs your permission to capture the prescription.</Text>
-            <Btn label="Allow camera" variant="primary" onPress={() => { void requestPermission(); }} />
+            <Btn label="Allow camera" variant="primary" onPress={() => { void allow(); }} />
           </View>
         )}
         <View pointerEvents="none" style={[cs.corner, { top: 16, left: 16, borderTopWidth: 4, borderLeftWidth: 4, borderTopLeftRadius: 12 }]} />
@@ -195,11 +192,12 @@ export function CaptureScreen({ ctx }: { ctx: Ctx }) {
         <View pointerEvents="none" style={[cs.corner, { bottom: 16, left: 16, borderBottomWidth: 4, borderLeftWidth: 4, borderBottomLeftRadius: 12 }]} />
         <View pointerEvents="none" style={[cs.corner, { bottom: 16, right: 16, borderBottomWidth: 4, borderRightWidth: 4, borderBottomRightRadius: 12 }]} />
         {granted && ready && !busy ? <View pointerEvents="none" style={cs.scanLine} /> : null}
-        {granted && !ready && !mountError ? <View pointerEvents="none" style={cs.overlay}><Text style={cs.overlayTxt}>Starting camera…</Text></View> : null}
+        {granted && !ready && !cameraError ? <View pointerEvents="none" style={cs.overlay}><Text style={cs.overlayTxt}>Starting camera…</Text></View> : null}
         {busy ? <View pointerEvents="none" style={cs.overlay}><Text style={cs.overlayTxt}>Uploading the photo…</Text></View> : null}
       </View>
 
       {error ? <Text style={cs.problem}>{error}</Text> : null}
+      {granted && cameraError ? <Btn label="Retry preview" onPress={camera.retry} /> : null}
       <TouchableOpacity accessibilityRole="button" accessibilityLabel="Capture prescription" disabled={!canShoot} onPress={() => { void shoot(); }} style={[cs.capture, !canShoot && { opacity: 0.5 }]}>
         <Text style={cs.captureIcon}>◉</Text>
         <Text style={cs.captureTxt}>{busy ? 'Uploading…' : 'Capture prescription'}</Text>
@@ -600,8 +598,7 @@ export function MatchedScreen({ ctx }: { ctx: Ctx }) {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
   const [cameraOn, setCameraOn] = useState(false);
-  const cameraRef = useRef<CameraView>(null);
-  const [permission, requestPermission] = useCameraPermissions();
+  const camera = usePhotoCamera(cameraOn);
   useEffect(() => { setResult(dose?.scan ?? null); setQuantity(String(dose?.medicine.dose_quantity ?? 1)); }, [dose?.id]);
 
   if (!dose) return <Screen kicker="20 / 44 · MEDICINE SCANNER · PACKAGE MATCHED" title="Scan a package" onBack={ctx.back}><Empty icon="◎" title="No dose selected" /><Btn label="Choose a medicine to scan" variant="primary" onPress={() => ctx.go('scan-all')} /></Screen>;
@@ -629,17 +626,14 @@ export function MatchedScreen({ ctx }: { ctx: Ctx }) {
   };
   const shootScan = async () => {
     try {
-      const shot = await cameraRef.current?.takePictureAsync({ quality: 0.8 });
-      if (!shot?.uri) { setProblem('The camera did not return a photo. Try again.'); return; }
-      await submitScan({ uri: shot.uri, name: 'package.jpg', type: 'image/jpeg' });
+      const uri = await camera.takePhoto(0.8);
+      if (uri) await submitScan({ uri, name: 'package.jpg', type: 'image/jpeg' });
     } catch (error: any) { setProblem(error?.message ?? 'Could not take the photo'); }
   };
   const openCamera = async () => {
-    if (!permission?.granted) {
-      const next = await requestPermission();
-      if (!next.granted) { setProblem('Camera permission is needed. Choose a photo from files instead.'); return; }
-    }
-    setCameraOn(true);
+    setProblem('');
+    if (await camera.allow()) setCameraOn(true);
+    else setProblem('Camera permission is needed. Enable it in Android Settings or choose a photo.');
   };
   const confirm = async () => {
     const amount = Number(quantity);
@@ -681,15 +675,17 @@ export function MatchedScreen({ ctx }: { ctx: Ctx }) {
           <Text style={{ flex: 1, fontSize: 12, color: C.muted }}>Allow the approved AI reader for this fictional photo (no real patient data).</Text>
         </TouchableOpacity>
         {cameraOn ? <View style={sx.scanBox}>
-          <CameraView ref={cameraRef} style={sx.scanCam} facing="back" />
+          <CameraView key={camera.attempt} ref={camera.ref} style={sx.scanCam} facing="back" onCameraReady={camera.onReady} onMountError={camera.onError} />
+          {camera.error ? <Note text={camera.error} /> : !camera.ready ? <Note text="Starting camera…" /> : null}
+          {camera.error ? <Btn label="Retry preview" onPress={camera.retry} /> : null}
           <Row>
-            <Btn label={busy ? 'Checking…' : 'Capture package'} icon="◎" variant="primary" style={{ flex: 1 }} disabled={busy} onPress={() => { void shootScan(); }} />
+            <Btn label={busy ? 'Checking…' : 'Capture package'} icon="◎" variant="primary" style={{ flex: 1 }} disabled={busy || !camera.ready || camera.capturing} onPress={() => { void shootScan(); }} />
             <Btn label="Close camera" style={{ flex: 1 }} onPress={() => setCameraOn(false)} />
           </Row>
           <Text style={sx.tiny}>Hold one package inside the frame. Keep the printed name and strength clear.</Text>
         </View> : null}
         <Row>
-          <Btn label={busy ? 'Checking…' : result ? 'Scan again' : 'Open camera'} icon="◎" variant="primary" style={{ flex: 1 }} disabled={busy || dose.status === 'taken'} onPress={() => { void openCamera(); }} />
+          <Btn label={busy ? 'Checking…' : result ? 'Scan again' : 'Open camera'} icon="◎" variant="primary" style={{ flex: 1 }} disabled={busy || cameraOn || dose.status === 'taken'} onPress={() => { void openCamera(); }} />
           <Btn label="Choose photo" style={{ flex: 1 }} disabled={busy || dose.status === 'taken'} onPress={() => { void chooseScanPhoto(); }} />
         </Row>
         {!dose.can_scan && ['pending', 'matched', 'needs_review', 'mismatch'].includes(dose.status) ? <Note text={`Scanning opens 30 minutes before the dose time (${timeLabel(dose.due - 1800, zone)}).`} /> : null}

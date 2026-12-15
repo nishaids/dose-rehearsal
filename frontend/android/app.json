@@ -12,12 +12,17 @@
       "usesCleartextTraffic": true,
       "permissions": [
         "android.permission.INTERNET",
+        "android.permission.CAMERA",
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.RECORD_AUDIO"
       ]
     },
     "plugins": [
       "expo-dev-client",
+      [
+        "expo-speech-recognition",
+        { "microphonePermission": "Use the microphone when you choose to give an on-device voice command." }
+      ],
       [
         "@react-native-google-signin/google-signin",
         { "iosUrlScheme": "com.googleusercontent.apps.dose-rehearsal-android-only" }
