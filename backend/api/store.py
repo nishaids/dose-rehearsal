@@ -1,4 +1,4 @@
-import hashlib, hmac, json, os, secrets, sqlite3, time, uuid
+import hashlib, json, os, sqlite3, time, uuid
 from pathlib import Path
 from contextlib import contextmanager
 from cryptography.hazmat.primitives import serialization
@@ -45,10 +45,6 @@ def public():
     )
 
 
-def passwd(p, s):
-    return hashlib.scrypt(p.encode(), salt=bytes.fromhex(s), n=16384, r=8, p=1).hex()
-
-
 @contextmanager
 def db(write=False):
     c = sqlite3.connect(HOME / "clinic.db", timeout=10)
@@ -76,22 +72,8 @@ def setup():
         )
     with db(True) as c:
         c.executescript((ROOT / "backend/api/001.sql").read_text())
-        if c.execute("select count(*) from users").fetchone()[0]:
+        if c.execute("select count(*) from cases").fetchone()[0]:
             return
-        credentials = {}
-        for name, role, clinic in [
-            ("pharmacist", "staff", "counter"),
-            ("presenter", "presenter", "counter"),
-            ("second", "staff", "annex"),
-        ]:
-            password = secrets.token_urlsafe(12)
-            salt = secrets.token_hex(16)
-            c.execute(
-                "insert into users values(?,?,?,?,?)",
-                (name, role, clinic, salt, passwd(password, salt)),
-            )
-            credentials[name] = password
-        (HOME / "demo-logins.json").write_bytes(canon(credentials))
         d = Draft(
             doctor="Pack B, evening after food.",
             pharmacist="Stop old pack. Use new pack.",

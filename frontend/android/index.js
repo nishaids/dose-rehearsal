@@ -2,11 +2,10 @@
  * @format
  */
 
-import { AppRegistry } from 'react-native';
+import { registerRootComponent } from 'expo';
 import notifee, { EventType } from '@notifee/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import App from './App';
-import { name as appName } from './app.json';
 import { loadActive } from './src/storage';
 import { scheduleReminder } from './src/reminders';
 
@@ -18,4 +17,4 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
   }
 });
 
-AppRegistry.registerComponent(appName, () => App);
+registerRootComponent(App);

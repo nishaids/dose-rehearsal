@@ -1,20 +1,24 @@
 import io, json, os, secrets, time, uuid, wave
 from datetime import date
+from pathlib import Path
 from typing import Literal
 from fastapi import FastAPI, Request, Response, Depends, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import Field
-from . import store as s, voice
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+from . import store as s, voice, identity
 from .domain import Draft, Strict, Attempt, check, score
 from .bundle import issue, export, media_for, binding, PROMPTS
 
 s.setup()
 app = FastAPI(title="Dose Rehearsal · fictional counter", docs_url=None, redoc_url=None)
-app.add_middleware(
-    TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"]
-)
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=[x.strip() for x in os.getenv(
+    "DOSE_ALLOWED_HOSTS", "127.0.0.1,localhost,testserver,10.0.2.2"
+).split(",") if x.strip()])
 
 
 @app.middleware("http")
@@ -36,52 +40,62 @@ async def guard(request, call_next):
 
 
 class Login(Strict):
-    name: str = Field(max_length=80)
+    email: str = Field(max_length=254)
     password: str = Field(max_length=200)
 
 
 def actor(request: Request):
-    with s.db() as c:
-        r = c.execute(
-            "select users.* from sessions join users on users.name=sessions.user where token=? and expires>?",
-            (s.sha(request.cookies.get("dose", "").encode()), time.time()),
-        ).fetchone()
-    if not r:
-        raise HTTPException(401, "Sign in at the counter")
-    return dict(r)
+    user = identity.session(request.cookies.get("dose", ""), "admin")
+    return {**user, "name": user["email"], "role": "admin"}
 
 
 def staff(u=Depends(actor)):
-    if u["role"] != "staff":
-        raise HTTPException(403, "Pharmacist access required")
+    if u["role"] != "admin":
+        raise HTTPException(403, "Administrator access required")
     return u
 
 
-@app.post("/api/login")
+@app.post("/api/admin/login")
 def login(p: Login, response: Response):
-    with s.db(True) as c:
-        u = c.execute("select * from users where name=?", (p.name,)).fetchone()
-        if not u or not secrets.compare_digest(
-            u["hash"], s.passwd(p.password, u["salt"])
-        ):
-            raise HTTPException(401, "Check the local credentials")
-        t = secrets.token_urlsafe(32)
-        c.execute(
-            "insert into sessions values(?,?,?)",
-            (s.sha(t.encode()), p.name, time.time() + 8 * 3600),
-        )
-    response.set_cookie("dose", t, httponly=True, samesite="strict", max_age=28800)
-    return {"role": u["role"]}
+    u = identity.admin_login(p.email, p.password)
+    t = identity.create_session(u["_id"], "admin")
+    response.set_cookie("dose", t, httponly=True, secure=os.getenv("COOKIE_SECURE", "0") == "1",
+                        samesite="strict", max_age=28800)
+    return {"role": "admin"}
 
 
 @app.post("/api/logout")
 def logout(request: Request, response: Response):
-    with s.db(True) as c:
-        c.execute(
-            "delete from sessions where token=?",
-            (s.sha(request.cookies.get("dose", "").encode()),),
-        )
+    identity.revoke(request.cookies.get("dose", ""))
     response.delete_cookie("dose")
+    return {"ok": True}
+
+
+class GoogleLogin(Strict):
+    id_token: str = Field(min_length=20, max_length=10000)
+
+
+@app.post("/api/mobile/oauth/google")
+def mobile_google_login(p: GoogleLogin):
+    user, token = identity.google_login(p.id_token)
+    return {"accessToken": token, "tokenType": "Bearer", "user": {
+        "id": str(user["_id"]), "email": user["email"], "name": user.get("name", ""),
+        "picture": user.get("picture"), "role": "user"}}
+
+
+@app.get("/api/mobile/me")
+def mobile_me(request: Request):
+    auth = request.headers.get("authorization", "")
+    token = auth[7:] if auth.lower().startswith("bearer ") else ""
+    user = identity.session(token, "mobile")
+    return {"id": str(user["_id"]), "email": user["email"], "name": user.get("name", ""),
+            "picture": user.get("picture"), "role": "user"}
+
+
+@app.post("/api/mobile/logout")
+def mobile_logout(request: Request):
+    auth = request.headers.get("authorization", "")
+    identity.revoke(auth[7:] if auth.lower().startswith("bearer ") else "")
     return {"ok": True}
 
 
@@ -102,7 +116,7 @@ def me(u=Depends(actor)):
         cid = c.execute(
             "select id from cases where clinic=?", (u["clinic"],)
         ).fetchone()[0]
-    return {"name": u["name"], "role": u["role"], "caseId": cid}
+    return {"name": u["name"], "email": u["email"], "role": "admin", "caseId": cid}
 
 
 @app.get("/api/cases/{cid}")

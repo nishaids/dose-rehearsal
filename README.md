@@ -9,7 +9,7 @@ A fictional discharge-counter exercise for an adult named Meena. One daily repla
 ```text
 frontend/
   web/                 React + TypeScript + Vite workstation
-  android/             React Native app and Android host project
+  android/             Expo React Native app and Android development build
 backend/api/            FastAPI service, domain rules, storage, and API tests
 document_processing/    Local Tesseract OCR helper for printed fixtures
 ml/                     Extraction datasets, inference, and evaluation
@@ -19,36 +19,61 @@ scripts/                 Setup, launch, build, and demo workflows
 docs/                    Design, verification, and provider notes
 ```
 
-The Android patient UI is React Native with native Android modules for document access, notifications, crypto, local files, and audio. OCR remains local through Tesseract, and the existing ML datasets and evaluation remain under `ml/`.
+The Android patient app uses Expo SDK 58 with a React Native development build. Its document picker, Google sign-in, notifications, local files, and audio use native modules, so run it with the Expo development client rather than Expo Go. OCR remains local through Tesseract, and the existing ML datasets and evaluation remain under `ml/`.
 
-## Start on this Windows laptop
+## Run the web and Android apps on Windows
 
-Use PowerShell 7 from the project root. The workstation uses Python 3.10+, Node 22.11+, and Microsoft Edge. Android builds require JDK 17, Android SDK Platform 37, Android build tools 37, and the NDK version pinned by the React Native Gradle template. The backend binds to loopback only. Stop a foreground server with Ctrl+C. If the URL already opens, use that running instance.
+### Authentication and MongoDB
+
+The web counter dashboard accepts only administrator email/password accounts. Set `DOSE_ADMIN_EMAIL` and `DOSE_ADMIN_PASSWORD` in a local `.env` file (copy `.env.example`) to provision the first admin; its password is stored as a scrypt hash. Android uses Google OAuth; the app sends the Google ID token to FastAPI, which verifies it and creates the user account on first sign-in. MongoDB stores admin and mobile profiles, hashed sessions, and auth events in the `dose_rehearsal` database. Open that database in MongoDB Compass to inspect them. Raw OAuth tokens and passwords are not stored.
+
+Create a Google OAuth Web client ID in Google Cloud and set it as `GOOGLE_OAUTH_WEB_CLIENT_ID` in `.env` and `GOOGLE_WEB_CLIENT_ID` in `frontend/android/src/authConfig.ts`. The Android OAuth client also needs app package `org.techphantoms.dose` and the signing SHA-1 fingerprint registered with Google. `API_BASE_URL` in that same file defaults to the Android emulator host. For a physical phone, set `DOSE_API_HOST=0.0.0.0`, add the laptop's LAN IP to `DOSE_ALLOWED_HOSTS`, set `API_BASE_URL` to that LAN IP, and allow port 8766 through the firewall. MongoDB must be running locally or `MONGODB_URI` must point to your MongoDB deployment.
+
+Use PowerShell 7 from the project root. The web workstation needs Python 3.10 or 3.11, Node 22.11+, and Microsoft Edge. Expo SDK 58 needs Node 22.13+ or 24.3+. Android development additionally needs JDK 17, Android SDK Platform 37, Android build tools 37, the pinned NDK, and a running emulator or USB-debugging phone.
+
+### One-time setup
+
+Start MongoDB locally or use a MongoDB connection URI. Copy the sample environment file, then enter your admin credentials and Google OAuth Web client ID. Put the same Google Web client ID in `frontend/android/src/authConfig.ts` as `GOOGLE_WEB_CLIENT_ID`. Register an Android OAuth client for package `org.techphantoms.dose` and the app's signing SHA-1. Keep `.env` private and do not commit it.
 
 ```powershell
 Set-Location -LiteralPath 'D:\FSD\dose-rehearsal'
-.\scripts\start.ps1
-```
-
-Open [the walkthrough](http://127.0.0.1:8766/), [the direct rehearsal](http://127.0.0.1:8766/#rehearsal) or [the pharmacy counter](http://127.0.0.1:8766/#counter). Use a separate browser profile for presenting, or sign out before handing over. The presenter needs no login. A second clinic exists solely for access-isolation checks.
-
-For a fresh checkout, install the listed tools, then run the following. Setup requires package downloads. Runtime with existing dependencies and a built UI works offline. Setup creates a unique issuer, random demo credentials and a device PIN under .private on first use. Provisioning generates the Android app's issuer public key and PIN digest file. A different issuer requires its own rebuilt APK.
-
-The repository includes the fictional signed bundle used by the web preview. The original checkout also holds the matching APK, provider recordings and evidence under `artifacts/` and `.private/`. Links to those local files apply to that checkout. Fresh installations use their own issuer and require matching, reviewed audio before issuing plans.
-
-```powershell
-Set-Location -LiteralPath 'D:\FSD\dose-rehearsal'
+Copy-Item .env.example .env
+notepad .env
+notepad frontend/android/src/authConfig.ts
 .\scripts\setup.ps1
-.\scripts\build-android.ps1
+```
+
+### Run the web dashboard
+
+In a PowerShell window, start FastAPI and the built web app:
+
+```powershell
+Set-Location -LiteralPath 'D:\FSD\dose-rehearsal'
 .\scripts\start.ps1
 ```
 
-Read these files privately, away from the projected display. Use the pharmacist account to sign in and the device PIN at the phone’s gear icon.
+Open [the dashboard](http://127.0.0.1:8766/#counter) and sign in with `DOSE_ADMIN_EMAIL` and `DOSE_ADMIN_PASSWORD` from `.env`. The presenter walkthrough is at [the home page](http://127.0.0.1:8766/). Keep the server running while using Android.
+
+### Run the Android app
+
+Start an Android emulator from Android Studio or connect a phone with USB debugging. The recommended `run-app.cmd` launcher below selects JDK 17 and the complete Android SDK automatically. It builds an Expo development client; Expo Go cannot load this app's native modules.
+
+The combined launcher builds the debug app and starts it when a virtual or USB-connected device is available. Sign in on Android with Google; first sign-in registers the user. Import a signed `.dose` care plan from the plan/settings screen. The emulator API address is `http://10.0.2.2:8766`, configured in `src/authConfig.ts`. For a physical phone, set `DOSE_API_HOST=0.0.0.0`, add the laptop's LAN IP to `DOSE_ALLOWED_HOSTS`, set `API_BASE_URL` to that IP, and allow port 8766 through the firewall.
+
+To run each service in its own PowerShell window instead, keep FastAPI/web running with `scripts/start.ps1`, then from `frontend/android` run `npx expo start --dev-client` to start Metro. In another window, run `npx expo run:android` to build/install the native development client and open it on the connected emulator. After the first native build, `npx expo start --dev-client` is enough for JavaScript-only changes. Use the JDK 17 selected by `run-app.cmd` (or configure `JAVA_HOME` to JDK 17) before building Android.
+
+Run `scripts/setup.ps1` again after changing dependencies. It installs the Python and JavaScript packages, builds the web bundle, and generates the local Android signing key configuration. A fresh checkout uses its own issuer key and must use care plans signed by that key.
+
+### One-click launcher
+
+After one-time setup and OAuth configuration, double-click `run-app.cmd` in the project folder, or run it from PowerShell:
 
 ```powershell
-Get-Content -LiteralPath .\.private\demo-logins.json
-Get-Content -LiteralPath .\.private\device-pin.txt
+Set-Location -LiteralPath 'D:\FSD\dose-rehearsal'
+.\run-app.cmd
 ```
+
+The launcher selects JDK 17 and a complete Android SDK, starts the backend/web server and Expo development server, builds the Android development APK, and installs/opens it when an emulator or USB device is connected. If Android prompts for SDK license acceptance, review and accept the terms in the launcher window. It prints the service ports and URLs. The web UI and backend use port **8766**; Expo Metro uses **8081**; Android Debug Bridge uses **5037**. Open `http://127.0.0.1:8766/#counter` for the admin dashboard and `http://127.0.0.1:8766/` for the walkthrough. Logs are written to `.private/logs`. If no Android device or configured AVD is found, it still builds the APK and prints instructions to create or connect a device before rerunning.
 
 ### Voice and account setup
 
@@ -75,13 +100,13 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 & $adb push "$env:USERPROFILE\Downloads\Meena-r1.dose" '/sdcard/Download/Meena-r1.dose'
 ```
 
-5. Open Dose Rehearsal → gear → device PIN → **Import signed plan** → Downloads → the .dose file. Check the revision and select **Open patient view**. On the word-free home screen choose the pointing hand for practice or play for the guide. Choose both packs, one tablet and the evening. Corrective feedback lets the patient retry. The guide shows the approved pack only. Try airplane mode, close and reopen the app and tap play. Slow playback, larger pictures and the raised hand for assistance are available. The staff handoff records practice and help locally.
-6. Unlock staff view to inspect the first attempt and retry, select a supported practice date, opt into a separate caregiver session, configure reminders or manage an explicitly consented question. Recorded questions stay in app-private storage addressed by circle pack and revision. Retention is 1, 7 or 30 days checked on resume. **Return this summary** uses the Android file picker. Copy the JSON by USB to the laptop, then choose **Follow-up → Import a phone summary**. The workstation scores against that revision, deduplicates the session UUID and exports synthetic metrics. Treat summaries as staff-carried demo input. They are validated and rescored but have no device signature.
+5. Open Dose Rehearsal and sign in with Google. In plan/settings choose **Import signed plan** → Downloads → the .dose file. Check the revision and return to the patient view. On the word-free home screen choose the pointing hand for practice or play for the guide. Choose both packs, one tablet and the evening. Corrective feedback lets the patient retry. The guide shows the approved pack only. Try airplane mode, close and reopen the app and tap play. Slow playback, larger pictures and the raised hand for assistance are available. The app records practice and help locally.
+6. In plan/settings, inspect the first attempt and retry, select a supported practice date, opt into a separate caregiver session, configure reminders or manage an explicitly consented question. Recorded questions stay in app-private storage addressed by circle pack and revision. Retention is 1, 7 or 30 days checked on resume. **Return this summary** uses the Android file picker. Copy the JSON by USB to the laptop, then choose **Follow-up → Import a phone summary**. The workstation scores against that revision, deduplicates the session UUID and exports synthetic metrics. Treat summaries as staff-carried demo input. They are validated and rescored but have no device signature.
 7. The automated [engineering bundle](artifacts/engineering-fixture.dose) is for an isolated disposable app installation. Its test database uses the same case identifier and starts at revision 1. An unrelated revision 1 issued by the counter will conflict. Use a fresh test installation for each independent series or issue successive revisions from the same counter. Never substitute an automated review for human review.
 
 ## Reminders and recovery
 
-The Android client uses a generic private notification on the device's inexact alarm scheduler. Notifications need runtime permission and can be delayed or silenced by Android. Reminders use the plan clock and are suspended outside Asia/Kolkata. The React Native rewrite schedules a daily reminder and refreshes it when staff changes the reminder setting or plan.
+The Expo development client uses a generic private notification on the device's inexact alarm scheduler. Notifications need runtime permission and can be delayed or silenced by Android. Reminders use the plan clock and are suspended outside Asia/Kolkata. The app schedules a daily reminder and refreshes it when the reminder setting or plan changes.
 
 Asia/Kolkata is fixed. A different device time zone suspends reminders; no automatic conversion occurs. The React Native app verifies the signature, case, revision, and media hashes before saving the plan and media in app-private storage. It switches the active plan only after saving the new media. A disconnected phone learns of revisions only on import. Android may defer reminders or stop background work; reopen the app to reconcile the next reminder.
 
@@ -103,7 +128,7 @@ For the technical demonstration configure 18:30, issue and import, enable the pr
 .\.venv\Scripts\python.exe -m scripts.reset
 ```
 
-The suite runs backend tests, a real Edge journey, and Android Gradle assembly. The staff test uses an isolated database. After a workstation change, run `npm.cmd run build --prefix frontend/web`. The Android build provisions the matching issuer key before packaging. The React Native Android rewrite has been assembled but still needs verification on a device or emulator.
+The suite runs backend tests, a real Edge journey, and Android Gradle assembly. The staff test uses an isolated database. After a workstation change, run `npm.cmd run build --prefix frontend/web`. The Android build provisions the matching issuer key before packaging. The Expo Android development build bundles successfully; it still needs verification on a device or emulator.
 
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.emulator_journey

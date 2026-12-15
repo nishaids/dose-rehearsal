@@ -1,4 +1,32 @@
 {
-  "name": "DoseRehearsal",
-  "displayName": "DoseRehearsal"
+  "expo": {
+    "name": "Dose Rehearsal",
+    "slug": "dose-rehearsal",
+    "scheme": "dose-rehearsal",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "newArchEnabled": true,
+    "android": {
+      "package": "org.techphantoms.dose",
+      "allowBackup": false,
+      "usesCleartextTraffic": true,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "plugins": [
+      "expo-dev-client",
+      [
+        "@react-native-google-signin/google-signin",
+        { "iosUrlScheme": "com.googleusercontent.apps.dose-rehearsal-android-only" }
+      ],
+      [
+        "react-native-nitro-sound",
+        { "microphonePermissionText": "Dose Rehearsal uses the microphone when you choose to record a question for your care team." }
+      ],
+      "./plugins/withDoseNotificationIcon"
+    ]
+  }
 }

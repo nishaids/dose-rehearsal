@@ -1,20 +1,21 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { BackHandler, Image, PermissionsAndroid, Platform, ScrollView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import RNFS from 'react-native-fs';
 import Sound from 'react-native-sound';
 import Recorder from 'react-native-nitro-sound';
 import notifee, { EventType } from '@notifee/react-native';
 import { keepLocalCopy, pick, saveDocuments } from '@react-native-documents/picker';
 import { Buffer } from 'buffer';
-import { CASE_ID, hashHex, isEligible, score, verifyBundle } from './src/plan';
+import { CASE_ID, isEligible, score, verifyBundle } from './src/plan';
 import { imagePath, installPlan, loadActive, loadSessions, readMedia, saveSession, type Installed } from './src/storage';
 import { scheduleReminder } from './src/reminders';
-import { unlockSha256 } from './src/trust.generated';
+import { API_BASE_URL, GOOGLE_WEB_CLIENT_ID } from './src/authConfig';
 
 Sound.setCategory('Playback');
 
-type Screen = 'home' | 'pack' | 'amount' | 'time' | 'feedback' | 'guide' | 'help' | 'hand' | 'unlock' | 'staff';
+type Screen = 'home' | 'pack' | 'amount' | 'time' | 'feedback' | 'guide' | 'help' | 'hand' | 'staff';
 type Session = { id: string; caseId: string; revision: number; practiceDate: string; role: 'patient' | 'caregiver'; consent: boolean; attempts: any[]; help: string[]; reopened24h: boolean };
 const COLORS = { ink: '#183e33', paper: '#f6f3e9', sage: '#e5e8d9', white: '#fffefa', gold: '#e6c875', muted: '#6b7568', red: '#a4453c' };
 const labels: Record<string, string> = { extra_old_pack: 'Both packs were selected. Use only the current pack.', wrong_pack: 'That is the old pack. Choose the current pack.', wrong_amount: 'The tablet count does not match the plan.', wrong_time: 'Check whether the plan says morning or evening.', unsure: 'It is okay to ask the care team.', skip: 'The guide is ready when you are.' };
@@ -28,7 +29,8 @@ export default function App() {
   const [issues, setIssues] = useState<string[]>([]);
   const [session, setSession] = useState<Session | null>(null);
   const [sessions, setSessions] = useState<any[]>([]);
-  const [pin, setPin] = useState('');
+  const [authToken, setAuthToken] = useState<string | null>(null);
+  const [authBusy, setAuthBusy] = useState(false);
   const [practiceDate, setPracticeDate] = useState(new Date().toISOString().slice(0, 10));
   const [large, setLarge] = useState(false);
   const [slow, setSlow] = useState(false);
@@ -60,9 +62,23 @@ export default function App() {
 
   useEffect(() => { refresh().catch((e) => setMessage(String(e))); }, [refresh]);
   useEffect(() => {
+    GoogleSignin.configure({ webClientId: GOOGLE_WEB_CLIENT_ID });
+    AsyncStorage.getItem('dose.authToken').then(async (token) => {
+      if (!token) return setAuthToken(null);
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/mobile/me`, { headers: { Authorization: `Bearer ${token}` } });
+        if (!response.ok) throw new Error('Session expired');
+        setAuthToken(token);
+      } catch {
+        await AsyncStorage.multiRemove(['dose.authToken', 'dose.authUser']);
+        setAuthToken(null);
+      }
+    }).catch(() => setAuthToken(null));
+  }, []);
+  useEffect(() => {
     const listener = BackHandler.addEventListener('hardwareBackPress', () => {
       if (screen === 'home') return false;
-      setScreen(screen === 'time' ? 'amount' : screen === 'amount' ? 'pack' : screen === 'staff' || screen === 'unlock' ? 'home' : 'home');
+      setScreen(screen === 'time' ? 'amount' : screen === 'amount' ? 'pack' : 'home');
       return true;
     });
     return () => listener.remove();
@@ -75,6 +91,36 @@ export default function App() {
   }, [questionDays]);
 
   const active = !!installed && isEligible(installed.plan, practiceDate);
+  const signInGoogle = async () => {
+    setAuthBusy(true); setMessage('');
+    try {
+      if (!GOOGLE_WEB_CLIENT_ID) throw new Error('Google sign-in needs a Web OAuth client ID in src/authConfig.ts');
+      await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+      const result = await GoogleSignin.signIn();
+      const idToken = result.type === 'success' ? result.data.idToken : null;
+      if (!idToken) throw new Error('Google did not return an ID token');
+      const response = await fetch(`${API_BASE_URL}/api/mobile/oauth/google`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-dose-action': 'local' },
+        body: JSON.stringify({ id_token: idToken }),
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.detail ?? 'Sign-in failed');
+      await AsyncStorage.setItem('dose.authToken', payload.accessToken);
+      await AsyncStorage.setItem('dose.authUser', JSON.stringify(payload.user));
+      setAuthToken(payload.accessToken);
+    } catch (e: any) { setMessage(e?.message ?? 'Google sign-in failed'); }
+    finally { setAuthBusy(false); }
+  };
+  const signOut = async () => {
+    try {
+      if (authToken) await fetch(`${API_BASE_URL}/api/mobile/logout`, {
+        method: 'POST', headers: { 'x-dose-action': 'local', Authorization: `Bearer ${authToken}` },
+      });
+      await GoogleSignin.signOut().catch(() => undefined);
+      await AsyncStorage.multiRemove(['dose.authToken', 'dose.authUser']);
+      setAuthToken(null); setScreen('home');
+    } catch (e: any) { setMessage(e?.message ?? 'Could not sign out'); }
+  };
   const cue = useCallback(async (name: string) => {
     if (!installed) return;
     try {
@@ -146,21 +192,6 @@ export default function App() {
     }
   }, [refresh]);
 
-  const unlock = async () => {
-    if (Date.now() < Number(await AsyncStorage.getItem('dose.lockUntil') ?? 0)) { setMessage('Please wait before trying again'); return; }
-    const digest = hashHex(Buffer.from(pin.trim(), 'utf8'));
-    setPin('');
-    if (unlockSha256 && digest === unlockSha256) {
-      await AsyncStorage.removeItem('dose.failed');
-      setMessage(''); setScreen('staff');
-    } else {
-      const count = Number(await AsyncStorage.getItem('dose.failed') ?? 0) + 1;
-      await AsyncStorage.setItem('dose.failed', String(count));
-      if (count % 5 === 0) await AsyncStorage.setItem('dose.lockUntil', String(Date.now() + 30000));
-      setMessage('Check the device PIN');
-    }
-  };
-
   const exportSummary = async (item: Session) => {
     try {
       const path = `${RNFS.CachesDirectoryPath}/practice-${item.id}.json`;
@@ -223,18 +254,25 @@ export default function App() {
     go('hand');
   };
 
+  if (!authToken) return <View style={styles.app}><StatusBar barStyle="dark-content" /><View style={styles.center}>
+    <Text style={styles.brand}>DOSE REHEARSAL</Text><Text style={styles.title}>Sign in to continue</Text>
+    <Text style={styles.body}>Use your Google account to create or access your patient account.</Text>
+    {message ? <Text accessibilityRole="alert" style={styles.message}>{message}</Text> : null}
+    <Action title={authBusy ? 'Signing in…' : 'Continue with Google'} label="Continue with Google" onPress={() => { if (!authBusy) void signInGoogle(); }} />
+  </View></View>;
+
   return <View style={styles.app}>
     <StatusBar barStyle="dark-content" />
     <ScrollView contentContainerStyle={styles.page}>
       <View style={styles.topbar}>
         <Action title="←" label="Back" small onPress={() => setScreen(screen === 'time' ? 'amount' : screen === 'amount' ? 'pack' : 'home')} />
         <Text style={styles.brand}>DOSE REHEARSAL</Text>
-        <Action title="⚙" label="Staff" small onPress={() => { setMessage(''); setScreen('unlock'); }} />
+        <View style={styles.row}><Action title="⚙" label="Plan and settings" small onPress={() => { setMessage(''); setScreen('staff'); }} /><Action title="Sign out" label="Sign out" small onPress={() => { void signOut(); }} /></View>
       </View>
       {message ? <Text accessibilityRole="alert" style={styles.message}>{message}</Text> : null}
-      {!active && screen !== 'unlock' && screen !== 'staff' ? <View style={styles.center}>
-        <Text style={styles.title}>A guide is waiting</Text><Text style={styles.body}>Ask the care team to import the signed plan before practice.</Text>
-        <Action title="Open staff handoff" label="Open staff handoff" onPress={() => setScreen('unlock')} />
+      {!active && screen !== 'staff' ? <View style={styles.center}>
+        <Text style={styles.title}>A guide is waiting</Text><Text style={styles.body}>Import the signed plan from your care team before practice.</Text>
+        <Action title="Import care plan" label="Import care plan" onPress={() => setScreen('staff')} />
       </View> : null}
       {active && screen === 'home' && <View style={styles.center}>
         <Text style={styles.title}>Meena’s medicine</Text>
@@ -272,13 +310,8 @@ export default function App() {
       {active && screen === 'help' && <View style={styles.center}>
         <Text style={styles.title}>Ask for help</Text>{['unsure', 'old_plan', 'missing_pack', 'cost', 'staff'].map((x, i) => <Action key={x} title={['?', '↶', '□', '♧', '✋'][i]} label={['I am not sure', 'I have the old plan', 'I cannot find the pack', 'I need help with cost', 'Call the care team'][i]} onPress={() => recordHelp(x)} />)}
       </View>}
-      {active && screen === 'hand' && <View style={styles.center}><Text style={styles.title}>Show this phone to the care team</Text><Text style={styles.body}>Your question stays on this phone until staff returns to this screen.</Text><Action title="Staff handoff" label="Staff handoff" onPress={() => setScreen('unlock')} /></View>}
-      {screen === 'unlock' && <View style={styles.center}>
-        <Text style={styles.title}>Pharmacist unlock</Text><TextInput value={pin} onChangeText={setPin} style={styles.input} keyboardType="number-pad" secureTextEntry placeholder="Device PIN" accessibilityLabel="Device PIN" />
-        <Action title="Unlock" label="Unlock" onPress={unlock} /><Action title="Cancel" label="Cancel" small onPress={() => { setPin(''); setScreen('home'); }} />
-      </View>}
       {screen === 'staff' && <View>
-        <Text style={styles.title}>Counter handoff</Text><Text style={styles.body}>Installed revision {installed?.plan.revision ?? '—'} · {installed?.plan.status ?? 'Awaiting file'}</Text>
+        <Text style={styles.title}>Plan and settings</Text><Text style={styles.body}>Installed revision {installed?.plan.revision ?? '—'} · {installed?.plan.status ?? 'Awaiting file'}</Text>
         <Action title="Import signed plan" label="Import signed plan" onPress={importPlan} />
         <Action title="Open patient view" label="Open patient view" onPress={() => setScreen('home')} />
         {installed && <>
@@ -296,7 +329,7 @@ export default function App() {
           {sessions.map((s) => <View style={styles.session} key={s.id}><Text style={styles.body}>{s.role} · revision {s.revision} · {s.practiceDate}</Text>{s.attempts.map((a: any, i: number) => <Text style={styles.small} key={`${s.id}-${i}`}>{i ? 'Retry' : 'First'} · {s.revision === installed.plan.revision && installed.plan.status === 'active' ? (score(installed.plan, a.choice, a.amount ?? 0, a.time ?? '').map((d) => labels[d] ?? d).join(', ') || 'Matched') : 'See this revision at the workstation'}</Text>)}<Text style={styles.small}>Self-reported help: {s.help.join(', ') || 'none'}</Text><Action title="Return this summary" label="Return this summary" small onPress={() => exportSummary(s)} /></View>)}
         </>}
       </View>}
-      {active && screen !== 'unlock' && screen !== 'staff' && <View style={styles.footer}>
+      {active && screen !== 'staff' && <View style={styles.footer}>
         <Action title="🔊" label="Replay prompt" small onPress={() => cue(({ pack: 'pack.wav', amount: 'amount.wav', time: 'time.wav', help: 'help.wav' } as any)[screen] ?? 'guide.audio')} />
         <Action title="✋" label="Help" small onPress={() => go('help')} />
         <Action title={large ? 'A−' : 'A+'} label="Toggle larger pictures" small onPress={() => setLarge(!large)} />

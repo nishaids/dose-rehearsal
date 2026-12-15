@@ -1,8 +1,12 @@
 """Windows loopback launcher with opt-in restart limited to the recorded instance."""
 
 import ctypes as c, json, os, socket, struct, sys, time
+from pathlib import Path
+from dotenv import load_dotenv
 import uvicorn
 from backend.api import store as s
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 
 def owner():
@@ -14,7 +18,7 @@ def owner():
         raise SystemExit("Could not verify listener")
     for i in range(struct.unpack_from("I", buf)[0]):
         st, addr, port, _, _, pid = struct.unpack_from("IIIIII", buf, 4 + 24 * i)
-        if socket.ntohs(port & 65535) == 8766 and addr == 0x0100007F:
+        if socket.ntohs(port & 65535) == 8766 and addr in (0, 0x0100007F):
             return pid
 
 
@@ -59,12 +63,13 @@ def main():
         else:
             raise SystemExit("Listener did not stop")
     s.setup()
+    host = os.getenv("DOSE_API_HOST", "127.0.0.1")
     with socket.socket() as listener:
-        listener.bind(("127.0.0.1", 8766))
+        listener.bind((host, 8766))
         path.write_bytes(s.canon({"pid": os.getpid(), "created": created(-1)}))
         uvicorn.Server(
             uvicorn.Config(
-                "backend.api.app:app", host="127.0.0.1", port=8766, access_log=False
+                "backend.api.app:app", host=host, port=8766, access_log=False
             )
         ).run(sockets=[listener])
 

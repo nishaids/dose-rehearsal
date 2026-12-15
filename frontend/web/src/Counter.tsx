@@ -45,7 +45,7 @@ export default function Counter() {
     [draft, edit] = useState<Draft | null>(null),
     [msg, note] = useState(""),
     [tab, open] = useState("Plan"),
-    [name, username] = useState("pharmacist"),
+    [email, setEmail] = useState(""),
     [pwd, password] = useState("");
   const [checks, review] = useState(false),
     [heard, listen] = useState(false),
@@ -59,7 +59,7 @@ export default function Counter() {
     [consent, consented] = useState(false);
   const url = "/api/cases/" + me?.caseId;
   useEffect(() => {
-    if (me?.role !== "staff") return;
+    if (me?.role !== "admin") return;
     return () => {
       void api("/api/logout", "POST").catch(() => {});
     };
@@ -75,13 +75,13 @@ export default function Counter() {
   async function init() {
     const m = await api("/api/me");
     user(m);
-    if (m.role === "staff") await refresh(m.caseId);
+    if (m.role === "admin") await refresh(m.caseId);
   }
   useEffect(() => {
     init().catch(() => {});
   }, []);
   useEffect(() => {
-    if (me?.role !== "staff") return;
+    if (me?.role !== "admin") return;
     let live = true;
     const read = () =>
       api("/api/evidence")
@@ -99,7 +99,7 @@ export default function Counter() {
     };
   }, [me]);
   useEffect(() => {
-    if (me?.role === "staff" && tab === "Follow-up")
+    if (me?.role === "admin" && tab === "Follow-up")
       api(url + "/impact")
         .then(impact)
         .catch((e) => note(err(e)));
@@ -120,23 +120,24 @@ export default function Counter() {
   if (!me)
     return (
       <section className="login">
-        <div className="kicker">Pharmacist workspace</div>
-        <h1>At the counter.</h1>
+        <div className="kicker">Administrator dashboard</div>
+        <h1>Admin sign in.</h1>
         <form
           onSubmit={(e) => {
             e.preventDefault();
             act(async () => {
-              await api("/api/login", "POST", { name, password: pwd });
+              await api("/api/admin/login", "POST", { email, password: pwd });
               password("");
               await init();
             });
           }}
         >
           <label>
-            Staff account
+            Administrator email
             <input
-              value={name}
-              onChange={(e) => username(e.target.value)}
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               autoComplete="username"
             />
           </label>
@@ -157,7 +158,7 @@ export default function Counter() {
         <a href="#rehearsal">Open the presenter rehearsal ↗</a>
       </section>
     );
-  if (me.role !== "staff")
+  if (me.role !== "admin")
     return (
       <>
         <Practice />

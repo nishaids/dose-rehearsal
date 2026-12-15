@@ -39,6 +39,7 @@ debug.keystore
 # node.js
 #
 node_modules/
+.expo-export-check/
 npm-debug.log
 yarn-error.log
 
