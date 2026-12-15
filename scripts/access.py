@@ -4,6 +4,7 @@ import json, os, re
 import time
 from datetime import datetime, timezone
 import httpx
+from dotenv import load_dotenv
 from backend.api import providers as p, store as s, voice
 
 
@@ -98,6 +99,7 @@ def probe(kind, client):
 
 
 def main():
+    load_dotenv(s.ROOT / ".env", override=False)
     with httpx.Client(timeout=15) as client:
         report = {k: probe(k, client) for k in ("elevenlabs", "gemini", "adaption")}
         try:
